@@ -16,6 +16,13 @@ main{max-width:1120px;margin:auto;padding:0 24px 64px}.latest{margin-bottom:36px
 
 .home-qr{grid-column:2;grid-row:5;justify-self:end;margin:20px 0 0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;width:156px;box-shadow:0 5px 20px #17333404}.home-qr a{display:block;color:var(--ink);text-decoration:none}.home-qr img{display:block;width:128px;height:128px;margin:auto}.home-qr figcaption{font-size:12px;font-weight:700;color:var(--sky);margin-top:4px}.toolbar{grid-column:1;grid-row:5;align-self:center}
 @media(max-width:640px){.toolbar{grid-column:1/-1;grid-row:5}.home-qr{grid-column:1/-1;grid-row:6;justify-self:start;width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:8px 14px;margin-top:16px}.home-qr img{width:96px;height:96px}.home-qr figcaption{font-size:14px;margin:0}.home-qr figcaption::after{content:"連到學習世界首頁";display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:6px}}
+
+.workshop-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px}
+.workshop-info p{margin:6px 0;line-height:1.6}
+.workshop-row figure{margin:0;text-align:center}
+.workshop-row figure img{display:block;width:128px;height:128px}
+.workshop-row figcaption{font-size:14px;margin-top:4px}
+.workshop-total{margin:0;font-weight:600}
 </style>
 </head>
 <body>
@@ -35,10 +42,12 @@ main{max-width:1120px;margin:auto;padding:0 24px 64px}.latest{margin-bottom:36px
   <section id="hub">
     <section class="latest" aria-labelledby="workshop-title">
       <div class="latest-head"><h2 id="workshop-title">2027 年 1 月 29 日（五）教師 AI 增能工作坊</h2></div>
+      <div class="workshop-row"><div class="workshop-info">
       <p>上課地點：福宮</p>
       <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScvbkz2yTMi404oLeWLFaEb8W0xrtbY88QAAzbh0xAOi2H7xQ/viewform?usp=header">填寫報名表</a>　<a href="workshops/ai-0129/workshop-2027-pink.pdf">查看宣傳單（PDF）</a></p>
-      <figure style="margin:1rem 0"><img src="workshops/ai-0129/registration-qr.png" width="152" height="152" alt="教師 AI 增能工作坊報名 QR Code"><figcaption>掃碼填寫報名表</figcaption></figure>
-      <p>目前報名人數：<span id="workshop-count" aria-live="polite">讀取中…</span></p>
+      </div><figure><img src="workshops/ai-0129/registration-qr.png" width="152" height="152" alt="教師 AI 增能工作坊報名 QR Code"><figcaption>掃碼填寫報名表</figcaption></figure>
+      <p class="workshop-total">目前報名人數：<span id="workshop-count" aria-live="polite">讀取中…</span></p>
+      </div>
     </section>
     <script>
     (() => {
