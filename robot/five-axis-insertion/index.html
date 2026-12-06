@@ -1,9 +1,11 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五軸取件與插件模擬</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#18332d;font:15px/1.5 "Inter","Microsoft JhengHei",sans-serif}main{max-width:1460px;margin:auto;padding:30px clamp(16px,4vw,56px)}h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.035em;margin:0}h2{font-size:19px;margin:0}p{margin:4px 0}header{margin-bottom:22px}header p,small,.muted{color:#596c65}button,select,input{font:inherit;accent-color:#147461}button,select{border:1px solid #bccdc5;background:white;border-radius:7px;padding:8px 13px;color:#18332d;cursor:pointer}button:hover{border-color:#178570}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange}nav{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}nav button{font-weight:650}nav button[aria-pressed=true],#play{background:#145e51;color:white;border-color:#145e51}.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:16px}.card{background:white;border:1px solid #d5dfd9;border-radius:12px;overflow:hidden}.scene{background:#102921;position:relative}.scene canvas{width:100%;height:clamp(330px,42vw,480px);display:block;touch-action:none;cursor:grab}.overlay{position:absolute;color:#e6f6ec;top:15px;left:18px;pointer-events:none}.overlay small{color:#9dc6b8}.view{position:absolute;right:12px;top:14px;background:#153e34;color:white;border-color:#52796c;font-size:13px}.controls,aside{padding:17px 20px}.controls .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.timeline{width:100%;margin:15px 0 8px}.steps{display:flex;gap:6px;flex-wrap:wrap}.steps button{font-size:13px;padding:4px 8px}.stats{display:flex;justify-content:space-between;gap:8px;background:#f3f7f4;margin:12px 0;padding:10px;border-radius:6px}.stats span{display:block;font-size:12px;color:#51685c}.mono,b,output{font-variant-numeric:tabular-nums}.axis{display:grid;grid-template-columns:24px 1fr 86px;align-items:center;gap:10px;margin:12px 0}.track{position:relative;background:#e7efea;height:8px;border-radius:4px;overflow:hidden}.bar{height:100%;background:#188273}.axis output{text-align:right}.line{display:flex;align-items:center;justify-content:space-between;gap:6px}#chart{width:100%;height:110px;display:block}.footer{font-size:13px;color:#576a60;margin:13px 0}.small{font-size:13px}.clock{margin-left:auto} @media(max-width:820px){.layout{grid-template-columns:1fr}main{padding:16px}.scene canvas{height:345px}.view{font-size:12px}.clock{margin-left:0}}
+
+[hidden]{display:none!important}#panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.compare-wrap{overflow-x:auto}.compare-card{min-width:0}.compare-card h2{padding:12px 14px}.compare-card canvas{height:clamp(180px,19vw,280px)}.compare-card .body{padding:12px 14px}.compare-card .axis{margin:6px 0;grid-template-columns:18px 1fr 120px}.compare-card output{font-size:13px}.active-axis{color:#96510a;font-weight:bold}.active-axis .bar{background:#c87918}.peakbox{background:#edf4ef;padding:10px;border-radius:8px;margin-top:12px}.peakbox strong{display:block;font-size:20px}.peakbox button{margin-top:6px;font-size:13px}.shared{border:1px solid #d5dfd9;background:white;border-radius:10px;margin:0 0 12px}.stage-now{font-weight:bold}.compare-card .line{min-height:26px}@media(max-width:760px){#panels{min-width:850px}.compare-wrap{padding-bottom:8px}}#compareToggle[aria-pressed=true]{background:#145e51;color:white}
 </style><main><header><h1>五軸取件與插件模擬</h1><p>取件 → 對準孔口 → 插入 20 mm → 放件 → 返回取件點</p></header>
-<nav aria-label="選擇模擬路徑"><button data-r="P1">P1　短路徑</button><button data-r="P2">P2　低負載</button><button data-r="P3">P3　高精度候選</button></nav>
-<div class="layout"><section class="card"><div class="scene"><canvas id="world" aria-label="可拖曳旋轉的五軸機構三維動畫"></canvas><div class="overlay"><strong id="stage"></strong><br><small>拖曳旋轉視角</small></div><button class="view" id="resetView">重設視角</button></div>
+<nav aria-label="選擇模擬路徑"><button id="compareToggle" aria-pressed="true">三路同步比較</button><button data-r="P1">P1　短路徑</button><button data-r="P2">P2　低負載</button><button data-r="P3">P3　高精度候選</button></nav>
+<section id="compare"><div class="compare-wrap"><div id="panels"></div></div><p class="footer">橘色表示當下負載比最高的軸。下方峰值統計涵蓋取件至插入完成；按「定位峰值」可讓三欄一起暫停在該時刻。</p></section><div class="layout" id="single"><section class="card"><div class="scene"><canvas id="world" aria-label="可拖曳旋轉的五軸機構三維動畫"></canvas><div class="overlay"><strong id="stage"></strong><br><small>拖曳旋轉視角</small></div><button class="view" id="resetView">重設視角</button></div>
 <div class="controls"><div class="row"><button id="play">播放</button><button id="rewind">回到起點</button><select id="speed" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5">0.5 倍速</option><option value="1" selected>1 倍速</option><option value="2">2 倍速</option></select><output class="clock" id="clock"></output></div><input type="range" id="time" class="timeline" aria-label="循環時間" min="0" max="480" step="1" value="0"><div class="steps" id="steps"></div></div></section>
 <aside class="card"><div class="line"><h2>各軸負載</h2><span class="muted small">每 0.02 s 一筆</span></div><div id="axes"></div><small>數值保留正負方向。色條為負載絕對值除以各軸參考值。</small><div class="stats"><div><span>插入深度</span><b id="depth"></b></div><div><span>A 軸角度</span><b id="angleA"></b></div><div><span>B 軸角度</span><b id="angleB"></b></div></div><h2>五軸最大負載比</h2><canvas id="chart" aria-label="全循環最大負載比曲線與時間游標"></canvas><div class="line small"><span>路徑總長 <b id="length"></b></span><span>全程峰值 <b id="peak"></b></span></div></aside></div>
 <p class="footer">資料源自 NSGA-II 五軸模擬，各路徑週期均為 9.60 s。X、Y、Z 為直線軸，A、B 為旋轉軸。模型參考值依序為 25 N、22 N、160 N、3 N·m、3 N·m。P3 依模型預估的插入段側向振動篩選。動畫呈現命令軌跡與簡化機構，負載為模擬估值。</p></main>
@@ -15,8 +17,8 @@ const limits=[25,22,160,3,3], units=['N','N','N','N·m','N·m'];
 const axes=['X','Y','Z','A','B'];
 axes.forEach((a,k)=>$('axes').insertAdjacentHTML('beforeend','<div class="axis"><b>'+a+'</b><div class="track"><div class="bar" id="b'+k+'"></div></div><output id="v'+k+'"></output></div>'));
 function surface(id){const c=$(id),box=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=box.width,h=box.height;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
-function scene(row,idx){
- const [g,w,h]=surface('world'),scale=Math.min(w/505,h/365);
+function scene(row,idx,routeKey=route,canvasId="world"){
+ const [g,w,h]=surface(canvasId),scale=Math.min(w/505,h/365);
  function proj([x,y,z]){x-=225;y-=125;z-=105;const along=x*Math.cos(yaw)+y*Math.sin(yaw);return [w*.5+scale*(-x*Math.sin(yaw)+y*Math.cos(yaw)),h*.53+scale*(along*Math.sin(pitch)-z*Math.cos(pitch))]}
  function path(points,color,width=1,fill=false){g.beginPath();points.map(proj).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(fill){g.closePath();g.fillStyle=color;g.fill()}else{g.lineJoin='round';g.lineCap='round';g.strokeStyle=color;g.lineWidth=width;g.stroke()}}
  function disk(x,y,z,r,color){path(Array.from({length:49},(_,i)=>[x+r*Math.cos(i*Math.PI/24),y+r*Math.sin(i*Math.PI/24),z]),color,1,true)}
@@ -25,7 +27,7 @@ function scene(row,idx){
  for(let y=15;y<=240;y+=25)path([[20,y,0],[430,y,0]],'#244437');
  for(const [x,y,z,r] of [[100,80,48,22],[350,170,80,29]]){disk(x,y,z-8,r,'#48665c');disk(x,y,z,r,'#809d90')}
  disk(350,170,80,8,'#0a211b');label(350,170,32,'孔座');label(100,80,18,'取件站');
- const rows=data[route];path(rows.map(r=>r.slice(2,5)),'#497a70',1.4);if(idx)path(rows.slice(0,idx+1).map(r=>r.slice(2,5)),'#6be5bd',2);
+ const rows=data[routeKey];path(rows.map(r=>r.slice(2,5)),'#497a70',1.4);if(idx)path(rows.slice(0,idx+1).map(r=>r.slice(2,5)),'#6be5bd',2);
  const tip=row.slice(2,5), wr=row.slice(5,8), a=row[8]*Math.PI/180,b=row[9]*Math.PI/180;
  const dir=wr.map((v,i)=>(v-tip[i])/80),shift=(k,s=0)=>tip.map((v,i)=>v+k*dir[i]+s*[Math.cos(b),0,-Math.sin(b)][i]);
  path([[35,30,258],[415,30,258]],'#788f86',6);path([[wr[0],30,258],[wr[0],wr[1],258]],'#94b7a9',6);path([[wr[0],wr[1],258],wr],'#6d9db0',7);
@@ -38,12 +40,59 @@ function scene(row,idx){
 }
 function chart(idx){const [g,w,h]=surface('chart'),rows=data[route],x=i=>32+i*(w-42)/(rows.length-1),y=v=>h-20-v*(h-32);g.font='10px sans-serif';[0,.5,1].forEach(v=>{g.fillStyle='#617369';g.fillText(v*100+'%',0,y(v)+3);g.strokeStyle='#dfe8e1';g.beginPath();g.moveTo(32,y(v));g.lineTo(w-10,y(v));g.stroke()});
  const vals=rows.map(r=>Math.max(...limits.map((l,k)=>Math.abs(r[10+k])/l)));g.beginPath();vals.forEach((v,i)=>i?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v)));g.strokeStyle='#2b8272';g.lineWidth=2;g.stroke();g.beginPath();g.moveTo(x(idx),6);g.lineTo(x(idx),h-20);g.strokeStyle='#d59743';g.stroke();g.fillStyle='#164f43';g.fillText('0 s',32,h-4);g.fillText('9.60 s',w-38,h-4)}
-function render(){let i=Math.round(t/.02),r=data[route][i];scene(r,i);chart(i);$('time').value=i;$('clock').value=r[0].toFixed(2)+' / 9.60 s';$('stage').textContent=route+'　'+(i===480?'返回取件點完成':labels[r[1]]);$('depth').textContent=(r[1]>=7?20:r[1]>=5?Math.max(0,80-r[4]):0).toFixed(1)+' mm';$('angleA').textContent=r[8].toFixed(1)+'°';$('angleB').textContent=r[9].toFixed(1)+'°';limits.forEach((l,k)=>{$('v'+k).textContent=r[10+k].toFixed(2)+' '+units[k];$('b'+k).style.width=Math.min(100,Math.abs(r[10+k])*100/l)+'%'});$('length').textContent=metrics[route][0].toFixed(2)+' mm';$('peak').textContent=(metrics[route][1]*100).toFixed(2)+'%';$('play').textContent=playing?'暫停':i===480?'重播':'播放';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===route))}
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{route=b.dataset.r;render()});
+function render(){let i=Math.round(t/.02),r=data[route][i];if(comparing){drawComparison(i)}else{scene(r,i);chart(i)};$('time').value=i;$('clock').value=r[0].toFixed(2)+' / 9.60 s';$('stage').textContent=route+'　'+(i===480?'返回取件點完成':labels[r[1]]);$('depth').textContent=(r[1]>=7?20:r[1]>=5?Math.max(0,80-r[4]):0).toFixed(1)+' mm';$('angleA').textContent=r[8].toFixed(1)+'°';$('angleB').textContent=r[9].toFixed(1)+'°';limits.forEach((l,k)=>{$('v'+k).textContent=r[10+k].toFixed(2)+' '+units[k];$('b'+k).style.width=Math.min(100,Math.abs(r[10+k])*100/l)+'%'});$('length').textContent=metrics[route][0].toFixed(2)+' mm';$('peak').textContent=(metrics[route][1]*100).toFixed(2)+'%';$('play').textContent=playing?'暫停':i===480?'重播':'播放';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',!comparing && b.dataset.r===route))}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{route=b.dataset.r;setMode(false);render()});
 function seek(i){playing=false;t=i*.02;render()}
 $('rewind').onclick=()=>seek(0);$('time').oninput=e=>seek(+e.target.value);
 [[0,'取件'],[4,'對準'],[5,'插件'],[6,'放件'],[7,'退出'],[10,'回取件點']].forEach(([n,s])=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>seek(n===10?480:data[route].findIndex(r=>r[1]===n));$('steps').append(b)});
 function tick(now){if(!playing)return;t=Math.min(9.6,t+(now-last)*.001*Number($('speed').value));last=now;if(t>=9.6)playing=false;render();if(playing)frame=requestAnimationFrame(tick)}
 let frame;$('play').onclick=()=>{cancelAnimationFrame(frame);playing=!playing;if(playing){if(t>=9.6)t=0;last=performance.now();frame=requestAnimationFrame(tick)}render()};
-let drag;$('world').onpointerdown=e=>{drag=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)};$('world').onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(.12,Math.min(1.35,pitch+(e.clientY-drag[1])*.007));drag=[e.clientX,e.clientY];render()};$('world').onlostpointercapture=()=>drag=null;$('resetView').onclick=()=>{yaw=-1.19;pitch=.48;render()};window.addEventListener('resize',render);render();
+let drag;$('world').onpointerdown=e=>{drag=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)};$('world').onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(.12,Math.min(1.35,pitch+(e.clientY-drag[1])*.007));drag=[e.clientX,e.clientY];render()};$('world').onlostpointercapture=()=>drag=null;$('resetView').onclick=()=>{yaw=-1.19;pitch=.48;render()};const names={P1:'短路徑',P2:'低負載',P3:'高精度候選'};
+let comparing=true;
+const controls=document.querySelector('.controls');
+controls.classList.add('shared');
+$('compare').before(controls);
+function setMode(compare){
+ comparing=compare;
+ $('compare').hidden=!compare;
+ $('single').hidden=compare;
+ $('compareToggle').setAttribute('aria-pressed',compare);
+}
+$('compareToggle').onclick=()=>{setMode(true);render()};
+function highest(row){
+ const ratios=limits.map((limit,k)=>Math.abs(row[10+k])/limit);
+ const axis=ratios.indexOf(Math.max(...ratios));
+ return {axis,ratio:ratios[axis],value:row[10+axis]};
+}
+for(const key of Object.keys(names)){
+ const rows=data[key];
+ let peak={ratio:-1};
+ rows.forEach((row,index)=>{
+  if(row[1]>5)return;
+  const h=highest(row);
+  if(h.ratio>peak.ratio)peak={...h,index,row};
+ });
+ const id=key+'-';
+ const axesHTML=axes.map((a,k)=>'<div class="axis" id="'+id+'axis'+k+'"><b>'+a+'</b><div class="track"><div class="bar" id="'+id+'bar'+k+'"></div></div><output id="'+id+'load'+k+'"></output></div>').join('');
+ const card=document.createElement('article');card.className='card compare-card';
+ card.innerHTML='<h2>'+key+'　'+names[key]+'</h2><div class="scene"><canvas id="'+id+'scene" aria-label="'+key+' 五軸動畫"></canvas></div><div class="body"><div class="line"><span class="stage-now" id="'+id+'stage"></span><span class="small" id="'+id+'highest"></span></div>'+axesHTML+'<div class="peakbox"><small>取件至插入完成的峰值</small><strong>'+axes[peak.axis]+' 軸　'+(100*peak.ratio).toFixed(2)+'%</strong>'+peak.row[0].toFixed(2)+' s · '+labels[peak.row[1]]+' · '+peak.value.toFixed(2)+' '+units[peak.axis]+'<br><button id="'+id+'jump">定位峰值</button></div></div>';
+ $('panels').append(card);
+ $(id+'jump').onclick=()=>seek(peak.index);
+ const c=$(id+'scene');c.onpointerdown=$('world').onpointerdown;c.onpointermove=$('world').onpointermove;c.onlostpointercapture=$('world').onlostpointercapture;
+}
+function drawComparison(index){
+ for(const key of Object.keys(names)){
+  const row=data[key][index], id=key+'-',h=highest(row);
+  scene(row,index,key,id+'scene');
+  $(id+'stage').textContent=index===480?'返回取件點完成':labels[row[1]];
+  $(id+'highest').textContent='當下最高 '+axes[h.axis]+' 軸';
+  limits.forEach((limit,k)=>{
+   const pct=100*Math.abs(row[10+k])/limit;
+   $(id+'bar'+k).style.width=Math.min(100,pct)+'%';
+   $(id+'axis'+k).classList.toggle('active-axis',k===h.axis);
+   $(id+'load'+k).textContent=row[10+k].toFixed(2)+' '+units[k]+' · '+pct.toFixed(1)+'%';
+  });
+ }
+}
+setMode(true);window.addEventListener('resize',render);render();
 </script></html>
