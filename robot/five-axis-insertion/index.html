@@ -3,9 +3,9 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#18332d;font:15px/1.5 "Inter","Microsoft JhengHei",sans-serif}main{max-width:1460px;margin:auto;padding:30px clamp(16px,4vw,56px)}h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.035em;margin:0}h2{font-size:19px;margin:0}p{margin:4px 0}header{margin-bottom:22px}header p,small,.muted{color:#596c65}button,select,input{font:inherit;accent-color:#147461}button,select{border:1px solid #bccdc5;background:white;border-radius:7px;padding:8px 13px;color:#18332d;cursor:pointer}button:hover{border-color:#178570}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange}nav{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}nav button{font-weight:650}nav button[aria-pressed=true],#play{background:#145e51;color:white;border-color:#145e51}.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:16px}.card{background:white;border:1px solid #d5dfd9;border-radius:12px;overflow:hidden}.scene{background:#102921;position:relative}.scene canvas{width:100%;height:clamp(330px,42vw,480px);display:block;touch-action:none;cursor:grab}.overlay{position:absolute;color:#e6f6ec;top:15px;left:18px;pointer-events:none}.overlay small{color:#9dc6b8}.view{position:absolute;right:12px;top:14px;background:#153e34;color:white;border-color:#52796c;font-size:13px}.controls,aside{padding:17px 20px}.controls .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.timeline{width:100%;margin:15px 0 8px}.steps{display:flex;gap:6px;flex-wrap:wrap}.steps button{font-size:13px;padding:4px 8px}.stats{display:flex;justify-content:space-between;gap:8px;background:#f3f7f4;margin:12px 0;padding:10px;border-radius:6px}.stats span{display:block;font-size:12px;color:#51685c}.mono,b,output{font-variant-numeric:tabular-nums}.axis{display:grid;grid-template-columns:24px 1fr 86px;align-items:center;gap:10px;margin:12px 0}.track{position:relative;background:#e7efea;height:8px;border-radius:4px;overflow:hidden}.bar{height:100%;background:#188273}.axis output{text-align:right}.line{display:flex;align-items:center;justify-content:space-between;gap:6px}#chart{width:100%;height:110px;display:block}.footer{font-size:13px;color:#576a60;margin:13px 0}.small{font-size:13px}.clock{margin-left:auto} @media(max-width:820px){.layout{grid-template-columns:1fr}main{padding:16px}.scene canvas{height:345px}.view{font-size:12px}.clock{margin-left:0}}
 
 [hidden]{display:none!important}#panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.compare-wrap{overflow-x:auto}.compare-card{min-width:0}.compare-card h2{padding:12px 14px}.compare-card canvas{height:clamp(180px,19vw,280px)}.compare-card .body{padding:12px 14px}.compare-card .axis{margin:6px 0;grid-template-columns:18px 1fr 120px}.compare-card output{font-size:13px}.active-axis{color:#96510a;font-weight:bold}.active-axis .bar{background:#c87918}.peakbox{background:#edf4ef;padding:10px;border-radius:8px;margin-top:12px}.peakbox strong{display:block;font-size:20px}.peakbox button{margin-top:6px;font-size:13px}.shared{border:1px solid #d5dfd9;background:white;border-radius:10px;margin:0 0 12px}.stage-now{font-weight:bold}.compare-card .line{min-height:26px}@media(max-width:760px){#panels{min-width:850px}.compare-wrap{padding-bottom:8px}}#compareToggle[aria-pressed=true]{background:#145e51;color:white}
-.axis-motion{display:inline-block;margin:5px 0 0;background:#113d36;color:#aaffdd;font-size:15px;font-weight:bold;border-radius:5px;padding:3px 8px}.compare-card .scene .axis-motion{position:absolute;top:8px;left:10px;pointer-events:none}</style><main><header><h1>五軸取件與插件模擬</h1><p>取件 → 對準孔口 → 插入 20 mm → 放件 → 返回取件點</p></header>
+.axis-motion{display:inline-block;margin:5px 0 0;background:#113d36;color:#aaffdd;font-size:15px;font-weight:bold;border-radius:5px;padding:3px 8px}.compare-card .scene .axis-motion{position:absolute;top:8px;left:10px;pointer-events:none}.axis-key{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.axis-key b{border-left:8px solid var(--ink);padding-left:5px}.reason{background:#fff;border:1px solid #c8dad1;border-radius:10px;padding:10px 14px;margin:10px 0}.reason button{margin:4px 12px 4px 0}.reason small{display:block}.x-detail{font-variant-numeric:tabular-nums;background:#eef4f1;padding:6px 8px;border-radius:4px;font-size:13px;margin:8px 0}.compare-card .axis{grid-template-columns:18px minmax(20px,1fr) auto}.compare-card output{white-space:nowrap}</style><main><header><h1>五軸取件與插件模擬</h1><p>取件 → 對準孔口 → 插入 20 mm → 放件 → 返回取件點</p></header>
 <nav aria-label="選擇模擬路徑"><button id="compareToggle" aria-pressed="true">三路同步比較</button><button data-r="P1">P1　短路徑</button><button data-r="P2">P2　低負載</button><button data-r="P3">P3　高精度候選</button></nav>
-<section id="compare"><div class="compare-wrap"><div id="panels"></div></div><p class="footer">動作軸依各滑軸與旋轉軸的模擬速度顯示；橘色表示當下負載比最高的軸。下方峰值統計涵蓋取件至插入完成；按「定位峰值」可讓三欄一起暫停在該時刻。</p></section><div class="layout" id="single"><section class="card"><div class="scene"><canvas id="world" aria-label="可拖曳旋轉的五軸機構三維動畫"></canvas><div class="overlay"><strong id="stage"></strong><br><span class="axis-motion" id="singleMotion"></span><br><small>拖曳旋轉視角</small></div><button class="view" id="resetView">重設視角</button></div>
+<div class="axis-key" aria-label="動作軸色碼"><span>運動時亮起</span><b style="--ink:#ff766e">X</b><b style="--ink:#6ddf91">Y</b><b style="--ink:#60b9ff">Z</b><b style="--ink:#f2a3ff">A</b><b style="--ink:#ffe26a">B</b><span>灰色表示靜止</span></div><section id="compare"><div class="reason"><button id="compareForce">比較搬運減速（1.50 s）</button><strong>P2 為什麼負載較低？</strong><small>P2 搬運至中繼點用 0.94 s，P1 用 0.90 s，中途腕部姿態也不同。按下比較鍵，查看相同持件質量下，X 軸減速度與作用力的差異。P2 的 X 軸搬運峰值下降後，整段最高負載比出現在 Z 軸上提時。</small></div><div class="compare-wrap"><div id="panels"></div></div><p class="footer">動作軸依各滑軸與旋轉軸的模擬速度顯示；橘色表示當下負載比最高的軸。下方峰值統計涵蓋取件至插入完成；按「定位峰值」可讓三欄一起暫停在該時刻。</p></section><div class="layout" id="single"><section class="card"><div class="scene"><canvas id="world" aria-label="可拖曳旋轉的五軸機構三維動畫"></canvas><div class="overlay"><strong id="stage"></strong><br><span class="axis-motion" id="singleMotion"></span><br><small>拖曳旋轉視角</small></div><button class="view" id="resetView">重設視角</button></div>
 <div class="controls"><div class="row"><button id="play">播放</button><button id="rewind">回到起點</button><select id="speed" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5">0.5 倍速</option><option value="1" selected>1 倍速</option><option value="2">2 倍速</option></select><output class="clock" id="clock"></output></div><input type="range" id="time" class="timeline" aria-label="循環時間" min="0" max="480" step="1" value="0"><div class="steps" id="steps"></div></div></section>
 <aside class="card"><div class="line"><h2>各軸負載</h2><span class="muted small">每 0.02 s 一筆</span></div><div id="axes"></div><small>數值保留正負方向。色條為負載絕對值除以各軸參考值。</small><div class="stats"><div><span>插入深度</span><b id="depth"></b></div><div><span>A 軸角度</span><b id="angleA"></b></div><div><span>B 軸角度</span><b id="angleB"></b></div></div><h2>五軸最大負載比</h2><canvas id="chart" aria-label="全循環最大負載比曲線與時間游標"></canvas><div class="line small"><span>路徑總長 <b id="length"></b></span><span>全程峰值 <b id="peak"></b></span></div></aside></div>
 <p class="footer">資料源自 NSGA-II 五軸模擬，各路徑週期均為 9.60 s。X、Y、Z 為直線軸，A、B 為旋轉軸。模型參考值依序為 25 N、22 N、160 N、3 N·m、3 N·m。P3 依模型預估的插入段側向振動篩選。動畫呈現命令軌跡與簡化機構，負載為模擬估值。</p></main>
@@ -17,6 +17,7 @@ const limits=[25,22,160,3,3], units=['N','N','N','N·m','N·m'];
 const axes=['X','Y','Z','A','B'];
 axes.forEach((a,k)=>$('axes').insertAdjacentHTML('beforeend','<div class="axis"><b>'+a+'</b><div class="track"><div class="bar" id="b'+k+'"></div></div><output id="v'+k+'"></output></div>'));
 function surface(id){const c=$(id),box=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=box.width,h=box.height;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
+const axisColors={X:'#ff766e',Y:'#6ddf91',Z:'#60b9ff',A:'#f2a3ff',B:'#ffe26a'};
 function scene(row,idx,routeKey=route,canvasId="world"){
  const [g,w,h]=surface(canvasId),scale=Math.min(w/505,h/365);
  function proj([x,y,z]){x-=225;y-=125;z-=105;const along=x*Math.cos(yaw)+y*Math.sin(yaw);return [w*.5+scale*(-x*Math.sin(yaw)+y*Math.cos(yaw)),h*.53+scale*(along*Math.sin(pitch)-z*Math.cos(pitch))]}
@@ -30,13 +31,36 @@ function scene(row,idx,routeKey=route,canvasId="world"){
  const rows=data[routeKey];path(rows.map(r=>r.slice(2,5)),'#497a70',1.4);if(idx)path(rows.slice(0,idx+1).map(r=>r.slice(2,5)),'#6be5bd',2);
  const tip=row.slice(2,5), wr=row.slice(5,8), a=row[8]*Math.PI/180,b=row[9]*Math.PI/180;
  const dir=wr.map((v,i)=>(v-tip[i])/80),shift=(k,s=0)=>tip.map((v,i)=>v+k*dir[i]+s*[Math.cos(b),0,-Math.sin(b)][i]);
- path([[35,30,258],[415,30,258]],'#788f86',6);path([[wr[0],30,258],[wr[0],wr[1],258]],'#94b7a9',6);path([[wr[0],wr[1],258],wr],'#6d9db0',7);
+ const active=movingAxes(routeKey,idx);
+ function ink(axis){return active.includes(axis)?axisColors[axis]:'#70857d'}
+ function component(axis,points,width){
+  g.save();
+  if(active.includes(axis)){g.shadowColor=ink(axis);g.shadowBlur=7}
+  path(points,ink(axis),width);g.restore();
+ }
+ component('X',[[35,30,258],[415,30,258]],6);
+ component('Y',[[wr[0],30,258],[wr[0],wr[1],258]],7);
+ component('Z',[[wr[0],wr[1],258],wr],7);
  path([wr,shift(36)],'#e1eae4',7);path([shift(36,-6),shift(36,6)],'#e5e7d8',5);
  const released=row[1]>=7, gap=released?8:4;
  for(const side of [-1,1])path([shift(36,side*6),shift(24,side*gap)],'#d6dfd5',3);
  const pin=released?[[350,170,60],[350,170,90]]:[tip,shift(30)];
  path(pin,'#ffb955',5);if(released)path([[350,170,60],[350,170,80]],'#ac8755',3);
- label(...wr,'A / B','#e6f6ec');
+ // Show the two wrist rotation planes separately around the tool.
+ const aroundB=[1,0,0];
+ const rings=[['B',wr,aroundB,[0,0,1]],['A',shift(58),[0,1,0],[Math.sin(b),0,Math.cos(b)]]];
+ for(const [axis,center,u,v] of rings){
+  const arc=Array.from({length:33},(_,i)=>center.map((n,j)=>n+12*(Math.cos(i*Math.PI/16)*u[j]+Math.sin(i*Math.PI/16)*v[j])));
+  component(axis,arc,3);
+ }
+ function tag(axis,xyz,dx,dy){
+  const [x,y]=proj(xyz),tx=Math.min(w-10,Math.max(10,x+dx)),ty=Math.min(h-10,Math.max(10,y+dy));
+  g.save();g.strokeStyle=ink(axis);g.lineWidth=1.4;g.beginPath();g.moveTo(x,y);g.lineTo(tx,ty);g.stroke();
+  g.fillStyle=active.includes(axis)?ink(axis):'#40534b';g.beginPath();g.arc(tx,ty,8,0,2*Math.PI);g.fill();
+  g.font='bold 11px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=active.includes(axis)?'#102820':'#dae4df';g.fillText(axis,tx,ty);g.restore();
+ }
+ tag('X',[405,30,258],0,12);tag('Y',[wr[0],(30+wr[1])/2,258],-12,-12);
+ tag('Z',[wr[0],wr[1],(258+wr[2])/2],14,0);tag('A',shift(58),-17,9);tag('B',wr,18,6);
 }
 function chart(idx){const [g,w,h]=surface('chart'),rows=data[route],x=i=>32+i*(w-42)/(rows.length-1),y=v=>h-20-v*(h-32);g.font='10px sans-serif';[0,.5,1].forEach(v=>{g.fillStyle='#617369';g.fillText(v*100+'%',0,y(v)+3);g.strokeStyle='#dfe8e1';g.beginPath();g.moveTo(32,y(v));g.lineTo(w-10,y(v));g.stroke()});
  const vals=rows.map(r=>Math.max(...limits.map((l,k)=>Math.abs(r[10+k])/l)));g.beginPath();vals.forEach((v,i)=>i?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v)));g.strokeStyle='#2b8272';g.lineWidth=2;g.stroke();g.beginPath();g.moveTo(x(idx),6);g.lineTo(x(idx),h-20);g.strokeStyle='#d59743';g.stroke();g.fillStyle='#164f43';g.fillText('0 s',32,h-4);g.fillText('9.60 s',w-38,h-4)}
@@ -87,7 +111,7 @@ for(const key of Object.keys(names)){
  const id=key+'-';
  const axesHTML=axes.map((a,k)=>'<div class="axis" id="'+id+'axis'+k+'"><b>'+a+'</b><div class="track"><div class="bar" id="'+id+'bar'+k+'"></div></div><output id="'+id+'load'+k+'"></output></div>').join('');
  const card=document.createElement('article');card.className='card compare-card';
- card.innerHTML='<h2>'+key+'　'+names[key]+'</h2><div class="scene"><canvas id="'+id+'scene" aria-label="'+key+' 五軸動畫"></canvas><span class="axis-motion" id="'+id+'motion"></span></div><div class="body"><div class="line"><span class="stage-now" id="'+id+'stage"></span><span class="small" id="'+id+'highest"></span></div>'+axesHTML+'<div class="peakbox"><small>取件至插入完成的峰值</small><strong>'+axes[peak.axis]+' 軸　'+(100*peak.ratio).toFixed(2)+'%</strong>'+peak.row[0].toFixed(2)+' s · '+labels[peak.row[1]]+' · '+peak.value.toFixed(2)+' '+units[peak.axis]+'<br><button id="'+id+'jump">定位峰值</button></div></div>';
+ card.innerHTML='<h2>'+key+'　'+names[key]+'</h2><div class="scene"><canvas id="'+id+'scene" aria-label="'+key+' 五軸動畫"></canvas><span class="axis-motion" id="'+id+'motion"></span></div><div class="body"><div class="line"><span class="stage-now" id="'+id+'stage"></span><span class="small" id="'+id+'highest"></span></div>'+axesHTML+'<div class="x-detail" id="'+id+'force"></div><div class="peakbox"><small>取件至插入完成的峰值</small><strong>'+axes[peak.axis]+' 軸　'+(100*peak.ratio).toFixed(2)+'%</strong>'+peak.row[0].toFixed(2)+' s · '+labels[peak.row[1]]+' · '+peak.value.toFixed(2)+' '+units[peak.axis]+'<br><button id="'+id+'jump">定位峰值</button></div></div>';
  $('panels').append(card);
  $(id+'jump').onclick=()=>seek(peak.index);
  const c=$(id+'scene');c.onpointerdown=$('world').onpointerdown;c.onpointermove=$('world').onpointermove;c.onlostpointercapture=$('world').onlostpointercapture;
@@ -96,6 +120,8 @@ function drawComparison(index){
  for(const key of Object.keys(names)){
   const row=data[key][index], id=key+'-',h=highest(row);
   scene(row,index,key,id+'scene');
+  const effectiveMass=row[1]<=6?15.35:15;
+  $(id+'force').textContent='X 軸加速度 '+(row[10]/effectiveMass).toFixed(3)+' m/s²　作用力 '+row[10].toFixed(2)+' N';
   $(id+'motion').textContent='動作軸　'+movingAxes(key,index);
   $(id+'stage').textContent=index===480?'返回取件點完成':labels[row[1]];
   $(id+'highest').textContent='當下最高 '+axes[h.axis]+' 軸';
@@ -107,5 +133,6 @@ function drawComparison(index){
   });
  }
 }
+$('compareForce').onclick=()=>seek(75);
 setMode(true);window.addEventListener('resize',render);render();
 </script></html>
