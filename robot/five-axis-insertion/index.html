@@ -64,7 +64,7 @@ function scene(row,idx,routeKey=route,canvasId="world"){
 }
 function chart(idx){const [g,w,h]=surface('chart'),rows=data[route],x=i=>32+i*(w-42)/(rows.length-1),y=v=>h-20-v*(h-32);g.font='10px sans-serif';[0,.5,1].forEach(v=>{g.fillStyle='#617369';g.fillText(v*100+'%',0,y(v)+3);g.strokeStyle='#dfe8e1';g.beginPath();g.moveTo(32,y(v));g.lineTo(w-10,y(v));g.stroke()});
  const vals=rows.map(r=>Math.max(...limits.map((l,k)=>Math.abs(r[10+k])/l)));g.beginPath();vals.forEach((v,i)=>i?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v)));g.strokeStyle='#2b8272';g.lineWidth=2;g.stroke();g.beginPath();g.moveTo(x(idx),6);g.lineTo(x(idx),h-20);g.strokeStyle='#d59743';g.stroke();g.fillStyle='#164f43';g.fillText('0 s',32,h-4);g.fillText('9.60 s',w-38,h-4)}
-function render(){let i=Math.round(t/.02),r=data[route][i];if(comparing){drawComparison(i)}else{scene(r,i);chart(i);$('singleMotion').textContent='動作軸　'+movingAxes(route,i)};$('time').value=i;$('clock').value=r[0].toFixed(2)+' / 9.60 s';$('stage').textContent=route+'　'+(i===480?'返回取件點完成':labels[r[1]]);$('depth').textContent=(r[1]>=7?20:r[1]>=5?Math.max(0,80-r[4]):0).toFixed(1)+' mm';$('angleA').textContent=r[8].toFixed(1)+'°';$('angleB').textContent=r[9].toFixed(1)+'°';limits.forEach((l,k)=>{$('v'+k).textContent=r[10+k].toFixed(2)+' '+units[k];$('b'+k).style.width=Math.min(100,Math.abs(r[10+k])*100/l)+'%'});$('length').textContent=metrics[route][0].toFixed(2)+' mm';$('peak').textContent=(metrics[route][1]*100).toFixed(2)+'%';$('play').textContent=playing?'暫停':i===480?'重播':'播放';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',!comparing && b.dataset.r===route))}
+function render(){let i=Math.round(t/.02),r=data[route][i];if(comparing){drawComparison(i)}else{scene(r,i);chart(i);$('singleMotion').textContent=motionCaption(route,i)};$('time').value=i;$('clock').value=r[0].toFixed(2)+' / 9.60 s';$('stage').textContent=route+'　'+(i===480?'返回取件點完成':labels[r[1]]);$('depth').textContent=(r[1]>=7?20:r[1]>=5?Math.max(0,80-r[4]):0).toFixed(1)+' mm';$('angleA').textContent=r[8].toFixed(1)+'°';$('angleB').textContent=r[9].toFixed(1)+'°';limits.forEach((l,k)=>{$('v'+k).textContent=r[10+k].toFixed(2)+' '+units[k];$('b'+k).style.width=Math.min(100,Math.abs(r[10+k])*100/l)+'%'});$('length').textContent=metrics[route][0].toFixed(2)+' mm';$('peak').textContent=(metrics[route][1]*100).toFixed(2)+'%';$('play').textContent=playing?'暫停':i===480?'重播':'播放';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',!comparing && b.dataset.r===route))}
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{route=b.dataset.r;setMode(false);render()});
 function seek(i){playing=false;t=i*.02;render()}
 $('rewind').onclick=()=>seek(0);$('time').oninput=e=>seek(+e.target.value);
@@ -95,6 +95,16 @@ function movingAxes(key,index){
  });
  return active.join('') || '靜止';
 }
+function motionCaption(key,index){
+ const active=movingAxes(key,index);
+ if(active!=='靜止')return '動作軸　'+active;
+ const rows=data[key],phase=rows[index][1];
+ if(index===0)return '起點就位';
+ if(index===rows.length-1)return '循環完成';
+ if(phase===6||phase===5&&rows[index+1][1]===6)return '放件停留';
+ if(phase!==rows[index+1][1])return (phase===2?'抵達中繼點':'抵達段末')+'｜瞬時零速';
+ return '軸速低於顯示門檻';
+}
 function highest(row){
  const ratios=limits.map((limit,k)=>Math.abs(row[10+k])/limit);
  const axis=ratios.indexOf(Math.max(...ratios));
@@ -122,7 +132,7 @@ function drawComparison(index){
   scene(row,index,key,id+'scene');
   const effectiveMass=row[1]<=6?15.35:15;
   $(id+'force').textContent='X 軸加速度 '+(row[10]/effectiveMass).toFixed(3)+' m/s²　作用力 '+row[10].toFixed(2)+' N';
-  $(id+'motion').textContent='動作軸　'+movingAxes(key,index);
+  $(id+'motion').textContent=motionCaption(key,index);
   $(id+'stage').textContent=index===480?'返回取件點完成':labels[row[1]];
   $(id+'highest').textContent='當下最高 '+axes[h.axis]+' 軸';
   limits.forEach((limit,k)=>{
