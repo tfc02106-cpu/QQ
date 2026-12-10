@@ -65,6 +65,7 @@ function addCard(item) {
   });
   const depthMeter = one(card, ".depth-meter");
   depthMeter.max = INSERT_DEPTH;
+  depthMeter.value = 0;
   routeGrid.append(card);
   return {
     card, canvas, lamps, depthMeter,
@@ -179,8 +180,10 @@ function draw() {
     if (item.partLabel.textContent !== workpiece.status) item.partLabel.textContent = workpiece.status;
     if (item.depthValue.value !== depth) {
       item.depthValue.value = depth;
-      item.depthMeter.value = workpiece.depth;
       item.depthMeter.setAttribute("aria-valuetext", depth);
+    }
+    if (item.depthMeter.value !== workpiece.depth) {
+      item.depthMeter.value = workpiece.depth;
       item.section.style.setProperty("--section-depth", `${workpiece.depth * 21 / INSERT_DEPTH}px`);
     }
     item.lamps.forEach((lamp, index) => {
