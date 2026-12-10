@@ -1,9 +1,9 @@
 import {
-  AXES, STAGES, DURATION, PEAK_STEP, APPROACH_WINDOW, STIFFNESS, LEVER,
-  makeRoute, stageAt, stateAt, summarize,
-} from "./model.js";
-import { SELECTION } from "./candidates.js";
-import { makeCamera, prepareScene, drawScene, chartBounds, drawLoadChart } from "./graphics.js";
+  AXES, STAGES, DURATION, PEAK_STEP, APPROACH_WINDOW, STIFFNESS, LEVER, INSERT_DEPTH,
+  makeRoute, stageAt, stateAt, summarize, workpieceAt,
+} from "./model.js?v=20261210-insert20";
+import { SELECTION } from "./candidates.js?v=20261210-insert20";
+import { makeCamera, prepareScene, drawScene, chartBounds, drawLoadChart } from "./graphics.js?v=20261210-insert20";
 
 const byId = id => document.getElementById(id);
 const one = (root, selector) => root.querySelector(selector);
@@ -23,11 +23,12 @@ const speed = byId("speed");
 const chart = byId("chart");
 const legend = byId("chart-legend");
 const modelDialog = byId("model-dialog");
+const stageDetail = byId("stage-detail");
 
 const routeInfo = [
   { id: "P1", title: "短路徑", note: "縮短 XYZ 行程", metric: "路徑長度", color: "#bc473d", tint: "#ffede8", beam: "#ff907c" },
   { id: "P2", title: "低預估負載", note: "降低最吃重軸的負載比", metric: "最大負載比", color: "#08796e", tint: "#def6ef", beam: "#49dfbc" },
-  { id: "P3", title: "高精度候選", note: "降低插件側向偏差估計", metric: "插件側向 RMS", color: "#6b4ab5", tint: "#f0e9ff", beam: "#bda3ff" },
+  { id: "P3", title: "高精度候選", note: "降低孔口對準偏差估計", metric: "對準側向 RMS", color: "#6b4ab5", tint: "#f0e9ff", beam: "#bda3ff" },
 ];
 
 function bindColors(element, item) {
@@ -54,7 +55,7 @@ function addCard(item) {
   one(card, ".route-heading p").textContent = item.note;
   one(card, ".objective span").textContent = item.metric;
   const canvas = one(card, "canvas");
-  canvas.setAttribute("aria-label", `${item.id} ${item.title}三維路徑與目前刀具姿態`);
+  canvas.setAttribute("aria-label", `${item.id} ${item.title}的三維路徑、夾爪與工件`);
   const lamps = AXES.map(axis => {
     const lamp = document.createElement("span");
     lamp.className = "axis-lamp";
@@ -62,8 +63,17 @@ function addCard(item) {
     one(card, ".axis-lamps").append(lamp);
     return lamp;
   });
+  const depthMeter = one(card, ".depth-meter");
+  depthMeter.max = INSERT_DEPTH;
   routeGrid.append(card);
-  return { card, canvas, lamps, objective: one(card, ".objective strong"), stageLabel: one(card, ".scene-tag span") };
+  return {
+    card, canvas, lamps, depthMeter,
+    objective: one(card, ".objective strong"),
+    stageLabel: one(card, ".scene-tag span"),
+    partLabel: one(card, ".part-label"),
+    depthValue: one(card, ".depth-value"),
+    section: one(card, ".scene-section"),
+  };
 }
 
 const items = routeInfo.map((info, index) => {
@@ -151,14 +161,28 @@ function makeLegend() {
 
 function draw() {
   const nowStage = stageAt(time);
+  const stage = STAGES[nowStage];
   if (activeStage !== nowStage) {
     activeStage = nowStage;
     selectGroup(stageGroup, "stage", nowStage);
-    items.forEach(item => { item.stageLabel.textContent = STAGES[nowStage].name; });
+    stageDetail.textContent = stage.detail;
+    items.forEach(item => {
+      item.stageLabel.textContent = stage.name;
+      item.section.hidden = stage.key !== "insert" && stage.key !== "release";
+    });
   }
   shownItems.forEach(item => {
     item.state = stateAt(item.route, time);
-    drawScene(item.canvas, item, camera, time, item.state);
+    const workpiece = workpieceAt(time, item.state.q);
+    drawScene(item.canvas, item, camera, time, item.state, workpiece);
+    const depth = `${workpiece.depth.toFixed(1)} / ${INSERT_DEPTH} mm`;
+    if (item.partLabel.textContent !== workpiece.status) item.partLabel.textContent = workpiece.status;
+    if (item.depthValue.value !== depth) {
+      item.depthValue.value = depth;
+      item.depthMeter.value = workpiece.depth;
+      item.depthMeter.setAttribute("aria-valuetext", depth);
+      item.section.style.setProperty("--section-depth", `${workpiece.depth * 21 / INSERT_DEPTH}px`);
+    }
     item.lamps.forEach((lamp, index) => {
       const value = item.state.velocity[index];
       const isMoving = Math.abs(value) >= AXES[index].threshold;
@@ -174,7 +198,7 @@ function draw() {
   const displayed = time.toFixed(2);
   if (clock.value !== displayed) {
     clock.value = displayed;
-    seek.setAttribute("aria-valuetext", `${displayed} 秒，${STAGES[nowStage].name}`);
+    seek.setAttribute("aria-valuetext", `${displayed} 秒，${stage.name}`);
   }
   seek.value = time;
 }
@@ -231,7 +255,8 @@ function modelDescription() {
   byId("model-info").innerHTML = `
     <p><strong>資料狀態</strong> 三條路徑及所有指標均採示範參數模擬，尚無設備實測數據。</p>
     <h3>運動模型</h3>
-    <p>三路共用 9.60 s 任務時間與各段起訖座標。以五次 Hermite 多項式在 X/Y/Z（mm）與繞 X/Y 的 A/B（°）插值。各中繼點共用位置、速度與加速度，連續通過。停點只安排在起終點與取件、插件到位的工序切換點，沒有等待時間。</p>
+    <p>三路各在 9.60 s 完成取件、對準孔口、插入、放件與返回。以五次 Hermite 多項式對 X／Y／Z（mm）及繞 X／Y 的 A／B（°）插值。各中繼點與孔口交界的位置、速度及加速度連續，通過時保有非零速度。取件到位後立即搬運，插入到位後以 0.40 s 張開夾爪。</p>
+    <p>示範孔口位於 Z = 78 mm，工件尖端沿 Z 軸到達 58 mm，插入深度為 20 mm。進入孔口前，X、Y 已對準，A、B 已回正。放件後工件保持在同一深度，空夾爪沿 Z 軸退出後返回。</p>
     <p>動軸亮起門檻為平移 1 mm/s、旋轉 0.2°/s。播放速度只改變時間軸的推進速度。</p>
     <h3>負載模型與參數</h3>
     <p>以 SI 單位計算 F<sub>i</sub> = m<sub>i</sub>a<sub>i</sub> + c<sub>i</sub>v<sub>i</sub>，Z 軸另加入 +m<sub>Z</sub>g（g = 9.81 m/s²）。旋轉軸以 τ = Jα + cω 計算。採等效質量、慣量及黏滯阻尼模型，省略跨軸耦合、重力矩與接觸力。</p>
@@ -243,14 +268,16 @@ function modelDescription() {
     <ul>
       <li><strong>P1 路徑長度</strong> 為 XYZ 軌跡的累積空間弧長。</li>
       <li><strong>P2 最大負載比</strong> 為各軸全行程絕對峰值除以各自的負載參考值後所取的最大值。</li>
-      <li><strong>P3 插件側向 RMS</strong> 為插件末段 ${APPROACH_WINDOW.toFixed(2)} s 的側向偏差均方根估計。將相對插件點的 XY 指令偏差、推力除以等效剛性所得的彈性位移，以及含扭矩彈性變形的 A/B 傾斜量合成。轉角以 ${LEVER * 1000} mm 等效力臂換算。</li>
+      <li><strong>P3 對準側向 RMS</strong> 為進入孔口前 ${APPROACH_WINDOW.toFixed(2)} s 的側向偏差均方根估計。將相對孔中心的 XY 指令偏差、推力除以等效剛性所得的彈性位移，以及含扭矩彈性變形的 A／B 傾斜量合成。轉角以 ${LEVER * 1000} mm 等效力臂換算。</li>
     </ul>
-    <p>重新計算時以 5 ms 或更密間距納入段界與中繼點，更新各軸峰值、發生時間與三個目標。P3 的指標為模型估計的插件側向對位偏差。</p>`;
+    <p>重新計算時以 5 ms 或更密間距納入段界及中繼點，更新各軸峰值、發生時間與三個目標。</p>`;
 }
 
 STAGES.forEach((stage, index) => {
-  const label = `${stage.name} · ${stage.start.toFixed(1)}–${stage.end.toFixed(1)} s`;
-  const control = button(label, "stage", index);
+  const control = button(stage.name, "stage", index);
+  const range = document.createElement("small");
+  range.textContent = `${stage.start.toFixed(1)}–${stage.end.toFixed(1)} s`;
+  control.append(range);
   control.addEventListener("click", () => { setTime(stage.start); previous = null; });
   stageGroup.append(control);
 });

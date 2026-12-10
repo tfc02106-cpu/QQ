@@ -1,6 +1,7 @@
-import { DURATION, INSERT, PICK, STAGES, stateAt } from "./model.js";
+import { DURATION, HOLE, PICK, STAGES, stateAt } from "./model.js?v=20261210-insert20";
 
 const DEG = Math.PI / 180;
+const PIN_LENGTH = 34;
 const BASE_CAMERA = { yaw: 0.59, elevation: 0.51 };
 export const makeCamera = () => ({ ...BASE_CAMERA });
 
@@ -27,7 +28,7 @@ function projector(camera, width, height) {
   function plane([x, y, z]) {
     return [x * cos - y * sin, -(x * sin + y * cos) * sinPitch - z * cosPitch];
   }
-  const corners = [-32, 443].flatMap(x => [-31, 286].flatMap(y => [-11, 215].map(z => plane([x, y, z]))));
+  const corners = [-32, 443].flatMap(x => [-31, 286].flatMap(y => [-11, 246].map(z => plane([x, y, z]))));
   const left = Math.min(...corners.map(p => p[0]));
   const right = Math.max(...corners.map(p => p[0]));
   const top = Math.min(...corners.map(p => p[1]));
@@ -57,25 +58,61 @@ function dot(ctx, [x, y], radius, fill, stroke) {
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
 }
 
-function fixture(ctx, project, [x, y, z], color, silver) {
-  const shell = (radius, height) => Array.from({ length: 32 }, (_, i) => {
-    const a = i * 2 * Math.PI / 32;
-    return project([x + Math.cos(a) * radius, y + Math.sin(a) * radius, height]);
+function fixture(ctx, project, camera, [x, y, z], hasHole) {
+  const arc = (radius, height, start = 0, range = 2 * Math.PI) => Array.from({ length: 33 }, (_, i) => {
+    const angle = start + i * range / 32;
+    return project([x + Math.cos(angle) * radius, y + Math.sin(angle) * radius, height]);
   });
-  const base = shell(36, 0);
-  const top = shell(36, 14);
-  const ring = shell(17, 14);
-  const low = shell(silver ? 10 : 8, silver ? 14 : 20);
-  path(ctx, base, { fill: "#0b172b", stroke: "#526c8a", close: true });
-  path(ctx, top, { fill: "#243951", stroke: "#6c85a6", close: true });
-  path(ctx, ring, { fill: "#16253c", stroke: color, width: 1.3, close: true });
-  path(ctx, low, { fill: silver ? "#d1a25b" : "#6edec1", close: true });
-  const a = project([x, y, 20]);
-  const b = project([x, y, z]);
-  ctx.setLineDash([2, 4]);
-  path(ctx, [a, b], { stroke: color + "a0" });
-  ctx.setLineDash([]);
-  dot(ctx, b, 4, color, "#172139");
+  const front = Math.PI - camera.yaw;
+  const edge = "#7291b3";
+  const cylinder = (radius, base, top, sideInk, topInk) => {
+    const upper = arc(radius, top, front, Math.PI);
+    const lower = arc(radius, base, front, Math.PI).reverse();
+    path(ctx, [...upper, ...lower], { fill: sideInk, stroke: "#4d6686", close: true });
+    path(ctx, arc(radius, top), { fill: topInk, stroke: edge, close: true });
+  };
+  cylinder(38, 0, 9, "#14243d", "#314963");
+  cylinder(hasHole ? 29 : 22, 9, z, "#243956", "#405d7d");
+  if (hasHole) {
+    path(ctx, arc(10, z), { fill: "#091428", stroke: "#f8d39b", width: 1.5, close: true });
+  } else {
+    path(ctx, arc(13, z), { fill: "#183d3e", stroke: "#77dabc", close: true });
+  }
+}
+
+function toolFrame([x, y, z, a, b]) {
+  const sinA = Math.sin(a * DEG);
+  const cosA = Math.cos(a * DEG);
+  const sinB = Math.sin(b * DEG);
+  const cosB = Math.cos(b * DEG);
+  return (height, width = 0) => [
+    x + sinB * cosA * height + cosB * width,
+    y - sinA * height,
+    z + cosB * cosA * height - sinB * width,
+  ];
+}
+
+function drawPart(ctx, project, workpiece) {
+  const part = toolFrame(workpiece.q);
+  const belowMouth = Math.min(PIN_LENGTH, workpiece.depth);
+  const bottom = project(part(belowMouth));
+  const top = project(part(PIN_LENGTH));
+  path(ctx, [bottom, top], { stroke: "#6c4529", width: 10 });
+  path(ctx, [bottom, top], { stroke: "#ffc36f", width: 6 });
+  dot(ctx, top, 3.1, "#ffdf96");
+}
+
+function drawGripper(ctx, project, q, opening) {
+  const tool = toolFrame(q);
+  const segment = (from, to, stroke, width) => path(ctx, [project(from), project(to)], { stroke, width });
+  segment(tool(53), tool(69), "#17263d", 14);
+  segment(tool(53), tool(69), "#c8d8ed", 8);
+  segment(tool(47, -10), tool(47, 10), "#c8d8ed", 6);
+  for (const side of [-1, 1]) {
+    const jaw = (5 + 12 * opening) * side;
+    segment(tool(47, side * 10), tool(37, jaw), "#9db5cf", 3.5);
+    segment(tool(37, jaw), tool(31, jaw), "#e6f0fa", 3);
+  }
 }
 
 function drawCoordinates(ctx, project) {
@@ -108,7 +145,7 @@ export function prepareScene(route) {
   });
 }
 
-export function drawScene(canvas, item, camera, time, state) {
+export function drawScene(canvas, item, camera, time, state, workpiece) {
   const view = canvasContext(canvas);
   if (!view) return;
   const { ctx, width, height } = view;
@@ -123,13 +160,13 @@ export function drawScene(canvas, item, camera, time, state) {
   for (let x = 0; x <= 400; x += 40) line([x, -25, 0], [x, 278, 0], x % 80 ? "#253958" : "#344b6a");
   for (let y = 0; y <= 240; y += 40) line([-28, y, 0], [436, y, 0], y % 80 ? "#253958" : "#344b6a");
   for (const x of [-28, 436]) {
-    line([x, 278, 0], [x, 278, 183], "#496383");
-    line([x, 278, 183], [x, 278, 191], "#6a80a0", 2);
+    line([x, 278, 0], [x, 278, 228], "#496383");
+    line([x, 278, 228], [x, 278, 236], "#6a80a0", 2);
   }
-  line([-28, 278, 188], [436, 278, 188], "#496383", 2);
+  line([-28, 278, 232], [436, 278, 232], "#496383", 2);
   drawCoordinates(ctx, project);
-  fixture(ctx, project, PICK, "#71e1c3", false);
-  fixture(ctx, project, INSERT, "#ffd090", true);
+  fixture(ctx, project, camera, PICK, false);
+  fixture(ctx, project, camera, HOLE, true);
 
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -149,15 +186,8 @@ export function drawScene(canvas, item, camera, time, state) {
       { fill: "#192a48", stroke: item.beam, close: true });
   }));
 
-  const [x, y, z, a, b] = state.q;
-  const sinA = Math.sin(a * DEG);
-  const cosA = Math.cos(a * DEG);
-  const sinB = Math.sin(b * DEG);
-  const cosB = Math.cos(b * DEG);
-  const tool = distance => [x + sinB * cosA * distance, y - sinA * distance, z + cosB * cosA * distance];
+  const [x, y] = state.q;
   const tip = project(state.q);
-  const head = project(tool(43));
-  const above = project(tool(62));
   const [sx, sy] = project([x, y, 0]);
   ctx.fillStyle = "#080f207e";
   ctx.beginPath();
@@ -166,13 +196,10 @@ export function drawScene(canvas, item, camera, time, state) {
   ctx.setLineDash([2, 4]);
   path(ctx, [[sx, sy], tip], { stroke: "#bbd1ee70" });
   ctx.setLineDash([]);
-  path(ctx, [tip, head], { stroke: "#101b2c", width: 9 });
-  path(ctx, [tip, head], { stroke: "#8eaacb", width: 4 });
-  path(ctx, [head, above], { stroke: "#15213a", width: 15 });
-  path(ctx, [head, above], { stroke: "#c6d5e9", width: 9 });
-  path(ctx, [head, above], { stroke: "#eef5ff", width: 3 });
-  dot(ctx, tip, 9, item.beam + "35");
-  dot(ctx, tip, 5, item.beam, "#eef5ff");
+  dot(ctx, tip, 7, item.beam + "35");
+  dot(ctx, tip, 3, item.beam, "#eef5ff");
+  drawPart(ctx, project, workpiece);
+  drawGripper(ctx, project, state.q, workpiece.opening);
 }
 
 function niceStep(span) {
@@ -203,11 +230,13 @@ export function drawLoadChart(canvas, items, axis, unit, time, bounds) {
   const font = '12px system-ui, "Noto Sans TC", sans-serif';
   ctx.font = font;
   for (const [index, stage] of STAGES.entries()) {
-    ctx.fillStyle = ["#f2f5fa", "#eef2fc", "#f2f7f7"][index];
+    ctx.fillStyle = ["#f2f5fa", "#eef2fc", "#e9f2fc", "#fff4e3", "#f2f7f7"][index];
     ctx.fillRect(X(stage.start), top, X(stage.end) - X(stage.start), bottom - top);
     ctx.fillStyle = "#536383";
     ctx.textAlign = "center";
-    ctx.fillText(stage.name, (X(stage.start) + X(stage.end)) / 2, top - 9);
+    const available = X(stage.end) - X(stage.start) - 4;
+    const label = ctx.measureText(stage.name).width <= available ? stage.name : stage.name.split(" ")[0];
+    if (ctx.measureText(label).width <= available) ctx.fillText(label, (X(stage.start) + X(stage.end)) / 2, top - 9);
   }
   ctx.fillStyle = "#4a5772";
   ctx.textAlign = "left";
@@ -222,7 +251,7 @@ export function drawLoadChart(canvas, items, axis, unit, time, bounds) {
     ctx.fillText((isZero ? 0 : value).toFixed(digits), left - 6, y + 4);
   }
   ctx.setLineDash([3, 4]);
-  [STAGES[1].start, STAGES[2].start].forEach(t => path(ctx, [[X(t), top], [X(t), bottom]], { stroke: "#98a8c6" }));
+  STAGES.slice(1).forEach(({ start }) => path(ctx, [[X(start), top], [X(start), bottom]], { stroke: "#98a8c6" }));
   ctx.setLineDash([]);
   ctx.textAlign = "center";
   [0, 2, 4, 6, 8, DURATION].forEach(t => {

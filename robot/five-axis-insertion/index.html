@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="互動比較取件、插件、返回任務的三條 NSGA-II 五軸候選軌跡與模擬負載。">
+  <meta name="description" content="同步比較三條 NSGA-II 五軸路徑的取件、對準孔口、插入 20 mm、放件及返回。">
   <meta name="theme-color" content="#f3f5f9">
   <title>NSGA-II 五軸路徑比較</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261210-insert20">
+  <script src="./app.js?v=20261210-insert20" type="module"></script>
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +22,7 @@
       <div>
         <div class="eyebrow"><span class="signal"></span> NSGA-II <span class="eyebrow-divider"></span> X / Y / Z / A / B</div>
         <h1 id="title">五軸路徑比較</h1>
-        <p>同步檢視取件、插件與返回的三維軌跡，比較三條候選路徑的各軸負載與峰值。</p>
+        <p>同步檢視取件、對準孔口、插入 20 mm、放件與返回，比較三條候選路徑的負載。</p>
       </div>
       <div class="demo-note"><strong>示範模擬</strong><span>採用示範參數，尚無實測資料</span></div>
     </section>
@@ -55,6 +55,7 @@
         </div>
       </div>
       <div id="stages" class="stages" role="group" aria-label="任務段落"></div>
+      <p id="stage-detail" class="stage-detail"></p>
       <div id="route-cards" class="route-grid"></div>
     </section>
 
@@ -75,7 +76,7 @@
         <header><div><h3>三路峰值比較</h3><p>點選軸向峰值可跳到發生時間。取樣間距不超過 5 ms。</p></div><output id="calc-status" role="status">初始計算完成</output></header>
         <div class="table-scroll" tabindex="0" aria-label="峰值比較表，可水平捲動">
           <table>
-            <thead><tr><th scope="col">路徑</th><th scope="col">長度 <small>mm</small></th><th scope="col">最大負載比 <small>%</small></th><th scope="col">插件側向 RMS <small>mm</small></th><th scope="col">X <small>N</small></th><th scope="col">Y <small>N</small></th><th scope="col">Z <small>N</small></th><th scope="col">A <small>N·m</small></th><th scope="col">B <small>N·m</small></th></tr></thead>
+            <thead><tr><th scope="col">路徑</th><th scope="col">長度 <small>mm</small></th><th scope="col">最大負載比 <small>%</small></th><th scope="col">對準側向 RMS <small>mm</small></th><th scope="col">X <small>N</small></th><th scope="col">Y <small>N</small></th><th scope="col">Z <small>N</small></th><th scope="col">A <small>N·m</small></th><th scope="col">B <small>N·m</small></th></tr></thead>
             <tbody id="peak-table"></tbody>
           </table>
         </div>
@@ -100,9 +101,17 @@
       <div class="scene-frame">
         <canvas class="scene" role="img"></canvas>
         <span class="scene-tag"><i></i><span></span></span>
+        <div class="scene-section" hidden aria-hidden="true">
+          <span>孔座剖面</span>
+          <div class="section-view"><i class="section-block"></i><i class="section-pin"></i></div>
+        </div>
         <span class="scene-unit">mm</span>
       </div>
-      <div class="route-legend"><span><i class="legend-pick"></i> 取件點</span><span><i class="legend-insert"></i> 插件點</span><span><i class="legend-knot"></i> 中繼點</span></div>
+      <div class="route-legend"><span><i class="legend-pick"></i> 取件座</span><span><i class="legend-insert"></i> 孔口</span><span><i class="legend-part"></i> 工件</span><span><i class="legend-knot"></i> 中繼點</span></div>
+      <div class="part-status">
+        <div class="part-status-row"><span class="part-label"></span><span class="depth-label">插入深度 <output class="depth-value"></output></span></div>
+        <progress class="depth-meter" aria-label="孔口下方的插入深度"></progress>
+      </div>
       <div class="route-footer"><span>動軸</span><div class="axis-lamps"></div></div>
     </article>
   </template>
