@@ -1,47 +1,83 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晶礦前線 • 即時戰略</title>
 <style>
-*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#203538,#080f14 80%);color:#e0ece9;font:15px system-ui;margin:0;min-height:100vh}main{max-width:1200px;margin:auto;padding:2vw 12px}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:14px}h1{font-size:25px;letter-spacing:3px;margin:0 auto 0 0}b,strong{color:#ffd170}small{color:#94acae;font-size:12px;letter-spacing:1px}section{display:grid;grid-template-columns:1fr 208px;gap:10px}article{position:relative;align-self:center}canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border:1px solid #597172}aside,dialog{background:#101f27;padding:13px;border:1px solid #385159;color:white}aside{display:flex;flex-direction:column;gap:8px}button,select{font:inherit;background:#20363f;border:1px solid #44606a;color:inherit;padding:8px 11px;cursor:pointer;border-radius:4px}button:hover,button.on{border-color:#ffce70;background:#394744}button:disabled{opacity:.45}aside button{text-align:left}button b{float:right}hr{width:100%;border:0;border-top:1px solid #37505b}#army{background:#126960;text-align:center}footer{margin-top:12px;justify-content:space-between;color:#b7c9c8}#msg{color:#ffe09f}dialog{max-width:400px;line-height:1.8;padding:25px}dialog::backdrop{background:#040b10aa}#start{background:#ffca66;color:#182629;font-weight:bold;width:100%}#status{font-size:14px;color:#70efce}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#203538,#080f14 80%);color:#e0ece9;font:15px system-ui;margin:0;min-height:100vh}main{max-width:1200px;margin:auto;padding:2vw 12px}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:14px}h1{font-size:25px;letter-spacing:3px;margin:0 auto 0 0}b,strong{color:#ffd170}small{color:#94acae;font-size:12px;letter-spacing:1px}section{display:grid;grid-template-columns:1fr 208px;gap:10px}article{position:relative;align-self:center}canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border:1px solid #597172}aside,dialog{background:#101f27;padding:13px;border:1px solid #385159;color:white}aside{display:flex;flex-direction:column;gap:6px}button,select{font:inherit;background:#20363f;border:1px solid #44606a;color:inherit;padding:8px 11px;cursor:pointer;border-radius:4px}button:hover,button.on{border-color:#ffce70;background:#394744}button:disabled{opacity:.45}aside button{text-align:left;padding:6px 10px}aside hr{margin:3px 0}#launch{color:#ffda81;border-color:#b29855}#airinfo{font-size:13px;color:#a7dfff}button b{float:right}hr{width:100%;border:0;border-top:1px solid #37505b}#army{background:#126960;text-align:center}footer{margin-top:12px;justify-content:space-between;color:#b7c9c8}#msg{color:#ffe09f}dialog{max-width:400px;line-height:1.8;padding:25px}dialog::backdrop{background:#040b10aa}#start{background:#ffca66;color:#182629;font-weight:bold;width:100%}#status{font-size:14px;color:#70efce}
 @media(max-width:980px){section{display:block}aside{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;padding:6px}aside hr,aside small{display:none}aside button{font-size:13px;padding:5px}#status{grid-column:span 2}main{padding:6px}header{font-size:13px;gap:5px;margin-bottom:6px}h1{font-size:18px}h1 small{display:none}}
 </style><main><header><h1><b>◈</b> 晶礦前線 <small>CRYSTAL FRONT</small></h1><strong id="cash"></strong><span id="pop"></span><span id="time"></span><button id="pause">暫停</button><button id="reset">重開</button></header>
-<section><article><canvas width="960" height="580"></canvas></article><aside><small>01　基地建設</small><button data-k="yard">訓練站<b>300</b></button><button data-k="plant">機甲廠<b>500</b></button><button data-k="post">防衛塔<b>250</b></button><hr><small>02　生產單位</small><button data-k="miner">採礦車<b>200</b></button><button data-k="bot">突擊機兵<b>100</b></button><button data-k="heavy">重型戰車<b>300</b></button><hr><button id="army">全選部隊〔A〕</button><button id="stop">停止移動〔S〕</button><span id="status"></span><span id="queue"></span></aside></section>
+<section><article><canvas width="960" height="580"></canvas></article><aside><small>01　基地建設</small><button data-k="yard">訓練站<b>300</b></button><button data-k="plant">機甲廠<b>500</b></button><button data-k="post">防衛塔<b>250</b></button><button data-k="air">機場<b>400</b></button><button data-k="aa">防空砲<b>200</b></button><hr><small>02　生產單位</small><button data-k="miner">採礦車<b>200</b></button><button data-k="bot">突擊機兵<b>100</b></button><button data-k="heavy">重型戰車<b>300</b></button><button data-k="jet">轟炸機<b>350</b></button><button id="launch">✈　空襲〔F〕</button><span id="airinfo"></span><hr><button id="army">全選陸軍〔A〕</button><button id="stop">停止移動〔S〕</button><span id="status"></span><span id="queue"></span></aside></section>
 <footer><span id="msg"></span><small>拖曳框選　／　點地面移動　／　點敵方攻擊　／　Esc 取消</small></footer>
-<dialog id="intro"><small>任務 01　／　霧杉谷地</small><h2 id="title">奪下東北方的紅軍基地</h2><p id="desc">你指揮左下方的青色部隊。採礦車會自動往返，每趟帶回 100 晶礦。先建訓練站，再生產機兵。守住我方主堡，摧毀紅軍主堡即可獲勝。</p><p>選擇建築後，點綠圈內的空地施工。按「全選部隊」，再點敵方主堡即可進攻。部隊會自動迎戰附近敵人。</p><p>敵軍強度　<select id="level"><option value="50">新手</option><option value="34" selected>一般</option><option value="23">挑戰</option></select></p><button id="start">開始作戰</button><button id="back" style="display:none">返回戰場</button></dialog></main>
+<dialog id="intro"><small>任務 01　／　霧杉谷地 • 空戰版</small><h2 id="title">奪下東北方的紅軍基地</h2><p id="desc">你指揮左下方的青色部隊。採礦車會自動往返，每趟帶回 100 晶礦。守住我方主堡，摧毀紅軍主堡即可獲勝。</p><p>選擇建築後，點綠圈內的空地施工。按 A 全選陸軍，再點紅軍主堡進攻。</p><p><b>空戰</b>　建機場 → 生產轟炸機 → 按 F 點選地圖。所有待命機會出擊一次，自動返航整備。防空砲會自動攔截敵機。摧毀紅軍機場可阻止後續空襲。</p><p>敵軍強度　<select id="level"><option value="50">新手</option><option value="34" selected>一般</option><option value="23">挑戰</option></select></p><button id="start">開始作戰</button><button id="back" style="display:none">返回戰場</button></dialog></main>
 <script>
 const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),dlg=$('dialog'),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),C=['#42ecd2','#ff625e'],mines=[{x:93,y:239},{x:395,y:495},{x:540,y:80},{x:855,y:358}],spec={
+air:[520,31,0,0,0,'機場'],aa:[270,19,0,155,27,'防空砲'],jet:[125,15,118,0,0,'轟炸機'],
 hq:[1200,36,0,105,12,'主堡'],yard:[480,26,0,0,0,'訓練站'],plant:[600,29,0,0,0,'機甲廠'],post:[350,18,0,137,23,'防衛塔'],miner:[160,13,56,0,0,'採礦車'],bot:[90,9,65,76,12,'突擊機兵'],heavy:[310,15,43,105,32,'重型戰車']};
 let units,hq,sel,mode,money,t,wave,next,Q,fx,running=false,end,down,mouse={x:240,y:390},seed=72;
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 function add(k,s,x,y){let [hp,r,v,range,dmg,name]=spec[k],u={k,s,x,y,hp,max:hp,r,v,range,dmg,name,cd:0,a:s?2.6:-.6};units.push(u);return u}
 function say(s){$('#msg').textContent=s}
-function init(){units=[];sel=[];mode='';money=1000;t=wave=0;next=+$('#level').value;Q=[];fx=[];end=false;down=null;
-hq=[add('hq',0,124,449),add('hq',1,835,127)];add('miner',0,90,389);add('post',1,727,179);add('yard',1,865,215);
+let planes,aim;function init(){planes=[];aim=false;units=[];sel=[];mode='';money=1250;t=wave=0;next=+$('#level').value;Q=[];fx=[];end=false;down=null;
+hq=[add('hq',0,124,449),add('hq',1,835,127)];add('miner',0,90,389);add('post',1,727,179);add('yard',1,865,215);add('air',1,650,76);add('aa',1,898,115);
 for(let i=0;i<4;i++)add('bot',0,200+i*21,420+i*16);
 for(let i=0;i<2;i++)add('bot',1,750+i*35,236);
-say('先選訓練站，再點主堡附近的空地。');hud()}
+say('建機場與轟炸機可發動空襲。記得建防空砲守住主堡。');hud()}
 function near(u,list){return list.reduce((a,b)=>!a||D(u,b)<D(u,a)?b:a,null)}
 function move(u,p,dt,reach=2){let d=D(u,p);if(d<=reach+0.01)return true;let m=Math.min(d-reach,u.v*dt);u.a=Math.atan2(p.y-u.y,p.x-u.x);u.x+=m*Math.cos(u.a);u.y+=m*Math.sin(u.a);return false}
-function tick(dt){t+=dt;if(t>=next){wave++;next+=+$('#level').value;say('第 '+wave+' 波紅軍出動！');for(let i=0;i<Math.min(3+wave,12);i++){let a=add(wave>=3&&i%4===0?'heavy':'bot',1,790+i%4*30,166+Math.floor(i/4)*30);a.goal=hq[0]}}
-if(Q.length){let o=Q[0];if(o.base.hp<=0){money+=o.cost;Q.shift();say('生產設施已毀，退還晶礦。')}else if((o.left-=dt)<=0){let a=add(o.k,0,o.base.x,o.base.y);if(a.k!='miner')a.goal={x:Math.min(940,a.x+55),y:Math.max(20,a.y-30+Math.random()*60)};Q.shift()}}
+function jet(base){
+ let p={base,s:base.s,x:base.x,y:base.y,hp:125,v:118,cd:0,a:0};planes.push(p);return p
+}
+function ready(){return planes.filter(p=>!p.s&&!p.goal&&p.cd<=0&&p.base.hp>0)}
+function sortie(p,target){p.goal={x:target.x,y:target.y};p.home=false;p.a=Math.atan2(target.y-p.y,target.x-p.x)}
+$('#launch').onclick=()=>{
+ if(!running)return;mode='';aim=!aim&&ready().length>0;
+ say(aim?'點選空襲位置，虛線圈為影響範圍。右鍵取消。':ready().length?'已取消空襲':'尚無待命機，請先建機場並生產轟炸機，或等待返航。')
+}
+function flight(dt){
+ for(let p of planes){
+ if(!p.goal){p.cd=Math.max(0,p.cd-dt);if(p.base.hp<=0)p.hp=0;continue}
+ if(p.hp<=0)continue;
+ if(move(p,p.goal,dt,0)){
+ if(p.home){p.goal=null;p.hp=!p.s&&p.base.hp>0?125:0;p.cd=9;continue}
+ for(let a of units)if(a.s!=p.s&&a.hp>0&&D(p,a)<=60){
+ a.hp-=p.s?135:215;if(a.hp<=0){fx.push({x:a.x,y:a.y,life:.4});if(a.s)money+=35}}
+ for(let i=0;i<8;i++)fx.push({x:p.x+30*Math.cos(i*.785),y:p.y+30*Math.sin(i*.785),life:.4});
+ p.home=true;p.goal=p.base
+ }}
+ planes=planes.filter(p=>p.hp>0);if(!ready().length)aim=false
+}
+function drawJet(p){
+ if(!p.goal)return;
+ if(!p.home){c.setLineDash([5,5]);ring(p.goal.x,p.goal.y,60,C[p.s]);c.setLineDash([])}
+ c.save();c.translate(p.x,p.y);c.rotate(p.a);
+ let shape=[[25,0],[12,-5],[0,-6],[-12,-24],[-18,-23],[-12,-5],[-21,-9],[-22,9],[-12,5],[-18,23],[-12,24],[0,6],[12,5]];
+ c.save();c.translate(10*Math.sin(p.a),10*Math.cos(p.a));poly(shape,'#08131877');c.restore();
+ poly(shape,'#101b2b');c.scale(.88,.88);poly(shape,C[p.s]);poly([[23,0],[-16,-5],[-16,5]],'#effaff');rect(5,-2,7,4,'#152338');rect(-28,-3,9,6,'#ffb34c');c.restore();
+ rect(p.x-19,p.y-32,38,5,'#132431');rect(p.x-18,p.y-31,36*p.hp/125,3,C[p.s])
+}
+function tick(dt){t+=dt;if(t>=next){wave++;next+=+$('#level').value;say('第 '+wave+' 波紅軍出動！');let port=units.find(a=>a.s&&a.k=='air');
+if(port){for(let j=0;j<(wave>=4?2:1);j++)sortie(jet(port),hq[0]);say('第 '+wave+' 波來襲！紅軍轟炸機已起飛。')}
+for(let i=0;i<Math.min(3+wave,12);i++){let a=add(wave>=3&&i%4===0?'heavy':'bot',1,790+i%4*30,166+Math.floor(i/4)*30);a.goal=hq[0]}}
+if(Q.length){let o=Q[0];if(o.base.hp<=0){money+=o.cost;Q.shift();say('生產設施已毀，退還晶礦。')}else if((o.left-=dt)<=0){if(o.k=='jet'){jet(o.base);say('轟炸機待命，按 F 點選空襲位置。')}else{let a=add(o.k,0,o.base.x,o.base.y);if(a.k!='miner')a.goal={x:Math.min(940,a.x+55),y:Math.max(20,a.y-30+Math.random()*60)}}Q.shift()}}
 for(let u of units){if(u.hp<=0)continue;
 if(u.k=='miner'){let p=u.cargo?hq[0]:near(u,mines);if(move(u,p,dt,u.cargo?45:21)){if(u.cargo){money+=100;u.cargo=false}else if((u.work=(u.work||0)+dt)>1.3){u.cargo=true;u.work=0}}continue}
 u.cd-=dt;let g=u.goal;if(g&&g.hp<=0)g=u.goal=null;
-let b=near(u,units.filter(a=>a.s!=u.s&&a.hp>0&&D(u,a)<=u.range+a.r));
+let b=u.k=="aa"?near(u,planes.filter(p=>p.s!=u.s&&p.goal&&p.hp>0&&D(u,p)<=u.range)):near(u,units.filter(a=>a.s!=u.s&&a.hp>0&&D(u,a)<=u.range+a.r));
 if(g&&g.hp&&D(u,g)<=u.range+g.r)b=g;
-if(b){u.a=Math.atan2(b.y-u.y,b.x-u.x);if(u.cd<=0){u.cd=u.k=='heavy'?1.1:.78;b.hp-=u.dmg;fx.push({x:u.x,y:u.y,b,life:.13,s:u.s});if(b.hp<=0){fx.push({x:b.x,y:b.y,life:.4});if(b.s)money+=35}}}
+if(b){u.a=Math.atan2(b.y-u.y,b.x-u.x);if(u.cd<=0){u.cd=u.k=='aa'?.27:u.k=='heavy'?1.1:.78;b.hp-=u.dmg;fx.push({x:u.x,y:u.y,b,life:.13,s:u.s});if(b.hp<=0){fx.push({x:b.x,y:b.y,life:.4});if(b.s)money+=35}}}
 if(g&&(!b||!g.hp)&&move(u,g,dt,g.hp?u.range+g.r-1:2))u.goal=null;
 if(u.v)for(let a of units){if(a==u||!a.v||a.k=="miner")continue;let d=D(a,u),m=a.r+u.r-2;if(d>0&&d<m){u.x+=(u.x-a.x)/d*(m-d)*.16;u.y+=(u.y-a.y)/d*(m-d)*.16}}
 u.x=Math.max(14,Math.min(946,u.x));u.y=Math.max(14,Math.min(566,u.y))}
-units=units.filter(u=>u.hp>0);sel=sel.filter(u=>u.hp>0);fx=fx.filter(f=>(f.life-=dt)>0);
+flight(dt);units=units.filter(u=>u.hp>0);sel=sel.filter(u=>u.hp>0);fx=fx.filter(f=>(f.life-=dt)>0);
 if(hq.some(u=>u.hp<=0)){end=true;running=false;menu(hq[0].hp>0?'勝利！紅軍主堡已摧毀':'主堡失守','作戰 '+Math.floor(t)+' 秒，紅軍共發動 '+wave+' 波攻勢。')}hud()}
 function valid(p){return D(p,hq[0])<265&&p.x>34&&p.x<926&&p.y>34&&p.y<546&&[...units,...mines].every(u=>D(p,u)>(u.r||26)+spec[mode][1]+5)}
-function hud(){$('#cash').textContent='◈ '+money;$('#pop').textContent='部隊 '+units.filter(u=>!u.s&&u.v&&u.dmg).length;$('#time').textContent='下一波 '+Math.ceil(next-t)+' 秒';$('#status').textContent=mode?'放置'+spec[mode][5]:sel.length?'已選 '+sel.length+' 個單位':'主堡 '+Math.ceil(hq[0].hp/12)+'%';$('#queue').textContent=Q.length?spec[Q[0].k][5]+' '+Math.ceil(Q[0].left)+' 秒（共 '+Q.length+'）':'';document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==mode))}
-for(let b of document.querySelectorAll('[data-k]'))b.onclick=()=>{if(!running)return;let k=b.dataset.k,cost=+b.querySelector('b').textContent;let old=mode;mode='';if(cost>money)return say('晶礦不足');if(!spec[k][2]){mode=old==k?'':k;return say(mode?'點綠圈內的空地建造，紅圈代表無法放置。':'已取消')}
-let req={bot:'yard',heavy:'plant',miner:'hq'}[k],base=units.find(a=>!a.s&&a.k==req);if(!base)return say('請先建造'+spec[req][5]);money-=cost;Q.push({base,k,cost,left:cost/50});say('已排入生產佇列')}
-function army(){if(!running)return;mode='';sel=units.filter(a=>!a.s&&a.v&&a.dmg);say(sel.length?'點地圖移動或點紅軍目標進攻。':'請先生產作戰單位。')}
-$('#army').onclick=army;$('#stop').onclick=()=>{if(running){mode='';sel.forEach(a=>a.goal=null);say('原地警戒')}};
+function hud(){let fleet=planes.filter(p=>!p.s),cool=fleet.filter(p=>p.cd>0);
+$('#airinfo').textContent='待命 '+ready().length+' ／ 共 '+fleet.length+' 架'+(cool.length?' · 整備 '+Math.ceil(Math.min(...cool.map(p=>p.cd)))+' 秒':'');
+$('#launch').classList.toggle('on',aim);$('#cash').textContent='◈ '+money;$('#pop').textContent='部隊 '+units.filter(u=>!u.s&&u.v&&u.dmg).length;$('#time').textContent='下一波 '+Math.ceil(next-t)+' 秒';$('#status').textContent=mode?'放置'+spec[mode][5]:sel.length?'已選 '+sel.length+' 個單位':'主堡 '+Math.ceil(hq[0].hp/12)+'%';$('#queue').textContent=Q.length?spec[Q[0].k][5]+' '+Math.ceil(Q[0].left)+' 秒（共 '+Q.length+'）':'';document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==mode))}
+for(let b of document.querySelectorAll('[data-k]'))b.onclick=()=>{if(!running)return;let k=b.dataset.k,cost=+b.querySelector('b').textContent;aim=false;let old=mode;mode='';if(cost>money)return say('晶礦不足');if(!spec[k][2]){mode=old==k?'':k;return say(mode?'點綠圈內的空地建造，紅圈代表無法放置。':'已取消')}
+let req={jet:'air',bot:'yard',heavy:'plant',miner:'hq'}[k],base=units.find(a=>!a.s&&a.k==req);if(!base)return say('請先建造'+spec[req][5]);money-=cost;Q.push({base,k,cost,left:cost/50});say('已排入生產佇列')}
+function army(){if(!running)return;aim=false;mode='';sel=units.filter(a=>!a.s&&a.v&&a.dmg);say(sel.length?'點地圖移動或點紅軍目標進攻。':'請先生產作戰單位。')}
+$('#army').onclick=army;$('#stop').onclick=()=>{if(running){aim=false;mode='';sel.forEach(a=>a.goal=null);say('原地警戒')}};
 function pos(e){let r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*580/r.height}}
 cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{if(running){cv.setPointerCapture(e.pointerId);down=mouse=pos(e)}};cv.onpointermove=e=>mouse=pos(e);cv.onpointercancel=()=>down=null;
-cv.onpointerup=e=>{if(!running||!down)return;let p=pos(e),d=down;down=null;if(mode){if(e.button==2){mode='';return}if(!valid(p))return say('此處無法建造，請換個位置。');money-=+$(`[data-k="${mode}"] b`).textContent;add(mode,0,p.x,p.y);say(spec[mode][5]+' 已完工');mode='';return}
+cv.onpointerup=e=>{if(!running||!down)return;let p=pos(e),d=down;down=null;if(aim){aim=false;if(e.button==2)return say('已取消空襲');let group=ready();group.forEach(a=>sortie(a,p));say(group.length+' 架轟炸機出動，完成後將自動返航。');return}if(mode){if(e.button==2){mode='';return}if(!valid(p))return say('此處無法建造，請換個位置。');money-=+$(`[data-k="${mode}"] b`).textContent;add(mode,0,p.x,p.y);say(spec[mode][5]+' 已完工');mode='';return}
 let troops=units.filter(a=>!a.s&&a.v&&a.dmg);if(D(d,p)>10&&e.button!=2){sel=troops.filter(a=>(a.x-p.x)*(a.x-d.x)<=0&&(a.y-p.y)*(a.y-d.y)<=0);return}
 let hit=near(p,units.filter(a=>D(a,p)<a.r+9));if(troops.includes(hit)&&e.button!=2){sel=[hit];return}
 if(!sel.length)return say('先框選部隊，或按 A 全選。');let enemy=hit&&hit.s,n=Math.ceil(Math.sqrt(sel.length));sel.forEach((u,i)=>u.goal=enemy?hit:{x:Math.min(944,Math.max(16,p.x+(i%n-(n-1)/2)*29)),y:Math.min(564,Math.max(16,p.y+(Math.floor(i/n)-(Math.ceil(sel.length/n)-1)/2)*29))});say(enemy?'進攻紅軍'+hit.name:'移動至指定位置');fx.push({x:p.x,y:p.y,life:.4,mark:true})}
@@ -65,7 +101,9 @@ function draw(u){let {x,y,r,k,s,a}=u,col=C[s];c.save();c.translate(x,y);ring(4,6
 if(sel.includes(u))ring(0,0,r+4,'#adff95');
 function block(x,y,w,h,color){rect(x-2,y-2,w+4,h+5,'#15252b');rect(x,y,w,h,color);rect(x,y,w,3,'#ffffff55');rect(x,y+h-4,w,4,'#0004')}
 if(!u.v){block(-r,-r,r*2,r*2,'#52616a');block(5-r,5-r,2*r-10,2*r-10,'#263640');
-if(k=='post'){ring(0,0,13,col,true);c.rotate(a);block(0,-3,25,7,'#a7bab8');ring(0,0,9,'#374956',true);c.rotate(-a)}
+if(k=='air'){rect(-12,-25,24,50,'#17222b');for(let i=-21;i<24;i+=9)rect(-1,i,2,5,'#eef8fb');for(let i of [-19,15])rect(i,-23,5,46,col);poly([[0,-17],[16,6],[4,3],[6,13],[-6,13],[-4,3],[-16,6]],planes.some(p=>p.base==u&&!p.goal&&p.cd<=0)?'#fff':col)}
+else if(k=='aa'){ring(0,0,16,col,true);c.rotate(a);for(let j of [-8,4])block(0,j,24,4,'#cfdae0');ring(0,0,10,'#253040',true);c.rotate(-a)}
+else if(k=='post'){ring(0,0,13,col,true);c.rotate(a);block(0,-3,25,7,'#a7bab8');ring(0,0,9,'#374956',true);c.rotate(-a)}
 else{for(let i of [-1,1]){block(i*(r-8)-5,-r+6,10,2*r-12,col);for(let j=-10;j<=10;j+=5)rect(i*(r-8)-4,j,8,2,'#102432')}
 block(-r*.53,-r*.68,r*1.06,r*1.23,'#88979a');rect(-r*.48,-8,r*.96,12,'#102633');rect(-r*.42,-6,r*.84,5,col);
 if(k=='hq'){line(0,-20,0,-56,'#d2ded7',3);poly([[1,-56],[26,-50],[1,-42]],col)}
@@ -77,7 +115,9 @@ else{block(3,-2,23,5,'#92a4ac');block(-9,-8,17,16,'#42545e');rect(-6,-5,6,10,col
 if(u.hp<u.max||!u.v||sel.includes(u)){rect(-r-1,-r-10,2*r+2,6,'#091c21');rect(-r,-r-9,r*2*Math.max(0,u.hp/u.max),4,col)}c.restore()}
 function paint(){c.drawImage(map,0,0);for(let u of units)if(!u.v)draw(u);for(let u of units)if(u.v)draw(u);
 for(let f of fx)if(f.b)line(f.x,f.y,f.b.x,f.b.y,C[f.s],2);else ring(f.x,f.y,2+(.4-f.life)*55,f.mark?'#aaffbb':'#ffbe54ba',!f.mark);
-if(mode){ring(124,449,265,'#91ffae');ring(mouse.x,mouse.y,spec[mode][1],valid(mouse)?'#86ffc1aa':'#ff4444bb',true)}
+for(let p of planes)drawJet(p);
+if(aim){c.setLineDash([6,5]);ring(mouse.x,mouse.y,60,'#ffda81');c.setLineDash([]);line(mouse.x-10,mouse.y,mouse.x+10,mouse.y,'white');line(mouse.x,mouse.y-10,mouse.x,mouse.y+10,'white')}
+else if(mode){if(mode=='aa')ring(mouse.x,mouse.y,155,'#abe3ff');ring(124,449,265,'#91ffae');ring(mouse.x,mouse.y,spec[mode][1],valid(mouse)?'#86ffc1aa':'#ff4444bb',true)}
 else if(down){rect(down.x,down.y,mouse.x-down.x,mouse.y-down.y,'#8fffd333');c.strokeStyle='#c9ffdc';c.strokeRect(down.x,down.y,mouse.x-down.x,mouse.y-down.y)}
 if(!running&&!dlg.open){rect(0,0,960,580,'#07121bbb');c.textAlign='center';c.fillStyle='white';c.font='bold 30px sans-serif';c.fillText('已暫停　按空白鍵繼續',480,295)}}
 let started=false,resume=false;
@@ -86,7 +126,7 @@ $('#start').onclick=()=>{init();started=running=true;dlg.close();$('#pause').tex
 $('#pause').onclick=()=>{if(dlg.open)return;running=!running;down=null;$('#pause').textContent=running?'暫停':'繼續'};
 $('#reset').onclick=()=>{resume=running;running=false;menu('重新開始？','將清除本局進度，可重新選擇難度。')};
 $('#back').onclick=()=>{dlg.close();running=resume};dlg.oncancel=e=>{e.preventDefault();if(started&&!end)$('#back').click()};
-onkeydown=e=>{if(dlg.open||e.repeat)return;if(e.code=='Space'){e.preventDefault();$('#pause').click()}if(e.code=='KeyA')army();if(e.code=='KeyS')$('#stop').click();if(e.key=='Escape'){mode='';sel=[]}};
+onkeydown=e=>{if(dlg.open||e.repeat)return;if(e.code=='Space'){e.preventDefault();$('#pause').click()}if(e.code=='KeyF')$('#launch').click();if(e.code=='KeyA')army();if(e.code=='KeyS')$('#stop').click();if(e.key=='Escape'){aim=false;mode='';sel=[]}};
 document.onvisibilitychange=()=>{if(document.hidden&&running)$('#pause').click()};
 terrain();init();dlg.showModal();let prev=performance.now();function frame(now){if(running)tick(Math.min(.08,(now-prev)/1000));prev=now;paint();requestAnimationFrame(frame)}requestAnimationFrame(frame)
 </script></html>
