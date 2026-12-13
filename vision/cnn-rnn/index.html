@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CNN 與 RNN 運作動畫｜智慧精密量測實驗室</title>
-<meta name="description" content="從一張 9 × 9 影像，逐格試算卷積、ReLU 和池化，逐列追蹤 RNN 的狀態與梯度。附參數比較及課堂練習。">
+<meta name="description" content="從一張 9 × 9 影像，逐格試算卷積、ReLU 和池化，逐列追蹤 RNN 的狀態與梯度。比較敏感度，親手訓練模型辨識圓形、方形、三角形，附課堂練習。">
 <style>
 :root{color-scheme:light;--base:#f3f6fa;--paper:#fff;--ink:#152c43;--dim:#4b6278;--line:#d9e2eb;--soft:#edf2f7;--light:#f7f9fc;--accent:#006f70;--fog:#e3f5f2;--pos:#037775;--neg:#bd432a;--hot:#e79006;--halo:#fff5d7;--slate:#233d58;--on:#fff;--sky:#ecf3ff;--link:#2255a0;--bar:#627d9c;--shadow:0 3px 9px #19355106}
 :root[data-theme=dark]{color-scheme:dark;--base:#101a27;--paper:#182536;--ink:#f1f6ff;--dim:#b5c5d7;--line:#384d64;--soft:#27394e;--light:#1e3044;--accent:#62ded2;--fog:#153f45;--pos:#057976;--neg:#b74331;--hot:#ffc24c;--halo:#493514;--slate:#d4e6ff;--on:#172433;--sky:#263a56;--link:#a4cbff;--bar:#acc6e8;--shadow:none}
@@ -191,6 +191,159 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 }
 @media(max-width:380px){.nav a{font-size:13px}.box{padding:10px}.parts{grid-template-columns:1fr 14px 1fr 14px 1fr}.parts .op{font-size:15px}.parts .cell.long{font-size:clamp(7px,calc(40cqw / var(--n)),14px)}.params{gap:6px}.top .line{min-height:44px}.rparams label{font-size:13px}.rparams span{font-size:14px}.line .result{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--orange:#b9501a}
+:root[data-theme=dark]{--orange:#ffae6e}
+#learn,#sensitivity{scroll-margin-top:14px}
+.nav a{white-space:nowrap}
+.lead,#wave .muted{margin-top:5px}
+.hintLink{display:inline-block;background:var(--fog);padding:7px 12px;color:var(--accent);font-weight:700;border-radius:8px;text-decoration:none;font-size:15px}
+.hintLink:hover{text-decoration:underline}
+.learnColumns,.evidence,.waveColumns{display:grid;grid-template-columns:.86fr 1.15fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:16px}
+.learnColumns>div,.evidence>div,.waveColumns>div{padding:18px 23px 5px}
+.learnColumns>div+div,.evidence>div+div,.waveColumns>div+div{border-left:1px solid var(--line)}
+.learnColumns>div:first-child,.evidence>div:first-child,.waveColumns>div:first-child{padding-left:0}
+.learnColumns>div:last-child,.evidence>div:last-child,.waveColumns>div:last-child{padding-right:0}
+.learnColumns .cap{min-height:24px;margin-bottom:10px}
+.learnColumns .chips{gap:5px;justify-content:center}
+#drawPad{width:min(100%,240px);margin:0 auto 13px;touch-action:none;user-select:none;-webkit-user-select:none}
+#drawPad .cell{touch-action:none;cursor:crosshair;padding:0;transition:none}
+#drawPad .cell.on{background:var(--slate)}
+#drawPad .cell:hover{box-shadow:0 0 0 2px var(--hot)}
+.learnColumns .chips button,.compact{min-height:33px;font-size:14px;padding:4px 8px}
+#prediction{background:var(--sky);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;font-size:16px;color:var(--link)}
+#prediction b{font-size:24px}
+.keyProb{margin:12px 0 6px}
+.probRow{font-size:15px;margin:12px 0 15px}
+.probRow .line{gap:5px}
+.probRow strong{color:var(--accent)}
+.probTrack{height:13px;border-radius:5px;position:relative;background:var(--soft);margin-top:5px}
+.probTrack i,.probTrack s{position:absolute;height:100%;border-radius:4px}
+.probTrack i{left:0;top:0;transition:width .22s}
+.probTrack s{height:calc(100% + 4px);top:-2px;border-left:2px solid var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.metric{font-size:23px;line-height:1.4;font-weight:650}
+.metric b{color:var(--accent)}
+#lossChart svg{width:100%;max-height:124px;display:block}
+#trainSet,.missList{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;text-align:center;font-size:14px}
+#trainSet{margin-top:10px}
+#trainSet>div>div{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+#trainSet .cell,.missList .cell{border-radius:0}
+.takeaway{padding:13px 16px;background:var(--fog);border-radius:9px;margin-top:14px;line-height:1.7}
+.takeaway b{color:var(--accent)}
+.teachButtons,.waveControls{margin-top:15px}
+.evidence{grid-template-columns:1fr 1fr 1.4fr}
+.evidence h3{margin-bottom:10px}
+.evidence>div:not(:last-child){text-align:center}
+#evidenceMap,#areaMap{width:min(100%,225px);margin:13px auto}
+#evidenceMap .cell{font-size:clamp(10px,5.5cqw,15px)}
+#areaMap .matrix{gap:1px}
+#areaMap .cell{border-radius:1px}
+.regionCell{border:solid var(--hot);box-shadow:inset 0 0 0 100px #fcbc301a}
+#scoreExplain h3{font-size:24px;color:var(--accent)}
+#scoreExplain .flow{margin:4px 0}
+#evidenceBox details{margin-top:10px}
+.eduTable{border-collapse:collapse;width:100%;text-align:center;font-size:15px;margin-top:11px;table-layout:fixed}
+.eduTable th,.eduTable td{padding:6px 3px;border:1px solid var(--line);overflow-wrap:anywhere}
+.eduTable th{font-size:14px;background:var(--soft)}
+.eduTable td{background:var(--paper)}
+.eduTable .ok{background:var(--fog);color:var(--accent);font-weight:700}
+#testMatrices .eduTable th:first-child{width:29%}
+#testMatrices .metric{margin-top:8px}
+.missList{grid-template-columns:repeat(6,1fr);margin:10px 0}
+.missList button{padding:10px 5px;font-size:14px}
+.missList .matrix{max-width:95px;margin:0 auto 6px}
+.waveControls label{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.waveControls select{width:auto;margin:0}
+.waveColumns{grid-template-columns:1.8fr 1fr;border-bottom:1px solid var(--line);margin-bottom:15px}
+.waveColumns>div{padding-bottom:15px}
+#trace{width:100%;min-height:250px}
+#trace svg{display:block;width:100%;overflow:visible}
+.earlyLabel,.lateLabel{font-size:15px;font-weight:700}
+.earlyLabel{color:var(--accent)}
+.lateLabel{color:var(--orange)}
+.shock{padding:10px 0;border-bottom:1px solid var(--line);margin:4px 0}
+.shock strong{font-size:clamp(18px,1.65vw,25px);display:block;line-height:1.5;font-weight:650}
+#waveAnswer{padding:13px 15px;background:var(--fog);border-radius:9px;font-size:17px;margin:12px 0 0}
+#waveAnswer strong{color:var(--accent);font-size:22px}
+#waveAnswer p{margin:5px 0 0}
+#axisNote{display:block;margin:6px 0}
+
+#wave+*{margin-top:12px}
+#effectPane .flow{font-size:16px}
+#rnnStep .callout{align-items:center}
+#rnnStep .callout p{flex:1}
+@media(max-width:1100px){
+ .learnColumns>div,.evidence>div,.waveColumns>div{padding:15px 13px}
+ .learnColumns{grid-template-columns:.92fr 1.1fr 1fr}
+ .learnColumns h3,.evidence h3{font-size:16px}
+ .nav{gap:18px}.nav a{font-size:15px}
+ .learnColumns .chips button{font-size:13px;padding:4px 6px}
+}
+@media(max-width:910px){
+ .learnColumns,.evidence{grid-template-columns:1fr 1fr}
+ .learnColumns>div:last-child,.evidence>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:15px 0 0}
+ .learnColumns>div:nth-child(2),.evidence>div:nth-child(2){padding-right:0}
+ .learnColumns .cap{flex-direction:row;justify-content:space-between}
+ #trainSet{max-width:450px;margin:12px auto}
+ .waveColumns{grid-template-columns:1.45fr 1fr}
+ .nav{gap:10px;justify-content:space-between}.nav a{font-size:14px;gap:5px}
+ .missList{grid-template-columns:repeat(3,1fr)}
+ .learnColumns .tip{font-size:13px}
+}
+@media(max-width:760px){
+ .waveColumns{grid-template-columns:1fr}
+ .waveColumns>div:first-child{padding-right:0}
+ .waveColumns>div:last-child{border-left:0;border-top:1px solid var(--line);padding:12px 0 16px}
+ .readout{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+ .readout>.line,#waveAnswer{grid-column:1/-1}
+ .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 0}
+ .nav a{justify-content:center;padding:5px 1px;font-size:14px}
+ .nav a small{display:block;font-size:11px}
+ .nav a[aria-current]{background:var(--fog);border-radius:6px 6px 0 0}
+ .teachButtons,.waveControls .chips,.wavePlay{gap:6px}
+ .teachButtons button,.waveControls .chips button,.wavePlay button{font-size:14px;padding:5px 9px}
+ .waveControls label{font-size:14px}.shock strong{font-size:16px}.shock p{font-size:13px}
+}
+@media(max-width:590px){
+ .learnColumns{grid-template-columns:1fr}
+ .learnColumns>div,.learnColumns>div:nth-child(2){border:0;padding:12px 0}
+ .learnColumns>div+div{border-top:1px solid var(--line);border-left:0}
+ #drawPad{width:min(72%,220px)}
+ .learnColumns .chips button{min-height:35px;font-size:14px}
+ .missList{grid-template-columns:1fr 1fr}
+ .evidence{gap:8px}
+ .evidence>div:first-child,.evidence>div:nth-child(2){padding:12px 0 0;border-left:0}
+ .evidence h3{font-size:14px}
+ .eduTable th,.eduTable td{font-size:12px;padding:5px 1px}
+ .shock strong{font-size:15px;overflow-wrap:anywhere}
+ #waveAnswer strong{font-size:18px}
+ .takeaway{padding:11px 12px;font-size:15px}
+ .earlyLabel,.lateLabel{font-size:14px}
+ .waveColumns>div .line{gap:7px}
+ .nav a{font-size:13px}
+}
+@media(max-width:385px){.nav a small{display:none}.readout{grid-template-columns:1fr}.wavePlay button{font-size:13px;padding-inline:6px}.evidence{grid-template-columns:1fr}.teachButtons button{font-size:13px}.eduTable td{font-size:11px}}
+
+#cornerTrail{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+#cornerTrail button{padding:12px;line-height:1.5}
+#cornerTrail button b{display:block;font-size:18px}
+#cornerTrail .matrix{max-width:126px;margin:10px auto}
+#cornerTrail .cell{border-radius:1px}
+#cornerTrail .probTrack{height:9px;margin:8px 0}
+#effectPane .gradient .bar{grid-template-columns:40px 1fr 135px}
+#trace svg .headMarker{animation:flare .72s ease-out}
+@keyframes flare{0%{r:6;opacity:.75}100%{r:18;opacity:.09}}
+@media(max-width:760px){
+ #cornerTrail{gap:4px}#cornerTrail button{padding:7px 3px;font-size:13px}
+ #cornerTrail button b{font-size:14px}
+ #cornerTrail button small{font-size:12px}
+}
+@media(max-width:440px){
+ #cornerTrail button{font-size:11px}
+ #cornerTrail button small{font-size:10px;white-space:normal;display:block}
+ #cornerTrail button b{font-size:12px}
+ #effectPane .gradient .bar{grid-template-columns:34px 1fr 110px}
+}
+
 </style>
 </head>
 <body>
@@ -200,13 +353,14 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 </div></header>
 <main class="wrap">
 <div class="intro line"><div><h1>CNN 與 RNN 運作動畫</h1>
-<p>同一張 9 × 9 影像，CNN 看局部排列，RNN 依序讀取每列的亮點數。</p></div>
+<p><span id="lessonLead">同一張 9 × 9 影像，CNN 看局部排列，RNN 依序讀取每列的亮點數。</span></p></div>
 <div class="shapeBox"><div class="miniPic" id="miniPic" aria-hidden="true"></div>
 <label>共用輸入影像<select id="shape"><option value="ring">空心圓</option><option value="disc">實心圓</option><option value="left">空心圓亮點靠左</option></select></label></div></div>
 <nav class="nav" aria-label="教學單元">
-<a href="#cnn"><small>01</small>CNN 卷積</a><a href="#compare"><small>02</small>參數比較</a><a href="#rnn"><small>03</small>RNN 逐列讀圖</a><a href="#quiz"><small>04</small>課堂練習</a>
+<a href="#cnn"><small>01</small>CNN 卷積</a><a href="#compare"><small>02</small>參數比較</a><a href="#rnn"><small>03</small>RNN 逐列讀圖</a><a href="#sensitivity"><small>04</small>敏感度實驗</a><a href="#learn"><small>05</small>辨識圓形</a><a href="#quiz"><small>06</small>課堂練習</a>
 </nav>
 <section id="cnn" aria-label="CNN 卷積">
+<div class="line" style="margin-bottom:13px"><b>算完特徵圖，就能認出圓嗎？</b><div class="flex"><a href="#sensitivity" class="hintLink">比較第 1、8 列的影響 →</a><a href="#learn" class="hintLink">動手訓練 CNN 辨識圓形 →</a></div></div>
 <div class="box ctl"><div class="params">
 <label>卷積核類型<select id="kind"><option value="v">垂直邊緣</option><option value="h">水平邊緣</option><option value="avg">平均濾波</option><option value="lap">鄰域差分</option></select></label>
 <label>核大小 F<select id="F"><option value="3">3 × 3</option><option value="5">5 × 5</option></select></label>
@@ -262,7 +416,7 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 <p>若四格為 −3、−2、−1、−4，直接最大池化會得到 −1。先做 ReLU，四格都變成 0，最大池化就得到 0。負反應也可能代表相反方向的邊緣。</p></details>
 <details><summary>這是一個完整的影像分類器嗎？</summary>
 <p>這裡示範卷積神經網路（CNN）的一段特徵擷取流程。使用一個輸入通道、一個手動設定的卷積核，偏置為 0。區塊與核逐項相乘（⊙）後加總，並未將核旋轉 180°。這是深度學習中常稱為「卷積」的互相關運算，與數學卷積的核方向不同。</p>
-<p>實際網路會從資料學習多組權重。同一組核在各位置共用，跨輸入通道的乘積加總後加上一個偏置，產生一張特徵圖。例如 RGB 影像搭配 8 組 3 × 3 卷積核，每組跨 3 個通道，含偏置共有 (3 × 3 × 3 + 1) × 8 = 224 個參數，輸出有 8 個通道。分類仍需把特徵轉成類別分數，再利用標記資料及損失函數訓練。</p></details>
+<p>實際網路會從資料學習多組權重。同一組核在各位置共用，跨輸入通道的乘積加總後加上一個偏置，產生一張特徵圖。例如 RGB 影像搭配 8 組 3 × 3 卷積核，每組跨 3 個通道，含偏置共有 (3 × 3 × 3 + 1) × 8 = 224 個參數，輸出有 8 個通道。分類仍需把特徵轉成類別分數，再利用標記資料及損失函數訓練。<a href="#learn">操作完整的圖形分類實驗</a>。</p></details>
 </div></section>
 <section id="compare" hidden>
 <div class="box"><div class="line"><h2>改變取樣方式，特徵圖會變多大？</h2><span class="result" id="compareLabel"></span></div>
@@ -285,7 +439,7 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 <label>循環權重 w <span id="wV"></span><input id="w" type="range" min="-1.2" max="1.2" step="0.1" value="0.5"></label>
 <label>偏置 b <span id="bV"></span><input id="b" type="range" min="-2" max="1" step="0.1" value="-0.5"></label></div>
 <div class="chips" style="margin-top:12px"><button data-w="0">切斷回饋 w = 0</button><button data-w="0.5">w = 0.5</button><button data-w="0.9">w = 0.9</button><button id="rDefault">恢復預設</button></div></div>
-<div class="box">
+<div class="box" id="rnnStep">
 <div class="player"><button class="primary play" id="rPlay">▶ 播放</button><button id="rPrev">上一步</button><button id="rStep">下一步</button>
 <input class="slider" type="range" min="0" max="9" value="2" id="rSeek" aria-label="已讀取列數"><span class="count" id="rCount"></span><button id="rAll">讀完九列</button><button id="rReset">回起點</button></div>
 <div class="rstage">
@@ -296,8 +450,35 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 <div class="chain" id="chain"></div><div class="work" id="eq"></div><p class="tip" id="rTip"></p></div>
 <div class="panel"><div class="line cap"><h3>隱藏狀態 hₜ</h3><span class="tag" id="hScale"></span></div>
 <div id="hBars" class="barrows"></div><p class="tip">中央為 0，向右為正，向左為負。空白列尚未讀取。</p></div></div>
-<div class="callout"><b>想一想</b><p>空心圓的第 3、4 列都是 2 個亮點，為什麼 h₃ 和 h₄ 仍可能不同？切換 w = 0，再比較這兩列。</p></div>
+<div class="callout"><b>想一想</b><p>空心圓的第 3、4 列都是 2 個亮點，為什麼 h₃ 和 h₄ 仍可能不同？切換 w = 0，再比較這兩列。</p><a class="hintLink" href="#sensitivity">比較早期與晚期的影響 →</a></div>
 </div>
+<div id="effectPane" hidden><div class="box" id="wave">
+<div class="line"><h2>同樣加 0.001，改哪一列影響比較大？</h2><span class="tag" id="waveInfo"></span></div>
+<p class="muted">同一張影像跑三次。先算原值，接著分別只改一次早期或晚期的隱藏狀態，觀察差異如何一路傳到 h₉。</p>
+<div class="flex waveControls">
+<label>早期位置 <select id="early" aria-label="改動早期的位置"><option value="1">第 1 列</option><option value="2">第 2 列</option><option value="3">第 3 列</option><option value="4">第 4 列</option><option value="5">第 5 列</option><option value="6">第 6 列</option><option value="7">第 7 列</option></select></label>
+<div class="chips"><button id="usual">tanh 衰減</button><button id="expand">ReLU 放大</button><button id="cutoff">切斷回饋</button><button id="opposite">正負交替</button></div>
+</div>
+<div class="waveColumns">
+<div>
+<div class="line"><div class="flex"><b class="earlyLabel" id="labelEarly"></b><b class="lateLabel">◆ 第 8 列改動</b></div><div class="switch"><button id="logView" aria-pressed="true">對數刻度</button><button id="linView" aria-pressed="false">線性刻度</button></div></div>
+<div id="trace"></div>
+<div class="chips wavePlay"><button id="wavePlay" class="primary">▶ 播放變化</button><button id="waveBack">上一步</button><button id="waveNext">下一步</button><button id="waveEnd">看結論</button></div>
+<div class="flex" style="margin-top:9px"><input id="waveSeek" type="range" min="1" max="9" value="9" aria-label="比較到第幾列" style="flex:1"><b id="waveNow"></b></div>
+<p id="axisNote" class="note"></p>
+</div>
+<div class="readout">
+<div class="line"><h3 id="readTitle"></h3><span class="tag" id="unperturbed"></span></div>
+<div id="deltaA"></div><div id="deltaB"></div>
+<div id="waveAnswer" aria-live="polite"></div>
+</div>
+</div>
+<details><summary>這和下方的敏感度 gₜ 有什麼關係？</summary>
+<p>上圖是把某一步的狀態直接加上 0.001 後，重新算出每一步和原來相差多少。其他輸入與參數保持不變。下方用導數 gₜ 計算末端狀態對該步的局部敏感度。當擾動夠小、函數可微時，Δh₉ ≈ gₜ × 0.001。</p>
+<p id="matchGradient" class="flow"></p>
+<p>兩者可能因非線性而略有差異。在 ReLU 的折點附近，微小改動也可能讓原本關閉的路徑開啟。這些數值描述變化量，無法當作記憶保留率或辨識率。</p>
+</details></div>
+
 <div class="box">
 <div class="line"><h2>從 h₉ 往回推，前面的狀態還有多少影響？</h2><span class="result">gₜ = ∂h₉ / ∂hₜ</span></div>
 <p class="muted" style="margin:6px 0 14px">此區獨立使用全部九列的計算結果。從 g₉ = 1 出發，每往前一列就乘上 w 與該步活化函數的導數。</p>
@@ -313,11 +494,80 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 <details id="loss"><summary>進階｜狀態敏感度與損失對權重的梯度有何不同？</summary>
 <p>只在最後一步給一個目標值 y = 1，將 h₉ 當作預測值，定義 L = ½(h₉ − 1)²。鏈鎖律給出 ∂L/∂hₜ = (h₉ − 1) gₜ。每個時間點共用 w，因此要將九個時間點對 w 的貢獻相加。</p>
 <div class="flow" id="lossEq"></div>
-<p>這是沿時間反向傳播（BPTT）的純量例子。gₜ 很小表示末端訊號沿這段路徑傳回時衰減，其他時間點若也有損失，仍可提供梯度。本頁沒有自動更新權重。</p></details>
+<p>這是沿時間反向傳播（BPTT）的純量例子。gₜ 很小表示末端訊號沿這段路徑傳回時衰減，其他時間點若也有損失，仍可提供梯度。此 RNN 單元沒有更新權重。另可到<a href="#learn">辨識圓形</a>查看 CNN 的權重更新。</p></details>
 <details><summary>為什麼不直接用 RNN 辨識這個圓？</summary>
 <p>本例先將每列 9 個像素加成一個數字，亮點的左右位置因此消失。只要各列總數相同，這個 RNN 在相同參數下就會得到完全相同的狀態。若改用每列的 9 維向量作為輸入，便能保留左右位置。<a href="#compare">比較兩張不同的圖</a>。</p>
 <p>典型 RNN 的輸入與隱藏狀態可以是向量，輸入權重與循環權重則是矩陣。處理影像序列時，也可先由 CNN 擷取每張影像的空間特徵，再依時間順序交給 RNN。</p></details>
-</div></section>
+</div></div></section>
+<section id="learn" hidden>
+<div class="box learnbox">
+<div class="line"><h2>電腦怎麼學會辨識圓？</h2><span id="epochCount" class="result">第 0 / 24 輪</span></div>
+<p class="muted lead">先看模型把空心圓猜成什麼，再按「開始訓練」。圖形不變，變的是卷積核與分類層的權重。</p>
+<div class="teachButtons flex"><button id="trainPlay" class="primary">▶ 開始訓練</button><button id="trainOne">只學一輪</button><button id="trainDone">快速學完</button><button id="trainReset">重設模型</button><span class="note">每輪 720 張訓練圖，分 30 批更新。</span></div>
+<div class="learnColumns">
+<div>
+<div class="line cap"><h3>① 給它看一張圖</h3><span class="tag">9 × 9</span></div>
+<div id="drawPad" aria-label="可繪製的九乘九像素格"></div>
+<div id="pickShape" class="chips"><button data-draw="0">圓形</button><button data-draw="1">方形</button><button data-draw="2">三角形</button><button id="emptyPad">清空</button></div>
+<p class="tip">按住拖曳就能畫線。從亮格起筆可擦除。</p>
+</div>
+<div>
+<div class="line cap"><h3>② 比較三類的分數</h3><span class="tag" id="sampleLabel"></span></div>
+<div id="prediction" aria-live="polite"></div>
+<div class="line note keyProb"><span>類別</span><span>訓練前 → 目前</span></div>
+<div id="probBars"></div>
+<p class="tip" id="predictionHint"></p>
+</div>
+<div>
+<div class="line cap"><h3>③ 看模型如何修正</h3><span class="tag">平均交叉熵</span></div>
+<div class="metric" id="lossCount"></div>
+<div id="lossChart"></div>
+<div id="lossCaption" class="tip"></div>
+<div class="line" style="margin-top:11px"><b>有標記的訓練圖</b><button class="compact" id="moreSamples">換一批</button></div>
+<div id="trainSet"></div>
+</div>
+</div>
+<div id="learnConclusion" class="takeaway"></div>
+<p class="tip">這個小型 CNN 只練習三種空心圖形。即使畫出其他形狀，它仍會在三類中選一類。分數經 Softmax 轉換，高分也可能猜錯。自畫圖只用於預測。</p>
+</div>
+<div class="box" id="corners">
+<div class="line"><h2>方形修掉幾個角，模型就改判為圓？</h2><button id="cornerPlay" class="primary">▶ 逐角示範</button></div>
+<p class="muted lead">固定這一刻的模型，從左上角開始順時針修改。每次只改一個 2 × 2 區域，移除直角的 3 格，再補上內側的 1 格。試著預測在哪一步會改判。</p>
+<div id="cornerTrail"></div>
+<div class="takeaway" id="cornerFinding"></div>
+<p class="tip">圖下方的百分比是圓形的 Softmax 分數。按任一張圖，上方畫板和下方特徵貢獻圖會同步切換。中間三張是過渡形狀，不指定標準答案。</p>
+</div>
+
+<div class="box" id="evidenceBox">
+<div class="line"><h2>哪些位置讓模型更傾向判成圓？</h2><span class="result" id="rival"></span></div>
+<p class="muted lead">每個卷積核都產生一張特徵圖。池化後，8 張 4 × 4 的圖共有 128 個數值。分類層用三組不同的權重加總，分別算出圓形、方形和三角形的分數。</p>
+<div class="evidence">
+<div><h3>每一格對分數差的貢獻</h3><div id="evidenceMap"></div><div class="legend"><span><i class="pos"></i>支持圓形</span><span id="against"></span></div></div>
+<div><h3>這格看到了哪裡？</h3><div id="areaMap"></div><p class="tip center">橘框是這格在原圖涵蓋的範圍。</p></div>
+<div><h3>把 16 格的貢獻加起來</h3><div id="scoreExplain"></div><div class="chips" style="margin-top:10px"><button id="strongest">找最有影響的一格</button><button id="ablate">試著略去這格</button></div>
+<p class="tip" id="omitText"></p></div></div>
+<p class="tip">按左圖任一格，對照原圖與分數。每格合併同一位置的 8 個通道，數值是分類層的加權分數差，單位不是百分比。相鄰格在原圖涵蓋的範圍會重疊。</p>
+<details><summary>拆開一格來看，卷積結果怎麼變成分類分數？</summary><div id="contribTable"></div><p id="contribFormula"></p></details>
+<details><summary>看一次權重更新，模型怎麼知道要改多少？</summary>
+<p>已知標記是圓形時，目標是讓圓形的預測機率提高。單張圖的交叉熵為 −ln(正確類別的預測機率)。例如給圓形的機率由 0.2 提高到 0.8，損失就從約 1.609 降到 0.223。</p>
+<p>對每張訓練圖，先將三類的預測機率減去正確標記向量，得到各類分數的梯度。分類層把梯度傳回池化結果，每個池化視窗只把梯度傳給選中的最大值，再經 ReLU 傳給卷積核。池化並列時本例取先遇到的最大值，ReLU 在 0 的導數採 0。最後對同一批的 24 張圖取平均，沿梯度的反方向更新參數。</p>
+<div class="flow" id="updateExample"></div>
+<p>本例用小批次隨機梯度下降法。每個 3 × 3 卷積核有 9 個權重及 1 個偏置，8 組共有 80 個參數。分類層有 (128 + 1) × 3 = 387 個參數，共 467 個可學習參數。與第一單元的手動卷積核分開計算。</p>
+</details>
+</div>
+<div class="box">
+<div class="line"><h2>換一批沒學過的圖，還認得出來嗎？</h2><button id="evaluate" class="primary">測試兩組影像</button></div>
+<p class="muted lead">一般組與訓練圖的生成條件相同。挑戰組把圖形旋轉更多，並另外隨機翻轉三次像素值。各組都是 180 張，每類 60 張。</p>
+<div id="testReport" hidden>
+<div class="compareShape" id="testMatrices"></div>
+<div id="testSummary" class="takeaway"></div><div id="misses"></div>
+</div>
+<p class="tip" id="testTip">訓練圖、兩組測試圖及上方三張範例圖都以像素逐一比對去除重複。測試只評估目前的權重，不會用測試圖更新模型。</p>
+<details><summary>資料來源與判讀限制</summary><p>所有影像都由瀏覽器以固定亂數種子產生。訓練組每類 240 張，改變中心、尺寸、線寬及方向，部分加入像素雜訊。測試使用另外產生的圖形，標記取自生成時的形狀。低解析度可能讓不同形狀看起來很相似。</p>
+<p>這些數字只描述特定合成資料的表現。辨識相機拍攝的圓形零件仍需不同光源、尺度和背景的獨立實拍資料。判為圓形也無法推論工件的圓度是否合格。</p></details>
+</div>
+</section>
+
 <section id="quiz" hidden><div class="box"><div class="line"><h2>課堂練習</h2><div class="flex"><span class="result" id="score" aria-live="polite"></span><button id="redo">重新作答</button></div></div>
 <p class="muted" style="margin-top:6px">每題使用題目給定的條件。先預測，再點選答案檢查推導。可以重試。</p>
 <div id="questions" class="taskgrid"></div></div></section>
@@ -334,6 +584,11 @@ footer{font-size:14px;color:var(--dim);padding:0 0 32px}
 <li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html" target="_blank" rel="noopener">PyTorch · MaxPool2d</a>　說明視窗、步幅及邊界取整方式。本例對應不補零且向下取整的設定。</li>
 <li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.RNN.html" target="_blank" rel="noopener">PyTorch · RNN</a>　說明如何把當前輸入、前一隱藏狀態與偏置合併，並套用 tanh 或 ReLU。本頁以一個純量狀態示範，另加入 Sigmoid 作教學比較。</li>
 <li><a href="https://d2l.ai/chapter_recurrent-neural-networks/bptt.html" target="_blank" rel="noopener">Dive into Deep Learning · Backpropagation Through Time</a>　將循環網路依時間展開，利用鏈鎖律逐步回傳，並累加共用參數的梯度。可對照本例中連乘造成的衰減與放大。</li>
+<li><a href="https://d2l.ai/chapter_convolutional-neural-networks/lenet.html" target="_blank" rel="noopener">Dive into Deep Learning · LeNet</a>　將影像擷取出的特徵攤平成向量，再透過全連接層進行分類。本教材簡化成單層卷積與單層分類。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html" target="_blank" rel="noopener">PyTorch · Linear</a>　線性層對輸入向量加權並加上偏置。可用來理解教材將 128 個特徵轉成三個類別分數的步驟。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html" target="_blank" rel="noopener">PyTorch · Softmax</a>　將三個原始分數分別取指數，再除以指數的總和，得到總和為 1 的三個值。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html" target="_blank" rel="noopener">PyTorch · CrossEntropyLoss</a>　比較類別分數及已知標記。本例使用單一正解、無類別加權的交叉熵。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html" target="_blank" rel="noopener">PyTorch · SGD</a>　說明參數如何依梯度進行更新。本例不加動量或權重衰減，以固定學習率更新。</li>
 </ol></details>
 </aside>
 </main>
@@ -419,6 +674,7 @@ function frame(id,m,opt,row,col,height,width){
 const legend='<span><i class="pos"></i>正值</span><span><i class="neg"></i>負值</span><span><i class="zero"></i>零</span>';
 let C,k=0,pi=0,after=false,clock=null,mode='';
 function pause(){
+ $('wavePlay').textContent='▶ 播放變化';
  clearInterval(clock);clock=null;mode='';
  $('play').textContent='▶ 播放';$('rPlay').textContent='▶ 播放';$('gPlay').textContent='◀ 反向播放';
 }
@@ -518,7 +774,7 @@ function makeRNN(){
  R=rnnRun($('shape').value,+$('u').value,+$('w').value,+$('b').value,$('rAct').value);
  for(const id of ['u','w','b'])$(id+'V').textContent=R[id].toFixed(1);
  document.querySelectorAll('[data-w]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.w===R.w));
- drawR();drawG();
+ drawR();drawG();waveAt=9;drawWave();
 }
 function bars(vals,idx,reverse){
  const max=Math.max(1,...vals.slice(1).map(Math.abs));
@@ -526,7 +782,7 @@ function bars(vals,idx,reverse){
   const i=k+1,show=reverse?i>=idx:i<=idx,v=vals[i],wd=show?Math.abs(v)/max*50:0;
   const tag=reverse?'button':'div';
   const bar='<i style="left:'+(v>=0?50:50-wd)+'%;width:'+wd+'%;background:var(--'+(v>=0?'pos':'neg')+')"></i>';
-  return '<'+tag+' class="bar'+(i===idx?' now':'')+'" data-time="'+i+'"><span>'+(reverse?'g':'h')+sub(i)+'</span><span class="track">'+bar+'</span><span>'+(show?num(v,reverse?4:3):'—')+'</span></'+tag+'>';
+  return '<'+tag+' class="bar'+(i===idx?' now':'')+'" data-time="'+i+'"><span>'+(reverse?'g':'h')+sub(i)+'</span><span class="track">'+bar+'</span><span>'+(show?(reverse?precise(v):num(v,3)):'—')+'</span></'+tag+'>';
  }).join('');
  $(reverse?'gScale':'hScale').textContent='刻度 ±'+num(max,4);
  $(reverse?'gBars':'hBars').innerHTML=html;
@@ -547,10 +803,10 @@ function drawG(){
  const i=gt,j=gt+1;
  $('gStep').disabled=gt===1;
  bars(g,gt,true);
- $('gEquation').innerHTML=i===N?'<p>起點　g₉ = ∂h₉ / ∂h₉ = <strong>1</strong></p>':'<p>g'+sub(i)+' = g'+sub(j)+' × w × f′(z'+sub(j)+')</p><p>≈ '+num(g[j],5)+' × '+br(w)+' × '+num(d[j],5)+'<br>≈ <strong>'+num(g[i],5)+'</strong></p>';
+ $('gEquation').innerHTML=i===N?'<p>起點　g₉ = ∂h₉ / ∂h₉ = <strong>1</strong></p>':'<p>g'+sub(i)+' = g'+sub(j)+' × w × f′(z'+sub(j)+')</p><p>≈ '+precise(g[j],5)+' × '+br(w)+' × '+num(d[j],5)+'<br>≈ <strong>'+precise(g[i],5)+'</strong></p>';
  const factor=Math.abs(w)*(act==='sig' ? 0.25 : 1);
  const summary= g[1]===0?'此例的回傳路徑已中斷。':Math.abs(g[1])>1?'此例的敏感度絕對值放大，序列再延長可能出現梯度爆炸。':Math.abs(g[1])===1?'此例的端點敏感度絕對值不變。':'此例的敏感度絕對值衰減，長序列可能出現梯度消失。';
- $('gNote').innerHTML='從 h₉ 回到 h₁，共乘 8 次。<br>|g₁| ≈ <span class="em">'+num(Math.abs(g[1]),5)+'</span>。'+summary;
+ $('gNote').innerHTML='從 h₉ 回到 h₁，共乘 8 次。<br>|g₁| ≈ <span class="em">'+precise(Math.abs(g[1]),5)+'</span>。'+summary;
  $('dNote').textContent=A.help+' 每步 |w f′(z)| 的上限為 '+num(factor)+'。'+(w<0?'非零的回傳因子為負，連乘時正負交替。':'')+(factor>1?'實際是否放大取決於沿途各步的乘積。':'');
  $('lossEq').innerHTML='h₉ ≈ '+num(h[N],5)+'，L ≈ '+num(loss,5)+'<br>∂L/∂h₁ = (h₉ − 1) g₁ ≈ '+num((h[N]-1)*g[1],5)+'<br>∂L/∂w = (h₉ − 1) ∑<sub>t=1</sub><sup>9</sup> gₜ f′(zₜ) hₜ₋₁ ≈ <span class="em">'+num(grad,5)+'</span>';
 }
@@ -583,18 +839,24 @@ $('questions').onclick=e=>{
 $('redo').onclick=quiz;
 function route(){
  pause();
- const ids=['cnn','compare','rnn','quiz'],raw=location.hash.slice(1),target=ids.includes(raw)?raw:'cnn';
- ids.forEach(id=>$(id).hidden=id!==target);
+ haltLearning();
+ const ids=['cnn','compare','rnn','sensitivity','learn','quiz'],raw=location.hash.slice(1),target=ids.includes(raw)?raw:'cnn';
+ ids.filter(id=>id!=='sensitivity').forEach(id=>$(id).hidden=id!==target);
+ if(target==='sensitivity')$('rnn').hidden=false;
+ $('rnnStep').hidden=target!=='rnn';$('effectPane').hidden=target!=='sensitivity';
+ document.querySelector('.shapeBox').hidden=target==='learn'||target==='quiz';
+ $('lessonLead').textContent=target==='learn'?'用有標記的圖學習，再用沒看過的圖檢查模型。':target==='sensitivity'?'把早期和晚期的隱藏狀態分別改一點，看最後差多少。':'同一張 9 × 9 影像，CNN 看局部排列，RNN 依序讀取每列的亮點數。';
+ if(target==='sensitivity')drawWave();
  document.querySelectorAll('.nav a').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(ids.includes(raw)||!raw)window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();haltLearning()}});
 $('theme').onclick=()=>{
  const dark=document.documentElement.dataset.theme!=='dark';
  document.documentElement.dataset.theme=dark?'dark':'light';
  $('theme').textContent=dark?'淺色模式':'深色模式';
- drawCNN();drawPool();comparison();
+ drawCNN();drawPool();comparison();predict();
 };
 function jump(next){
  pause();k=Math.max(0,Math.min(next,C.O*C.O-1));drawCNN();
@@ -667,6 +929,424 @@ $('grow').onclick=()=>configR('relu',1.2,.5);
 $('flip').onclick=()=>configR('tanh',-.9,-.5);
 document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
 $('theme').textContent=document.documentElement.dataset.theme==='dark'?'淺色模式':'深色模式';
+// Track a finite perturbation. Stable identities avoid subtracting nearly equal outputs.
+let waveAt=9,logView=true;
+const stepSize=.001,firstRow=()=>+$('early').value;
+function propagate(from){
+ const delta=Array(10).fill(null);delta[from]=stepSize;
+ for(let n=from+1;n<=9;n++){
+  const h=R.h[n],d=R.w*delta[n-1];
+  if(R.act==='tanh'){const v=Math.tanh(d);delta[n]=(1-h*h)*v/(1+h*v)}
+  else if(R.act==='sig'){const v=Math.expm1(d);delta[n]=h*(1-h)*v/(1+h*v)}
+  else delta[n]=Math.max(-h,R.z[n]>0?d:R.z[n]+d);
+ }
+ return delta;
+}
+const superscript=n=>String(n).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+function precise(x,digits=4){
+ if(!x)return '0';
+ const v=Math.abs(x),power=Math.floor(Math.log10(v));
+ return (x<0?'−':'')+(power< -4||power>=6?Number((v/10**power).toPrecision(digits))+' × 10'+superscript(power):String(Number(v.toPrecision(digits))));
+}
+const signed=x=>(x>0?'+':'')+precise(x);
+function plotWave(a,b){
+ const el=$('trace'),small=el.clientWidth<470,width=Math.max(el.clientWidth,250),height=small?258:283;
+ const x0=small?50:68,x9=width-17,base=height-44,top=23;
+ const x=n=>x0+(n-1)*(x9-x0)/8;
+ const nonZero=[...a,...b].filter(v=>v!=null&&v!==0).map(Math.abs);
+ const mx=Math.max(...nonZero),hi=Math.max(-3,Math.ceil(Math.log10(mx))),lo=Math.min(-5,Math.floor(Math.log10(Math.min(...nonZero))));
+ const zero=base+14,span=hi-lo,tick=Math.max(1,Math.ceil(span/6));
+ const y=v=>logView?(v===0?zero:top+(hi-Math.log10(Math.abs(v)))/span*(base-top)):base-(base-top)*Math.abs(v)/mx;
+ const txt=(x,y,label,anchor='middle',col='var(--dim)')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+col+'" font-size="'+(small?11:13)+'">'+label+'</text>';
+ const line=(x1,y1,x2,y2,stroke,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" '+extra+'/>';
+ let svg='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="各列隱藏狀態改動量的絕對值，早期為實線，晚期為虛線">';
+ const axis=(v,s)=>{svg+=line(x0,y(v),x9,y(v),'var(--line)')+txt(x0-7,y(v)+4,s,'end')};
+ if(logView){for(let n=hi;n>=lo;n-=tick)axis(10**n,'10'+superscript(n));svg+=txt(x0-7,zero+4,'0','end')}
+ else for(let i=0;i<5;i++)axis(mx*i/4,num(mx*i/4,6));
+ for(let n=1;n<=9;n++){
+  const active=n===waveAt;
+  svg+=line(x(n),top-5,x(n),zero+2,active?'var(--hot)':'var(--line)',active?'stroke-width="2"':'stroke-dasharray="2 4"');
+  svg+=txt(x(n),height-6,'h'+sub(n),'middle',active?'var(--accent)':'var(--dim)');
+ }
+ function curve(data,start,late){
+  const col=late?'var(--orange)':'var(--accent)';
+  let path='';
+  for(let n=start;n<=waveAt;n++)path+=(n===start?'M':'L')+x(n)+','+y(data[n])+' ';
+  if(!path)return;
+  svg+='<path d="'+path+'" stroke="'+col+'" stroke-width="3" fill="none" '+(late?'stroke-dasharray="6 4"':'')+'/>';
+  for(let n=start;n<=waveAt;n++){
+   const v=data[n],cx=x(n),cy=y(v),r=n===waveAt?6:4;
+   if(n===waveAt)svg+='<circle cx="'+cx+'" cy="'+cy+'" class="headMarker" r="12" fill="'+col+'" opacity=".15"/>';
+   svg+='<g transform="translate('+cx+' '+cy+')"><title>h'+sub(n)+'　Δ = '+signed(v)+'</title>'+(late?'<rect x="-5" y="-5" width="10" height="10" transform="rotate(45)"':'<circle r="'+r+'"')+' fill="'+col+'" stroke="var(--paper)" stroke-width="1.5"/></g>';
+  }
+ }
+ curve(a,firstRow(),false);curve(b,8,true);
+ el.innerHTML=svg+'</svg>';
+}
+function drawWave(){
+ const first=firstRow(),a=propagate(first),b=propagate(8),n=waveAt;
+ $('waveInfo').textContent=R.A.name+' · u = '+R.u+' · w = '+R.w+' · b = '+R.b;
+ $('labelEarly').textContent='● 第 '+first+' 列改動';
+ $('waveNow').textContent='第 '+n+' / 9 列';$('waveSeek').min=first;$('waveSeek').value=n;
+ $('waveBack').disabled=n===first;$('waveNext').disabled=n===9;
+ $('logView').setAttribute('aria-pressed',logView);$('linView').setAttribute('aria-pressed',!logView);
+ $('axisNote').textContent='縱軸是改動量的絕對值 |Δh|。'+(logView?'10⁻³ 是 0.001，10⁻⁴ 是它的十分之一。真正的 0 另列在底部。':'線性刻度下，很小的差異會貼近 0。可切回對數刻度放大查看。');
+ plotWave(a,b);
+ $('readTitle').textContent=n===9?'最後的影響':'傳到 h'+sub(n);
+ $('unperturbed').textContent='原值 '+num(R.h[n],10);
+ function single(from,v,late){
+  const visible=v!==null;
+  return '<div class="shock"><div class="'+(late?'lateLabel':'earlyLabel')+'">'+(late?'◆':'●')+' 只改 h'+sub(from)+'　'+(visible?'經過 '+(n-from)+' 步':'尚未改動')+'</div><strong>'+(visible?'Δh'+sub(n)+' = '+signed(v):'等到第 8 列')+'</strong><p class="note">'+(visible?'改動後 h'+sub(n)+' ≈ '+num(R.h[n]+v,10):'這一組目前和原值相同。')+'</p></div>';
+ }
+ $('deltaA').innerHTML=single(first,a[n],false);$('deltaB').innerHTML=single(8,b[n],true);
+ const A=Math.abs(a[n]),B=Math.abs(b[n]);
+ let msg;
+ if(n<8)msg=n===first?'把 h'+sub(first)+' 加上 0.001，接下來看它傳到哪裡。':A===0?'這次改動的影響已歸零。':('早期改動的絕對值變為起初的 '+precise(A/stepSize)+' 倍。');
+ else if(A===0||B===0)msg=A===B?'這兩次改動都沒有傳到第 '+n+' 列。':(A===0?'早期':'晚期')+'改動的影響已歸零。';
+ else{
+  const ratio=Math.max(A,B)/Math.min(A,B);
+  msg=ratio<1.0001?'兩組改動的影響大小幾乎相同。':(B>A?'晚期改動的影響約為早期的':'早期改動的影響約為晚期的')+'<strong> '+(ratio>=1000&&ratio<1e6?Math.round(ratio).toLocaleString('en-US'):precise(ratio))+' 倍</strong>。';
+ }
+ $('waveAnswer').innerHTML=msg+(n===9?'<p class="note">'+(A===0?'回傳路徑可能因權重為零或 ReLU 關閉而中斷。':A<stepSize?'早期的小變化沿途衰減，末端狀態對它較不敏感。':A>stepSize?'早期的小變化沿途被放大。':'早期改動的大小保持不變。')+'</p>':'');
+ $('matchGradient').textContent='第 '+first+' 列　g'+sub(first)+' × 0.001 ≈ '+signed(R.g[first]*stepSize)+'，重新運算得到 Δh₉ ≈ '+signed(a[9])+'。';
+}
+function waveTo(n){pause();waveAt=n;drawWave()}
+$('wavePlay').onclick=()=>{
+ if(waveAt===9){waveAt=firstRow();drawWave()}
+ run('wavePlay',()=>{waveAt++;drawWave();if(waveAt>=9)pause()},810);
+};
+$('waveSeek').oninput=e=>waveTo(+e.target.value);
+$('waveBack').onclick=()=>waveTo(waveAt-1);$('waveNext').onclick=()=>waveTo(waveAt+1);$('waveEnd').onclick=()=>waveTo(9);
+$('early').onchange=()=>waveTo(9);
+$('logView').onclick=()=>{logView=true;drawWave()};$('linView').onclick=()=>{logView=false;drawWave()};
+$('usual').onclick=()=>{configR('tanh',.5,-.5)};
+$('expand').onclick=()=>configR('relu',1.2,.5);
+$('cutoff').onclick=()=>configR('tanh',0,-.5);
+$('opposite').onclick=()=>configR('tanh',-.9,-.5);
+new ResizeObserver(()=>{if($('trace').clientWidth>0)drawWave()}).observe($('trace'));
+
+// 9 × 9 binary input → eight trainable 3 × 3 filters → ReLU → max pooling → 3 logits.
+const net=(()=>{
+ const channels=8,features=channels*16,batch=24,rate=.065,epochs=24;
+ const bias=channels*9,dense=bias+channels,last=dense+features*3,parameters=last+3;
+ const alloc=n=>new Float64Array(n);
+ function random(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+ function example(y,rnd,hard=false){
+  const cx=4+(rnd()-.5)*1.65,cy=4+(rnd()-.5)*1.65,r=2.46+rnd()*.93;
+  const a=hard?(rnd()>.5?1:-1)*(.31+.28*rnd()):(rnd()-.5)*.45,cos=Math.cos(a),sin=Math.sin(a),width=.42+.22*rnd();
+  const bits=times(81,i=>{
+   const px=i%9-cx,py=Math.floor(i/9)-cy,x=px*cos-py*sin,y0=py*cos+px*sin;
+   const dist=y===0?Math.hypot(x,y0)-r:y===1?Math.max(Math.abs(x),Math.abs(y0))-r:Math.max(y0-r*.81,(2*Math.abs(x)-y0-r)/Math.sqrt(5));
+   return +(Math.abs(dist)<=width);
+  });
+  if(rnd()<.35)bits[Math.floor(rnd()*81)]^=1;
+  if(hard)for(let i=0;i<3;i++)bits[Math.floor(rnd()*81)]^=1;
+  return bits;
+ }
+ const samples=[image('ring').flat(),mat(9,(i,j)=>+(Math.max(Math.abs(i-4),Math.abs(j-4))===3)).flat(),
+ mat(9,(i,j)=>+(i===7&&j>=1&&j<=7||i>=1&&i<7&&Math.abs(j-4)===Math.round((i-1)/2))).flat()];
+ const seen=new Set(samples.map(x=>x.join(''))),train=[],test=[],challenge=[];
+ const drawing=random(98731);
+ for(let i=0;i<360;i++)for(let y=0;y<3;y++){
+  let x;
+  do{x=example(y,drawing,i>=300)}while(seen.has(x.join(''))||sum(x)<10);
+  seen.add(x.join(''));
+  (i<240?train:i<300?test:challenge).push({x,y});
+ }
+ // Tables map every possible winner of a 2 × 2 window to its 3 × 3 input patch.
+ const patches=times(64,i=>{
+  const y=2*Math.floor(i/16)+Math.floor(i%4/2),x=2*Math.floor(i%16/4)+i%2;
+  return times(9,j=>{
+   const r=y+Math.floor(j/3)-1,c=x+j%3-1;
+   return r<0||c<0||c>8||r>8?81:r*9+c;
+  });
+ });
+ function inputs(bits){
+  const src=[...bits,0],p=alloc(64*9);
+  for(let i=0;i<64;i++)for(let j=0;j<9;j++)p[9*i+j]=src[patches[i][j]];
+  return p;
+ }
+ for(const e of [...train,...test,...challenge])e.p=inputs(e.x);
+ function init(seed=725){
+  const rng=random(seed),w=alloc(parameters);
+  for(let i=0;i<bias;i++)w[i]=(2*rng()-1)*Math.sqrt(6/9);
+  for(let i=dense;i<last;i++)w[i]=(2*rng()-1)*Math.sqrt(6/(features+3));
+  return w;
+ }
+ function infer(w,p){
+  const h=alloc(features),win=new Int16Array(features);
+  for(let f=0;f<channels;f++){
+   const k=9*f;
+   for(let v=0;v<16;v++){
+    let peak=0,where=-1;
+    for(let j=v*36;j<v*36+36;j+=9){
+     let a=w[bias+f];
+     for(let l=0;l<9;l++)a+=w[k+l]*p[j+l];
+     if(a>peak){peak=a;where=j}
+    }
+    h[f*16+v]=peak;win[f*16+v]=where;
+   }
+  }
+  const scores=times(3,c=>{
+   let z=w[last+c];for(let j=0;j<features;j++)z+=w[dense+c*features+j]*h[j];
+   return z;
+  });
+  const top=Math.max(...scores),ex=scores.map(v=>Math.exp(v-top)),total=sum(ex);
+  return {scores,h,win,probs:ex.map(v=>v/total),pred:scores.indexOf(top)};
+ }
+ function backward(w,p,y,out,dw){
+  const {probs,h,win}=out;
+  for(let c=0;c<3;c++)dw[last+c]+=probs[c]-(c===y?1:0);
+  for(let j=0;j<features;j++){
+   if(win[j]<0)continue;
+   let dh=0;
+   for(let c=0;c<3;c++){
+    const at=dense+features*c+j,g=probs[c]-(c===y?1:0);
+    dh+=w[at]*g;dw[at]+=g*h[j];
+   }
+   const f=Math.floor(j/16);dw[bias+f]+=dh;
+   for(let l=0;l<9;l++)dw[f*9+l]+=dh*p[win[j]+l];
+  }
+ }
+ function evaluate(w,data){
+  const cm=mat(3,()=>0);let loss=0,right=0;
+  const predictions=data.map(e=>{
+   const o=infer(w,e.p);loss-=Math.log(o.probs[e.y]);
+   cm[e.y][o.pred]++;right+=+(o.pred===e.y);return o.pred;
+  });
+  return {loss:loss/data.length,cm,right,predictions};
+ }
+ function trainer(){
+  const shuffle=random(1140),order=times(train.length,i=>i),w=init(),start=w.slice(),history=[evaluate(w,train).loss];
+  const state={w,start,epoch:0,history,lastStep:null};
+  state.next=()=>{
+   if(state.epoch>=epochs)return;
+   for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(shuffle()*(i+1));[order[i],order[j]]=[order[j],order[i]];
+   }
+   for(let i=0;i<order.length;i+=batch){
+    const grad=alloc(parameters);
+    for(let p=i;p<i+batch;p++){
+     const e=train[order[p]];backward(w,e.p,e.y,infer(w,e.p),grad);
+    }
+    if(i+batch===order.length)state.lastStep={before:w.slice(),grad:grad.map(g=>g/batch)};
+    for(let t=0;t<w.length;t++)w[t]-=rate*grad[t]/batch;
+   }
+   state.epoch++;history.push(evaluate(w,train).loss);
+  };
+  return state;
+ }
+ return {init,train,test,challenge,trainer,inputs,infer,backward,evaluate,parameters,channels,batch,rate,epochs,features,bias,dense,last,samples};
+})();
+
+const classes=['圓形','方形','三角形'];
+let model=net.trainer(),bits=net.samples[0].slice(),sample='範例圓形',training=null,batchIndex=0,selected=-1,omit=false;
+function percent(p){
+ if(p>0&&p<.0001)return '< 0.01%';
+ if(p<1&&p>.9999)return '> 99.99%';
+ return (p*100).toFixed(2)+'%';
+}
+function plotLoss(){
+ const ys=model.history,curve=ys.map((v,i)=>[40+i*258/net.epochs,96-v/Math.max(...ys)*80]);
+ const pts=curve.map(x=>x.join(',')).join(' '),[x,y]=curve.at(-1);
+ $('lossChart').innerHTML='<svg viewBox="0 0 312 123" role="img" aria-label="每輪訓練集平均交叉熵"><path d="M40,16 H298 M40,56 H298 M40,96 H298" fill="none" stroke="var(--line)"/><polygon points="40,96 '+pts+' '+x+',96" fill="var(--fog)"/><polyline points="'+pts+'" fill="none" stroke="var(--accent)" stroke-width="2.7"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--orange)"/><g fill="var(--dim)" font-size="12"><text x="1" y="20">'+num(Math.max(...ys),2)+'</text><text x="22" y="99">0</text><text x="37" y="115">0</text><text x="160" y="115">12</text><text x="262" y="115">24 輪</text></g></svg>';
+ $('lossCount').innerHTML=ys[0].toFixed(3)+' → <b>'+ys.at(-1).toFixed(3)+'</b>';
+ $('lossCaption').textContent=model.epoch?'曲線愈低，表示模型整體上給訓練圖正確類別的機率愈高。':'每學完一輪，重新計算 720 張訓練圖的平均損失。';
+}
+function drawTrainingSet(){
+ $('trainSet').innerHTML=classes.map((name,c)=>'<div><div>'+times(3,n=>grid(mat(9,(i,j)=>net.train[((batchIndex+n)%240)*3+c].x[i*9+j]),{blank:true,img:true,gap:1})).join('')+'</div><span>'+name+'</span></div>').join('');
+}
+const dotSum=(out,w,cat,v)=>sum(times(net.channels,f=>out.h[16*f+v]*w[net.dense+cat*net.features+16*f+v]));
+function explain(out){
+ const {scores,h}=out,w=model.w,j=scores[1]>=scores[2]?1:2;
+ const diff=times(16,v=>dotSum(out,w,0,v)-dotSum(out,w,j,v)),bias=w[net.last]-w[net.last+j];
+ if(selected<0)selected=diff.map(Math.abs).indexOf(Math.max(...diff.map(Math.abs)));
+ const pos=selected,row=Math.floor(pos/4),col=pos%4,margin=scores[0]-scores[j];
+ $('rival').textContent='圓形 − '+classes[j];
+ $('against').innerHTML='<i class="neg"></i>支持'+classes[j];
+ $('evidenceMap').innerHTML=grid(mat(4,(i,k)=>diff[i*4+k]),{select:true,active:pos});
+ $('areaMap').innerHTML=grid(mat(9,(i,k)=>bits[i*9+k]),{img:true,blank:true});
+ const area=$('areaMap').firstChild;
+ [...area.children].forEach((el,i)=>{
+  const a=Math.floor(i/9),b=i%9;
+  const l=Math.max(0,2*col-1),r=2*col+2,t=Math.max(0,2*row-1),d=2*row+2;
+  if(a>=t&&a<=d&&b>=l&&b<=r){
+   el.classList.add('regionCell');
+   el.style.borderWidth=[a===t,b===r,a===d,b===l].map(b=>b?'3px':'0').join(' ');
+  }
+ });
+ const winner=margin>0?'圓形分數最高':margin<0?classes[j]+'分數最高':'最高分並列';
+ $('scoreExplain').innerHTML='<p class="note">第 '+(row+1)+' 列、第 '+(col+1)+' 欄的貢獻</p><h3>'+signed(diff[pos])+'</h3><div class="flow">16 格加總 '+num(sum(diff))+' ＋ 偏置差 '+br(bias)+'<br>≈ '+num(margin)+'，'+winner+'</div>';
+ $('ablate').textContent=omit?'還原這格':'試著略去這格';
+ const dropped=scores.map((s,c)=>s-dotSum(out,w,c,pos)),pred=dropped.indexOf(Math.max(...dropped));
+ $('omitText').textContent=omit?'只在這次試算將此位置的 8 個數值設為 0，原先兩類的分數差由 '+num(margin)+' 變為 '+num(margin-diff[pos])+'。重新比較三類，最高分為'+classes[pred]+'。':'選一格，暫時將這個位置的 8 個特徵值都設為 0，再比較三類分數。';
+ $('contribTable').innerHTML='<table class="eduTable"><thead><tr><th>卷積核</th><th>池化值</th><th>圓形權重</th><th>'+classes[j]+'權重</th><th>貢獻</th></tr></thead><tbody>'+times(8,f=>{
+  const ix=f*16+pos,x=h[ix],u=w[net.dense+ix],v=w[net.dense+j*net.features+ix];
+  return '<tr><th>'+(f+1)+'</th>'+[x,u,v,x*(u-v)].map(y=>'<td>'+num(y)+'</td>').join('')+'</tr>'
+ }).join('')+'</tbody></table>';
+ $('contribFormula').textContent='每個通道的貢獻 = 池化值 ×（圓形權重 − '+classes[j]+'權重）。將這 8 個貢獻相加，得到所選格的分數差 '+num(diff[pos],4)+'。畫面數值經四捨五入。';
+}
+function predict(){
+ const p=net.inputs(bits),out=net.infer(model.w,p),old=net.infer(model.start,p),empty=!bits.some(Boolean);
+ $('sampleLabel').textContent=sample;
+ $('prediction').innerHTML=empty?'請畫一個圖形':(model.epoch?'目前判為':'訓練前猜測')+'<b>'+classes[out.pred]+'</b>';
+ $('probBars').innerHTML=classes.map((name,c)=>{
+ const score=out.probs[c];
+ return '<div class="probRow"><div class="line"><b>'+name+'</b><span>'+(empty?'—':percent(old.probs[c])+' → <strong>'+percent(score)+'</strong>')+'</span></div><div class="probTrack"><i style="width:'+(empty?0:100*score)+'%;background:'+(c===out.pred?'var(--accent)':'var(--bar)')+'"></i>'+(empty?'':'<s style="left:'+old.probs[c]*100+'%"></s>')+'</div></div>';
+ }).join('');
+ $('predictionHint').textContent=empty?'空白影像不顯示分類。':'刻度線標示訓練前的分數。現在三類的原始分數依序是 '+out.scores.map(v=>num(v,2)).join('、')+'。';
+ $('learnConclusion').innerHTML=empty?'直接在方格內畫一個空心圖形，模型會隨筆畫重新計算。':!model.epoch?'<b>先猜，再學。</b>　權重目前是隨機值，初次猜對也可能只是巧合。按「只學一輪」，比較同一張圖的三類分數。':'<b>同一張圖，訓練前猜'+classes[old.pred]+'，目前判為'+classes[out.pred]+'。</b>　圓形的模型分數從 '+percent(old.probs[0])+' 變成 '+percent(out.probs[0])+'。請改幾個像素，觀察分類會不會改變。';
+ $('evidenceBox').hidden=empty;
+ if(!empty)explain(out);
+}
+function renderLearning(){
+ drawCorners();
+ $('epochCount').textContent='第 '+model.epoch+' / '+net.epochs+' 輪';
+ $('trainPlay').textContent=training?'Ⅱ 暫停':model.epoch===net.epochs?'已學完':model.epoch?'▶ 繼續訓練':'▶ 開始訓練';
+ $('trainOne').disabled=$('trainDone').disabled=$('trainPlay').disabled=model.epoch===net.epochs;
+ $('testReport').hidden=true;
+ $('evaluate').textContent=training?'暫停並測試':'測試兩組影像';
+ plotLoss();predict();
+ let example='按「只學一輪」，此處會列出一個卷積核權重的實際更新。';
+ if(model.lastStep){
+  const {before,grad}=model.lastStep;
+  const i=Array.from(grad.slice(0,72)).map(Math.abs).indexOf(Math.max(...grad.slice(0,72).map(Math.abs)));
+  example='第 '+model.epoch+' 輪最後一批，取這批梯度絕對值最大的卷積核權重。第 '+(1+Math.floor(i/9))+' 組核，第 '+(1+Math.floor(i%9/3))+' 列、第 '+(i%3+1)+' 欄。<br>新權重 = 原權重 − 學習率 × 平均梯度<br>≈ '+num(before[i],6)+' − '+net.rate+' × '+br(grad[i],6)+' ≈ '+num(model.w[i],6);
+ }
+ $('updateExample').innerHTML=example;
+}
+function pad(){
+ $('drawPad').innerHTML=grid(mat(9,(i,j)=>bits[9*i+j]),{img:true,select:true,blank:true});
+ $('drawPad').querySelectorAll('button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',!!bits[i]);b.setAttribute('aria-label','第 '+(1+Math.floor(i/9))+' 列、第 '+(1+i%9)+' 欄');
+ });
+}
+function loadBits(arr,name,phase=-1){
+ cornerStage=phase;drawCorners();
+ bits=arr.slice();sample=name;selected=-1;omit=false;pad();predict();
+}
+let pen=null;
+function putBit(i,v){
+ if(bits[i]===v)return;
+ bits[i]=v;
+ const el=$('drawPad').firstChild.children[i];
+ el.classList.toggle('on',!!v);el.setAttribute('aria-pressed',!!v);
+ sample='自畫圖';cornerStage=-1;drawCorners();selected=-1;omit=false;
+}
+function stroke(e){
+ if(!pen||e.pointerId!==pen.id)return;
+ const rect=$('drawPad').firstChild.getBoundingClientRect(),col=Math.floor((e.clientX-rect.x)*9/rect.width),row=Math.floor((e.clientY-rect.y)*9/rect.height);
+ if(col<0||col>8||row<0||row>8)return;
+ const dx=col-pen.x,dy=row-pen.y,steps=Math.max(1,Math.abs(dx),Math.abs(dy));
+ for(let j=1;j<=steps;j++)putBit(9*Math.round(pen.y+j*dy/steps)+Math.round(pen.x+j*dx/steps),pen.value);
+ pen.x=col;pen.y=row;predict();
+}
+$('drawPad').onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ stopCorners();
+ const rect=$('drawPad').firstChild.getBoundingClientRect(),x=Math.floor((e.clientX-rect.x)*9/rect.width),y=Math.floor((e.clientY-rect.y)*9/rect.height);
+ if(x<0||y<0||x>8||y>8)return;
+ pen={x,y,id:e.pointerId,value:1-bits[y*9+x]};$('drawPad').setPointerCapture(e.pointerId);stroke(e);
+};
+$('drawPad').onpointermove=stroke;
+$('drawPad').onlostpointercapture=$('drawPad').onpointercancel=$('drawPad').onpointerup=()=>pen=null;
+$('drawPad').onclick=e=>{
+ if(e.detail!==0||!e.target.matches('button'))return;
+ stopCorners();const i=+e.target.dataset.i;putBit(i,1-bits[i]);predict();
+};
+document.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{stopCorners();loadBits(net.samples[+b.dataset.draw],'範例'+classes[+b.dataset.draw])});
+$('emptyPad').onclick=()=>{stopCorners();loadBits(times(81,()=>0),'自畫圖')};
+$('moreSamples').onclick=()=>{batchIndex=(batchIndex+3)%240;drawTrainingSet()};
+$('evidenceMap').onclick=e=>{
+ const b=e.target.closest('[data-i]');if(!b)return;
+ selected=+b.dataset.i;omit=false;predict();
+ $('evidenceMap').querySelector('[data-i="'+selected+'"]').focus({preventScroll:true});
+};
+$('strongest').onclick=()=>{selected=-1;omit=false;predict()};
+$('ablate').onclick=()=>{omit=!omit;predict()};
+function haltLearning(){
+ stopCorners();drawCorners();
+ clearInterval(training);training=null;
+ $('trainPlay').textContent=model.epoch===net.epochs?'已學完':model.epoch?'▶ 繼續訓練':'▶ 開始訓練';
+ $('evaluate').textContent='測試兩組影像';
+}
+function trainOnce(){
+ model.next();
+ if(model.epoch===net.epochs)haltLearning();
+ renderLearning();
+}
+$('trainPlay').onclick=()=>{
+ if(training){haltLearning();return}
+ stopCorners();training=setInterval(trainOnce,380);trainOnce();
+};
+$('trainOne').onclick=()=>{haltLearning();trainOnce()};
+$('trainDone').onclick=()=>{haltLearning();training=setInterval(trainOnce,35);trainOnce()};
+$('trainReset').onclick=()=>{haltLearning();model=net.trainer();selected=-1;omit=false;renderLearning()};
+function testModel(){
+ haltLearning();
+ const tests=[net.test,net.challenge],results=tests.map(data=>net.evaluate(model.w,data)),miss=[];
+ $('testMatrices').innerHTML=results.map((r,k)=>{
+  tests[k].forEach((e,i)=>{if(r.predictions[i]!==e.y)miss.push({k,i,e,pred:r.predictions[i]})});
+  return '<div class="rowCompare"><h3>'+(k?'旋轉與雜訊挑戰組':'一般測試組')+'</h3><div class="metric">'+r.right+' / 180　<b>'+percent(r.right/180)+'</b></div><table class="eduTable"><thead><tr><th>實際 ＼ 預測</th>'+classes.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+r.cm.map((row,i)=>'<tr><th>'+classes[i]+'</th>'+row.map((x,j)=>'<td class="'+(i===j?'ok':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }).join('');
+ const a=results[0].right,b=results[1].right;
+ $('testSummary').innerHTML='<b>第 '+model.epoch+' 輪</b>　挑戰組'+(a>b?'少答對 '+(a-b)+' 張':a===b?'答對的張數與一般組相同':'多答對 '+(b-a)+' 張')+'。表格橫向讀取每個真實類別的去向，對角線是答對的張數。挑戰組有 '+results[1].cm[1][0]+' 張方形被判為圓形。';
+ $('misses').innerHTML=miss.length?'<h3 style="margin:16px 0 8px">猜錯的圖形</h3><p class="note">點選一張圖回到上方，找出它被分到另一類的原因。標示順序為實際 → 預測。</p><div class="missList">'+miss.slice(0,6).map(({k,e,pred},i)=>'<button data-miss="'+i+'">'+grid(mat(9,(r,c)=>e.x[r*9+c]),{img:true,blank:true,gap:1})+'<small>'+(k?'挑戰組':'一般組')+'</small><br>'+classes[e.y]+' → '+classes[pred]+'</button>').join('')+'</div>':'<p>兩組都答對，仍不能保證對其他影像同樣準確。</p>';
+ $('misses').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+  stopCorners();const item=miss[+btn.dataset.miss];loadBits(item.e.x,'實際為'+classes[item.e.y]);$('learn').scrollIntoView();
+ });
+ $('testReport').hidden=false;
+}
+$('evaluate').onclick=testModel;
+const variants=times(5,step=>{
+ const data=net.samples[1].slice();
+ for(let n=0;n<step;n++){
+  const [r,c]=[[1,1],[1,6],[6,6],[6,1]][n];
+  for(let i=r;i<r+2;i++)for(let j=c;j<c+2;j++)data[9*i+j]=net.samples[0][9*i+j];
+ }
+ return data;
+});
+let cornerStage=-1,cornerClock=null;
+function stopCorners(){
+ clearInterval(cornerClock);cornerClock=null;
+ $('cornerPlay').textContent='▶ 逐角示範';
+}
+function drawCorners(){
+ const decisions=variants.map(x=>net.infer(model.w,net.inputs(x)));
+ $('cornerTrail').innerHTML=decisions.map((o,i)=>{
+  const name=i===0?'原方形':i===4?'空心圓':'改 '+i+' 角';
+  const active=i===cornerStage,wait=cornerClock&&i>cornerStage;
+  return '<button aria-pressed="'+active+'" data-variant="'+i+'"><span>'+name+'</span>'+grid(mat(9,(r,c)=>variants[i][r*9+c]),{img:true,blank:true,gap:1})+'<b>'+(wait?'？':classes[o.pred])+'</b><div class="probTrack"><i style="width:'+(wait?0:o.probs[0]*100)+'%;background:var(--accent)"></i></div><small>'+(wait?'―':percent(o.probs[0]))+'</small></button>'
+ }).join('');
+ const at=decisions.findIndex(o=>o.pred===0);
+ let msg=at===-1?'這五張都沒有判為圓形。':at===0?'連原來的方形也被判為圓形。':'第一次判成圓出現在改完第 '+at+' 個角後，圓形分數從 '+percent(decisions[at-1].probs[0])+' 變成 '+percent(decisions[at].probs[0])+'。';
+ if(!model.epoch)msg='先看隨機權重怎麼猜，再到上方按「開始訓練」，就能比較同一組圖的結果。';
+ if(cornerClock&&cornerStage>=0)msg='改了 '+cornerStage+' 個角，模型此時判為'+classes[decisions[cornerStage].pred]+'，圓形分數為 '+percent(decisions[cornerStage].probs[0])+'。';
+ else if(model.epoch)msg+='這是這組權重對五張圖的反應。模型沒有計算半徑，也沒有設定要修幾個角的規則。';
+ $('cornerFinding').innerHTML='<b>第 '+model.epoch+' 輪</b>　'+msg;
+}
+function applyCorner(i){
+ loadBits(variants[i],i===0?'原方形':i===4?'空心圓':'改 '+i+' 個角',i);
+}
+$('cornerTrail').onclick=e=>{
+ const btn=e.target.closest('[data-variant]');if(!btn)return;
+ haltLearning();stopCorners();applyCorner(+btn.dataset.variant);
+ $('cornerTrail').querySelector('[data-variant="'+cornerStage+'"]').focus({preventScroll:true});
+};
+$('cornerPlay').onclick=()=>{
+ if(cornerClock){stopCorners();drawCorners();return}
+ haltLearning();
+ $('cornerPlay').textContent='Ⅱ 停止示範';
+ cornerClock=setInterval(()=>{
+  const next=cornerStage+1;
+  if(next===4)stopCorners();
+  applyCorner(next);
+ },1200);
+ applyCorner(0);
+};
+
+pad();drawTrainingSet();renderLearning();
+
 makeCNN(22);makeRNN();quiz();route();
 </script>
 </body>
