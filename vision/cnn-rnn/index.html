@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNN 與 RNN 運作動畫｜智慧精密量測實驗室</title>
+<meta name="description" content="從一張 9 × 9 影像，逐格試算卷積、ReLU 和池化，逐列追蹤 RNN 的狀態與梯度。附參數比較及課堂練習。">
+<style>
+:root{color-scheme:light;--base:#f3f6fa;--paper:#fff;--ink:#152c43;--dim:#4b6278;--line:#d9e2eb;--soft:#edf2f7;--light:#f7f9fc;--accent:#006f70;--fog:#e3f5f2;--pos:#037775;--neg:#bd432a;--hot:#e79006;--halo:#fff5d7;--slate:#233d58;--on:#fff;--sky:#ecf3ff;--link:#2255a0;--bar:#627d9c;--shadow:0 3px 9px #19355106}
+:root[data-theme=dark]{color-scheme:dark;--base:#101a27;--paper:#182536;--ink:#f1f6ff;--dim:#b5c5d7;--line:#384d64;--soft:#27394e;--light:#1e3044;--accent:#62ded2;--fog:#153f45;--pos:#057976;--neg:#b74331;--hot:#ffc24c;--halo:#493514;--slate:#d4e6ff;--on:#172433;--sky:#263a56;--link:#a4cbff;--bar:#acc6e8;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--base);font:16px/1.6 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,a,select,input{touch-action:manipulation}
+button,select{border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:15px;min-height:40px;padding:6px 12px;cursor:pointer;font-weight:600}
+select{padding-right:7px;width:100%}
+button:hover:not(:disabled),select:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;z-index:4}
+button:disabled{opacity:.43;cursor:default}
+button.primary,button.primary:hover:not(:disabled){background:var(--accent);color:var(--paper);border-color:transparent}
+button.primary:hover:not(:disabled){filter:brightness(1.12)}
+button[aria-pressed=true],button.pale{background:var(--fog);border-color:var(--accent);color:var(--accent)}
+input[type=range]{display:block;width:100%;height:25px;margin:0;cursor:pointer}
+a{color:var(--link);text-underline-offset:3px}
+p,h1,h2,h3,h4,figure{margin:0}
+h1{letter-spacing:-.03em;font-size:clamp(27px,3.1vw,38px);line-height:1.24}
+h2{font-size:22px;line-height:1.4}
+h3{font-size:18px;line-height:1.5}
+h4{font-size:16px}
+sub,sup{line-height:0}
+b,strong{font-weight:700}
+small,.note{font-size:14px;color:var(--dim);line-height:1.65}
+.muted{color:var(--dim)}
+[hidden]{display:none!important}
+.wrap{width:min(1232px,94%);margin:auto}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.flex,.line,.brand,.controls,.key,.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line{justify-content:space-between}
+.top .line{min-height:55px}
+.brand{font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.top button,.top .back{font-size:14px;padding:5px 9px;min-height:34px;text-decoration:none}
+.intro{padding:22px 0 18px;gap:16px}
+.intro p{color:var(--dim);margin-top:5px;font-size:16px}
+.shapeBox{display:flex;gap:12px;align-items:center;border-left:1px solid var(--line);padding-left:22px}
+.shapeBox .miniPic{width:56px}
+.shapeBox select{min-width:134px}
+label{display:block;color:var(--dim);font-size:14px;font-weight:600}
+label select{display:block;margin-top:4px;color:var(--ink)}
+.nav{display:flex;gap:clamp(10px,3vw,42px);border-bottom:1px solid var(--line);margin-bottom:18px}
+.nav a{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;text-decoration:none;position:relative;color:var(--dim);border-bottom:3px solid transparent;padding:9px 3px 12px}
+.nav a small{font-size:13px;font-weight:700;letter-spacing:.04em;color:inherit}
+.nav a[aria-current],.nav a:hover{border-color:var(--accent);color:var(--accent)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.params{display:grid;grid-template-columns:1.55fr 1fr .85fr .85fr 1fr;gap:13px}
+.ctl{padding:16px 20px}
+.formula{display:flex;align-items:center;flex-wrap:wrap;gap:5px 15px;font-size:16px;line-height:1.6;padding:12px 0 0;margin-top:13px;border-top:1px solid var(--line)}
+.em,.result,.accent{color:var(--accent);font-weight:700}
+.result{background:var(--fog);border-radius:6px;padding:3px 10px}
+.warn{color:var(--dim);font-size:14px;margin-top:8px;border-left:4px solid var(--hot);padding:4px 10px;background:var(--halo)}
+.warn:empty{display:none}
+.player{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.player .slider{flex:1;min-width:80px;margin:0 6px}
+.player .count{font-weight:700;font-size:15px;text-align:center;min-width:64px}
+.player select{width:auto;font-size:14px}
+.play{min-width:85px}
+.stage{display:grid;grid-template-columns:1fr 1.43fr 1fr;gap:0;align-items:stretch;border-block:1px solid var(--line)}
+.panel{padding:17px 20px 15px}
+.panel:first-child{padding-left:0}
+.panel:last-child{padding-right:0}
+.panel+.panel{border-left:1px solid var(--line)}
+.step{display:inline-flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%;background:var(--fog);color:var(--accent);width:25px;height:25px;margin-right:7px;vertical-align:2px}
+.cap{margin:0 0 14px;min-height:30px}
+.tag{display:inline-block;line-height:1.6;font-size:14px;font-weight:700;color:var(--dim)}
+.matrix{position:relative;width:100%;display:grid;aspect-ratio:1;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:var(--gap,3px);container-type:inline-size}
+.square{max-width:284px;margin:0 auto}
+.cell{display:flex;justify-content:center;align-items:center;padding:0;min-height:0;border:none;border-radius:4px;line-height:1;font-weight:600;background:var(--soft);color:var(--dim);font-size:clamp(9px,calc(62cqw / var(--n)),17px);letter-spacing:-.02em;position:relative}
+button.cell:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--hot);color:inherit}
+.cell.on{background:var(--slate);color:var(--on)}
+.cell.pad{background:var(--paper);border:1px dashed var(--bar)}
+.cell.skipped{background-image:repeating-linear-gradient(135deg,transparent 0 4px,#8897aa66 4px 6px)}
+.cell.active{outline:3px solid var(--hot);outline-offset:0;z-index:1}
+.cell.future{background:var(--light);color:var(--bar);border:1px solid var(--soft)}
+.cell.long{font-size:clamp(8px,calc(40cqw / var(--n)),14px);letter-spacing:-.04em}
+.window{position:absolute;pointer-events:none;border-radius:6px;box-shadow:0 0 0 3px var(--hot),inset 0 0 0 1px var(--halo);z-index:2;background:#ffbf191a;transition:top .15s,left .15s}
+.legend{display:flex;justify-content:center;gap:6px 12px;flex-wrap:wrap;color:var(--dim);font-size:13px;margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;background:var(--slate);border-radius:3px;margin-right:5px;vertical-align:0}
+.legend .zero{background:var(--soft);border:1px solid var(--line)}
+.legend .win{background:none;border:2px solid var(--hot)}
+.legend .pos{background:var(--pos)}
+.legend .neg{background:var(--neg)}
+.miniPic .cell,.thumb .cell{border-radius:1px;font-size:0}
+.math{background:var(--light)}
+.parts{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:center;text-align:center;margin:6px auto 12px;max-width:480px}
+.parts .op{font-size:20px;color:var(--dim);margin-top:28px}
+.parts figcaption{font-size:14px;color:var(--dim);margin-bottom:7px}
+.parts .cell{border-radius:3px;font-size:clamp(9px,calc(51cqw / var(--n)),17px)}
+.parts .cell.long{font-size:clamp(8px,calc(39cqw / var(--n)),15px)}
+.parts .cell.focused{outline:2px solid var(--hot);z-index:2}
+.work{border-radius:10px;padding:11px 13px;background:var(--paper);border:1px solid var(--line);font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+.work strong{font-size:19px;color:var(--accent)}
+.work p+p{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.work .note{display:block}
+.tip{font-size:14px;color:var(--dim);margin-top:9px}
+.switch{display:inline-flex;border-radius:8px;background:var(--soft);padding:3px;gap:2px}
+.switch button{font-size:14px;min-height:29px;border-radius:6px;padding:2px 9px;color:var(--dim);border:0;background:transparent}
+.switch button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 4px #0d334020}
+.callout{margin-top:14px;display:flex;align-items:baseline;gap:12px;line-height:1.65;font-size:15px}
+.callout b{color:var(--accent);flex-shrink:0}
+.callout p{color:var(--dim)}
+.poolbody{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:26px;align-items:center;margin:16px 0}
+.poolbody .square{max-width:245px}
+.poolbody #poolOut{max-width:180px}
+.center{text-align:center}
+.poolbody h4{margin-bottom:10px}
+.chips button,.key button{min-height:36px;padding:5px 10px;font-size:14px}
+details{padding:12px 0;border-top:1px solid var(--line)}
+details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details li{font-size:15px;line-height:1.8;margin-top:7px}
+summary+p{margin-top:10px}
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
+.comp button{position:relative;height:auto;text-align:left;padding:16px;display:block;border-radius:12px;line-height:1.5}
+.comp button:hover{background:var(--light)}
+.comp .thumb{max-width:198px;margin:12px auto}
+.comp strong{font-size:20px;color:var(--accent)}
+.comp .subhead{font-size:15px;margin:8px 0 0}
+.chips{gap:8px}
+.compareShape{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+.twins{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px;margin:10px auto;max-width:375px}
+.twins figcaption{font-size:14px;text-align:center;color:var(--dim);margin-bottom:6px}
+.twins .matrix{max-width:155px;margin:auto}
+.rowCompare{padding:16px;background:var(--light);border-radius:10px;text-align:center}
+.rparams{grid-template-columns:1fr repeat(3,1.25fr);gap:24px;align-items:center}
+.rparams span{float:right;font-size:16px;color:var(--accent);font-weight:700}
+.rparams input{margin-top:4px}
+.rstage{display:grid;grid-template-columns:.92fr 1fr 1.12fr;border-top:1px solid var(--line)}
+.rstage .panel{padding-bottom:4px}
+.rowInput{display:grid;grid-template-columns:1fr 35px;gap:12px;margin:auto;max-width:305px}
+.xs{display:grid;grid-template-rows:repeat(9,1fr);gap:3px}
+.xs button{font-size:14px;min-height:0;padding:0;line-height:1.1;border-radius:5px}
+.xs button[aria-pressed=true]{background:var(--halo);color:var(--ink);border-color:var(--hot)}
+.chain{display:flex;gap:7px;justify-content:center;align-items:center;margin:15px auto;font-size:16px}
+.chain b{font-size:16px}
+.node{border:1px solid var(--line);background:var(--paper);border-radius:9px;text-align:center;flex:1;padding:6px 2px}
+.node.current{background:var(--fog);border-color:var(--accent);color:var(--accent)}
+.barrows{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:34px minmax(0,1fr) 76px;gap:5px;align-items:center;font-size:14px;text-align:right;font-weight:500;padding:2px 5px;line-height:1.5;border-radius:5px;min-height:28px;width:100%;border:1px solid transparent;background:transparent}
+.bar span:first-child{text-align:left}
+.bar.now{background:var(--halo);border-color:var(--hot);color:var(--ink)}
+.track{display:block;position:relative;height:16px;border-radius:3px;background:var(--soft)}
+.track:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--bar)}
+.track i{display:block;position:absolute;height:100%;border-radius:3px}
+.gradient{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:26px;margin:16px 0}
+.gradient .bar{grid-template-columns:52px minmax(0,1fr) 108px}
+.flow{border:1px solid var(--line);background:var(--light);border-radius:10px;margin:10px 0;padding:12px;font-weight:600;overflow-wrap:anywhere}
+.taskgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.question{border:1px solid var(--line);border-radius:12px;padding:17px}
+.question h3{margin:6px 0 12px;font-size:17px}
+.question button{display:block;text-align:left;width:100%;margin-bottom:6px;background:var(--light);font-weight:500}
+.question .right{color:var(--accent);background:var(--fog);border-color:var(--accent)}
+.question .wrong{background:var(--halo);border-color:var(--hot);color:var(--ink)}
+.feedback{font-size:15px;margin-top:10px}
+.refs{margin-top:22px;padding-bottom:22px}
+.refs li{margin-bottom:14px}
+.refs ol{padding-left:23px}
+footer{font-size:14px;color:var(--dim);padding:0 0 32px}
+@media(max-width:1060px){
+.panel{padding-inline:13px}.stage{grid-template-columns:1fr 1.45fr 1fr}.panel h3{font-size:16px}.cap{gap:5px}.parts{grid-template-columns:1fr 18px 1fr 18px 1fr}.switch button{padding-inline:7px}.rstage{grid-template-columns:1fr 1.1fr 1.1fr}.rparams{gap:14px}.bar{font-size:13px;grid-template-columns:25px 1fr 68px}.shapeBox{padding-left:13px}.wrap{width:96%}
+}
+@media(max-width:920px){
+.stage,.rstage{grid-template-columns:1fr 1fr}.panel:nth-child(2){border-left:0}.panel:nth-child(3){grid-column:2;grid-row:1}.panel:nth-child(2){grid-column:1/-1;padding:15px;border-top:1px solid var(--line)}.panel:first-child,.panel:nth-child(3){padding-bottom:15px}
+.panel h3{font-size:17px}.parts{max-width:430px}.math .work,.math .tip,.math .chain{max-width:560px;margin-inline:auto}.params{gap:9px}.poolbody{grid-template-columns:1fr 1.25fr .75fr;gap:15px}.shapeBox .miniPic{display:none}.top .line{min-height:49px}.intro{padding:16px 0 12px}.rparams{grid-template-columns:1fr 1fr}.shapeBox{border-left:0;padding-left:0}.player .slider{min-width:96px}.box{padding:16px}.wrap{width:95%}
+}
+@media(max-width:700px){
+.wrap{width:94%}.brand{font-size:13px;gap:5px}.top .back{display:none}.top .line{gap:0}.brand svg{width:25px}.intro{gap:10px}.intro p{font-size:15px}.shapeBox label{display:flex;align-items:center;gap:8px}.shapeBox select{width:auto;min-height:34px;padding:3px 9px;margin-top:0}.nav{justify-content:space-between;gap:0;margin-bottom:12px}.nav a{font-size:14px;padding:8px 0}.nav a small{display:none}.params{grid-template-columns:repeat(3,1fr)}.params label:first-child{grid-column:span 2}.rparams{grid-template-columns:1fr 1fr}.rparams label:first-child{grid-column:auto}.box{padding:13px;border-radius:11px;margin-bottom:12px}.formula{font-size:15px;gap:4px 8px}.player{gap:6px}.player .slider{order:8;flex-basis:50%;margin:0}.player .count{order:9}.player button,.player select{min-height:37px;padding:5px 9px;font-size:14px}.player .play{min-width:70px}.panel{padding:12px 9px}.cap{justify-content:center;gap:3px;flex-direction:column;min-height:59px;margin-bottom:9px}.step{display:none}.stage h3,.rstage h3{font-size:16px}.panel:nth-child(2) .cap{flex-direction:row;justify-content:space-between;min-height:26px}.panel:nth-child(2){padding:11px 9px}.parts{grid-template-columns:1fr 17px 1fr 17px 1fr}.parts figcaption,.tag{font-size:13px}.legend{font-size:12px;gap:4px 7px}.cell{border-radius:2px}.callout{flex-direction:column;gap:4px}.line h2{font-size:19px}.poolbody{grid-template-columns:1fr 1fr;gap:13px}.poolbody .poolcalc{grid-column:1/-1;grid-row:2}.comp{grid-template-columns:1fr 1fr;gap:8px}.comp button{padding:9px;font-size:13px}.comp .subhead{font-size:13px}.comp strong{font-size:16px}.compareShape,.gradient,.taskgrid{grid-template-columns:1fr}.rowInput{gap:6px;grid-template-columns:1fr 24px}.bar{font-size:12px;grid-template-columns:22px minmax(0,1fr) 58px;gap:2px;padding:1px 2px;min-height:21px}.xs{gap:1px}.xs button{font-size:12px}.rstage .panel:nth-child(3){padding-left:7px}.rstage .panel:first-child{padding-right:7px}.gradient{gap:6px}.gradient .bar{min-height:29px;font-size:14px}.question{padding:13px}.rstage{grid-template-columns:1.08fr 1fr}.question h3{font-size:16px}.cell.long{font-size:clamp(7px,calc(40cqw / var(--n)),14px)}.work{padding:10px;font-size:15px}select{font-size:14px;padding:6px}
+}
+@media(max-width:540px){
+.stage.wide,.rstage{grid-template-columns:1fr}.stage.wide .panel:nth-child(3),.rstage .panel:nth-child(3){grid-column:auto;grid-row:auto;border-top:1px solid var(--line);border-left:0;padding:13px 0}.stage.wide .panel:first-child,.rstage .panel:first-child{padding:12px 0}.stage.wide .cap,.rstage .cap{flex-direction:row;justify-content:space-between;min-height:28px}.rstage .rowInput{max-width:276px;grid-template-columns:1fr 35px;gap:12px}.rstage .bar{font-size:14px;grid-template-columns:32px 1fr 85px;min-height:25px}.switch button{min-height:26px;font-size:13px}.poolbody h4{font-size:14px}.stage:not(.wide) .panel:first-child{padding-right:7px}.stage:not(.wide) .panel:nth-child(3){padding-left:7px}.stage:not(.wide) .cell{font-size:clamp(9px,calc(60cqw / var(--n)),14px)}
+}
+@media(max-width:540px){
+.player{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.player button,.player select,.player .play{min-width:0;padding-inline:3px;font-size:13px}
+.player .slider{grid-column:1 / 4;min-width:0}
+.player .count{grid-column:4;font-size:13px;min-width:0}
+#all,#reset{grid-column:span 2}
+#rAll{grid-column:span 1}
+#rReset{grid-column:1 / -1}
+.parts .cell{font-size:clamp(10px,calc(55cqw / var(--n)),16px)}
+}
+@media(max-width:380px){.nav a{font-size:13px}.box{padding:10px}.parts{grid-template-columns:1fr 14px 1fr 14px 1fr}.parts .op{font-size:15px}.parts .cell.long{font-size:clamp(7px,calc(40cqw / var(--n)),14px)}.params{gap:6px}.top .line{min-height:44px}.rparams label{font-size:13px}.rparams span{font-size:14px}.line .result{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap line">
+<a class="brand" href="https://tfc02106-cpu.github.io/QQ/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#076e70" rx="8"/><g fill="white"><path d="M6 6h5v5H6zm7.5 0h5v5h-5zM21 6h5v5h-5zM6 13.5h5v5H6zm0 7.5h5v5H6z" opacity=".62"/><path d="M13.5 13.5h5v5h-5zM21 13.5h5v5h-5zm-7.5 7.5h5v5h-5zM21 21h5v5h-5z"/></g></svg>智慧精密量測實驗室</a>
+<div class="flex"><a class="back" href="https://tfc02106-cpu.github.io/QQ/">← 學習世界首頁</a><button id="theme">深色模式</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro line"><div><h1>CNN 與 RNN 運作動畫</h1>
+<p>同一張 9 × 9 影像，CNN 看局部排列，RNN 依序讀取每列的亮點數。</p></div>
+<div class="shapeBox"><div class="miniPic" id="miniPic" aria-hidden="true"></div>
+<label>共用輸入影像<select id="shape"><option value="ring">空心圓</option><option value="disc">實心圓</option><option value="left">空心圓亮點靠左</option></select></label></div></div>
+<nav class="nav" aria-label="教學單元">
+<a href="#cnn"><small>01</small>CNN 卷積</a><a href="#compare"><small>02</small>參數比較</a><a href="#rnn"><small>03</small>RNN 逐列讀圖</a><a href="#quiz"><small>04</small>課堂練習</a>
+</nav>
+<section id="cnn" aria-label="CNN 卷積">
+<div class="box ctl"><div class="params">
+<label>卷積核類型<select id="kind"><option value="v">垂直邊緣</option><option value="h">水平邊緣</option><option value="avg">平均濾波</option><option value="lap">鄰域差分</option></select></label>
+<label>核大小 F<select id="F"><option value="3">3 × 3</option><option value="5">5 × 5</option></select></label>
+<label>步幅 S<select id="S"><option>1</option><option>2</option><option>3</option></select></label>
+<label>補零 P<select id="P"><option>0</option><option>1</option><option>2</option></select></label>
+<label>活化函數<select id="act"><option value="relu">ReLU</option><option value="none">不使用</option></select></label></div>
+<div class="formula"><b>輸出邊長</b><span>O = ⌊(W + 2P − F) / S⌋ + 1</span><span id="formula"></span><span class="result" id="size"></span></div>
+<p class="warn" id="warn"></p>
+</div>
+<div class="box">
+<div class="player">
+<button class="primary play" id="play">▶ 播放</button><button id="prev">上一步</button><button id="step">下一步</button>
+<input type="range" class="slider" id="seek" aria-label="卷積掃描位置" min="1" value="1">
+<span class="count" id="count"></span><select id="speed" aria-label="卷積播放速度"><option value="1200">0.5 倍速</option><option value="600" selected>1 倍速</option><option value="300">2 倍速</option><option value="150">4 倍速</option></select>
+<button id="all">全部算完</button><button id="reset">回起點</button>
+</div>
+<div class="stage" id="stage">
+<article class="panel">
+<div class="line cap"><h3><span class="step">1</span>輸入影像</h3><span class="tag" id="inSize"></span></div>
+<div class="square" id="inGrid"></div>
+<div class="legend"><span><i></i>亮點 1</span><span><i class="zero"></i>背景 0</span><span><i class="win"></i>取樣區</span></div>
+</article>
+<article class="panel math">
+<div class="line cap"><h3><span class="step">2</span>逐項相乘再加總</h3><span id="at" class="tag"></span></div>
+<div class="parts" id="parts"></div>
+<div class="work" id="sum"></div>
+<p class="tip" id="kernelHelp"></p>
+</article>
+<article class="panel">
+<div class="line cap"><h3><span class="step">3</span>特徵圖</h3><div class="switch"><button id="raw" aria-pressed="true">卷積</button><button id="after" aria-pressed="false">ReLU</button></div></div>
+<div class="square" id="fmGrid"></div>
+<div class="legend" id="legend"></div>
+</article>
+</div>
+<div class="callout"><b>動手試試</b><p id="prompt"></p></div>
+<div class="chips" style="margin-top:12px"><button id="negative">看負值如何變成 0</button><button id="positive">比較另一側邊緣</button><button id="remainder">試試無法整除的步幅</button><button id="defaults">恢復預設</button></div>
+</div>
+<div class="box" id="pool">
+<div class="line"><h2>從四格取一格，最大池化留下什麼？</h2><span class="result" id="poolSize"></span></div>
+<p class="muted" style="margin-top:5px">下方直接使用整張運算結果。按右側任一格，對照左側的 2 × 2 取樣區。</p>
+<div class="poolbody">
+<div><h4 id="poolLabel" class="center"></h4><div class="square" id="poolIn"></div></div>
+<div class="poolcalc"><div class="work" id="poolWork"></div><p id="poolNote" class="tip"></p>
+<div class="chips" style="margin-top:10px"><button id="pPrev">上一區</button><button id="pNext">下一區</button></div></div>
+<div><h4 class="center">最大池化輸出</h4><div class="square" id="poolOut"></div></div>
+</div>
+<details><summary>第 16 題觀念練習｜為什麼公式要加 1？</summary>
+<p>W 是輸入邊長。左右各補 P 格，寬度增加 2P。扣掉第一個視窗寬度 F，剩下 W + 2P − F 格可移動。每次移動 S 格，只算完整移動的次數，再加上起始位置。⌊ ⌋ 表示向下取整。</p>
+<p id="starts"></p>
+<p>本例的輸入與卷積核都是正方形，核內相鄰取樣點相距 1 格，四邊對稱補零。長方形要分別計算高與寬。若擴張率為 D，須將 F 換成有效大小 D(F − 1) + 1。</p></details>
+<details><summary>第 17 題觀念練習｜ReLU 和最大池化有什麼差別？</summary>
+<p>ReLU 對每一格取 max(0, z)，負值歸零，正值保留，位置和尺寸不變。池化則比較同一區的數值。本例使用 2 × 2 視窗、步幅 2、不補零，只取完整視窗，因此每邊有 ⌊O / 2⌋ 格。</p>
+<p>若四格為 −3、−2、−1、−4，直接最大池化會得到 −1。先做 ReLU，四格都變成 0，最大池化就得到 0。負反應也可能代表相反方向的邊緣。</p></details>
+<details><summary>這是一個完整的影像分類器嗎？</summary>
+<p>這裡示範卷積神經網路（CNN）的一段特徵擷取流程。使用一個輸入通道、一個手動設定的卷積核，偏置為 0。區塊與核逐項相乘（⊙）後加總，並未將核旋轉 180°。這是深度學習中常稱為「卷積」的互相關運算，與數學卷積的核方向不同。</p>
+<p>實際網路會從資料學習多組權重。同一組核在各位置共用，跨輸入通道的乘積加總後加上一個偏置，產生一張特徵圖。例如 RGB 影像搭配 8 組 3 × 3 卷積核，每組跨 3 個通道，含偏置共有 (3 × 3 × 3 + 1) × 8 = 224 個參數，輸出有 8 個通道。分類仍需把特徵轉成類別分數，再利用標記資料及損失函數訓練。</p></details>
+</div></section>
+<section id="compare" hidden>
+<div class="box"><div class="line"><h2>改變取樣方式，特徵圖會變多大？</h2><span class="result" id="compareLabel"></span></div>
+<p class="muted" style="margin-top:7px">先固定 F 與 P，比較 S = 1 和 S = 2。再固定 F 與 S，比較有沒有補零。點選圖卡可回到卷積動畫。</p>
+<div id="multi" class="comp"></div>
+<div class="legend" id="scale"></div>
+<p id="compNote" class="tip"></p></div>
+<div class="box"><h2>亮點數相同，能分辨兩張圖嗎？</h2><p class="muted" style="margin-top:8px">把空心圓每一列的亮點都推到最左側。以下固定使用 3 × 3 垂直邊緣核、步幅 1、不補零，顯示 ReLU 前的結果。</p>
+<div id="paired" class="compareShape"></div>
+<div class="work" id="contrast"></div>
+<div class="chips" style="margin-top:12px"><button id="tryRing">用 RNN 讀空心圓</button><button id="tryLeft">用 RNN 讀靠左圖</button></div>
+</div></section>
+<section id="rnn" hidden>
+<div class="box ctl">
+<div class="line"><h2>循環神經網路（RNN）如何保留前一列的資訊？</h2><span class="result">h₀ = 0</span></div>
+<p class="muted" style="margin:6px 0 13px">把每列亮點數當成一個輸入 xₜ。每次都用同一組參數，將這一列和上一個狀態合併。這裡只有一個隱藏單元。</p>
+<div class="params rparams">
+<label>活化函數 f<select id="rAct"><option value="tanh">tanh</option><option value="sig">Sigmoid</option><option value="relu">ReLU</option></select></label>
+<label>輸入權重 u <span id="uV"></span><input id="u" type="range" min="-1" max="1" step="0.1" value="0.5"></label>
+<label>循環權重 w <span id="wV"></span><input id="w" type="range" min="-1.2" max="1.2" step="0.1" value="0.5"></label>
+<label>偏置 b <span id="bV"></span><input id="b" type="range" min="-2" max="1" step="0.1" value="-0.5"></label></div>
+<div class="chips" style="margin-top:12px"><button data-w="0">切斷回饋 w = 0</button><button data-w="0.5">w = 0.5</button><button data-w="0.9">w = 0.9</button><button id="rDefault">恢復預設</button></div></div>
+<div class="box">
+<div class="player"><button class="primary play" id="rPlay">▶ 播放</button><button id="rPrev">上一步</button><button id="rStep">下一步</button>
+<input class="slider" type="range" min="0" max="9" value="2" id="rSeek" aria-label="已讀取列數"><span class="count" id="rCount"></span><button id="rAll">讀完九列</button><button id="rReset">回起點</button></div>
+<div class="rstage">
+<div class="panel"><div class="line cap"><h3>輸入影像</h3><span class="tag">各列亮點數 xₜ</span></div>
+<div class="rowInput"><div id="rIn"></div><div id="xs" class="xs"></div></div><p class="tip">按右側數字可跳到該列。</p></div>
+<div class="panel math"><div class="line cap"><h3>更新隱藏狀態</h3><span class="tag" id="rTime"></span></div>
+<div class="center"><b>zₜ = u xₜ + w hₜ₋₁ + b</b><br>hₜ = f(zₜ)</div>
+<div class="chain" id="chain"></div><div class="work" id="eq"></div><p class="tip" id="rTip"></p></div>
+<div class="panel"><div class="line cap"><h3>隱藏狀態 hₜ</h3><span class="tag" id="hScale"></span></div>
+<div id="hBars" class="barrows"></div><p class="tip">中央為 0，向右為正，向左為負。空白列尚未讀取。</p></div></div>
+<div class="callout"><b>想一想</b><p>空心圓的第 3、4 列都是 2 個亮點，為什麼 h₃ 和 h₄ 仍可能不同？切換 w = 0，再比較這兩列。</p></div>
+</div>
+<div class="box">
+<div class="line"><h2>從 h₉ 往回推，前面的狀態還有多少影響？</h2><span class="result">gₜ = ∂h₉ / ∂hₜ</span></div>
+<p class="muted" style="margin:6px 0 14px">此區獨立使用全部九列的計算結果。從 g₉ = 1 出發，每往前一列就乘上 w 與該步活化函數的導數。</p>
+<div class="chips"><button id="gPlay" class="primary">◀ 反向播放</button><button id="gStep">往前推一列</button><button id="gAll">推到第 1 列</button><button id="gReset">回到第 9 列</button></div>
+<div class="gradient"><div><div class="line cap"><h3>狀態敏感度 gₜ</h3><span class="tag" id="gScale"></span></div><div id="gBars" class="barrows"></div><p class="tip">按任一列查看該步的連乘。長條以 0 為中心，數值很小時請看右側標示。</p></div>
+<div><div id="gEquation" class="work"></div><p id="gNote" class="flow"></p>
+<p id="dNote" class="tip"></p><div class="chips" style="margin-top:13px"><button id="shrink">試 Sigmoid 衰減</button><button id="grow">試 ReLU 放大</button><button id="flip">試正負交替</button></div></div>
+</div>
+<details><summary>活化函數怎麼算？為什麼 w 大，早期資訊仍可能消失？</summary>
+<p><b>tanh(z) = (eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ)</b>，輸出介於 −1 和 1。<b>Sigmoid(z) = 1 / (1 + e⁻ᶻ)</b>，輸出介於 0 和 1。輸入的絕對值很大時，兩條曲線都變得平坦，傳回的變化量會縮小。<b>ReLU(z) = max(0, z)</b>，輸入為正時斜率為 1。</p>
+<p>把某一步的 hₜ 輕微增加 Δhₜ，在可微處，下一步約改變 w f′(zₜ₊₁) Δhₜ。沿著這條路徑要連乘八個因子才能從 h₁ 影響 h₉。影響大小取決於 w 和每一步的斜率。</p>
+<p>按上方「試 Sigmoid 衰減」及「試 ReLU 放大」。兩者都用 u = 0.5、w = 1.2、b = 0.5。前者的 |g₁| 最多只有 0.3⁸ = 0.00006561，後者每一步的 z 都為正，所以 |g₁| = 1.2⁸ ≈ 4.2998。</p></details>
+<details id="loss"><summary>進階｜狀態敏感度與損失對權重的梯度有何不同？</summary>
+<p>只在最後一步給一個目標值 y = 1，將 h₉ 當作預測值，定義 L = ½(h₉ − 1)²。鏈鎖律給出 ∂L/∂hₜ = (h₉ − 1) gₜ。每個時間點共用 w，因此要將九個時間點對 w 的貢獻相加。</p>
+<div class="flow" id="lossEq"></div>
+<p>這是沿時間反向傳播（BPTT）的純量例子。gₜ 很小表示末端訊號沿這段路徑傳回時衰減，其他時間點若也有損失，仍可提供梯度。本頁沒有自動更新權重。</p></details>
+<details><summary>為什麼不直接用 RNN 辨識這個圓？</summary>
+<p>本例先將每列 9 個像素加成一個數字，亮點的左右位置因此消失。只要各列總數相同，這個 RNN 在相同參數下就會得到完全相同的狀態。若改用每列的 9 維向量作為輸入，便能保留左右位置。<a href="#compare">比較兩張不同的圖</a>。</p>
+<p>典型 RNN 的輸入與隱藏狀態可以是向量，輸入權重與循環權重則是矩陣。處理影像序列時，也可先由 CNN 擷取每張影像的空間特徵，再依時間順序交給 RNN。</p></details>
+</div></section>
+<section id="quiz" hidden><div class="box"><div class="line"><h2>課堂練習</h2><div class="flex"><span class="result" id="score" aria-live="polite"></span><button id="redo">重新作答</button></div></div>
+<p class="muted" style="margin-top:6px">每題使用題目給定的條件。先預測，再點選答案檢查推導。可以重試。</p>
+<div id="questions" class="taskgrid"></div></div></section>
+<aside class="box refs">
+<details><summary>示範條件與數值讀法</summary>
+<p>影像為 9 × 9 的二值矩陣，左上角為第 1 列、第 1 欄。以第 5 列、第 5 欄為圓心，d 為每格中心到圓心的距離，單位為像素。空心圓使用 |d − 3| &lt; 0.5，實心圓使用 d ≤ 3.2。靠左圖保留空心圓的每列亮點數。</p>
+<p>垂直及水平邊緣核比較兩側亮點的加權和。平均核每格為 1/F²。3 × 3 鄰域差分採四鄰點拉普拉斯核，5 × 5 改用周圍 24 點總和減去 24 倍中心值，兩者的權重結構不同。</p>
+<p>畫面為即時計算。平均核顯示精確分數或提出公因數，特徵圖與試算結果可能四捨五入，後續運算使用四捨五入前的數值。為避免浮點運算影響 ReLU 的零點判定，RNN 中絕對值小於 10⁻¹⁴ 的 ReLU 輸入視為 0。圖上的圓點「·」代表尚未掃描，與數值 0 不同。題號沿用原教材的主題對應，練習題為另編例題。</p></details>
+<details id="sources"><summary>參考資料與各頁中文摘要</summary>
+<p>以下為官方技術文件及線上教材章節。所連結的單頁均未標示獨立 DOI。</p>
+<ol>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html" target="_blank" rel="noopener">PyTorch · Conv2d</a>　用互相關描述卷積層，列出步幅、補零、擴張率與通道數如何決定輸出。本例據此核對卷積核的方向與輸出高寬。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.ReLU.html" target="_blank" rel="noopener">PyTorch · ReLU</a>　逐元素取輸入和零的最大值，保留原張量的形狀。可用來判讀負反應經過活化後的變化。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html" target="_blank" rel="noopener">PyTorch · MaxPool2d</a>　說明視窗、步幅及邊界取整方式。本例對應不補零且向下取整的設定。</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.RNN.html" target="_blank" rel="noopener">PyTorch · RNN</a>　說明如何把當前輸入、前一隱藏狀態與偏置合併，並套用 tanh 或 ReLU。本頁以一個純量狀態示範，另加入 Sigmoid 作教學比較。</li>
+<li><a href="https://d2l.ai/chapter_recurrent-neural-networks/bptt.html" target="_blank" rel="noopener">Dive into Deep Learning · Backpropagation Through Time</a>　將循環網路依時間展開，利用鏈鎖律逐步回傳，並累加共用參數的梯度。可對照本例中連乘造成的衰減與放大。</li>
+</ol></details>
+</aside>
+</main>
+<footer class="wrap line"><a href="https://tfc02106-cpu.github.io/QQ/">← 回到學習世界</a><span>工業影像檢測與分析　／　深度學習</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), N=9, times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const mat=(n,fn)=>times(n,i=>times(n,j=>fn(i,j)));
+const index2=(k,n)=>[Math.floor(k/n),k%n], sz=n=>n+' × '+n;
+const sum=xs=>xs.reduce((s,x)=>s+x,0);
+const mag=m=>Math.max(0,...m.flat().map(Math.abs));
+const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('');
+const num=(x,p=3)=>x===0?'0':Math.abs(x)<10**(-p)?x.toExponential(2).replace('e-','e−').replace(/^-/,'−'):String(+x.toFixed(p)).replace(/^-/,'−');
+const br=(x,p=3)=>x<0?'('+num(x,p)+')':num(x,p);
+const label=id=>$(id).selectedOptions[0].text;
+const cn=()=>({shape:$('shape').value,kind:$('kind').value,F:+$('F').value,S:+$('S').value,P:+$('P').value,relu:$('act').value==='relu'});
+function assign(values){for(const [id,v] of Object.entries(values)) $(id).value=v}
+function image(shape){
+ const m=mat(N,(i,j)=>{const d=Math.hypot(i-4,j-4);return +(shape==='disc'?d<=3.2:Math.abs(d-3)<.5)});
+ return shape==='left'?m.map(row=>row.map((_,i)=>+(i<sum(row)))):m;
+}
+function kernel(kind,F){
+ const c=(F-1)/2;
+ return mat(F,(i,j)=>{
+  if(kind==='v')return Math.sign(j-c);
+  if(kind==='h')return Math.sign(i-c);
+  if(kind==='avg')return 1/(F*F);
+  if(F===3)return i===c&&j===c?-4:+(i===c||j===c);
+  return i===c&&j===c?-24:1;
+ });
+}
+function patch(m,i,j,f){return mat(f,(a,b)=>m[i+a][j+b])}
+function forward({shape,kind,F,S,P,relu}){
+ const img=image(shape),K=kernel(kind,F),n=N+2*P,O=Math.floor((n-F)/S)+1;
+ const pad=mat(n,(i,j)=>img[i-P]?.[j-P]??0);
+ const z=mat(O,(i,j)=>{
+  let v=0;
+  for(let a=0;a<F;a++)for(let b=0;b<F;b++)v+=pad[i*S+a][j*S+b]*K[a][b];
+  return v;
+ });
+ const A=z.map(row=>row.map(v=>relu?Math.max(0,v):v));
+ const M=Math.floor(O/2),pool=mat(M,(i,j)=>Math.max(...patch(A,i*2,j*2,2).flat()));
+ return {img,K,n,O,pad,z,A,M,pool,max:mag(z),rem:(n-F)%S,shape,kind,F,S,P,relu};
+}
+function shade(v,max){
+ if(!v||!max)return 'background-color:var(--soft);color:var(--dim)';
+ const pct=Math.round(13+87*Math.min(1,Math.abs(v)/max));
+ const tone=v>0?'var(--pos)':'var(--neg)';
+ const dark=document.documentElement.dataset.theme==='dark';
+ const fg=dark||pct>=80?'white':pct>=58?'#06121d':'var(--ink)';
+ return 'background-color:color-mix(in srgb,'+tone+' '+pct+'%,var(--soft));color:'+fg;
+}
+function grid(m,opt={}){
+ const n=m.length,gap=opt.gap??(n>9?2:3),mx=opt.max??mag(m);
+ const cells=m.flat().map((v,k)=>{
+  const [i,j]=index2(k,n),later=k>opt.until,pad=opt.P&&(i<opt.P||j<opt.P||i>=n-opt.P||j>=n-opt.P);
+  const value=later?'·':opt.blank?'':opt.fraction&&v?'1/'+(n*n):num(v,2);
+  const long=value.length>2?' long':'';
+  const skip=opt.skip&&(i>=n-opt.skip||j>=n-opt.skip);
+  const cls='cell'+long+(pad?' pad':'')+(skip?' skipped':'')+(later?' future':opt.img&&v?' on':'')+(opt.active===k?' active':'');
+  const style=opt.img||later?'':shade(v,mx);
+  const caption='第 '+(i+1)+' 列，第 '+(j+1)+' 欄，'+(later?'尚未掃描':(pad?'補零':opt.fraction&&v?value:num(v,6)))+(skip?'，未取樣':'');
+  const tag=opt.select?'button':'span';
+  return '<'+tag+' class="'+cls+'" style="'+style+'" data-i="'+k+'" '+(opt.blank?'':'title="'+caption+'"')+(opt.select?' aria-label="'+caption+'"'+(opt.active===k?' aria-pressed="true"':''):'')+'>'+value+'</'+tag+'>';
+ }).join('');
+ return '<div class="matrix" style="--n:'+n+';--gap:'+gap+'px">'+cells+'</div>';
+}
+// Use the rendered cell edges so that gaps and fractional pixel widths are respected.
+function frame(id,m,opt,row,col,height,width){
+ const el=$(id);
+ if(!el.querySelector('.matrix')||el.dataset.layout!==opt.key){
+   el.innerHTML=grid(m,opt);el.dataset.layout=opt.key;
+   const win=document.createElement('div');win.className='window';el.firstChild.append(win);
+ }
+ const box=el.firstChild,win=box.lastChild;
+ win.hidden=row<0;
+ if(row<0)return;
+ const n=m.length,g=opt.gap??(n>9?2:3);
+ const pos=i=>'calc('+(100*i/n)+'% + '+g*i/n+'px)';
+ const len=i=>'calc('+(100*i/n)+'% - '+g*(1-i/n)+'px)';
+ Object.assign(win.style,{left:pos(col),top:pos(row),width:len(width),height:len(height)});
+}
+const legend='<span><i class="pos"></i>正值</span><span><i class="neg"></i>負值</span><span><i class="zero"></i>零</span>';
+let C,k=0,pi=0,after=false,clock=null,mode='';
+function pause(){
+ clearInterval(clock);clock=null;mode='';
+ $('play').textContent='▶ 播放';$('rPlay').textContent='▶ 播放';$('gPlay').textContent='◀ 反向播放';
+}
+function run(which,action,ms){
+ const old=mode;pause();if(old===which)return;
+ mode=which;$(which).textContent='Ⅱ 暫停';clock=setInterval(action,ms);
+}
+function makeCNN(initial=0){
+ const s=cn();C=forward(s);const {O,F,S,P,n,M,rem}=C;
+ k=Math.min(initial,O*O-1);pi=0;after=false;
+ $('seek').max=O*O;
+ $('miniPic').innerHTML=grid(C.img,{img:true,blank:true,gap:1});
+ $('inSize').textContent=sz(n)+(P?'（含補零）':'');
+ $('formula').textContent='= ⌊('+N+' + 2 × '+P+' − '+F+') / '+S+'⌋ + 1 = '+O;
+ $('size').textContent='特徵圖 '+sz(O);
+ $('starts').textContent='目前補零後的影像邊長為 '+n+'。從第 1 格起算，視窗左上角可落在第 '+times(O,i=>1+i*S).join('、')+' 格，每個方向都有 '+O+' 個位置，共 '+O*O+' 格。';
+ const skipped=Math.max(0,rem-P);
+ $('warn').textContent=(P?'虛線格是四周各補的 '+P+' 層 0。':'')+(rem?'移動距離 '+(n-F)+' 除以步幅 '+S+' 餘 '+rem+'。右側 '+rem+' 欄與下方 '+rem+' 列（斜線）未掃到，'+(skipped?'其中各有 '+skipped+' 欄、列屬於原圖。':'全部位於補零區。'):'');
+ $('stage').classList.toggle('wide',n>11||O>9||s.kind==='avg'||s.kind==='lap'&&F===5);
+ $('after').textContent=s.relu?'ReLU':'原值';$('after').disabled=!s.relu;
+ $('poolSize').textContent=sz(O)+' → '+sz(M);
+ $('poolLabel').textContent=s.relu?'ReLU 後的特徵圖':'卷積結果（不做 ReLU）';
+ $('poolNote').textContent='步幅 2，不補零。每邊 ⌊'+O+' / 2⌋ = '+M+' 格。'+(O%2?'最後一列與最後一欄湊不出完整視窗，斜線處不參與池化。':'所有位置都參與一次池化。');
+ $('legend').innerHTML=legend+'<span>· 待算</span>';
+ $('kernelHelp').textContent=({v:'垂直邊緣核計算右側亮點數減左側亮點數。中間一欄權重為 0。',h:'水平邊緣核計算下方亮點數減上方亮點數。中間一列權重為 0。',avg:'每格權重都是 1/'+(F*F)+'，含補零的位置也計入分母。',lap:F===3?'四鄰點拉普拉斯核取上、下、左、右的總和，減去 4 倍中心值。':'此核取周圍 24 點總和減去 24 倍中心值，與 3 × 3 的四鄰點取法不同。'})[s.kind];
+ $('prompt').textContent='點特徵圖任一格，回看對應的橘框。'+(s.relu?'切換「卷積」和「ReLU」，找出被歸零的位置。':'已關閉活化函數，池化直接使用卷積結果。');
+ drawCNN();drawPool();comparison();
+}
+const smallScreen=matchMedia('(max-width: 600px)');
+smallScreen.addEventListener('change',()=>drawCNN());
+function drawCNN(){
+ const {n,O,F,S,P,z,A,K,pad,max,relu,kind,shape,rem}=C;
+ const [i,j]=index2(k,O),v=z[i][j],a=A[i][j],x=patch(pad,i*S,j*S,F);
+ const prod=mat(F,(r,c)=>x[r][c]*K[r][c]),avg=kind==='avg';
+ $('seek').value=k+1;$('count').textContent=(k+1)+' / '+O*O;
+ $('prev').disabled=k===0;$('step').disabled=k===O*O-1;
+ $('at').textContent='輸出第 '+(i+1)+' 列、第 '+(j+1)+' 欄';
+ frame('inGrid',pad,{key:[shape,P,rem].join(),P,skip:rem,img:true},i*S,j*S,F,F);
+ const part=(caption,m,o)=>'<figure><figcaption>'+caption+'</figcaption>'+grid(m,{gap:2,...o})+'</figure>';
+ $('parts').innerHTML=part('影像區塊',x,{img:true})+'<span class="op">⊙</span>'+part('卷積核',K,{fraction:avg})+'<span class="op">=</span>'+part('逐項乘積',prod,{fraction:avg});
+ if(avg&&F===5&&smallScreen.matches){
+  const numerators=K.map(row=>row.map(()=>1));
+  $('parts').innerHTML=part('影像區塊',x,{img:true})+'<span class="op">⊙</span>'+part('核 × 25',numerators,{})+'<span class="op">=</span>'+part('乘積 × 25',x,{});
+  $('kernelHelp').textContent='為方便閱讀，核與乘積都放大 25 倍顯示。實際權重是 1/25，因此加總後須除以 25。';
+ }else if(avg)$('kernelHelp').textContent='每格權重都是 1/'+(F*F)+'，含補零的位置也計入分母。';
+ const total=avg?sum(x.flat())+' / '+F*F:prod.map(row=>br(sum(row))).join(' + ');
+ const exact=avg&&sum(x.flat())>0&&sum(x.flat())<F*F;
+ const val=avg?num(v,4):num(v);
+ $('sum').innerHTML='<p><span class="note">'+(avg?'亮點數除以總格數':'各列乘積的總和相加')+'</span>z = '+total+(exact?' ≈ ':' = ')+'<strong>'+val+'</strong></p><p>'+(relu?'ReLU'+(exact?' ≈ ':' = ')+'max(0, '+val+') = <strong>'+num(a,4)+'</strong>'+(v<0?'　負值歸零':''):'不使用活化函數，直接保留原值')+'</p>';
+ $('raw').setAttribute('aria-pressed',!after);$('after').setAttribute('aria-pressed',after);
+ $('fmGrid').innerHTML=grid(after?A:z,{select:true,active:k,until:k,max});
+}
+function drawPool(){
+ const {O,M,A,pool,max,shape,F,P,S,kind,relu}=C;
+ const [i,j]=index2(pi,M),vals=patch(A,2*i,2*j,2).flat();
+ frame('poolIn',A,{key:[shape,F,P,S,kind,relu,document.documentElement.dataset.theme].join(),max,skip:O%2},2*i,2*j,2,2);
+ $('poolOut').innerHTML=grid(pool,{select:true,active:pi,max});
+ $('poolWork').innerHTML='<p>輸出第 '+(i+1)+' 列、第 '+(j+1)+' 欄</p><p>max('+vals.map(v=>num(v,3)).join(', ')+') = <strong>'+num(pool[i][j])+'</strong></p>';
+ $('pPrev').disabled=pi===0;$('pNext').disabled=pi===M*M-1;
+}
+const combos=[[3,1,0],[3,1,1],[3,2,0],[3,2,1],[5,1,0],[5,1,2]];
+function comparison(){
+ const list=combos.map(([F,S,P])=>forward({...cn(),F,S,P})),mx=Math.max(...list.map(c=>mag(c.A)));
+ $('compareLabel').textContent=label('shape')+' · '+label('kind')+' · '+(C.relu?'ReLU':'無活化');
+ $('multi').innerHTML=list.map(({F,S,P,A,O},i)=>{
+ const same=F===C.F&&S===C.S&&P===C.P;
+ return '<button data-set="'+i+'" aria-pressed="'+same+'"><span class="line"><span>F='+F+'　S='+S+'　P='+P+'</span><strong>'+sz(O)+'</strong></span><div class="thumb">'+grid(A,{blank:true,max:mx,gap:2})+'</div><div class="subhead">邊長 ⌊'+(N+2*P-F)+' / '+S+'⌋ + 1 = '+O+'</div><small>範圍 '+num(Math.min(...A.flat()))+' ～ '+num(Math.max(...A.flat()))+'</small></button>'
+ }).join('');
+ $('scale').innerHTML=legend+'<span>六張圖共用色階，最大絕對值為 '+num(mx)+'</span>';
+ $('compNote').textContent='F 改變時，卷積核的尺寸和權重也會改變。相同尺寸的輸出不保證內容相同。'+(C.kind==='lap'?'此處的 3 × 3 和 5 × 5 分別採用 4 個與 24 個鄰點。':'');
+ const pair=['ring','left'].map(shape=>forward({shape,kind:'v',F:3,S:1,P:0,relu:false})),limit=Math.max(...pair.map(c=>c.max));
+ $('paired').innerHTML=pair.map((p,i)=>'<div class="rowCompare"><h3>'+(i?'每列亮點靠左':'空心圓')+'</h3><div class="twins"><figure><figcaption>輸入</figcaption>'+grid(p.img,{img:true,blank:true,gap:2})+'</figure><figure><figcaption>卷積結果</figcaption>'+grid(p.z,{max:limit,gap:2})+'</figure></div><span class="tag">各列亮點數　'+p.img.map(sum).join(' ')+'</span></div>').join('');
+ const count=pair[0].z.flat().filter((v,i)=>v!==pair[1].z.flat()[i]).length;
+ $('contrast').innerHTML='這兩張影像的卷積結果有 <strong>'+count+' / 49</strong> 格不同。若只保留每列亮點數，兩張影像的輸入序列完全相同。用相同的初始狀態和權重，這個 RNN 每一步都會得到相同的 hₜ。';
+}
+const acts={
+ tanh:{name:'tanh',f:Math.tanh,d:(z,h)=>1-h*h,help:'tanh 的導數是 1 − h²。輸出接近 ±1 時，導數接近 0。'},
+ sig:{name:'Sigmoid',f:z=>1/(1+Math.exp(-z)),d:(z,h)=>h*(1-h),help:'Sigmoid 的導數是 h(1 − h)，最大為 0.25。輸出接近 0 或 1 時，導數接近 0。'},
+ relu:{name:'ReLU',f:z=>Math.max(0,z),d:z=>+(z>0),help:'ReLU 在 z > 0 時導數為 1，z < 0 時為 0。在 z = 0 處不可微，本示範採用 0。'}
+};
+// Keep index 0 for the initial state. g[t] is the sensitivity of h[9] to h[t].
+function rnnRun(shape,u,w,b,act){
+ const img=image(shape),x=[0,...img.map(sum)],A=acts[act];
+ const h=[0],z=[0],d=[0],g=Array(N+1).fill(0);
+ for(let t=1;t<=N;t++){
+  const raw=u*x[t]+w*h[t-1]+b;
+  z[t]=act==='relu'&&Math.abs(raw)<1e-14?0:raw;
+  h[t]=A.f(z[t]);d[t]=A.d(z[t],h[t]);
+ }
+ g[N]=1;
+ for(let t=N-1;t>=0;t--)g[t]=g[t+1]*w*d[t+1];
+ const loss=.5*(h[N]-1)**2,grad=(h[N]-1)*sum(times(N,i=>g[i+1]*d[i+1]*h[i]));
+ return {u,w,b,act,img,x,A,z,h,d,g,loss,grad};
+}
+let R,t=2,gt=1;
+function makeRNN(){
+ R=rnnRun($('shape').value,+$('u').value,+$('w').value,+$('b').value,$('rAct').value);
+ for(const id of ['u','w','b'])$(id+'V').textContent=R[id].toFixed(1);
+ document.querySelectorAll('[data-w]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.w===R.w));
+ drawR();drawG();
+}
+function bars(vals,idx,reverse){
+ const max=Math.max(1,...vals.slice(1).map(Math.abs));
+ const html=times(N,k=>{
+  const i=k+1,show=reverse?i>=idx:i<=idx,v=vals[i],wd=show?Math.abs(v)/max*50:0;
+  const tag=reverse?'button':'div';
+  const bar='<i style="left:'+(v>=0?50:50-wd)+'%;width:'+wd+'%;background:var(--'+(v>=0?'pos':'neg')+')"></i>';
+  return '<'+tag+' class="bar'+(i===idx?' now':'')+'" data-time="'+i+'"><span>'+(reverse?'g':'h')+sub(i)+'</span><span class="track">'+bar+'</span><span>'+(show?num(v,reverse?4:3):'—')+'</span></'+tag+'>';
+ }).join('');
+ $(reverse?'gScale':'hScale').textContent='刻度 ±'+num(max,4);
+ $(reverse?'gBars':'hBars').innerHTML=html;
+}
+function drawR(){
+ const {img,x,u,w,b,h,z,A}=R;
+ $('rTime').textContent='t = '+t;$('rSeek').value=t;$('rCount').textContent=t+' / 9';$('rPrev').disabled=!t;$('rStep').disabled=t===N;
+ frame('rIn',img,{img:true,key:$('shape').value},t-1,0,1,N);
+ $('xs').innerHTML=x.slice(1).map((v,i)=>'<button data-time="'+(i+1)+'" aria-label="第 '+(i+1)+' 列有 '+v+' 個亮點" aria-pressed="'+(t===i+1)+'">'+v+'</button>').join('');
+ const node=(n,c)=>'<div class="node'+(c?' current':'')+'"><b>h'+sub(n)+'</b><br>'+num(h[n])+'</div>';
+ $('chain').innerHTML=t?node(t-1,false)+'<span>→</span><div class="node">x'+sub(t)+' = '+x[t]+'<br>'+A.name+'</div><span>→</span>'+node(t,true):node(0,true);
+ $('eq').innerHTML=t?'<p>z'+sub(t)+' ≈ '+num(u)+' × '+x[t]+' + '+br(w)+' × '+br(h[t-1],4)+' + '+br(b)+'<br>≈ <b>'+num(z[t],4)+'</b></p><p>h'+sub(t)+' ≈ '+A.name+'('+num(z[t],4)+') ≈ <strong>'+num(h[t],4)+'</strong></p>':'尚未讀取影像。按「下一步」從第一列開始。';
+ $('rTip').textContent=w===0?'w 為 0，只使用這一列的亮點數與偏置。':t?'上一個狀態的加權值約為 '+num(w*h[t-1],4)+'。改變 w 時，前面的狀態也會重新計算。':'這裡的時間步代表列的順序。';
+ bars(h,t,false);
+}
+function drawG(){
+ const {g,w,d,A,act,h,loss,grad}=R;
+ const i=gt,j=gt+1;
+ $('gStep').disabled=gt===1;
+ bars(g,gt,true);
+ $('gEquation').innerHTML=i===N?'<p>起點　g₉ = ∂h₉ / ∂h₉ = <strong>1</strong></p>':'<p>g'+sub(i)+' = g'+sub(j)+' × w × f′(z'+sub(j)+')</p><p>≈ '+num(g[j],5)+' × '+br(w)+' × '+num(d[j],5)+'<br>≈ <strong>'+num(g[i],5)+'</strong></p>';
+ const factor=Math.abs(w)*(act==='sig' ? 0.25 : 1);
+ const summary= g[1]===0?'此例的回傳路徑已中斷。':Math.abs(g[1])>1?'此例的敏感度絕對值放大，序列再延長可能出現梯度爆炸。':Math.abs(g[1])===1?'此例的端點敏感度絕對值不變。':'此例的敏感度絕對值衰減，長序列可能出現梯度消失。';
+ $('gNote').innerHTML='從 h₉ 回到 h₁，共乘 8 次。<br>|g₁| ≈ <span class="em">'+num(Math.abs(g[1]),5)+'</span>。'+summary;
+ $('dNote').textContent=A.help+' 每步 |w f′(z)| 的上限為 '+num(factor)+'。'+(w<0?'非零的回傳因子為負，連乘時正負交替。':'')+(factor>1?'實際是否放大取決於沿途各步的乘積。':'');
+ $('lossEq').innerHTML='h₉ ≈ '+num(h[N],5)+'，L ≈ '+num(loss,5)+'<br>∂L/∂h₁ = (h₉ − 1) g₁ ≈ '+num((h[N]-1)*g[1],5)+'<br>∂L/∂w = (h₉ − 1) ∑<sub>t=1</sub><sup>9</sup> gₜ f′(zₜ) hₜ₋₁ ≈ <span class="em">'+num(grad,5)+'</span>';
+}
+const exercises=[
+ ['卷積尺寸','輸入 9 × 9，F = 3、S = 2、P = 1，輸出有多大？',['4 × 4','5 × 5','6 × 6'],1,'每邊 ⌊(9 + 2 − 3) / 2⌋ + 1 = 5。起始位置也算一次。'],
+ ['取整與邊界','輸入 9 × 9，F = 5、S = 3、P = 0。最後一個視窗的左上角在哪裡？從 1 開始編號。',['第 4 列、第 4 欄','第 5 列、第 5 欄','第 7 列、第 7 欄'],0,'每邊只可從第 1、4 格開始。第 4 格往後取 5 格剛好到第 8 格，末列和末欄沒有掃到。'],
+ ['核的方向','3 × 3 垂直邊緣核每列為 [−1, 0, 1]。區塊只有左欄全為 1，經互相關與 ReLU 後依序得到什麼？',['3 和 3','−3 和 −3','−3 和 0'],2,'右欄總和 0 減去左欄總和 3，得到 −3。ReLU 取 max(0, −3)，結果是 0。'],
+ ['最大池化','7 × 7 特徵圖用 2 × 2 池化，步幅 2、不補零，只收完整視窗，未參與的格子共有幾格？',['7 格','13 格','14 格'],1,'輸出為 3 × 3，只涵蓋 6 × 6 格。49 − 36 = 13，右下角不能重複計算。'],
+ ['狀態更新','若 xₜ = 2、hₜ₋₁ = −0.4、u = 0.5、w = 0.5、b = −0.5，使用 ReLU，hₜ 為何？',['0.3','0.5','0.7'],0,'zₜ = 0.5 × 2 + 0.5 × (−0.4) − 0.5 = 0.3，正數通過 ReLU 後不變。'],
+ ['資訊保留','兩張圖每列亮點數完全相同，僅亮點位置不同。本例 RNN 使用相同參數及 h₀，結果如何？',['只有 h₉ 必定相同','所有 hₜ 都相同','調高 w 一定能分辨'],1,'每一步的輸入及前一個狀態都相同。先加總已丟失欄位置，改用每列完整向量才可保留這項資訊。'],
+ ['連乘與梯度','若使用 Sigmoid，w = 1.2，從 h₉ 回到 h₁ 時，|g₁| 的上限為何？',['1.2⁸','0.25⁸','0.3⁸'],2,'Sigmoid 導數至多 0.25。每一步的因子絕對值不超過 1.2 × 0.25 = 0.3，因此 |g₁| ≤ 0.3⁸。'],
+ ['權重梯度','若 L = ½(h₉ − 1)² 且 h₉ = 1，哪些敘述成立？',['g₉ = 0，∂L/∂h₉ = 0','g₉ = 1，∂L/∂h₉ = 0','g₉ = 1，∂L/∂h₉ = 1'],1,'h₉ 對自己的導數恆為 1。損失對 h₉ 的導數則是 h₉ − 1，此時等於 0。']
+];
+const answers=[];
+function score(){
+ $('score').textContent='答對 '+exercises.filter((a,i)=>answers[i]===a[3]).length+' / '+exercises.length+' 題';
+}
+function quiz(){
+ answers.length=0;
+ $('questions').innerHTML=exercises.map(([title,question,opts],idx)=>'<article class="question"><span class="em">0'+(idx+1)+'　'+title+'</span><h3>'+question+'</h3>'+opts.map((v,k)=>'<button data-q="'+idx+'" data-option="'+k+'">'+'ABC'[k]+'　'+v+'</button>').join('')+'<p class="feedback" aria-live="polite"></p></article>').join('');
+ score();
+}
+$('questions').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+b.dataset.q,a=+b.dataset.option,correct=a===exercises[i][3];
+ answers[i]=a;b.parentElement.querySelectorAll('button').forEach(o=>o.className='');
+ b.className=correct?'right':'wrong';
+ b.parentElement.querySelector('p').textContent=(correct?'答對了。':'再試一次。')+exercises[i][4];score();
+};
+$('redo').onclick=quiz;
+function route(){
+ pause();
+ const ids=['cnn','compare','rnn','quiz'],raw=location.hash.slice(1),target=ids.includes(raw)?raw:'cnn';
+ ids.forEach(id=>$(id).hidden=id!==target);
+ document.querySelectorAll('.nav a').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(ids.includes(raw)||!raw)window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('theme').onclick=()=>{
+ const dark=document.documentElement.dataset.theme!=='dark';
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('theme').textContent=dark?'淺色模式':'深色模式';
+ drawCNN();drawPool();comparison();
+};
+function jump(next){
+ pause();k=Math.max(0,Math.min(next,C.O*C.O-1));drawCNN();
+}
+function playC(){
+ if(mode!=='play'&&k===C.O*C.O-1){k=0;drawCNN()}
+ run('play',()=>{k++;drawCNN();if(k===C.O*C.O-1)pause()},+$('speed').value);
+}
+$('play').onclick=playC;
+$('speed').onchange=()=>{if(mode==='play'){pause();playC()}};
+$('step').onclick=()=>jump(k+1);$('prev').onclick=()=>jump(k-1);
+$('reset').onclick=()=>jump(0);$('all').onclick=()=>jump(C.O*C.O-1);$('seek').oninput=e=>jump(e.target.value-1);
+$('raw').onclick=()=>{after=false;drawCNN()};$('after').onclick=()=>{after=C.relu;drawCNN()};
+function chooseCell(id,fn){
+ $(id).onclick=e=>{
+ const b=e.target.closest('button[data-i]');if(!b)return;
+ const i=+b.dataset.i;pause();fn(i);
+ $(id).querySelector('[data-i="'+i+'"]').focus({preventScroll:true});
+ };
+}
+chooseCell('fmGrid',jump);
+chooseCell('poolOut',idx=>{pi=idx;drawPool()});
+$('pPrev').onclick=()=>{pi--;drawPool()};$('pNext').onclick=()=>{pi++;drawPool()};
+$('parts').onpointerover=e=>{
+ const b=e.target.closest('.cell');if(!b)return;
+ $('parts').querySelectorAll('.cell').forEach(c=>c.classList.toggle('focused',c.dataset.i===b.dataset.i));
+};
+$('parts').onpointerleave=()=>$('parts').querySelectorAll('.focused').forEach(c=>c.classList.remove('focused'));
+for(const id of ['F','S','P','kind','act'])$(id).onchange=()=>{pause();makeCNN()};
+function changeShape(shape,idx=0){
+ pause();$('shape').value=shape;makeCNN(idx);makeRNN();
+}
+$('shape').onchange=e=>changeShape(e.target.value);
+function preset(pos){
+ assign({kind:'v',F:3,S:1,P:0,act:'relu'});changeShape('ring',pos);
+}
+$('negative').onclick=()=>preset(22);$('positive').onclick=()=>preset(26);$('defaults').onclick=()=>{$('speed').value=600;preset(22)};
+$('remainder').onclick=()=>{pause();assign({F:5,S:3,P:0});makeCNN(3)};
+$('multi').onclick=e=>{
+ const b=e.target.closest('button[data-set]');if(!b)return;
+ const [F,S,P]=combos[+b.dataset.set];assign({F,S,P});makeCNN();location.hash='cnn';
+};
+$('tryLeft').onclick=()=>{t=N;changeShape('left');location.hash='rnn'};
+$('tryRing').onclick=()=>{t=N;changeShape('ring');location.hash='rnn'};
+function readTo(i){pause();t=i;drawR()}
+function backTo(i){pause();gt=i;drawG()}
+$('rPlay').onclick=()=>{
+ if(t===N){t=0;drawR()}
+ run('rPlay',()=>{t++;drawR();if(t===N)pause()},900);
+};
+$('gPlay').onclick=()=>{
+ if(gt===1){gt=N;drawG()}
+ run('gPlay',()=>{gt--;drawG();if(gt===1)pause()},850);
+};
+$('rPrev').onclick=()=>readTo(t-1);$('rStep').onclick=()=>readTo(t+1);$('rAll').onclick=()=>readTo(N);$('rReset').onclick=()=>readTo(0);
+$('rSeek').oninput=e=>readTo(+e.target.value);
+$('gStep').onclick=()=>backTo(gt-1);$('gAll').onclick=()=>backTo(1);$('gReset').onclick=()=>backTo(N);
+for(const id of ['xs','gBars'])$(id).onclick=e=>{
+ const b=e.target.closest('[data-time]');if(!b)return;
+ const i=+b.dataset.time;(id==='xs'?readTo:backTo)(i);$(id).querySelector('[data-time="'+i+'"]').focus({preventScroll:true});
+};
+for(const id of ['u','w','b','rAct'])$(id).oninput=()=>{pause();makeRNN()};
+document.querySelectorAll('[data-w]').forEach(el=>el.onclick=()=>{pause();$('w').value=el.dataset.w;makeRNN()});
+function configR(rAct,w,b,idx=N){
+ pause();assign({rAct,u:0.5,w,b});t=idx;gt=1;makeRNN();
+}
+$('rDefault').onclick=()=>configR('tanh',.5,-.5,2);
+$('shrink').onclick=()=>configR('sig',1.2,.5);
+$('grow').onclick=()=>configR('relu',1.2,.5);
+$('flip').onclick=()=>configR('tanh',-.9,-.5);
+document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+$('theme').textContent=document.documentElement.dataset.theme==='dark'?'淺色模式':'深色模式';
+makeCNN(22);makeRNN();quiz();route();
+</script>
+</body>
+</html>
