@@ -1,0 +1,260 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圈選範圍怎麼影響 AI 辨識？｜機器視覺實驗室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06111f;color:#eaf3ff;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;--accent:#62f2ce;--edge:#284159;--sub:#a9bfd6}main{max-width:1170px;margin:auto;padding:22px 24px 60px}nav,.row,.group,.control{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav,.row{justify-content:space-between}nav{margin-bottom:15px}a,b,strong{color:var(--accent)}a{text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#fff}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(24px,3.3vw,38px);line-height:1.32}h2{font-size:20px}h3{font-size:17px}header p{max-width:970px;margin-top:8px;color:#c5daef}section,details{border:1px solid var(--edge);border-radius:17px;background:#0c1d31;padding:20px;margin-top:16px}small,.note,figcaption,nav{font-size:14px;color:var(--sub)}button,select{background:#152d44;color:#e3f0ff;border:1px solid #33516e;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}button:hover,button[aria-pressed=true],button:focus-visible{color:#73f7d5;border-color:#5defcc;background:#133b40}button.main{font-weight:bold;background:var(--accent);color:#082334}button:disabled{opacity:.45;cursor:wait}label{display:flex;align-items:center;gap:8px;font-size:14px}input[type=range]{min-width:70px;flex:1;accent-color:var(--accent)}output{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;min-width:50px;text-align:right}.preview{display:grid;grid-template-columns:1fr 1fr 1.32fr;gap:20px;align-items:center;margin-top:16px}canvas{display:block;width:100%}#sourceView{touch-action:none;cursor:move}figure canvas{aspect-ratio:1;border-radius:12px;background:#071423}figcaption{margin-top:6px;text-align:center}.panel{display:grid;gap:11px}.panel label{justify-content:space-between}.math{background:#071728;padding:11px 14px;border-radius:10px;border-left:3px solid #61dfc4;font-size:15px;line-height:1.8}.warn{color:#ffc073}#quality{min-height:55px}#quickSet{gap:6px}#quickSet button{font-size:14px;padding:7px 10px}#report{overflow-x:auto;margin:12px 0}table{min-width:710px;width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:9px 10px;border-bottom:1px solid var(--edge);white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#afc7e1}td.win{color:var(--accent);font-weight:bold}tr.chosen{background:#193954}td button{padding:4px 10px;min-width:65px}td span{display:block;height:4px;background:#21384f;margin-top:4px;border-radius:4px}td i{display:block;height:4px;background:#76aaf1;border-radius:4px}td.win i{background:var(--accent)}.control{margin:13px 0}#msg{color:#ffcb8b}#diagnose{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:13px 0}#diagnose article{border:1px solid var(--edge);padding:15px;border-radius:12px}#curve{height:165px}#conf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}#conf div{padding:6px 10px;background:#113b41;border-radius:7px;font-size:14px}#conf div.err{background:#412f31}#conf strong{display:block;font-size:22px}#conf .err strong{color:#ffc597}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.pair article{padding:15px;border-radius:12px;background:#122940}.pair p,details p{margin-top:6px;color:#c3d6eb}summary{cursor:pointer;font-weight:650}details h3{margin-top:15px;color:var(--accent)}.topic{font-weight:650;color:var(--accent);letter-spacing:1px}#lossTitle{margin-bottom:6px}#selectInfo{margin-top:8px}#resultText{margin:10px 0}#shape,#tex{max-width:100%}button,select{touch-action:manipulation}
+@media(max-width:870px){.preview{grid-template-columns:1fr 1fr;gap:12px}.panel{grid-column:1/-1}.panel label{width:100%}#diagnose,.pair{grid-template-columns:1fr}main{padding:15px 12px}section,details{padding:14px}.control{gap:8px}h2{font-size:18px}}
+@media(max-width:540px){.preview{gap:9px}figcaption{font-size:12px}.row,.group{gap:7px}button,select{padding:7px 8px}#quickSet button{padding:6px}#diagnose article{padding:10px}nav{font-size:13px}.math{font-size:14px}}
+</style></head>
+<body><main>
+<nav><a href="../../">← 學習世界首頁</a><span class="topic">機器視覺實驗室　/　分類實驗</span><a href="./">看 3D 神經網路與活化函數 →</a></nav>
+<header><h1>圈選範圍要多大？</h1><p>同一個圓，框得太緊可能切掉輪廓，框得太鬆則讓物件縮小、背景增加。先拖動左圖的框，再比較不同圈選方式訓練出的模型。</p></header>
+<section>
+<div class="row"><h2><b>01</b>　看模型實際讀到的影像</h2><div class="group"><select id="shape" aria-label="示範圖形"><option>圓形</option><option>正方形</option><option>橢圓</option><option>缺口圓</option></select><select id="tex" aria-label="示範背景"><option>素色背景</option><option selected>條紋背景</option><option>方格背景</option></select><button id="center">置中</button><button id="miss">向右偏 8 px</button></div></div>
+<div class="preview">
+<figure><canvas id="sourceView" width="600" height="600" aria-label="拖曳改變框中心，橘色虛線為參考框，綠色為裁切框"></canvas><figcaption>原圖 200 × 200　／　綠框可拖曳</figcaption></figure>
+<figure><canvas id="dest" width="480" height="480"></canvas><figcaption>送進模型的 24 × 24 灰階影像</figcaption></figure>
+<div class="panel">
+<label>每側留白<input type="range" min="-15" max="65" id="pad" step="1" value="15"><output id="pv"></output></label>
+<div class="group" id="quickSet"></div>
+<label>水平偏移<input type="range" id="dx" min="-18" max="18" value="0"><output id="xv"></output></label>
+<label>垂直偏移<input type="range" id="dy" min="-18" max="18" value="0"><output id="yv"></output></label>
+<div class="math" id="calc"></div>
+<p id="quality"></p>
+</div></div>
+<p class="note">橘色虛線是 64 × 64 px 的參考方框。留白 15% 表示上下左右各增加 64 × 0.15 = 9.6 px。負值表示向內縮。預覽的圖形、材質和偏移只改變單張示意圖。</p>
+</section>
+<section>
+<div class="row"><h2><b>02</b>　同一批圖，分別訓練不同框大小</h2><button id="reset">還原預設實驗</button></div>
+<p class="note">每個框大小各自訓練一個模型。下表可直接讀取預先跑好的結果，也可更改條件後在瀏覽器重新訓練。</p>
+<div class="control"><label>訓練背景<select id="styleMode"><option value="mix">素色、條紋、方格混合</option><option value="plain">只有素色</option></select></label>
+<label>測試時每軸最大偏移<select id="jitter"><option value="2">2 px</option><option value="4">4 px</option><option value="8" selected>8 px</option><option value="12">12 px</option><option value="16">16 px</option></select></label>
+<label>重複<select id="repeat"><option value="1">1 次</option><option value="3" selected>3 次</option></select></label>
+<button class="main" id="go">重新訓練</button></div>
+<p class="note" id="conditions"></p><p id="msg" aria-live="polite"></p>
+<div id="report"></div>
+<p class="note">每欄最高值以 ★ 標示。點選每列左側的留白按鈕可連動上方預覽和下方圖表。準確率 = 答對張數 ÷ 總張數。小幅差距可能來自隨機變動。</p>
+<div class="math" id="resultText"></div>
+<div id="diagnose"><article><h3 id="lossTitle"></h3><canvas id="curve" width="1000" height="330"></canvas><p class="note" id="lastLoss"></p></article><article><div class="row"><h3>錯在哪一類？</h3><select id="scenario" aria-label="混淆矩陣測試情境"><option>素色置中</option><option>素色偏移</option><option>條紋置中</option><option selected>條紋偏移</option></select></div><div id="conf"></div><p id="selectInfo" class="note"></p></article></div>
+<small>本頁使用合成輪廓，所有訓練與推論都在本機進行。表內為這次實驗的分類結果，不能直接套用到產線或 YOLO 偵測。</small>
+</section>
+<section><h2><b>03</b>　工業影像要怎麼圈？</h2><div class="pair">
+<article><h3>YOLO 物件偵測　／　標註框</h3><p>例如標註整支螺絲，框住可見的螺絲頭和尾端，讓四邊盡量貼合物件的最外緣。不要為了讓模型看背景，刻意把每個真值框加大。</p><p>若標註目標是刮痕，就依一致的缺陷定義框刮痕，先釐清模型要找的物件。</p><small><a href="https://roboflow.com/blog/yolo-labeling-tools" rel="noopener" target="_blank">Roboflow 的 YOLO 標註說明</a></small></article>
+<article><h3>影像分類　／　裁切框 ROI</h3><p>若要判斷螺絲頭是否有缺角，先確保外緣與缺陷都在框內。用實際的定位誤差決定需要的留白，再看縮小後是否仍看得見缺陷。</p><p>例如直徑 64 px、中心每軸最多偏移 8 px、大小固定時，每側至少留 8 ÷ 64 = 12.5% 才能容納整個圓。這是幾何條件，分類正確率仍要另外驗證。</p></article>
+</div><p style="margin-top:12px">教學提問：若良品都放黑色托盤，不良品都放白色托盤，即使準確率很高，模型會不會只認托盤？把兩類工件的托盤互換再測一次，觀察錯誤是否集中在某種背景。</p>
+</section>
+<details><summary>展開實驗設計、數學式與限制</summary>
+<h3>尺寸與留白</h3><p>以 D = 64 px 為參考邊長，m 是每側留白除以 D。裁切邊長 W = D(1 + 2m)，完整參考邊長縮成 d = 24D/W。置中的完整圓若有 W ≥ D，外圓之外的面積占比 = 1 − πD²/(4W²)。圓內空白不計入該值。裁切超出輪廓時，d 表示假設未裁切的投影寬度。公式只適用於幾何示意，並非由影像分割量出的面積。</p>
+<h3>訓練與測試</h3><p>每次使用 640 張訓練圖與另外 200 張測試圖，圓與非圓各半。非圓包括正方形、橢圓與缺口圓。隨機改變旋轉角度、線寬、灰階與形狀。訓練時每軸中心偏移均勻分布於 ±2 px。混合背景在三種材質間等機率取樣，與類別無關。測試將同一組 200 個圖形分別放在素色與條紋背景，並比較置中與隨機偏移的結果。同一次重複中的四個情境共用測試圖形。</p>
+<p>每種留白以相同設定獨立訓練，沒有裁切後再次把物件置中。每個輸出像素以 6 × 6 個子樣點取平均。採 4 個方向的 Sobel 梯度與 4 × 4 平均池化，144 個特徵送入 12 顆 tanh 神經元，以 Softmax 做二分類。使用交叉熵與 Adam，學習率 0.013，批次 32，訓練 10 輪。各框共用初始化與資料順序。三次亂數種子依序為 233、1230、2227，網路初始化種子再加 3000。數值為三次平均或單次結果。</p>
+<h3>判讀原則</h3><p>偏移的兩個分量各自從設定範圍均勻取樣。實驗把訓練裁切與測試裁切一起改變，因此比較的是整套裁切策略。若看表挑出留白，這些資料已參與選擇，正式上線前還需要另一批獨立影像。建議按工件、拍攝批次與背景分組切分，避免同一工件的相近照片同時出現在訓練與最終測試。</p></details>
+</main>
+<script id="engine">
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ar=(n,f)=>Array.from({length:n},(_,i)=>f(i)),vec=n=>new Float64Array(n),cos=Math.cos,sin=Math.sin;
+let seed=123;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const sym=()=>rand()*2-1;
+const D=64, size=200;
+function sampleShape(i){
+ const type=i%2===0?0:1+(i>>1)%3;
+ return {type,angle:sym()*Math.PI,ratio:.62+sym()*.17,line:5+sym()*1.5,contrast:.85+sym()*.1,ph:rand()*16,dx:sym(),dy:sym(),freq:10+rand()*7,y:+(type===0)}
+}
+function source(s,tex){
+ let out=new Float32Array(size*size),a=cos(s.angle),b=sin(s.angle);
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+ let x=i+.5-size/2,y=j+.5-size/2,u=x*a-y*b,v=x*b+y*a;
+ let d=s.type===1?Math.max(Math.abs(u),Math.abs(v))*(Math.abs(a)+Math.abs(b)):Math.sqrt(u*u+(s.type===2?v*v/s.ratio**2:v*v));
+ let ink=clamp(Math.min(32.5-d,d-31.5+s.line));
+ if(s.type===3&&u>0&&Math.abs(v)<u*.52)ink=0;
+ let pat=tex===1?(((i*.8+j*.6+s.ph)%s.freq<3)?.38:.08):tex===2?(((Math.floor((i+s.ph)/10)+Math.floor(j/10))%2)?.40:.07):.08;
+ out[j*size+i]=pat+(s.contrast-pat)*ink
+ }
+ return out
+}
+function crop(src,pad,dx,dy){
+ let w=D*(1+2*pad/100),im=vec(576),x0=(size-w)*.5+dx,y0=(size-w)*.5+dy;
+ const taps=6,grid=24*taps,xs=ar(grid,i=>clamp(Math.floor(x0+(i+.5)*w/grid),0,size-1));
+ for(let y=0;y<grid;y++){
+ let r=clamp(Math.floor(y0+(y+.5)*w/grid),0,size-1)*size,off=Math.floor(y/taps)*24;
+ for(let x=0;x<grid;x++)im[off+Math.floor(x/taps)]+=src[r+xs[x]]/(taps*taps)
+ }
+ return im
+}
+function feats(im){
+ let f=vec(144);
+ for(let y=1;y<23;y++)for(let x=1;x<23;x++){
+ let i=y*24+x,dx=(2*(im[i+1]-im[i-1])+im[i+25]+im[i-23]-im[i+23]-im[i-25])/4,
+ dy=(2*(im[i+24]-im[i-24])+im[i+25]+im[i+23]-im[i-23]-im[i-25])/4;
+ let k=(y>>2)*6+(x>>2);f[k]+=Math.abs(dx)/16;f[36+k]+=Math.abs(dx+dy)*Math.SQRT1_2/16;f[72+k]+=Math.abs(dy)/16;f[108+k]+=Math.abs(dy-dx)*Math.SQRT1_2/16
+ }
+ return f
+}
+const H=12,N=144,P=H*N,B=P+H,O=B+2*H,E=10;
+function predict(w,f){
+ let h=vec(H),z=vec(2);
+ for(let j=0;j<H;j++){let s=w[P+j];for(let k=0;k<N;k++)s+=f[k]*w[j*N+k];h[j]=Math.tanh(s)}
+ for(let j=0;j<2;j++){let s=w[O+j];for(let k=0;k<H;k++)s+=w[B+j*H+k]*h[k];z[j]=s}
+ return {h,z,p:1/(1+Math.exp(z[1]-z[0]))}
+}
+function train(data){let historyNet=[],w=vec(O+2),g=vec(w.length),m=vec(w.length),v=vec(w.length),t=0;
+ for(let i=0;i<P;i++)w[i]=sym()*.19;
+ for(let i=B;i<O;i++)w[i]=sym()*.06;
+ for(let e=0;e<=E;e++){
+ let loss=0,hit=0;
+ for(let {f,y} of data){let p=predict(w,f).p;loss-=Math.log(Math.max(1e-9,y?p:1-p));hit+=((p>=.5)===!!y)}
+ historyNet.push({w:w.slice(),loss:loss/data.length,hit});
+ if(e===E)break;
+ for(let i=data.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[data[i],data[j]]=[data[j],data[i]]}
+ for(let i=0;i<data.length;i+=32){
+ g.fill(0);
+ for(let q=i;q<i+32;q++){
+ let {f,y}=data[q],{p,h}=predict(w,f),err=(p-y)/32;
+ g[O]+=err;g[O+1]-=err;
+ for(let j=0;j<H;j++){
+ g[B+j]+=err*h[j];g[B+H+j]-=err*h[j];
+ let delta=err*(w[B+j]-w[B+H+j])*(1-h[j]*h[j]);
+ for(let k=0;k<N;k++)g[j*N+k]+=delta*f[k];
+ g[P+j]+=delta;
+ }}
+ t++;let lr=.013*Math.sqrt(1-.999**t)/(1-.9**t);
+ for(let j=0;j<w.length;j++){
+ m[j]=.9*m[j]+.1*g[j];v[j]=.999*v[j]+.001*g[j]**2;w[j]-=lr*m[j]/(Math.sqrt(v[j])+1e-8)}
+ }}
+return historyNet}
+function sets(pads,style,offset,runSeed){
+ seed=runSeed;
+ let groups=pads.map(()=>({train:[],tests:[[],[],[],[]]}));
+ for(let i=0;i<640;i++){
+ let s=sampleShape(i),src=source(s,style==='mix'?Math.floor(rand()*3):0);
+ pads.forEach((p,j)=>groups[j].train.push({f:feats(crop(src,p,2*s.dx,2*s.dy)),y:s.y}))
+ }
+ for(let i=0;i<200;i++){
+ let s=sampleShape(i);
+ for(let bg=0;bg<=1;bg++){
+ let src=source(s,bg?1:0);
+ for(let shifted=0;shifted<=1;shifted++){
+ let dx=shifted?s.dx*offset:0,dy=shifted?s.dy*offset:0;
+ pads.forEach((p,j)=>groups[j].tests[bg*2+shifted].push({f:feats(crop(src,p,dx,dy)),y:s.y}))
+ }}}
+ return groups
+}
+function evaluate(w,set){
+ let fp=0,fn=0;
+ for(let {f,y} of set){let z=predict(w,f).p>=.5;if(z&&!y)fp++;if(!z&&y)fn++}
+ return {fp,fn,acc:100-(fp+fn)/2}
+}
+function compare(pads,style='plain',offset=8,runSeed=233,emit=()=>{}){
+ let groups=sets(pads,style,offset,runSeed);
+ return groups.map(({train:data,tests},j)=>{
+ seed=runSeed+3000;let hist=train(data),w=hist.at(-1).w,stats=tests.map(s=>evaluate(w,s));
+ let r={pad:pads[j],stats,hist};emit(r);return r})
+}
+function runs(pads,style,offset,count,tick=()=>{}){
+ let res=pads.map(pad=>({pad,train:0,stats:[0,1,2,3].map(()=>({acc:0,fn:0,fp:0})),loss:Array(11).fill(0)}));
+ for(let a=0;a<count;a++){
+ let j=0;compare(pads,style,offset,233+997*a,({stats,hist})=>{
+ let d=res[j++];d.train+=hist[E].hit*100/(640*count);
+ stats.forEach(({fp,fn,acc},k)=>{d.stats[k].fp+=fp;d.stats[k].fn+=fn;d.stats[k].acc+=acc/count});
+ hist.forEach((h,k)=>d.loss[k]+=h.loss/count);tick(a*pads.length+j,count*pads.length)
+ })}
+ return res
+}
+</script>
+<script>
+const defaultRes=[{"pad":-10,"train":90.41666666666667,"stats":[{"acc":88.33333333333333,"fn":0,"fp":70},{"acc":57.33333333333333,"fn":248,"fp":8},{"acc":89.16666666666667,"fn":11,"fp":54},{"acc":57.5,"fn":248,"fp":7}],"loss":[0.6932811578229979,0.455970019933606,0.38112175178659874,0.3525412756038165,0.3333876447292011,0.3259089707391495,0.30592876795117796,0.30893263211100075,0.3227263903563553,0.2774496273049105,0.2514926603299993]},{"pad":0,"train":94.53125,"stats":[{"acc":94,"fn":0,"fp":36},{"acc":64.66666666666667,"fn":209,"fp":3},{"acc":92.33333333333334,"fn":6,"fp":40},{"acc":62,"fn":223,"fp":5}],"loss":[0.6928376999833697,0.46982465578946,0.3873593925814187,0.322773734997033,0.2835530774006255,0.30196150314100073,0.2313649149841694,0.22988514649487268,0.24097024030344316,0.254771789211538,0.17894231035587171]},{"pad":5,"train":95.10416666666667,"stats":[{"acc":94.66666666666666,"fn":0,"fp":32},{"acc":60.66666666666667,"fn":235,"fp":1},{"acc":93.5,"fn":5,"fp":34},{"acc":60.83333333333333,"fn":232,"fp":3}],"loss":[0.6932031354417101,0.45667717873764035,0.38809944683533104,0.3239750630648261,0.2948781310371217,0.3197857432202298,0.2271142949543155,0.20692200024602225,0.2060571347429544,0.23115700180117207,0.16130366849882663]},{"pad":15,"train":93.38541666666667,"stats":[{"acc":95.33333333333333,"fn":13,"fp":15},{"acc":67.5,"fn":170,"fp":25},{"acc":89.5,"fn":40,"fp":23},{"acc":70.5,"fn":158,"fp":19}],"loss":[0.6935249499205035,0.4887981832063736,0.39660825387673543,0.32041037832364255,0.32406769419745246,0.28461773900777293,0.2453527296875479,0.25436910712259947,0.2605964456434413,0.24572795377122492,0.18000126545733558]},{"pad":30,"train":93.48958333333333,"stats":[{"acc":94.33333333333333,"fn":0,"fp":34},{"acc":87,"fn":41,"fp":37},{"acc":92.66666666666667,"fn":14,"fp":30},{"acc":84.16666666666667,"fn":66,"fp":29}],"loss":[0.6938765898876902,0.5601125353389699,0.42671495753010036,0.32706516862671725,0.362880188848639,0.29919591261500056,0.250100731598816,0.2891528269277085,0.28935951100906787,0.2148778752732095,0.20207290052637328]},{"pad":60,"train":89.94791666666667,"stats":[{"acc":85.5,"fn":0,"fp":87},{"acc":87.16666666666667,"fn":7,"fp":70},{"acc":87.16666666666667,"fn":0,"fp":77},{"acc":86,"fn":21,"fp":63}],"loss":[0.6929926455575647,0.6180504316354425,0.4653224191791159,0.3655871290237893,0.33405166454834645,0.33910536756706444,0.27966342094471003,0.2761328574873891,0.32408423331004677,0.2552859937064101,0.252221120901385]}];
+const el=id=>document.getElementById(id),base=[-10,0,5,15,30,60],labs=['素色置中','素色偏移','條紋置中','條紋偏移'];
+const label=p=>(p>0?'+':'')+p+'%',pct=n=>n.toFixed(1)+'%';
+let rows=defaultRes,setting={style:'mix',offset:8,count:3},busy=false,sel=15,selectedTex=1,selectedShape=0;
+let raw,mini=document.createElement('canvas'),full=document.createElement('canvas');
+function gray(cv,arr,width){
+ cv.width=cv.height=width;
+ let c=cv.getContext('2d'),img=c.createImageData(width,width);
+ arr.forEach((a,i)=>{img.data[4*i]=img.data[4*i+1]=img.data[4*i+2]=Math.round(a*255);img.data[4*i+3]=255});
+ c.putImageData(img,0,0)
+}
+function refresh(){
+ selectedTex=el('tex').selectedIndex;selectedShape=el('shape').selectedIndex;
+ raw=source({angle:.18,line:5,contrast:.96,type:selectedShape,ratio:.63,freq:14,ph:3},selectedTex);
+ gray(full,raw,size);preview()
+}
+function preview(){
+ const p=+el('pad').value,dx=+el('dx').value,dy=+el('dy').value,L=D*(1+2*p/100),side=D*p/100,margin=side-Math.max(Math.abs(dx),Math.abs(dy)),x=100+dx-L/2,y=100+dy-L/2;
+ el('pv').textContent=label(p);el('xv').textContent=dx+' px';el('yv').textContent=dy+' px';
+ let c=el('sourceView').getContext('2d');c.save();c.scale(3,3);c.drawImage(full,0,0);
+ c.fillStyle='rgba(5,14,31,.62)';c.beginPath();c.rect(0,0,200,200);c.rect(x,y,L,L);c.fill('evenodd');
+ c.lineWidth=1.2;c.strokeStyle='#ffbd74';c.setLineDash([3,2]);c.strokeRect(68,68,D,D);c.setLineDash([]);
+ c.strokeStyle='#59ffcd';c.lineWidth=1.6;c.strokeRect(x,y,L,L);c.fillStyle=c.strokeStyle;
+ for(let a of [x,x+L])for(let b of [y,y+L])c.fillRect(a-1.7,b-1.7,3.4,3.4);
+ c.fillRect(96+dx,99.6+dy,8,.8);c.fillRect(99.6+dx,96+dy,.8,8);c.restore();
+ let m=crop(raw,p,dx,dy);gray(mini,m,24);c=el('dest').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(mini,0,0,480,480);c.fillStyle='#79cfea24';
+ for(let i=1;i<24;i++){c.fillRect(i*20,0,1,480);c.fillRect(0,i*20,480,1)}
+ let area=selectedShape===0&&margin>=-1e-6?'圓外背景占比約 <b>'+pct(100*(1-Math.PI*D*D/(4*L*L)))+'</b>':'參考框最小餘裕 <b>'+margin.toFixed(1)+' px</b>';
+ el('calc').innerHTML='裁切邊長 W = 64 × (1 + 2 × '+(p/100).toFixed(2)+')<br>W = <b>'+L.toFixed(2)+' px</b><br>縮小後參考寬度 24 × 64 ÷ W ≈ <b>'+(24*64/L).toFixed(1)+' px</b><br>'+area;
+ el('quality').innerHTML=margin<-.00001?'<span class="warn">裁切框未涵蓋完整的參考方框，'+(selectedShape===0?'圓周已被裁切。':'部分輪廓可能被裁切。')+'</span>':(margin<1?'目前幾乎沒有偏移餘裕，稍微偏移就可能切到物件。':'參考物件完整保留。最接近框邊的一側還有 '+margin.toFixed(1)+' px 空間。');
+ Array.from(el('quickSet').children).forEach((b,j)=>b.setAttribute('aria-pressed',p===base[j]));
+ if(rows.some(r=>r.pad===p)){sel=p;report()}else{el('msg').textContent='目前 '+label(p)+' 尚未列入結果，按「重新訓練」即可加入。下方保留上次的實驗。'}
+}
+function report(){
+ const show=setting.style==='mix'?'混合背景':'素色背景';
+ el('conditions').textContent='表中設定　'+show+'訓練　／　測試偏移每軸 ±'+setting.offset+' px　／　'+setting.count+' 次　／　每次 640 張訓練、200 張測試';
+ if(!busy)el('msg').textContent=(setting.offset!==+el('jitter').value||setting.style!==el('styleMode').value||setting.count!==+el('repeat').value)?'設定已變更，按「重新訓練」後更新下表。':!rows.some(r=>r.pad===+el('pad').value)?'自訂留白尚未訓練，請按「重新訓練」。':'';
+ let best=labs.map((_,i)=>Math.max(...rows.map(r=>r.stats[i].acc)));
+ el('report').innerHTML='<table><thead><tr><th>每側留白</th><th>參考寬度</th><th>訓練正確率</th>'+labs.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.pad===sel?'chosen':'')+'"><td><button data-p="'+r.pad+'">'+label(r.pad)+'</button></td><td>'+(24/(1+r.pad*.02)).toFixed(1)+' px</td><td>'+pct(r.train)+'</td>'+r.stats.map((a,i)=>{
+ let win=best[i]-a.acc<1e-8;
+ return '<td class="'+(win?'win':'')+'">'+(win?'★ ':'')+pct(a.acc)+'<span><i style="width:'+a.acc+'%"></i></span></td>'
+ }).join('')+'</tr>').join('')+'</tbody></table>';
+ const leaders=i=>rows.filter(r=>best[i]-r.stats[i].acc<1e-8).map(r=>label(r.pad)).join('、');
+ el('resultText').innerHTML='在這批合成圖中，素色置中最高為 <b>'+leaders(0)+' 留白（'+pct(best[0])+'）</b>，條紋偏移最高為 <b>'+leaders(3)+' 留白（'+pct(best[3])+'）</b>。選框時要看實際拍攝的偏移與背景，還要確認小缺陷縮小後依然清楚。';
+ diagnostics()
+}
+function diagnostics(){
+ let r=rows.find(r=>r.pad===sel)||rows[0],k=el('scenario').selectedIndex,a=r.stats[k],n=100*setting.count;
+ el('conf').innerHTML=['圓判為圓','圓誤判為非圓','非圓誤判為圓','非圓判為非圓'].map((s,i)=>'<div class="'+(i===1||i===2?'err':'')+'">'+s+'<strong>'+[n-a.fn,a.fn,a.fp,n-a.fp][i]+'</strong></div>').join('');
+ el('selectInfo').textContent=label(r.pad)+' 留白　／　'+labs[k]+'　／　合計 '+n*2+' 張，正確率 '+pct(a.acc);
+ el('lossTitle').textContent=label(r.pad)+' 留白　／　訓練交叉熵';
+ let c=el('curve').getContext('2d');c.clearRect(0,0,1000,330);c.font='25px sans-serif';c.fillStyle='#aec8df';
+ const y=v=>275-v*300,x=i=>83+87*i;
+ for(let j=0;j<=4;j++){c.fillText((j*.2).toFixed(1),8,y(j*.2)+8);c.fillStyle='#29425e';c.fillRect(78,y(j*.2),893,2);c.fillStyle='#aec8df'}
+ for(let i=0;i<=10;i+=2)c.fillText(i===10?'10 輪':String(i),x(i)-10,314);
+ c.beginPath();r.loss.forEach((v,i)=>c.lineTo(x(i),y(v)));c.strokeStyle='#64f1ce';c.lineWidth=5;c.stroke();
+ c.fillStyle='#64f1ce';r.loss.forEach((v,i)=>{c.beginPath();c.arc(x(i),y(v),7,0,2*Math.PI);c.fill()});
+ el('lastLoss').textContent='第 0 輪 '+r.loss[0].toFixed(4)+' → 第 10 輪 '+r.loss[10].toFixed(4)+'。這條曲線使用訓練集，請搭配測試正確率判讀。'
+}
+function trainNow(){
+ if(busy)return;
+ let pad=+el('pad').value,pads=[...new Set([...base,pad])].sort((a,b)=>a-b),style=el('styleMode').value,offset=+el('jitter').value,count=+el('repeat').value;
+ let worker,url,fellBack=false;busy=true;
+ const lock=v=>['go','reset','styleMode','repeat','jitter'].forEach(s=>el(s).disabled=v);
+ lock(true);el('msg').textContent='準備合成圖形中。訓練期間保留上一組結果。';
+ function done(results){
+ if(!busy)return;
+ busy=false;lock(false);if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);
+ if(!results){el('msg').textContent='這次訓練中斷，請選擇 1 次重跑。';return}
+ rows=results;setting={style,offset,count};sel=pad;el('pad').value=sel;preview()
+ }
+ function fallback(){
+ if(fellBack)return;fellBack=true;if(worker)worker.terminate();
+ el('msg').textContent='改用網頁直接計算，請稍候。';
+ setTimeout(()=>{try{done(runs(pads,style,offset,count))}catch{done(null)}},70)
+ }
+ try{
+ url=URL.createObjectURL(new Blob([el('engine').textContent,'\nonmessage=({data})=>postMessage({rows:runs(...data,(a,b)=>postMessage({a,b}))})'],{type:'text/javascript'}));
+ worker=new Worker(url);worker.onmessage=({data})=>{if(data.rows)done(data.rows);else el('msg').textContent='已訓練 '+data.a+' / '+data.b+' 個模型，完成後將更新表格。'};
+ worker.onerror=fallback;worker.postMessage([pads,style,offset,count])
+ }catch{fallback()}
+}
+function setPad(p){el('pad').value=p;preview()}
+el('quickSet').innerHTML=base.map(p=>'<button data-p="'+p+'">'+label(p)+'</button>').join('');
+for(let id of ['quickSet','report'])el(id).onclick=e=>{if(e.target.dataset.p!==undefined)setPad(+e.target.dataset.p)};
+for(let id of ['shape','tex'])el(id).onchange=refresh;
+for(let id of ['pad','dx','dy'])el(id).oninput=preview;
+for(let id of ['styleMode','jitter','repeat'])el(id).onchange=report;
+el('go').onclick=trainNow;el('scenario').onchange=diagnostics;
+el('miss').onclick=()=>{el('dx').value=8;el('dy').value=0;preview()};
+el('center').onclick=()=>{el('dx').value=el('dy').value=0;preview()};
+el('reset').onclick=()=>{rows=defaultRes;setting={style:'mix',offset:8,count:3};el('styleMode').value='mix';el('jitter').value=8;el('repeat').value=3;el('shape').selectedIndex=0;el('tex').selectedIndex=1;el('scenario').selectedIndex=3;el('pad').value=15;el('dx').value=el('dy').value=0;refresh()};
+let drag=null;const cv=el('sourceView');
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,+el('dx').value,+el('dy').value];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;let f=size/cv.getBoundingClientRect().width;el('dx').value=clamp(Math.round(drag[2]+(e.clientX-drag[0])*f),-18,18);el('dy').value=clamp(Math.round(drag[3]+(e.clientY-drag[1])*f),-18,18);preview()};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>drag=null;
+refresh();
+</script></body></html>
