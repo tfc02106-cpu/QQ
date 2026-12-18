@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>筆尖追蹤與手寫辨識｜智慧精密量測實驗室</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="engine.js"></script><script defer src="tracker.js"></script>
+<script defer src="decoder.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="../../" class="home" aria-label="回學習世界首頁"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M4 27 8 9l8-5 12 12-5 8-19 3Z" stroke="currentColor" stroke-width="2.3"/><path d="M4 27 15 16m-1-11 3-3 13 13-3 3" stroke="currentColor" stroke-width="2.3"/><circle cx="16" cy="15" r="3" fill="currentColor"/></svg>智慧精密量測實驗室</a>
+  <span class="category">影像處理與機器視覺</span>
+  <a href="#how" class="helplink">拍攝與操作說明 ↘</a>
+</div></header>
+<main class="wrap">
+<section class="intro">
+ <div><h1>筆尖追蹤與手寫辨識</h1>
+ <p>紙上沒有墨水，也能從筆尖的移動看出寫了什麼字嗎？</p></div>
+ <div class="choose"><div class="row"><button id="example">課堂範例</button>
+ <button id="choose" class="primary"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>選擇影片</button></div>
+ <input id="file" type="file" accept="video/*,.mov,.mp4,.webm" hidden>
+ <small>可拖放影片，檔案只在本機處理</small></div>
+</section>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section id="controls" class="card" hidden>
+ <div class="settings">
+  <label>追蹤目標<select id="mode"><option value="dark">深色筆尖</option><option value="red">紅色標記</option><option value="blue">藍色標記</option></select></label>
+  <label>開始（秒）<input id="from" type="number" min="0" step=".1" value="0"></label>
+  <label>結束（秒）<input id="to" type="number" min="0" step=".1"></label>
+  <button id="seedClear">自動找筆尖</button>
+  <button id="run" class="primary">開始追蹤與辨識</button>
+ </div>
+ <div id="filename"></div>
+</section>
+<div id="busy" class="card" hidden><div class="row"><b id="stage" role="status"></b><button id="stop">停止</button></div><progress id="bar" max="1" value="0"></progress></div>
+<div class="desk">
+ <section class="card source">
+  <div class="cap"><h2><i>01</i>影片與筆尖定位</h2><span class="badge" id="kind">模擬影片</span></div>
+  <div class="viewer" id="viewer">
+    <video id="vid" muted playsinline preload="auto" hidden></video>
+    <canvas id="frame" width="720" height="540" aria-label="影片畫面。選片後可在起始影格點選筆尖"></canvas>
+    <div id="hud">● 追蹤點</div><output id="clock">0.00 s</output>
+  </div>
+  <div class="transport"><button id="play" aria-label="播放或暫停" title="播放或暫停">▶</button>
+   <input type="range" id="scrub" min="0" max="1" value="0" step=".001" aria-label="逐格查看時間">
+   <output id="time">0.00 / 0.00 s</output>
+   <select id="speed" aria-label="回放速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option></select>
+  </div>
+  <div class="readouts"><div>追蹤點數<strong id="samples">—</strong></div><div>分析寬 × 高<strong id="size">—</strong></div><div>筆尖位置 (px)<strong id="xy">—</strong></div></div>
+  <p class="hint" id="hint">拖曳時間軸，對照影片中的筆尖與重建軌跡。</p>
+ </section>
+ <section class="card result">
+  <div class="cap"><h2><i>02</i>書寫軌跡重建</h2><div class="switch"><button id="ink" aria-pressed="true">估計落筆</button><button id="all" aria-pressed="false">完整軌跡</button></div></div>
+  <div class="tracebox"><canvas id="trace" width="1260" height="480" aria-label="依書寫順序排列的筆尖軌跡"></canvas>
+  <div class="legend"><span><em></em>先寫</span><span class="grad"></span><span>後寫</span><span id="air" hidden>┄ 可能提筆</span><span id="axis">自動判斷方向</span><button class="link" id="enlarge">放大軌跡 ↗</button></div></div>
+  <div class="cap bottom"><h2><i>03</i>中文字辨識</h2><button id="copy" class="link">複製文字</button></div>
+  <div class="headline"><output id="answer">等待分析</output><span id="verdict">比對書寫順序與字形</span></div>
+  <div id="cards"></div>
+  <p class="hint" id="candidateHelp">依比對結果排序。點候選字可更正，也可在最右邊的欄位輸入正確的字。</p>
+ </section>
+</div>
+<section class="card tools">
+ <div class="settings">
+ <label>書寫方向<select id="rot"><option value="-1">自動判斷</option><option value="0">維持原方向</option><option value="1">逆時針 90°</option><option value="2">旋轉 180°</option><option value="3">順時針 90°</option></select></label>
+ <label>字數<input id="count" type="number" min="1" max="16" placeholder="自動"></label>
+ <label class="cuts">手動分字時間（秒）<input id="cuts" placeholder="自動，或輸入 3.2, 6.5" inputmode="text"></label>
+ <label class="inline"><input type="checkbox" id="fix" checked>補償相機晃動</label>
+ <button id="rerank">重新辨識</button>
+ </div>
+ <div class="subtools"><p id="division">分字會略去換字時的移動。手動時間優先於字數設定。</p><div class="row"><button id="png">軌跡圖 PNG ↓</button><button id="csv">座標 CSV ↓</button></div></div>
+</section>
+<section id="how">
+ <h2>怎麼拍，才看得出筆畫？</h2>
+ <div class="guide">
+ <article><h3>固定手機，拍到整個筆尖</h3><p>用深色筆配白紙，鏡頭從斜上方拍，讓筆尖保持在畫面中央附近。可用收起筆芯的筆，減少墨跡干擾。建議每秒 30 格、每段 5 至 30 秒。</p></article>
+ <article><h3>一字一格，換字時停一下</h3><p>先讓筆尖停半秒再下筆。寫完一字後停半秒，提筆移到下一格。若追錯位置，可點選起始畫面的筆尖，或在筆尖附近貼一小段紅色膠帶並改用紅色標記。</p></article>
+ <article><h3>用時間軸驗證結果</h3><p>比較「完整軌跡」和「估計落筆」。若兩個字連在一起，找出換字的秒數，填入分字時間再辨識。一次建議分析 1 至 6 字。</p></article>
+ </div>
+ <details><summary>演算法、限制與實驗題</summary>
+ <p>每格先在暗點周圍取樣，比較筆桿與紙面的亮度，再參考上一格的位置和方向尋找筆尖。背景角點的位移中位數用來補償平移，無法完全修正縮放、旋轉或透視變形。紅藍模式依顏色追蹤，標記移動不一定等於筆尖移動。</p>
+ <p>程式用移動距離與前後位置分字，依移動方向估計提筆。單一鏡頭沒有筆壓資訊，虛線可能包含真正的筆畫。辨識時會保留筆畫間的移動，依路徑長度取樣，再以動態時間校正（DTW）比較位置、方向與起訖點。候選字的距離越小越相近，分數並非正確機率。字庫以繁體中文為主，筆順、連筆、遮蔽與鏡頭角度都會影響結果。請以正體字逐字書寫，程式不支援整頁文字辨識。</p>
+ <p><b>課堂實驗</b>　拍一段固定鏡頭影片和一段手持影片，分別開啟、關閉晃動補償。比較同一停筆區間的座標變化，記下每次首選字與實際文字是否一致。</p>
+ <p>CSV 的影格座標以分析畫面左上角為原點，往右、往下為正。補償座標扣除估計的相機平移量。重建座標以每個字的起筆點為原點，套用方向與傾斜修正。各欄位使用分析影格的像素單位，無法直接換算為實際長度。</p>
+ </details>
+</section>
+<footer>筆畫資料取自 <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a>，篩選並簡化為 6,855 個字。© 1999 Arphic Technology Co., Ltd.　<a href="ARPHICPL.TXT">授權條款</a> · <a href="strokes.js" download>下載筆畫資料</a>　可依授權再散布，無擔保。</footer>
+<dialog id="zoom"><div class="cap"><h2>書寫軌跡</h2><button id="close">關閉 ×</button></div><img id="large" alt="放大後的重建軌跡"></dialog>
+</main>
+</body></html>
