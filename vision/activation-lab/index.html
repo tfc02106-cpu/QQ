@@ -790,7 +790,7 @@ function passValues(w,r,d){
  return {w,r,term,sumWX,z:sumWX+w[P+unit],h,v,q,e,delta,grad:delta*d.f[d.k],loss:lossOf(r,target)}
 }
 function passInfo(){
- const {old:A,next:T,rate}=CUR.pass,d=DAT,j=unit,k=d.k,id=sub(j+1),ix=sub(k+1);
+ const {old:A,next:T,last}=CUR.pass,d=DAT,j=unit,k=d.k,id=sub(j+1),ix=sub(k+1);
  const K='w['+(j+1)+','+(k+1)+']',h='h′'+id,n=figNum,b=figB;
  const diff=T.loss-A.loss,dir=diff===0?'不變':diff<0?'下降':'上升';
  const classScore=(o,name)=>{
@@ -822,7 +822,7 @@ function passInfo(){
     'e′ = p′(圓) − y ≈ '+n(T.r.p)+' − '+target+' ≈ '+n(T.e),
     'δ′'+id+' = e′ (V′圓 − V′非圓) (1 − '+h+'²) ≈ '+n(T.delta),
     'g′ = δ′'+id+' x'+ix+' ≈ '+b(T.delta)+' × '+n(d.f[k])+' ≈ '+n(T.grad)],
-    note:'只重算梯度，還沒做第二次更新。若繼續用同一張圖，下一次要用剛算出的新梯度。正式訓練通常會換下一批資料，再算新的梯度。'}
+    note:(last?'第 '+updates+' 次更新已完成。按「再更新一次」，就會用剛算出的新梯度調整權重。':'這是第 '+(updates+1)+' 次更新的試算。按「套用並重算」才會保留這次更新。')+'重播只顯示計算過程。正式訓練通常會換下一批資料，再計算梯度。'}
  ][CUR.i]
 }
 function drawPass(){
@@ -837,7 +837,7 @@ function drawPass(){
  const swap=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
  swap('passMode',used?'已套用第 '+updates+' 次':'試算第 '+(updates+1)+' 次 · 尚未套用');
  $('passMode').classList.toggle('applied',used);
- swap('passNow',preview?'更新兩層參數，接著自動重算 →':(i+1)+' / 5　'+passSteps[i]);
+ swap('passNow',preview?'兩層一起更新，接著重算　目標 η = '+n(eta):(i+1)+' / 5　'+passSteps[i]);
  swap('passApply',used?'再更新一次':'套用並重算');
  $('passReset').disabled=!updates;
  $('passReplay').hidden=preview;
@@ -895,7 +895,8 @@ function focus3d(c,ns,tiles,end,proj,point,clock){
   if(i===0){
     const input=box([centers[0],0,0],x,y,4,264,mint);
     path(input,center,mint);
-    pen(c,center[0],center[1]-28,'x'+sub(a+1)+' = '+fmt(d.f[a]),17,white,700,'center')
+    framebox(c,center[0]-69,center[1]-44,138,30,7,'#092137ed','#3a857e');
+    pen(c,center[0],center[1]-29,'x'+sub(a+1)+' = '+fmt(d.f[a]),17,white,700,'center')
   }
   if(i===1)path(center,f,col);
   if(i===2||i===3)end.forEach((e,o)=>path(f,point(e),o?gold:mint));
@@ -1468,7 +1469,7 @@ function bindFigure(){
   const a=figPads.find(p=>x>=p.X&&x<=p.X+p.W&&y>=p.Y&&y<=p.Y+p.H);
   if(a)frameFigure(y<a.Y+a.H*.56?a.s:a.t)
  };
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&figureMode){stopFigTalk();figureRunning=false;dirty=true}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFigTalk();if(figureMode){figureRunning=false;dirty=true}}});
  window.addEventListener('resize',()=>{if(figureMode)requestAnimationFrame(positionFigure)})
 }
 function figureTick(dt){
@@ -1756,7 +1757,9 @@ function playback(on){
  playingTrain=on;trainTime=0;$('replay').textContent=on?'暫停訓練回放':'回放 0～20 輪'
 }
 function tick(t){
- let dt=Math.min(.1,(t-last)/1000)*Number($('speed').value);last=t;
+ // Give slow canvas frames time to advance, while keeping hidden tabs still.
+ const inPass=!lensMode&&stage>=5&&anim&&!playingTrain;
+ const dt=(inPass&&document.hidden?0:Math.min(inPass ? .75 : .1,(t-last)/1000))*Number($('speed').value);last=t;
  if(lensMode){if(figureMode)figureTick(dt/Number($('speed').value));else tickLens(dt/Number($('speed').value))}
  if(!lensMode&&anim&&!blank&&!playingTrain){time+=dt;phase+=dt;tau=clamp(phase/durations[stage]);
  if(phase>=durations[stage]+1.6){if(stage===6){togglePlay(false)}else setStage(stage+1)}
