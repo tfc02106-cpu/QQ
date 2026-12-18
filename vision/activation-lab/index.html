@@ -133,12 +133,17 @@ button,select{padding:6px 11px;font-size:14px}
 @media(max-width:860px){#tourBar{padding:11px}#tourBar button,#tourBar select{font-size:13px;padding:5px 8px}#tourBar .flexline{gap:6px}#tourBar .intro h2{font-size:16px}#tourMenu{max-width:205px}#tourQuote{font-size:15px!important}#tourPoint{font-size:14px}#tourBar .intro span{font-size:12px}#tourClose{margin-left:0}#tourPanel .flexline{gap:6px}}
 @media(max-width:600px){#tourBar{padding:9px 8px}#tourBar.live{top:0;max-height:54svh;overflow:auto}#tourMenu{max-width:100%;flex:1 1 145px}#tourBar button,#tourBar select{min-height:30px;font-size:12px;padding:4px 7px}#tourBar button.main{font-size:13px;min-width:65px}#tourQuote{font-size:14px!important;line-height:1.4}#tourPoint{font-size:13px}#tourControls{gap:4px!important}#tourBar .row2{margin-top:4px}#tourIndex{font-size:12px}#tourNotice{font-size:12px}}
 @media(max-height:525px){#tourBar.live{position:relative}#tourBar.live #tourControls{max-height:none}}
+
+#tourQuote .reading{color:#ffdb8d;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#tourBar .intro>div.flexline{gap:7px}
+#tourBar #tourQuickTest{color:#98f0df;border-color:#378b8b}
+#tourNotice{white-space:normal;overflow-wrap:anywhere}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
 <div id="tourWelcome" class="flexline intro">
-<div><h2 class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14m4-17v20m4-15v10m4-12v14m4-9v4"/></svg> 第一次看？跟著黃框聽解說</h2><span>從一個圓開始，找出活化值和分類機率的差別。臺灣華語合成旁白，附字幕與隨堂題。</span></div>
-<div class="flexline"><button id="tourStart" class="main" disabled>▶ 開始語音導覽</button><button id="tourRead" disabled>只看字幕</button><button id="tourSetup" class="quiet">聲音設定</button></div></div>
+<div><h2 class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14m4-17v20m4-15v10m4-12v14m4-9v4"/></svg> 第一次看？跟著黃框聽解說</h2><span>20 段臺灣華語合成解說，附字幕與 2 題練習。先聽聽這台裝置的聲音。</span></div>
+<div class="flexline"><button id="tourStart" class="main" disabled>▶ 開始語音導覽</button><button id="tourQuickTest" disabled>試聽旁白</button><button id="tourRead" disabled>只看字幕</button><button id="tourSetup" class="quiet">聲音設定</button></div></div>
 <div id="tourActive" hidden>
 <div id="tourControls" class="flexline">
 <select id="tourMenu" aria-label="跳至導覽段落"></select>
@@ -1263,7 +1268,7 @@ function setupNarration(){
  const synth=window.speechSynthesis,canSpeak=!!(synth&&window.SpeechSynthesisUtterance);
  const hold=$('tourWait'),rate=$('tourRate'),num=n=>String(n+1).padStart(2,'0');
  const tracks=new Map();
- let active=false,now=0,playing=false,voiceOn=true,blocked=false,done=false,waiting=false,chosen=false,token=0,
+ let active=false,now=0,playing=false,voiceOn=true,blocked=false,done=false,waiting=false,token=0,
     nextTimer=0,guard=0,playbackEl=null,utter=null,saved=null,voices=[],scrollFrame=0,travel=0,testMode=false;
  function sayNotice(s){$('tourNotice').textContent=s;$('tourNotice').hidden=!s}
  function voiceScore(v){
@@ -1276,10 +1281,23 @@ function setupNarration(){
   voiceList.replaceChildren(new Option('自動選擇臺灣華語','auto'));
   voices.forEach(v=>voiceList.add(new Option(v.name+' · '+v.lang,v.voiceURI)));
   if(voices.some(v=>v.voiceURI===prev))voiceList.value=prev;
-  $('tourSupport').textContent=!canSpeak?'這個瀏覽器未提供語音合成，可看字幕或載入本機錄音。':voices.some(v=>voiceScore(v)>=100)?'自動模式優先選擇臺灣華語。可試聽後改選其他聲音，實際音色由裝置或瀏覽器提供。':'尚未列出臺灣華語音色。自動模式會請裝置朗讀 zh-TW，若無聲可改選中文語音或使用字幕。';
+  $('tourSupport').textContent=!canSpeak?'這個瀏覽器未提供語音合成，可看字幕或載入本機錄音。':voices.some(v=>voiceScore(v)>=100)?'自動模式優先使用「'+voices[0].name+'」。建議上課前先試聽，音色由這台裝置或瀏覽器提供。':'尚未列出臺灣華語音色。自動模式會請裝置朗讀 zh-TW，若無聲可改選中文語音或使用字幕。';
  }
  function getVoice(){return voices.find(v=>v.voiceURI===voiceList.value)||voices.find(v=>voiceScore(v)>=100)}
+ const quote=$('tourQuote');
+ let sentences=[];
+ function markSentence(i){
+  sentences.forEach((span,index)=>span.classList.toggle('reading',index===i));
+ }
+ function showSentences(words){
+  sentences=words.match(/[^。！？]+[。！？]?/g).map(text=>{
+   const span=document.createElement('span');span.textContent=text;return span
+  });
+  quote.replaceChildren(...sentences)
+ }
  function stopSound(){
+  markSentence(-1);
+  if(testMode)sayNotice('');
   ++token;clearTimeout(nextTimer);clearTimeout(guard);
   if(utter){utter.onend=utter.onerror=utter.onstart=null;utter=null;if(synth)synth.cancel()}
   if(playbackEl){playbackEl.onended=playbackEl.onerror=null;playbackEl.pause();playbackEl=null}
@@ -1368,9 +1386,9 @@ function setupNarration(){
  function speechError(key,l,ms){
   if(token!==key)return;
   const testing=testMode;stopSound();
-  sayNotice('這次無法朗讀。請在「設定」選擇中文語音並試聽，或使用字幕。');
+  sayNotice((testing?'試聽未能播放。':'已切換為字幕。')+(voices.length?'請改選中文音色再試聽。':'瀏覽器未提供可用的中文語音。可在裝置安裝臺灣華語語音後重新開啟，或選「只看字幕」。'));
   if(testing)return;
-  blocked=true;controls();timedCaption(token,l,ms)
+  blocked=true;controls();reposition(true);timedCaption(token,l,ms)
  }
  function speak(l,test=false){
   const key=token,ms=Math.max(4200,l.say.length*211)/Number(rate.value);
@@ -1383,25 +1401,34 @@ function setupNarration(){
    playbackEl.play().catch(()=>speechError(key,l,ms));return
   }
   if(!canSpeak){speechError(key,l,ms);return}
-  try{
-   const v=getVoice(),u=new SpeechSynthesisUtterance(l.say);utter=u;
-   if(v)u.voice=v;u.lang=v?v.lang:'zh-TW';u.rate=Number(rate.value);u.pitch=1;u.volume=1;
-   u.onstart=()=>{
-    if(key!==token)return;
-    clearTimeout(guard);
-    guard=setTimeout(()=>speechError(key,l,ms),ms*2.5+6000);
-    if(!test)animateStep(l,key,ms)
-   };
-   u.onend=()=>{
-    if(key!==token)return;
-    clearTimeout(guard);
-    if(test){testMode=false;utter=null;blocked=false;sayNotice('試聽結束。可在設定中更換朗讀聲音。');controls()}
-    else finish(key)
-   };
-   u.onerror=()=>speechError(key,l,ms);
-   guard=setTimeout(()=>speechError(key,l,ms),5200);
-   if(synth.paused)synth.resume();synth.speak(u)
-  }catch(e){speechError(key,l,ms)}
+  const lines=test?[l.say]:sentences.map(span=>span.textContent),v=getVoice();
+  function readLine(i){
+   if(key!==token)return;
+   try{
+    const u=new SpeechSynthesisUtterance(lines[i]);utter=u;
+    if(v)u.voice=v;u.lang=v?v.lang:'zh-TW';u.rate=Number(rate.value);u.pitch=1;u.volume=1;
+    u.onstart=()=>{
+     if(key!==token||utter!==u)return;
+     clearTimeout(guard);
+     guard=setTimeout(()=>speechError(key,l,ms),Math.max(10000,lines[i].length*565/u.rate+5000));
+     if(!test){markSentence(i);if(!i)animateStep(l,key,ms)}
+    };
+    u.onend=()=>{
+     if(key!==token||utter!==u)return;
+     clearTimeout(guard);utter=null;
+     if(i+1<lines.length){readLine(i+1);return}
+     markSentence(-1);
+     if(test){
+      testMode=false;blocked=false;
+      sayNotice('試聽結束。若聽得清楚，就可以開始導覽。若沒有聲音，請確認音量或改選其他音色。');controls()
+     }else finish(key)
+    };
+    u.onerror=()=>{if(utter===u)speechError(key,l,ms)};
+    guard=setTimeout(()=>speechError(key,l,ms),6000);
+    if(synth.paused)synth.resume();synth.speak(u)
+   }catch(e){speechError(key,l,ms)}
+  }
+  readLine(0)
  }
  function finish(key){
   if(key!==token||!active||!playing)return;
@@ -1433,10 +1460,10 @@ function setupNarration(){
  }
  function play(n,autoplay=true){
   if(!ready)return;
-  stopSound();done=false;waiting=false;
+  stopSound();if(!blocked)sayNotice('');done=false;waiting=false;
   if(!active){capture();active=true}
   now=clamp(n,0,lessons.length-1);const l=lessons[now];playing=autoplay;folder.hidden=true;
-  $('tourQuote').textContent=l.say;$('tourPoint').textContent=l.key;
+  showSentences(l.say);$('tourPoint').textContent=l.key;
   ask(l);controls();view(l);reposition(true);
   if(autoplay)speak(l)
  }
@@ -1480,7 +1507,12 @@ function setupNarration(){
  $('tourPlay').onclick=()=>{if(done)start(voiceOn);else if(playing)pauseTour();else if(waiting)advance();else play(now)};
  $('tourClose').onclick=()=>{leave();bar.scrollIntoView({block:'start'})};
  $('tourAudio').onclick=()=>{voiceOn=!(voiceOn&&!blocked);blocked=false;sayNotice('');play(now)};
- $('tourTest').onclick=()=>{stopSound();sayNotice('');speak({say:'同學，請看黃色方框。這裡顯示的是第三顆神經元的輸出。'},true)};
+ $('tourQuickTest').disabled=false;
+ $('tourTest').onclick=$('tourQuickTest').onclick=()=>{
+  stopSound();updateVoices();
+  sayNotice('正在試聽 · '+(getVoice()?.name||'裝置的臺灣華語語音')+'　「同學，請看黃色方框。這裡顯示的是第三顆神經元的輸出。」');
+  speak({say:'同學，請看黃色方框。這裡顯示的是第三顆神經元的輸出。'},true)
+ };
  $('tourSetup').onclick=$('tourOptions').onclick=$('tourHide').onclick=openSettings;
  $('tourText').onclick=showScript;menu.onchange=()=>play(Number(menu.value));
  voiceList.onchange=()=>{blocked=false;voiceOn=true;stopSound();sayNotice('');controls()};
