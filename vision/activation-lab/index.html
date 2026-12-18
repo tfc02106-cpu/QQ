@@ -244,6 +244,27 @@ button,select{padding:6px 11px;font-size:14px}
 .bcChain span.on{background:#483526;border-radius:5px}
 #bcVisual svg{stroke:none}
 #bcVisual svg text{stroke:none;font-weight:550}
+#wtOpen{background:#3b3024;border-color:#c19552;color:#ffe1a4}
+#wtView{color:#ffdb94;border-color:#906c47}
+#bcVisual .wtTitle,#bcVisual .wtTools{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.wtTitle span{font-size:13px;color:#a7cfea}
+.wtPanel{max-width:480px;margin-inline:auto}
+#wtChart{margin:2px auto}
+#wtChart rect{cursor:pointer}
+#wtRead{display:block;font-size:14px;color:#ffda8e;text-align:center}
+#wtStep{margin:7px 0 5px;accent-color:#ffcd82;min-height:22px}
+#bcVisual .wtTools button{padding:4px 7px;font-size:13px}
+#bcVisual .wtTools button:disabled{opacity:.46}
+#bcVisual #wtPlay{color:var(--mint);border-color:#3c948a}
+#bcVisual #wtMath{margin-top:5px}
+#wtMath b{color:#92f6df}
+#wtFormula .wtWork{margin-top:12px}
+#wtFormula .wtWork div{display:grid;grid-template-columns:155px 1fr;gap:10px;border-top:1px solid #263c58;padding:8px 0;overflow-wrap:anywhere;font-size:15px}
+#wtFormula b{color:var(--mint)}
+#bcSubs button[data-sub="12"]{border-color:#be9654;color:#ffe3aa}
+#bcSubs button[data-sub="12"][aria-pressed=true]{background:#382d22}
+#topbar>.tools:first-child{flex-wrap:wrap;gap:6px}
+@media(max-width:690px){#wtFormula .wtWork div{grid-template-columns:1fr;gap:3px}#bcLayout.wtOpened #bcVisual{grid-row:2}#bcLayout.wtOpened #bcCenter{grid-row:3}#bcLayout.wtOpened .wtPanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.85fr);gap:4px 8px}#bcLayout.wtOpened .wtTitle,#bcLayout.wtOpened .wtTools,#wtRead,#wtStep{grid-column:1/-1}#wtChart{width:100%;align-self:center}#wtMath{grid-column:2;grid-row:2}#bcVisual #wtMath .bcLine{font-size:12px;gap:0;padding:2px 0}#bcVisual #wtMath p{font-size:11px}#wtStep{margin:0}#wtOpen{grid-column:1/-1}}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
@@ -279,7 +300,7 @@ button,select{padding:6px 11px;font-size:14px}
 <button id="home"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重設視角</button>
 <button id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div></header>
-<div class="viewbar" id="topbar"><div class="tools"><button id="closeUp" class="active">放大神經元</button><button id="network">3D 完整網路</button><button id="jumpCalc">逐行驗算 ↓</button><button id="bcReview">看懂 04・07・08</button></div>
+<div class="viewbar" id="topbar"><div class="tools"><button id="closeUp" class="active">放大神經元</button><button id="network">3D 完整網路</button><button id="wtOpen" disabled>權重怎麼來？</button><button id="jumpCalc">逐行驗算 ↓</button><button id="bcReview">看懂 04・07・08</button></div>
 <div class="tools" id="functionrow"><label>隱藏層 <select id="neuronNo" aria-label="選取神經元"></select></label>
 <div class="tools" id="actpick"><button id="fun0" class="active">tanh</button><button id="fun1">Sigmoid</button><button id="fun2">ReLU</button></div></div></div>
 <section id="micro">
@@ -332,7 +353,7 @@ button,select{padding:6px 11px;font-size:14px}
 <div class="row"><h2>追蹤一個權重</h2><span id="caseInfo"></span></div>
 <div class="chooser">
 <label>特徵 k <input type="number" id="feature" min="1" max="144" value="13"></label>
-<button id="autoK">選代表特徵</button><label>正解 y <select id="truth"><option value="1">1　圓形</option><option value="0">0　非圓</option></select></label>
+<button id="wtView">查這個權重</button><button id="autoK">選代表特徵</button><label>正解 y <select id="truth"><option value="1">1　圓形</option><option value="0">0　非圓</option></select></label>
 <label>學習率 η <select id="rate"><option>0.01</option><option>0.05</option><option selected>0.20</option><option>0.50</option><option>1.00</option></select></label>
 <button id="comparegrad">驗算梯度</button><button id="updateone">試算一次更新</button>
 </div>
@@ -481,11 +502,11 @@ function predict(w,f){
  for(let j=0;j<2;j++){let s=w[O+j];for(let k=0;k<H;k++)s+=w[B+j*H+k]*h[k];z[j]=s}
  return {h,z,p:1/(1+Math.exp(z[1]-z[0]))}
 }
-const historyNet=[],trainRecords=[];
+const historyNet=[],trainRecords=[],weightLog=[],initDraw=vec(P);
 function train(){
  function dataset(n){return ar(n,i=>{let k=i%2?1+(i>>1)%4:0;return {k,f:readShape(example(k,true),1.85+.42*sym()).f,y:+(k===0)}})}
  let data=dataset(640),test=dataset(200),w=vec(O+2),g=vec(w.length),m=vec(w.length),v=vec(w.length),t=0;
- for(let i=0;i<P;i++)w[i]=sym()*.19;
+ for(let i=0;i<P;i++){initDraw[i]=rand();w[i]=(2*initDraw[i]-1)*.19}
  for(let i=B;i<O;i++)w[i]=sym()*.06;
  for(let e=0;e<=E;e++){
  let loss=0,hit=0;
@@ -495,9 +516,11 @@ function train(){
  for(let i=data.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[data[i],data[j]]=[data[j],data[i]]}
  for(let i=0;i<data.length;i+=32){
  if(i+32===data.length)trainRecords[e+1]={w:w.slice(),m:m.slice(),v:v.slice(),t:t+1,batch:data.slice(i,i+32)};
+ const batchInputs=[],outBefore=w.slice(B,O);
  g.fill(0);
  for(let q=i;q<i+32;q++){
  let {f,y}=data[q],{p,h}=predict(w,f),err=(p-y)/32;
+ batchInputs.push({kind:data[q].k,y,p,h,f});
  g[O]+=err;g[O+1]-=err;
  for(let j=0;j<H;j++){
  g[B+j]+=err*h[j];g[B+H+j]-=err*h[j];
@@ -508,6 +531,7 @@ function train(){
  t++;let lr=.013*Math.sqrt(1-.999**t)/(1-.9**t);
  for(let j=0;j<w.length;j++){
  m[j]=.9*m[j]+.1*g[j];v[j]=.999*v[j]+.001*g[j]**2;w[j]-=lr*m[j]/(Math.sqrt(v[j])+1e-8)}
+ weightLog[t]={w:w.slice(0,P),g:g.slice(0,P),samples:batchInputs,v:outBefore};
  }}
 }
 
@@ -839,7 +863,7 @@ function lensState(){
  let plus=trace(a,z+eps*x),minus=trace(a,z-eps*x),check=(plus.L-minus.L)/(2*eps);
  let pPart=1/(1+Math.exp(scores[1]-scores[0]));
  let guide=[
- '畫面只列出三個相鄰的特徵。選取的特徵值乘上連線權重，乘積可以是負數。',
+ '上排特徵來自影像，下排權重從隨機初值開始，透過訓練學得。點左側任一特徵框，可追蹤那一條線的權重。',
  '先加總 144 個乘積，最後只加一次偏差 b。上方顯示完整結果，下方顯示部分和。',
  '先在橫軸找到 z，向上或向下碰到曲線，再水平讀出 h。虛線表示讀值方向，白線表示切線。',
  '三條曲線共用同一個 z。只替換選定神經元的函數，保留其他神經元、權重和偏差。',
@@ -1381,7 +1405,100 @@ function bcCurve(a,z,h,slope){
  '<circle cx="'+q+'" cy="'+o+'" r="5" fill="#ffcd71" stroke="white"/></g>'+
  '<g font-size="13" fill="#b5cee3"><text x="170" y="14">h</text><text x="304" y="'+(Y(0)+5)+'">z</text><text x="20" y="197">−'+R+'</text><text x="158" y="197">0</text><text x="286" y="197">'+R+'</text></g></svg>'
 }
+// Read-only training history. Indices in the model are zero-based, labels are one-based.
+function inspectConnection(j,k){
+ const ix=j*N+k,initial=historyNet[0].w[ix];
+ const steps=[{t:0,w:initial}];
+ let m=0,v=0,cross=0;
+ for(let t=1;t<=E*20;t++){
+  const batch=weightLog[t],g=batch.g[ix],prev=steps[t-1].w;
+  const m0=m,v0=v;
+  m=.9*m+.1*g;v=.999*v+.001*g**2;
+  const rate=.013*Math.sqrt(1-.999**t)/(1-.9**t),step=rate*m/(Math.sqrt(v)+1e-8),w=batch.w[ix];
+  steps.push({t,prev,w,g,m0,v0,m,v,rate,step});
+  if(!cross&&prev*w<0)cross=t
+ }
+ return {ix,initial,draw:initDraw[ix],steps,cross,final:epoch*20}
+}
+function originBook(){
+ const {w,x,k}=testWeight(),j=unit,track=inspectConnection(j,k),{initial,draw,steps,cross,final}=track;
+ const K='w['+(j+1)+','+(k+1)+']',X='x'+sub(k+1),n=bcFixed,b=bcB;
+ const it=[],first=steps[1],now=steps[final],end=steps[final||20],preview=final===0;
+ const add=(title,math,detail,result,note,value,step)=>it.push({title,math,detail,result,note,value,step});
+ const sign=t=>t>0?'正':t<0?'負':'零';
+ 
+ const title=preview&&!updates?K+' 的初始值 '+n(initial,5)+' 怎麼來？':K+' 怎麼從 '+n(initial,5)+' 變成 '+n(w,5)+'？';
+ add('先分清兩個數','特徵來自影像，權重來自訓練','上排　'+X+' ≈ '+n(x,7)+'　來自這張圖<br>下排　'+K+' ≈ '+n(w,8)+'　來自模型',
+ '第 '+(k+1)+' 個特徵 → 第 '+(j+1)+' 顆神經元',
+ '括號裡第一個數是神經元編號，第二個數是特徵編號。固定模型和連線，換圖會改變特徵值，這條線的權重保持不變。',null,final);
+ add('抽初始值','w₀ = (2r − 1) × 0.19','r ≈ '+n(draw,10)+'<br>≈ (2 × '+n(draw,10)+' − 1) × 0.19',
+ 'w₀ ≈ '+n(initial,10),'在看訓練圖以前，每一條輸入連線先各自抽一個小亂數。這讓不同的神經元有不同的起點。教材固定亂數種子，所以重開會得到同一組初始值。',initial,0);
+ add('每輪分幾批','640 張 ÷ 每批 32 張 = 20 批','每張圖的標籤為圓形 1 或非圓 0。<br>每批先預測，再和正解比較，反向傳播算梯度。','每批更新一次，每輪更新 20 次',
+ '把六百四十張訓練圖打散，每三十二張一起算一次。每張圖都會告訴模型，改動這條線會讓損失怎麼變。另有兩百張驗證圖，只用來評估。',null,0);
+ add('第一批梯度','G₁ = (g₁ + ⋯ + g₃₂) ÷ 32','每張的 g 由第 07 步算出。<br>第一批梯度和 ≈ '+n(first.g*32,10)+'<br>平均 ≈ '+n(first.g*32,10)+' ÷ 32',
+ 'G₁ ≈ '+n(first.g,11),first.g===0?'第一批的平均梯度為零，這條線的第一次更新量也是零。':'把三十二張圖對這條線的梯度相加再平均。這是第一批的平均梯度，還要交給最佳化演算法決定調整量。',first.g,1);
+ add('第一次更新','w₁ = w₀ − Adam 算出的步幅','步幅 ≈ '+n(first.step,10)+'<br>≈ '+n(initial,10)+' − '+b(first.step,10),
+ 'w₁ ≈ '+n(first.w,10),'第一次更新就從初始值出發。亞當演算法會把梯度和它的平方分別累積，再決定步幅。下方可以展開每個中間值。',first.w,1);
+ if(cross&&cross<=(final||20)){
+  const c=steps[cross];
+  add('第一次變號','第 '+cross+' 次更新，從'+sign(c.prev)+'變'+sign(c.w),n(c.prev,9)+' − '+b(c.step,9)+'<br>這一批平均梯度 ≈ '+n(c.g,9),
+    'w'+sub(cross)+' ≈ '+n(c.w,10),
+    '看曲線穿過零的位置。'+(c.step*c.g<0?'這一批的梯度和前幾批方向不同，但之前累積的方向還在影響這一步。':'累積更新讓權重跨過了零。')+'權重的正負表示它會把加權和往哪一邊推，不能單靠正負號判斷圖形。',c.w,cross);
+ }else{
+  add('追蹤中途變化','第 10 次更新，累計看過 320 張',n(steps[9].w,9)+' − '+b(steps[10].step,9),'w₁₀ ≈ '+n(steps[10].w,9),
+    '每一批的圖形不同，更新的方向和大小也可能改變。權重可以一直保持同一個正負號。',steps[10].w,10)
+ }
+ add(preview?'第一輪預覽':'核對輪末權重','第 '+(epoch||1)+' 輪 · 第 '+end.t+' 次更新',n(end.prev,10)+' − '+b(end.step,10)+'<br>≈ '+n(end.w,10),
+  (preview?'第一輪預覽 ':updates?'手動更新前 ':'畫面四捨五入到五位 ')+n(end.w,5),
+  preview?'目前選的是第零輪，畫面用的還是初始值。這裡先預覽第一輪訓練完成的結果。':'這是本輪最後一次更新。把結果四捨五入到小數點後五位，就能和這一輪的訓練紀錄核對。',end.w,end.t);
+ if(updates)add('另做手動更新','目前權重 = 輪末紀錄 + 手動累積變化',n(now.w,9)+' + '+b(w-now.w,9),'手動更新 '+updates+' 次後 ≈ '+n(w,9),'手動更新會額外改變權重。圖中的訓練紀錄保留原值，方便和手動練習比較。',w,final);
+ add('代回這張圖',X+' × '+K,n(x,9)+' × '+b(w,9),'這一項 ≈ '+n(x*w,9),'現在才把這張圖的特徵乘上已經取得的權重。'+(x*w<0?'這一項把加權和往下拉。':x*w>0?'這一項把加權和往上推。':'這一項沒有改變加權和。')+'還要加上其他一百四十三項和一次偏差，才是活化函數的輸入。',x*w,final);
+ const visual='<div class="wtPanel"><div class="wtTitle"><b>權重變化</b><span id="wtEpoch"></span></div><div id="wtChart"></div><label for="wtStep" id="wtRead"></label><input id="wtStep" type="range" min="0" max="20" step="1" aria-label="追蹤批次"><div class="wtTools"><button id="wtBack">上一批</button><button id="wtPlay">▶ 逐批播放</button><button id="wtNext">下一批</button></div><div id="wtMath"></div></div>';
+ const more='<details id="wtSamples"><summary>這批的平均梯度怎麼來？展開 32 張圖的乘積與累加</summary><div id="wtSampleBody"></div></details><details id="wtAdam"><summary>這一步的 Adam 更新量怎麼算？</summary><div id="wtFormula"></div></details>'+
+ '<details id="wtTable"><summary>展開本輪 20 次更新，點選批次可對照曲線</summary><div id="wtRows" class="scrollbox"></div></details>'+
+ '<details><summary>一共學了幾個權重？為什麼每次重開數值相同？</summary><p>輸入層到隱藏層有 144 × 12 = 1,728 個權重，隱藏層到輸出層有 12 × 2 = 24 個權重。總共 1,752 個權重，再加 12 + 2 個偏差，共 1,766 個可訓練參數。</p><p>本教材固定亂數種子 233。輸入權重的初始範圍是 [−0.19, 0.19)，輸出權重是 [−0.06, 0.06)，偏差從 0 開始。重新執行相同的資料產生、洗牌與訓練程序，便能重現這組結果。</p><p>第 08 步「試改一個權重」用單張圖示範梯度下降。這裡的批次紀錄來自實際訓練，使用 Adam 同時更新兩層參數。兩個練習的更新量可能不同。</p></details>';
+ return {title,it,more,visual,common:{k,track,K}}
+}
+function originChart(rows,i){
+ const values=rows.map(d=>d.w),low=Math.min(0,...values),high=Math.max(0,...values),span=high-low||1;
+ const X=t=>51+12.25*t,Y=v=>20+116*(high-v)/span;
+ const line=values.map((v,t)=>X(t)+','+Y(v)).join(' ');
+ const label=(x,y,word,col='#b3cee4',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="'+col+'">'+word+'</text>';
+ const grid=[high,(high+low)/2,low].map(v=>'<path d="M50 '+Y(v)+'H298" stroke="#233f59"/>'+label(45,Y(v)+4,bcFixed(v,3),'#afcce4','end')).join('');
+ const ref=high>0&&low<0?'<path d="M50 '+Y(0)+'H298" stroke="#edb965" stroke-dasharray="4 4"/>'+([high,(high+low)/2,low].every(v=>Math.abs(Y(v)-Y(0))>13)?label(45,Y(0)+4,'0','#ffcf80','end'):''):'';
+ return '<svg viewBox="0 0 316 171" role="img" aria-label="橫軸為這一輪完成的批次，縱軸為權重。第 '+i+' 批時為 '+bcFixed(values[i],7)+'">'+grid+ref+
+ '<polyline fill="none" stroke="#50758f" stroke-width="2" points="'+line+'"/><polyline fill="none" stroke="#5ce9c9" stroke-width="2.5" points="'+line.split(' ').slice(0,i+1).join(' ')+'"/>'+
+ values.map((v,t)=>'<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="2.3" fill="'+(t<=i?'#5ce9c9':'#7190a6')+'"/>').join('')+
+ '<path d="M'+X(i)+' 12V144" stroke="#ffcb73" stroke-dasharray="3 3"/><circle cx="'+X(i)+'" cy="'+Y(values[i])+'" r="5" fill="#ffc879" stroke="#fff" stroke-width="1.4"/>'+
+ [0,5,10,15,20].map(v=>label(X(v),158,v===20?'20 批':v)).join('')+
+ values.map((v,t)=>'<rect x="'+(X(t)-6)+'" width="12" y="10" height="137" fill="transparent" data-batch="'+t+'"/>').join('')+'</svg>'
+}
+function adamCalculation(d){
+ const n=bcFixed,b=bcB;
+ if(!d.t)return '<p>還沒開始訓練。初始權重 ≈ '+n(d.w,10)+'，一階和二階動差都從 0 開始。請按「下一批」查看第一次更新。</p>';
+ return '<p>第 '+d.t+' 次更新。G 是這批 32 張圖對所選權重的平均梯度。m 記錄梯度方向，v 記錄梯度平方的移動平均。下列數字與訓練程式使用的參數相同。</p>'+
+ '<div class="wtWork">'+[
+ ['平均梯度 G','Σ gᵢ ÷ 32 ≈ '+n(d.g*32,11)+' ÷ 32 ≈ '+n(d.g,12)],
+ ['一階動差 m','0.9 × '+b(d.m0,12)+' + 0.1 × '+b(d.g,12)+' ≈ '+n(d.m,12)],
+ ['二階動差 v','0.999 × '+n(d.v0,14)+' + 0.001 × '+b(d.g,12)+'² ≈ '+n(d.v,14)],
+ ['修正步長 α','0.013 × √(1 − 0.999^'+d.t+') ÷ (1 − 0.9^'+d.t+') ≈ '+n(d.rate,11)],
+ ['帶正負號的步幅 D','α × m ÷ (√v + 10⁻⁸) ≈ '+n(d.rate,11)+' × '+b(d.m,11)+' ÷ ('+n(Math.sqrt(d.v),12)+' + 0.00000001) ≈ '+n(d.step,11)],
+ ['新權重','舊權重 − D ≈ '+n(d.prev,11)+' − '+b(d.step,11)+' ≈ '+n(d.w,11)]
+ ].map(([l,r])=>'<div><b>'+l+'</b><span>'+r+'</span></div>').join('')+'</div>'
+}
+function sampleGradients(track,t){
+ if(!t)return '<p>還沒開始訓練。按「下一批」即可查看第一批的 32 個梯度。</p>';
+ const k=track.ix%N,j=Math.floor(track.ix/N),log=weightLog[t],n=bcFixed;
+ const v=log.v[j]-log.v[H+j];let total=0;
+ const body=log.samples.map(({kind,y,p,h,f},i)=>{
+  const slope=1-h[j]**2,g=(p-y)*v*slope*f[k];total+=g;
+  return '<tr>'+[i+1,names[kind],y,n(p,6),n(p-y,7),n(slope,7),n(f[k],7),n(g,9),n(total,9)].map(u=>'<td>'+u+'</td>').join('')+'</tr>'
+ }).join('');
+ return '<p>第 '+t+' 次更新前，固定相同模型，分別計算 32 張圖。每張梯度 g = (p圓 − y) × 輸出權重差 × (1 − h²) × x。輸出權重差為 '+n(log.v[j],8)+' − '+bcB(log.v[H+j],8)+' ≈ '+n(v,8)+'。</p><p>如果某張圖在這個位置的特徵 x 是零，這張圖對這個權重的梯度就是零。它仍計入這一批的 32 張。</p><div class="scrollbox"><table><thead><tr><th>圖號</th><th>圖形</th><th>正解 y</th><th>p圓</th><th>p圓 − y</th><th>斜率</th><th>特徵 x</th><th>梯度 g</th><th>梯度累加</th></tr></thead><tbody>'+body+'</tbody></table></div><p>平均梯度 G ≈ '+n(total,11)+' ÷ 32 ≈ <strong>'+n(total/32,11)+'</strong></p>'
+}
+
 function bcData(page,pixel=-1){
+ if(page===12)return originBook();
  const A=testWeight(),{k,z,m,x,w,g,l1,l0,fd,out,kink}=A,{h,p,L,slope,v,q,s,t,upstream,delta}=m,d=DAT,j=unit,a=which,y=target;
  const W=d.w,X='x'+sub(k+1),Z='z'+sub(j+1),U='h'+sub(j+1),K='w['+(j+1)+','+(k+1)+']';
  const n=bcFixed,b=bcB,F=fnames[a],it=[],add=(title,math,detail,result,note,value,spoken)=>it.push({title,math,detail,result,note,value,spoken});
@@ -1574,14 +1691,86 @@ function bcData(page,pixel=-1){
 let syncBookChapter=()=>{},refreshCalc=()=>{},stopCalc=()=>{},shortCalc=()=>{},startCalc=()=>{},hidePeek=()=>{};
 function setupBook(voice,rate,synth,canSpeak){
  const book=$('calc'),list=$('bcList'),content=$('bcContent'),peek=$('bcPeek');
- const groups=[[0],[1],[2],[9],[3,4],[10],[11,5,6],[7,8]];
- const inside={3:'兩類分數',4:'Softmax 與損失',11:'五步看懂方向',5:'展開鏈鎖律',6:'差分驗算',7:'試改一個權重',8:'實際批次訓練'};
+ const groups=[[0,12],[1],[2],[9],[3,4],[10],[11,5,6],[7,8]];
+ const inside={0:'特徵怎麼來？',12:'權重怎麼來？',3:'兩類分數',4:'Softmax 與損失',11:'五步看懂方向',5:'展開鏈鎖律',6:'差分驗算',7:'試改一個權重',8:'實際批次訓練'};
  const nums=i=>String(i+1).padStart(2,'0'),mark=(b,on)=>b.setAttribute('aria-pressed',on);
  let section=2,page=2,idx=0,pixel=-1,data,stamp,lastD,reading=false,silent=false,all=false,token=0,handle,guard,utter=null;
  const opt=(id,labels)=>{$(id).innerHTML=labels.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')};
  opt('bcShape',names);opt('bcEpoch',ar(E+1,i=>'第 '+i+' 輪'));opt('bcUnit',ar(H,i=>'h'+sub(i+1)));
  $('bcLR').innerHTML=$('rate').innerHTML;
  $('bcTabs').innerHTML=bcNames.map((t,i)=>'<button><b>'+nums(i)+'</b>'+t+'</button>').join('');
+  let batchClock=0,windowStart=0,shownBatch=0,shownRows=[];
+ function endBatch(){
+  clearTimeout(batchClock);batchClock=0;
+  if($('wtPlay'))$('wtPlay').textContent='▶ 逐批播放'
+ }
+ function plotBatch(t,base){
+  if(page!==12||!data||!$('wtChart'))return;
+  const n=bcFixed,track=data.common.track,K=data.common.K;
+  windowStart=base??Math.max(0,Math.floor((t-1)/20)*20);
+  const i=t-windowStart,rows=track.steps.slice(windowStart,windowStart+21),d=rows[i],e=windowStart/20+1;
+  shownBatch=t;
+  $('wtEpoch').textContent='第 '+e+' 輪'+(!epoch?' · 預覽':'');
+  $('wtChart').innerHTML=originChart(rows,i);
+  $('wtRead').textContent=(i===0?(t?'本輪開始前':'隨機起點'):'第 '+i+' 批 · '+(i*32)+' 張')+'　w ≈ '+n(d.w,7);
+  $('wtStep').value=i;
+  $('wtStep').setAttribute('aria-valuetext','本輪第 '+i+' 批，權重 '+n(d.w,8));
+  $('wtBack').disabled=i===0;$('wtNext').disabled=i===20;
+  $('wtMath').innerHTML=i?bcLine('平均梯度 G',n(d.g,9))+bcLine('權重改變量 Δw',n(-d.step,9),true)+
+    '<p>'+n(d.prev,8)+' + '+bcB(-d.step,8)+' ≈ <b>'+n(d.w,8)+'</b></p>'+
+    (d.step*d.g<0?'<p>這批梯度和累積方向相反。請展開下方的 Adam 算式，查看一階動差 m 的正負號。</p>':''):
+    '<p>'+(t?'這輪從上一輪的結果接著訓練。':'這是更新前的亂數初值。')+' 可以點曲線或拖曳滑桿，查看每批梯度和權重。</p>';
+  $('wtFormula').innerHTML=adamCalculation(d);
+  if($('wtSamples').open)$('wtSampleBody').innerHTML=sampleGradients(track,t);
+  if(shownRows[0]!==rows[0]||!$('wtRows').innerHTML){
+   $('wtRows').innerHTML='<table><thead><tr><th>批次</th><th>本輪張數</th><th>舊權重</th><th>平均梯度 G</th><th>一階動差 m</th><th>改變量 Δw</th><th>新權重</th></tr></thead><tbody>'+rows.map((v,l)=>'<tr><td><button data-batch="'+l+'">'+(l||'起點')+'</button></td><td>'+l*32+'</td><td>'+(l?n(v.prev,9):'—')+'</td><td>'+(l?n(v.g,9):'—')+'</td><td>'+(l?n(v.m,9):'—')+'</td><td>'+(l?n(-v.step,9):'—')+'</td><td>'+n(v.w,9)+'</td></tr>').join('')+'</tbody></table>';
+   shownRows=rows
+  }
+  Array.from($('wtRows').querySelectorAll('tbody tr')).forEach((el,l)=>el.classList.toggle('key',i===l))
+ }
+ function manualBatch(i){
+  halt();plotBatch(windowStart+clamp(i,0,20),windowStart)
+ }
+ function animateBatch(){
+  if(batchClock){endBatch();return}
+  halt();
+  if(shownBatch===windowStart+20)plotBatch(windowStart,windowStart);
+  $('wtPlay').textContent='Ⅱ 暫停';
+  function run(){
+   if(page!==12||blank){endBatch();return}
+   plotBatch(shownBatch+1,windowStart);
+   if(shownBatch===windowStart+20)endBatch();else batchClock=setTimeout(run,750)
+  }
+  batchClock=setTimeout(run,700)
+ }
+ function bindOrigin(){
+  if(!$('wtPlay'))return;
+  $('wtSamples').ontoggle=()=>{if(page===12&&$('wtSamples')?.open)$('wtSampleBody').innerHTML=sampleGradients(data.common.track,shownBatch)};
+  $('wtBack').onclick=()=>manualBatch(shownBatch-windowStart-1);
+  $('wtNext').onclick=()=>manualBatch(shownBatch-windowStart+1);
+  $('wtStep').oninput=e=>manualBatch(+e.target.value);
+  $('wtPlay').onclick=animateBatch;
+ }
+ function openOrigin(k){
+  if(blank){$('pad').scrollIntoView({block:'center'});return}
+  playback(false);lensPlay(false);if(!lensMode)viewMode(true);
+  manualK=k;shortCalc(0);select(0,12,true)
+ }
+ $('wtOpen').onclick=()=>openOrigin(!blank&&lensMode&&chapter<2?lensState().k:manualK??DAT.k);
+ $('wtView').onclick=()=>openOrigin(manualK??DAT.k);
+ mag.onclick=e=>{
+  if(blank||!lensMode)return;
+  const r=mag.getBoundingClientRect(),x=(e.clientX-r.left)*1200/r.width,y=(e.clientY-r.top)*566/r.height;
+  if(x<16||x>223)return;
+  const l=Math.round((y-83)/76);
+  if(l<0||l>2||Math.abs(y-83-l*76)>30)return;
+  openOrigin(clamp(lensState().k-1,0,141)+l)
+ };
+ mag.addEventListener('mousemove',e=>{
+  const r=mag.getBoundingClientRect(),x=(e.clientX-r.left)*1200/r.width,y=(e.clientY-r.top)*566/r.height;
+  mag.style.cursor=!blank&&x>=16&&x<=223&&y>=54&&y<=264?'pointer':''
+ });
+
  const localValue=val=>val==null?'':bcFixed(val,6);
  function scrollBook(){book.scrollIntoView({block:'start',behavior:'instant'})}
  const serial=(i,long=false)=>page===11?(i?nums(i-1)+(long?' / 5':''):'導讀'):nums(i)+(long?' / '+data.it.length:'');
@@ -1601,6 +1790,7 @@ function setupBook(voice,rate,synth,canSpeak){
   const selected=list.children[idx];
   if(selected&&list.scrollWidth>list.clientWidth)list.scrollLeft+=selected.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-selected.offsetWidth)/2;
   $('bcFocus').innerHTML=viewLine(data.it[idx],idx);
+  if(page===12)plotBatch(data.it[idx].step);
   if(page===11){
    for(const [a,el] of Array.from($('bcVisual').querySelectorAll('.bcChain span')).entries()){
     el.classList.toggle('on',idx>0&&(idx===5||(a===0&&idx>=1)||(a===1&&idx>=2)||(a===2&&idx>=4)));
@@ -1620,10 +1810,14 @@ function setupBook(voice,rate,synth,canSpeak){
   $('bcShape').value=shape<0?5:shape;$('bcEpoch').value=epoch;$('bcK').value=(manualK??DAT.k)+1;
   $('bcUnit').value=unit;$('bcFn').value=which;$('bcY').value=target;$('bcLR').value=limit.toFixed(2);
   const batch=page===8;
+  $('bcLayout').classList.toggle('wtOpened',page===12);
+  $('wtOpen').disabled=$('wtView').disabled=blank;
   for(const id of ['bcShape','bcFn','bcY','bcLR'])$(id).disabled=batch&&!blank;
   if(blank){$('bcCase').textContent='等待輸入';return}
+  if(page===12)for(const id of ['bcFn','bcY','bcLR'])$(id).disabled=true;
   data=bcData(page,pixel);const k=data.common.k;
   $('bcCase').textContent=(batch?'第 '+(epoch||1)+' 輪 · 最後 32 張 · tanh':names[shape]+' · 第 '+epoch+' 輪'+(updates?'，另更新 '+updates+' 次':'')+' · '+(page===9?'三種函數':fnames[which])+' · 正解 '+(target?'圓形':'非圓'))+' · w['+(unit+1)+','+(k+1)+']';
+  if(page===12)$('bcCase').textContent=names[shape]+' · 第 '+epoch+' 輪 · 訓練採用 tanh · '+data.common.K+(updates?' · 手動更新 '+updates+' 次':'');
   $('bcQuestion').textContent=nums(section)+'　'+data.title;
   $('bcSubs').innerHTML=groups[section].length>1?groups[section].map(i=>'<button data-sub="'+i+'" aria-pressed="'+(page===i)+'">'+inside[i]+'</button>').join(''):'';
   list.innerHTML=data.it.map((r,i)=>'<button><span class="bcNo">'+serial(i)+'</span>'+r.title+'<b>'+localValue(r.value)+'</b></button>').join('');
@@ -1634,10 +1828,13 @@ function setupBook(voice,rate,synth,canSpeak){
   const ids=groups[section],next=ids[ids.indexOf(page)+1];
   $('bcFollowing').textContent=next!==undefined?inside[next]+' →':section===3?'接著看 07 反向傳播 →':section===7?'回到 01 特徵乘積 →':nums(section+1)+' '+bcNames[section+1]+' →';
   if(page===11)$('bcFollowing').textContent='接著看 08 權重更新 →';
-  if(section===0)$('bcFollowing').textContent='02 加總與偏差 →';
+  if(page===12){
+   bindOrigin();$('bcScope').textContent='曲線記錄每輪 20 批的訓練權重，不含手動更新。可在「調整條件」更換圖形、輪次、神經元或特徵。顯示值經四捨五入。';
+  }
   idx=clamp(idx,0,data.it.length-1);line()
  }
  function halt(keep=false){
+  endBatch();
   ++token;clearTimeout(handle);clearTimeout(guard);
   if(utter){utter.onend=utter.onerror=utter.onstart=null;utter=null;synth?.cancel()}
   reading=false;if(!keep)$('bcMsg').textContent='';
@@ -1761,16 +1958,18 @@ function setupBook(voice,rate,synth,canSpeak){
  $('bcLR').onchange=e=>{$('rate').value=e.target.value;$('rate').onchange(e)};
  function pick(e){
   const a=e.target.dataset;if(!a)return;
+  if(a.batch!==undefined){manualBatch(+a.batch);return}
   if(a.pixel!==undefined){halt();const below=$('bcMore').contains(e.target);pixel=+a.pixel;idx=0;show();if(below)scrollBook()}
   if(a.k!==undefined){$('feature').onchange({target:{value:+a.k+1}});scrollBook()}
   if(a.z!==undefined){halt();bcProbe=a.z==='raw'?null:+a.z;show()}
   if(a.lr!==undefined){halt();$('bcLR').onchange({target:{value:(+a.lr).toFixed(2)}})}
  }
  $('bcMore').onclick=pick;$('bcVisual').onclick=pick;
- document.addEventListener('pointerdown',e=>{if(reading&&!book.contains(e.target))halt()},true);
+ document.addEventListener('pointerdown',e=>{if((reading||batchClock)&&!book.contains(e.target))halt()},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
  window.addEventListener('pagehide',()=>halt());
  function enter(){
+  if(window.location?.hash==='#weight'){openOrigin(manualK??DAT.k);requestAnimationFrame(scrollBook);return}
   const hit=String(window.location?.hash).match(/^#calc(?:-0?([1-8]))?$/);
   if(hit){let i=hit[1]?+hit[1]-1:2;shortCalc(i);startCalc(i);requestAnimationFrame(scrollBook)}
  }
@@ -1789,9 +1988,9 @@ function setupNarration(){
   {title:'找到第 3 顆神經元',at:'scene',net:2,region:[788,51,98,90],
    say:'看右半部這一排球，找到第一排最右邊，編號三的那顆。這十二顆神經元收到相同的特徵，各自用不同的權重計算。我們把第三顆放大。',
    key:'每一顆都接收 144 個特徵，使用自己的權重與偏差。'},
-  {title:'左上方的特徵和權重',part:0,t:12.5/144,region:[10,122,223,72],
-   say:'看左邊橘框裡的第十三個特徵。上面那個數大約是零點五三，下面的權重是負的。正數乘上負數，這一項會把加權和往下拉。',
-   key:'x₁₃ × w[3,13] ≈ 0.5330 × (−0.08723) ≈ −0.04649。'},
+  {title:'橘框的權重怎麼來？',part:0,t:12.5/144,region:[10,122,223,72],
+   say:'看左邊橘框。上面的特徵值來自這張圓，下面的權重是模型學來的。它一開始隨機抽到正零點零四八。每三十二張訓練圖更新一次，第六次從正變負。第一輪更新二十次以後，就得到負零點零八七二三。現在把上下兩個數相乘，這一項就會把加權和往下拉。',
+   key:'x₁₃ × w[3,13] ≈ 0.5330 × (−0.08723) ≈ −0.04649。導覽後點橘框，可逐批查看權重。'},
   {title:'加總後只加一次偏差',part:1,region:[270,14,226,244],
    say:'順著線看藍色的加總符號。把一百四十四個乘積加起來，大約是負零點八二。再看紫色加號，偏差只加一次，得到的輸入大約是負零點七九。',
    key:'z₃ = −0.82324 + 0.03360 ≈ −0.78965。'},
