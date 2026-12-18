@@ -467,6 +467,39 @@ button,select{padding:6px 11px;font-size:14px}
 @media(prefers-reduced-motion:reduce){#dBeam .dFlow{animation:none}}
 #deepLab #dRoute{font-size:14px;color:#7df1d9;line-height:1.65}
 @media(max-width:780px){#dBeam{display:none}#deepLab #dRoute{font-size:13px}}
+#firstLab{background:#0c1c30;border-radius:17px;border:1px solid #2e4a63;overflow:hidden;scroll-margin-top:10px;margin:0 0 20px;color:#d2e3f4;font-size:16px;font-variant-numeric:tabular-nums}
+#firstLab a{color:#66efcf;text-underline-offset:4px;font-weight:630}
+.lcTop,.lcTop div,.lcRow,.lcFoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lcTop,.lcFoot{justify-content:space-between;padding:14px 24px;background:#0a1728;font-size:14px}
+.lcTop span{color:#7fe9d7;letter-spacing:.1em;font-weight:650}.lcTop div{gap:18px}
+#lcSteps,.lcFlow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#lcSteps button{border-radius:0;border:0;background:#10253c;border-bottom:3px solid transparent;font-size:16px;padding:11px 5px}
+#firstLab button[aria-pressed=true],#lcSteps button:hover{color:var(--mint);background:#103536;border-color:#4cf5ce}
+#lcSteps button[aria-current=step]{color:white;background:#174044;border-color:var(--mint)}
+#lcBody{padding:22px 28px;line-height:1.75}#lcBody h2{font-size:clamp(21px,2.3vw,29px);color:#f2f8ff;letter-spacing:.02em;line-height:1.4;margin:0 0 18px}
+#lcBody h3{font-size:18px;color:#ffda96;margin:12px 0 8px}#lcBody h3:first-child{margin-top:0}
+.lcPair{display:grid;align-items:center;grid-template-columns: .95fr 1.15fr;gap:clamp(18px,3vw,44px)}
+.lcSamples{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#071322;padding:18px 10px 12px;border-radius:14px}
+.lcSamples canvas{display:block;background:transparent;image-rendering:pixelated;width:min(100%,165px);height:auto;margin:auto auto 6px;aspect-ratio:1}
+.lcSamples strong{font-size:clamp(24px,2.5vw,32px);display:block;color:var(--mint);line-height:1.25}
+.lcSamples #lcB{color:#ffcd88}.lcSamples p{grid-column:1/-1;color:#a6bfd7;font-size:14px;margin-top:10px}
+.lcNote,#lcSpeak{margin:14px 0 4px;padding:12px 16px;border-left:3px solid var(--mint);background:#122c40;border-radius:0 8px 8px 0}
+#firstLab b,#lcFlow strong{color:var(--mint)}#firstLab em{color:#ffcf87;font-style:normal;font-weight:650}
+#lcFlow{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#lcFlow div,.lcChoice>div{background:#081626;padding:14px 17px;border-radius:12px}
+#lcFlow strong{display:block;font-size:clamp(20px,2vw,25px)}
+#lcFlow small,#lcCommit{color:#afc8de;font-size:14px}#firstLab summary{cursor:pointer;color:#80c4ff}#firstLab details{margin-top:12px}
+#lcMath{padding:10px;background:#091628;font-size:15px;overflow-wrap:anywhere}
+.lcChoice{align-items:stretch;grid-template-columns:1fr 1fr;gap:16px}.lcChoice a{display:inline-block;margin:14px 0 3px}
+#lcChart svg{display:block;width:100%;height:auto}#lcEpoch{flex:1;min-width:70px;accent-color:var(--mint)}#lcQuick{gap:6px;margin-top:10px}#lcQuick button{padding:7px 10px}
+.lcFoot{justify-content:flex-end;border-top:1px solid var(--line)}#lcBack{margin-right:auto}
+#dArc{padding:10px 16px;background:#0c2434;border-left:3px solid #5df3d0;margin:6px 10px 12px;border-radius:6px}#dArc summary{cursor:pointer;color:#7df6d4;font-weight:700}#dArcBtns{margin:8px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#dArcBtns button{display:block;white-space:normal;font-size:14px}#dArcBtns b{display:block;color:#ffcf87}
+@media(max-width:820px){.lcPair{grid-template-columns:1fr;gap:15px}#lcBody{padding:16px}.lcSamples canvas{width:min(96%,132px)}.lcTop,.lcFoot{padding:12px 14px}#lcFlow{grid-template-columns:1fr;gap:6px}#lcFlow div{padding:8px 13px}#lcFlow strong{display:inline;margin-left:16px}#lcFlow small{display:block}#dArcBtns{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#firstLab{font-size:15px}.lcTop span{display:none}.lcTop div{width:100%;justify-content:space-between}#lcSteps{grid-template-columns:1fr 1fr}#lcSteps button{font-size:14px;padding:8px 4px}#lcBody h2{margin-bottom:12px}#lcBody{padding:13px}.lcSamples{padding:10px 4px}.lcSamples p{font-size:12px}.lcFoot,.lcRow{gap:6px}.lcFoot{padding:10px 8px}#firstLab button{padding:7px 9px;font-size:13px}#lcNext{flex:1}#lcGo{order:3;flex-basis:100%}#lcQuick button{padding:5px 6px}#lcQuick{gap:4px}#lcChart{max-width:500px}}
+
+#lcMiss{display:flex;gap:12px;align-items:center;background:#071728;padding:10px 12px;border-radius:9px;margin-top:16px;font-size:14px}#lcWrong{height:72px;width:72px;flex:0 0 72px;image-rendering:pixelated}#lcRun{margin-top:10px}
+#lcChart svg,#lcChart text{stroke:none}#lcChart text{font-weight:500}
+@media(max-width:560px){#firstLab .lcTop{padding:8px 12px}#firstLab #lcBody{line-height:1.6}#firstLab #lcBody h2{font-size:20px}.lcSamples canvas{width:min(96%,116px)}.lcSamples p{margin-top:6px}.lcNote{margin-top:10px;padding:10px}.lcPair{gap:12px}}
 </style>
 <main id="deepLab" hidden>
  <div class="dTop">
@@ -481,7 +514,11 @@ button,select{padding:6px 11px;font-size:14px}
    <div class="dFlex"><select id="dWeight" aria-label="選擇 CNN 權重"><option value="18">訓練後 · 第 18 輪</option><option value="0">訓練前 · 第 0 輪</option></select><button id="dDiff" aria-pressed="false">與光桿比較</button><button id="dReset" title="還原預設的觀察位置、通道和訓練權重">重設</button></div>
   </div>
   <div id="dPanels"></div>
-  <div id="dKeys"><span id="dLegend"></span><span>上圖標記選取的一格，點原圖或任一特徵圖可換位置。</span></div>
+  <details id="dArc" hidden><summary>完整的圓環，淺層為什麼只亮出兩段弧？</summary>
+<p>沿原圖第 41 列從左往右看，掃過兩段白線，每段各有一個變亮和一個變暗的位置。點下方四個位置，對照原圖和淺層的黃框。</p>
+<div id="dArcBtns" aria-label="原圖第 41 列的邊界"></div>
+<p>這裡固定看淺層第 2 通道。相同的 3 × 3 卷積核沿著圓周移動，明暗變化的方向也跟著變。ReLU 只留下正值，所以部分外緣和另一側的內緣亮起。其他通道仍可能對不同位置有反應。</p>
+</details><div id="dKeys"><span id="dLegend"></span><span>上圖標記選取的一格，點原圖或任一特徵圖可換位置。</span></div>
   <div class="dExplain" id="dRead" aria-live="polite">
    <div><h2 id="dCur"></h2><p id="dRoute"></p><p id="dSay"></p><p id="dSpeechNote" hidden></p></div>
    <div class="dFlex"><button id="dPrev" aria-label="上一層">←</button><button id="dNext">下一層 →</button></div>
@@ -502,10 +539,55 @@ button,select{padding:6px 11px;font-size:14px}
   <p><b>YOLO11 偵測模型</b>除了卷積，還有跨層連接、上採樣、多尺度特徵融合與偵測頭。以 640 × 640 的輸入為例，送到偵測頭的 P3、P4、P5 分別是 80 × 80、40 × 40、20 × 20，會預測框的位置及類別。此頁只計算四類分數，沒有執行 YOLO，也沒有讀取您的螺絲模型。<a href="https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/models/11/yolo11.yaml" target="_blank" rel="noopener">查看官方 YOLO11 架構</a></p>
  </details>
 </main>
-<main id="singleLab"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
+<main id="singleLab"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="#doraemon" style="color:#5df3d0;font-weight:700">圖形辨識入門｜訓練在做什麼？</a><a href="roi.html?v=frame2" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
+<section id="firstLab" hidden aria-label="圖形辨識入門">
+ <div class="lcTop"><span>機器視覺實驗室　 /　入門實作</span><div><button id="lcVoice">聽這一步</button><a href="roi.html?v=frame2">直接練習圈選 ↗</a></div></div>
+ <div id="lcSteps" role="group" aria-label="入門四步"><button>01　訂標準</button><button>02　改權重</button><button>03　驗證新圖</button><button>04　練圈選</button></div>
+ <div id="lcBody">
+  <h2 id="lcTitle" tabindex="-1"></h2>
+  <div id="lcOne">
+   <div class="lcPair">
+    <div class="lcSamples">
+     <div><canvas id="lcRing" width="24" height="24" aria-label="單一圓環的灰階輸入"></canvas>只留外圈<strong id="lcA"></strong></div>
+     <div><canvas id="lcFace" width="24" height="24" aria-label="相同外圈加上五官的灰階輸入"></canvas>加上五官<strong id="lcB"></strong></div>
+     <p>同一組權重 · 第 1 輪 · 模型給的「圓形」分數</p>
+    </div>
+    <div><p>訓練時只看過單一圓環、方形、三角形、橢圓和缺口圓。它讀取 24 × 24 的線條，五官也會改變邊緣特徵。</p>
+     <h3>換你當老師，右圖怎麼標？</h3>
+     <div class="lcRow"><button id="lcStrict">只收單一圓環</button><button id="lcOuter">外圈是圓就收</button></div>
+     <div id="lcRule" class="lcNote" aria-live="polite"></div>
+    </div>
+   </div>
+  </div>
+  <div id="lcTwo" hidden>
+   <div class="lcRow"><span id="lcTarget"></span><button id="lcFlip">換另一種標準</button></div>
+   <div class="lcFlow" id="lcFlow"></div>
+   <div class="lcRow"><button id="lcTry" class="main">更新一次，重算同一張圖</button><span id="lcCommit"></span></div>
+   <div class="lcNote" id="lcAfter" aria-live="polite"></div>
+   <details><summary>追蹤第 13 個特徵到第 3 顆神經元的權重</summary><div id="lcMath"></div></details>
+  </div>
+  <div id="lcThree" hidden>
+   <div class="lcPair">
+    <div><div id="lcChart"></div><label class="lcRow">訓練輪次 <input id="lcEpoch" type="range" value="1" min="0" max="20" step="1"><b id="lcCount"></b></label><div id="lcQuick" class="lcRow"><button>未訓練</button><button>第 1 輪</button><button>第 5 輪</button><button>第 20 輪</button></div><div id="lcMiss"><canvas width="24" height="24" id="lcWrong" aria-label="本輪誤判的驗證圖"></canvas><p id="lcWhy"></p></div></div>
+    <div><h3>模型只靠 640 張訓練圖修正權重</h3><p>每批 32 張，先求平均梯度，再由 Adam 演算法調整權重與偏差。全部看完一輪，共更新 640 ÷ 32 = 20 次。拖動滑桿回看每輪的結果。</p><button id="lcRun">▶ 回放 0～20 輪</button>
+    <div class="lcNote" id="lcValid" aria-live="polite"></div>
+    <p>這 200 張只用來驗證，沒有五官或硬幣。若想辨識各種圓形外框，還要加入有圖案的圓與非圓，另留不同實物驗收。</p></div>
+   </div>
+  </div>
+  <div id="lcFour" hidden>
+   <div class="lcPair lcChoice">
+    <div><h3>找出整支螺絲在哪裡</h3><p>畫 YOLO 偵測標註框時，框住螺絲頭、螺紋和尾端，四邊貼近可見外緣。框的座標是要教模型預測的答案。</p><a href="roi.html?v=frame2#label">試畫一個螺絲標註框 →</a></div>
+    <div><h3>裁一張小圖判斷是不是圓</h3><p>分類模型會將框內影像縮成固定大小。框太緊容易切邊，太鬆會讓細節變小。先估定位誤差，再用新圖比較。</p><a href="roi.html?v=frame2#crop">比較留白 0%、15%、60% →</a></div>
+   </div>
+   <div class="lcNote">換個任務想想。若只要判斷螺絲頭有沒有缺角，裁切時要保留完整頭部和缺角。若要分辨螺距，就要看清連續幾牙螺紋。</div>
+  </div>
+  <div id="lcSpeak" hidden></div>
+ </div>
+ <div class="lcFoot"><button id="lcBack">上一步</button><button id="lcGo">看 3D 計算</button><button class="main" id="lcNext">下一步　改權重 →</button></div>
+</section>
 <aside id="tourBar" aria-label="語音導覽">
 <div id="tourWelcome" class="flexline intro">
-<div><h2 class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14m4-17v20m4-15v10m4-12v14m4-9v4"/></svg> 第一次看？跟著黃框聽解說</h2><span>20 段臺灣華語合成解說，附字幕與 2 題練習。先聽聽這台裝置的聲音。</span></div>
+<div><h2 class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14m4-17v20m4-15v10m4-12v14m4-9v4"/></svg> 進階算式導覽 · 跟著黃框看圓形</h2><span>從單一圓環開始。20 段臺灣華語合成解說，附字幕與 2 題練習。</span></div>
 <div class="flexline"><button id="tourStart" class="main" disabled>▶ 開始語音導覽</button><button id="tourQuickTest" disabled>試聽旁白</button><button id="tourRead" disabled>只看字幕</button><button id="tourSetup" class="quiet">聲音設定</button></div></div>
 <div id="tourActive" hidden>
 <div id="tourControls" class="flexline">
@@ -865,9 +947,11 @@ function predict(w,f){
  return {h,z,p:1/(1+Math.exp(z[1]-z[0]))}
 }
 const historyNet=[],trainRecords=[],weightLog=[],initDraw=vec(P);
+let validationOnly;
 function train(){
- function dataset(n){return ar(n,i=>{let k=i%2?1+(i>>1)%4:0;return {k,f:readShape(example(k,true),1.85+.42*sym()).f,y:+(k===0)}})}
+ function dataset(n){return ar(n,i=>{let k=i%2?1+(i>>1)%4:0;const {im,f}=readShape(example(k,true),1.85+.42*sym());return {k,f,im:n===200?im:undefined,y:+(k===0)}})}
  let data=dataset(640),test=dataset(200),w=vec(O+2),g=vec(w.length),m=vec(w.length),v=vec(w.length),t=0;
+ validationOnly=test;
  for(let i=0;i<P;i++){initDraw[i]=rand();w[i]=(2*initDraw[i]-1)*.19}
  for(let i=B;i<O;i++)w[i]=sym()*.06;
  for(let e=0;e<=E;e++){
@@ -2944,8 +3028,133 @@ function setupBook(voice,rate,synth,canSpeak){
  document.addEventListener('pointerdown',e=>{if((reading||batchClock)&&!book.contains(e.target))halt()},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
  window.addEventListener('pagehide',()=>halt());
+ // Beginner view uses copies of the trained weights. Its demonstration never mutates the 20 snapshots.
+ function beginner(){
+  const box=$('firstLab');
+  if(!box?.querySelector)return ()=>{};
+  const tabs=Array.from($('lcSteps').children),pages=['lcOne','lcTwo','lcThree','lcFour'];
+  const titles=['哆啦A夢的頭算不算圓？','模型怎麼知道要往哪裡改？','這張答對了，換一批圖還會嗎？','先分清楚，你畫的框要拿來做什麼？'];
+  const face=readShape(portrait.lines,portrait.widths),ring=readShape([portrait.lines[0]]);
+  const w=historyNet[1].w,f=face.f,r=predict(w,f),q=predict(w,ring.f);
+  const n=x=>x.toFixed(4).replace('-','−'),pc=x=>(100*x).toFixed(2)+'%',label=y=>y?'圓形':'非圓';
+  function renderMap(id,im){
+   const ctx=$(id).getContext('2d');ctx.clearRect(0,0,24,24);
+   im.forEach((v,i)=>{ctx.fillStyle='rgba(110,242,218,'+v+')';ctx.fillRect(i%24,Math.floor(i/24),1,1)})
+  }
+  renderMap('lcRing',ring.im);renderMap('lcFace',face.im);
+  $('lcA').textContent=pc(q.p);$('lcB').textContent=pc(r.p);
+  let y=0,tab=0,done=false,sound=null,run=0;
+  const scripts=[
+    '看左邊，只有一條完整圓環。右邊加了五官，模型也會讀到這些線條。試著換一個判斷標準。標籤是老師給的答案，還沒更新權重，預測就不會變。',
+    '先讀圓形分數，再用正確類別的機率算損失。反向傳播算出每個權重對損失的影響。按更新一次，讓模型調整權重，用同一張圖再算一次。換另一種標準，再比較方向。',
+    '拖動輪次滑桿。模型每看三十二張訓練圖，就更新一次。再看兩百張沒有拿來改權重的驗證圖。請留意，這兩百張都是幾何圖形，換成真的硬幣，還要另外驗證。',
+    '要找整支螺絲，標註框就貼著整支螺絲的外緣。要把影像裁小再分類，就得預留定位誤差。試著移動八個像素，看看哪一種留白切掉了輪廓。'
+  ];
+  function quiet(){
+   if(sound){sound=null;synth.cancel()}
+   $('lcVoice').textContent='聽這一步'
+  }
+  $('lcVoice').onclick=()=>{
+   if(sound){quiet();return}
+   $('lcSpeak').hidden=false;$('lcSpeak').textContent=scripts[tab];
+   function failed(){quiet();$('lcSpeak').textContent='目前無法播放，請看文字。'+scripts[tab]}
+   if(!canSpeak){failed();return}
+   try{
+    stopFigTalk();halt();
+    const u=new SpeechSynthesisUtterance(scripts[tab]),v=voice();
+    if(v)u.voice=v;u.lang=v?.lang||'zh-TW';u.rate=+rate.value||.9;sound=u;
+    u.onend=()=>{if(sound===u)quiet()};u.onerror=()=>{if(sound===u)failed()};
+    $('lcVoice').textContent='停止朗讀';if(synth.paused)synth.resume();synth.speak(u)
+   }catch{failed()}
+  };
+  document.addEventListener('pointerdown',e=>{if(sound&&e.target!==$('lcVoice'))quiet()},true);
+  window.addEventListener('pagehide',quiet);
+  function showLabel(){
+   mark($('lcStrict'),!y);mark($('lcOuter'),!!y);
+   $('lcRule').innerHTML='<b>右圖標成「'+label(y)+'」　y = '+y+'</b><br>分數低於 50%，模型猜「'+label(+(r.p>=.5))+'」，依這個標準'+(y?'答錯了。':'答對了。')+'換標籤只改答案，圓形分數仍是 '+pc(r.p)+'。';
+   $('lcTarget').textContent='五官圖　／　正解是「'+label(y)+'」　y = '+y;
+   const d={w,...gradients(w,f,r,y)},g=d.g[2*N+12],z=w[2*N+12],correct=y?r.p:1-r.p;
+   $('lcFlow').innerHTML='<div>① 先猜一次<strong>圓形 p = '+pc(r.p)+'</strong><small>正確類別的機率 '+(y?'p':'1 − p')+' = '+n(correct)+'</small></div>'+
+    '<div>② 答案差多遠<strong>損失 '+n(lossOf(r,y))+'</strong><small>L = −ln('+n(correct)+')，越小越好</small></div>'+
+    '<div>③ 往回算梯度<strong>p − y = '+n(d.e)+'</strong><small>對圓形分數（Softmax 前）的梯度</small></div>';
+   $('lcCommit').textContent='從第 1 輪另做單張試算，學習率 η = 0.2000';
+   $('lcTry').textContent=done?'還原這次試算':'更新一次，重算同一張圖';
+   $('lcMath').innerHTML='反向傳播用鏈鎖律，把輸出端的差異傳回第 3 顆神經元。<br>∂L/∂w[3,13] = δ₃ × x₁₃ ≈ ('+n(d.delta[2])+') × '+n(f[12])+' ≈ '+n(g)+'<br>w′ = w − η × ∂L/∂w ≈ '+n(z)+' − 0.2000 × ('+n(g)+')'+(done?' ≈ <b>'+n(z-.2*g)+'</b>':'')+'<br>畫面最多顯示四位小數，運算保留完整精度。';
+   if(done){
+    const u=adjust(d,.2),after=predict(u,f);
+    const hit=validationOnly.reduce((s,v)=>s+Number((predict(u,v.f).p>=.5)===!!v.y),0);
+    $('lcAfter').innerHTML='<b>圓形分數 '+pc(r.p)+' → '+pc(after.p)+'</b>　損失 '+n(lossOf(r,y))+' → '+n(lossOf(after,y))+
+     '<br>換回原來 200 張幾何驗證圖，答對 <em>'+historyNet[1].hit+' → '+hit+' 張</em>。單張的損失下降，其他圖的表現要另外看。'
+   }else{
+    $('lcAfter').innerHTML='梯度說明權重稍微變動時，損失會往哪裡走。按下更新，沿著讓損失變小的方向調整兩層的權重與偏差，再用同一張圖重算。'
+   }
+  }
+  function stopRun(){
+   if(run)clearInterval(run);run=0;$('lcRun').textContent='▶ 回放 0～20 輪'
+  }
+  $('lcRun').onclick=()=>{
+   if(run){stopRun();return}
+   let i=0;validation(i);$('lcRun').textContent='暫停回放';
+   run=setInterval(()=>{validation(++i);if(i===E)stopRun()},820)
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRun()});
+  function validation(e){
+   const {hit,loss}=historyNet[e];
+   let wrong=null,low=.5;
+   for(const v of validationOnly){
+    const p=predict(historyNet[e].w,v.f).p,correct=v.y?p:1-p;
+    if(correct<low){wrong={v,p};low=correct}
+   }
+   $('lcMiss').hidden=!wrong;
+   if(wrong){
+    renderMap('lcWrong',wrong.v.im);
+    $('lcWhy').innerHTML='<em>第 '+e+' 輪的錯題</em>　原圖是'+names[wrong.v.k]+'，卻猜「'+label(+(wrong.p>=.5))+'」。<br>模型給錯誤答案的分數是 '+pc(1-low)+'。'
+   }
+   $('lcEpoch').value=e;$('lcCount').textContent=e+' / '+E;
+   $('lcValid').innerHTML='<b>第 '+e+' 輪　累計更新 '+e*20+' 次</b><br>驗證答對 '+hit+' / 200 張（'+pc(hit/200)+'）<br>平均驗證損失 '+n(loss);
+   const x=i=>28+20*i,h=s=>143-1.18*s.hit/2;
+   $('lcChart').innerHTML='<svg viewBox="0 0 458 178" role="img" aria-label="每輪驗證正確率折線圖，縱軸從 0% 到 100%">'+
+    [0,50,100].map(v=>'<path d="M28 '+(143-v*1.18)+'h400" stroke="#344c65"/><text fill="#aac3da" font-size="13" x="2" y="'+(147-v*1.18)+'">'+v+'</text>').join('')+
+    '<text x="28" y="15" fill="#bfdbf2" font-size="14">驗證正確率 (%)</text><polyline fill="none" stroke="#5df3d0" stroke-width="3" points="'+historyNet.map((s,i)=>x(i)+','+h(s)).join(' ')+'"/>'+
+    '<path d="M'+x(e)+' '+h(historyNet[e])+'V143" stroke="#ffcd88" stroke-dasharray="4 3"/><circle cx="'+x(e)+'" cy="'+h(historyNet[e])+'" r="5" fill="#ffcd88"/>'+
+    [0,5,10,15,20].map(v=>'<text text-anchor="middle" fill="#aac3da" font-size="14" x="'+x(v)+'" y="163">'+v+(v===20?' 輪':'')+'</text>').join('')+'</svg>';
+   Array.from($('lcQuick').children).forEach((b,i)=>mark(b,e===[0,1,5,20][i]))
+  }
+  $('lcEpoch').oninput=e=>{stopRun();validation(+e.target.value)};
+  Array.from($('lcQuick').children).forEach((b,i)=>b.onclick=()=>{stopRun();validation([0,1,5,20][i])});
+  function show(t,scroll=true){
+   tab=t;stopRun();quiet();$('lcSpeak').hidden=true;
+   tabs.forEach((b,i)=>{b.setAttribute('aria-current',i===t?'step':'false');$(pages[i]).hidden=i!==t});
+   $('lcTitle').textContent=titles[t];
+   $('lcBack').disabled=t===0;$('lcNext').textContent=['下一步　改權重 →','下一步　驗證新圖 →','下一步　練圈選 →','進入圈選實驗 →'][t];
+   if(t===2)$('lcTitle').textContent='回到原始訓練，換 200 張圖還會嗎？';
+   if(scroll){box.scrollIntoView({block:'start',behavior:'instant'});$('lcTitle').focus({preventScroll:true})}
+  }
+  function rule(v){y=v;done=false;showLabel()}
+  $('lcOuter').onclick=()=>rule(1);$('lcStrict').onclick=()=>rule(0);$('lcFlip').onclick=()=>rule(1-y);
+  $('lcTry').onclick=()=>{done=!done;showLabel()};
+  tabs.forEach((b,i)=>b.onclick=()=>show(i));
+  $('lcBack').onclick=()=>show(Math.max(0,tab-1));
+  $('lcNext').onclick=()=>{if(tab===3)window.location.href='roi.html?v=frame2';else show(tab+1)};
+  $('lcGo').onclick=()=>{
+   stopRun();quiet();playback(false);unit=2;manualK=12;eta=limit=.2;
+   $('unit').value=unit;$('eta').value=$('rate').value='0.20';
+   choose(FACE);target=y;showEpoch(1);openNetwork(true)
+  };
+  return hash=>{
+   quiet();
+   stopRun();box.hidden=!['#doraemon','#learn','#boxes'].includes(hash);
+   if(box.hidden)return false;
+   if(!$('tourActive').hidden)$('tourClose').click();
+   playback(false);choose(FACE);openNetwork(false);togglePlay(false);
+   rule(0);validation(1);show(hash==='#boxes'?3:0,false);
+   box.scrollIntoView({block:'start',behavior:'instant'});return true
+  }
+ }
+ const routeBeginner=beginner();
  function enter(){
   if(depthView.route(window.location?.hash))return;
+  if(routeBeginner(window.location?.hash))return;
   if(window.location?.hash==='#doraemon'){choose(FACE);openNetwork(true);return}
   if(window.location?.hash===''||window.location?.hash==='#neural'){openNetwork(window.location.hash==='#neural');return}
   if(['#rerun','#cycle'].includes(window.location?.hash)){
@@ -3578,6 +3787,17 @@ function cellMath(block,ix,iy,d){
   el('dDiff').textContent=difference?'回到活化圖':'與'+names[base]+'比較';
   press('dDiff',difference);el('dDiff').disabled=kind===base;
   el('dLegend').classList.toggle('diff',difference);
+  el('dArc').hidden=kind!==2;
+  if(kind===2){
+   const cols=[9,15,48,54],arc=el('dArcBtns');
+   if(!arc.children.length)arc.innerHTML=cols.map(()=>'<button></button>').join('');
+   Array.from(arc.children).forEach((btn,i)=>{
+    const x=cols[i],{z,a}=cellMath(pred.blocks[0],x,40,1);
+    btn.innerHTML=['左外緣','左內緣','右內緣','右外緣'][i]+' · 第 '+(x+1)+' 欄<b>'+$n(z)+' → '+$n(a)+'</b>';
+    btn.setAttribute('aria-pressed',L===0&&which[0]===1&&cx===x&&cy===40&&!difference);
+    btn.onclick=()=>{halt();difference=false;which[0]=1;cx=x;cy=40;go(0);el('dPanels').scrollIntoView({block:'nearest'})}
+   })
+  }
   el('dLegend').textContent=difference?'差值圖　青 = 增加，橘 = 減少。各圖依最大絕對差縮放。':'亮度表示活化值。各通道分別調整亮度，跨圖請比數值。';
   el('dSourceTitle').textContent=names[kind]+(kind===0&&level<100?' · '+level+'%':'')+'　64 × 64';
   el('dLocation').textContent='原圖第 '+(cy+1)+' 列・第 '+(cx+1)+' 欄';
