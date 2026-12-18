@@ -242,6 +242,8 @@ button,select{padding:6px 11px;font-size:14px}
 @media(max-width:460px){#topbar>.tools:first-child{display:grid;grid-template-columns:1fr 1fr;width:100%}#topbar>.tools:first-child button{font-size:13px}}
 .bcChain span.on,.bcChain span.on small{color:#ffda87}
 .bcChain span.on{background:#483526;border-radius:5px}
+#bcVisual svg{stroke:none}
+#bcVisual svg text{stroke:none;font-weight:550}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
@@ -1582,7 +1584,7 @@ function setupBook(voice,rate,synth,canSpeak){
  $('bcTabs').innerHTML=bcNames.map((t,i)=>'<button><b>'+nums(i)+'</b>'+t+'</button>').join('');
  const localValue=val=>val==null?'':bcFixed(val,6);
  function scrollBook(){book.scrollIntoView({block:'start',behavior:'instant'})}
- const serial=(i,long=false)=>page===11?(i?nums(i)+(long?' / 5':''):'導讀'):nums(i)+(long?' / '+data.it.length:'');
+ const serial=(i,long=false)=>page===11?(i?nums(i-1)+(long?' / 5':''):'導讀'):nums(i)+(long?' / '+data.it.length:'');
  function viewLine(r,i){
   return '<div class="bcLabel"><small>'+serial(i,true)+'</small>'+r.title+'</div><div class="bcMath">'+r.math+'</div><div class="bcSub">'+r.detail+'</div><div class="bcVal">'+r.result+'</div><div class="bcHint">'+r.note+'</div>'
  }
