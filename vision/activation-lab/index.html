@@ -240,6 +240,8 @@ button,select{padding:6px 11px;font-size:14px}
 #bcChain{font-variant-numeric:tabular-nums}
 #bcPeek .main{color:#062336}
 @media(max-width:460px){#topbar>.tools:first-child{display:grid;grid-template-columns:1fr 1fr;width:100%}#topbar>.tools:first-child button{font-size:13px}}
+.bcChain span.on,.bcChain span.on small{color:#ffda87}
+.bcChain span.on{background:#483526;border-radius:5px}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
@@ -1080,7 +1082,7 @@ function focusUnit(i){
 function initMicro(){
  $('neuronNo').innerHTML=ar(H,i=>'<option value="'+i+'">h'+sub(i+1)+'</option>').join('');
  $('chapters').innerHTML=chapters.map((title,i)=>'<button style="--t:'+([blue,blue,mint,lilac,gold,gold,rose,rose][i])+'"><b>0'+(i+1)+'</b>'+title+'</button>').join('');
- Array.from($('chapters').children).forEach((b,i)=>b.onclick=()=>[3,6,7].includes(i)?shortCalc(i):jumpLens(i,0,true));
+ Array.from($('chapters').children).forEach((b,i)=>b.onclick=()=>{if([3,6,7].includes(i))shortCalc(i);else jumpLens(i,0,true);syncBookChapter(i)});
  $('units').ontoggle=infoLens;
  $('neurontable').onclick=e=>{if(e.target.dataset.row!==undefined){focusUnit(+e.target.dataset.row);$('topbar').scrollIntoView({block:'start'})}};
  $('neuronNo').onchange=e=>focusUnit(+e.target.value);
@@ -1337,6 +1339,13 @@ function init(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){orbit(false);togglePlay(false);lensPlay(false)}
  window.addEventListener('resize',()=>{dirty=true;plot()});requestAnimationFrame(tick)
 }
+function bcAxis(w,u){
+ const a=bcFixed(w,7),b=bcFixed(u,7);
+ if(w===u)return '<p>新舊權重相同，數線上的位置不變。</p>';
+ const left=u<w,x=left?242:78,y=320-x,sign=left?-1:1,diff=Math.abs(u-w);
+ const label=(v,other)=>bcFixed(v,7)!==bcFixed(other,7)?bcFixed(v,7):bcFixed(v,11);
+ return '<svg viewBox="0 0 320 100" role="img" aria-label="權重由 '+a+' 移到 '+b+'，向'+(left?'左':'右')+'移動"><path d="M12 53H308m-7-4l7 4-7 4" stroke="#7c9bb7" stroke-width="1.6" fill="none"/><path d="M'+x+' 53 H'+(y-sign*10)+' l'+(-sign*7)+' -5 m0 10 l'+(sign*7)+' -5" fill="none" stroke="#64ebc9" stroke-width="3"/><circle cx="'+x+'" cy="53" r="5" fill="#bdd9f5"/><circle cx="'+y+'" cy="53" r="6" fill="#67efc9"/><g text-anchor="middle" font-size="14" fill="#c1d7ea"><text x="'+x+'" y="17">原權重</text><text x="'+x+'" y="37">'+label(w,u)+'</text><g fill="#64ebc9"><text x="'+y+'" y="17">新權重</text><text x="'+y+'" y="37">'+label(u,w)+'</text></g><text x="160" y="83" fill="#ffd18c">向'+(left?'左':'右')+'移動 '+bcFixed(diff,8)+'</text></g></svg>';
+}
 // The notebook reads the same feature tensor, weights, and selected class as the animation.
 const bcNames=chapters;let bcProbe=null;
 const bcFixed=(x,n=7)=>{
@@ -1484,7 +1493,7 @@ function bcData(page,pixel=-1){
  }else if(page===9){
   const zz=bcProbe??z,hs=ar(3,o=>trace(o,zz)),tt=hs[0],ss=hs[1],rr=hs[2],ez=Math.exp(2*zz),en=Math.exp(-zz);
   title='同一個 z，為什麼會有三個答案？';
-  add('固定輸入','同一張圖、同一顆神經元、三種規則',bcProbe===null?'固定 '+Z+' ≈ '+n(zz,7):'只把輸入改為 '+n(zz,2)+' 做比較。','只換第 '+(j+1)+' 顆的活化函數','三欄是三次分開的試算。請橫著看同一列，不用把三個答案加起來。其他十一顆繼續用雙曲正切。',zz);
+  add('固定輸入','同一張圖、同一顆神經元、三種規則',bcProbe===null?'固定 '+Z+' ≈ '+n(zz,7):'只把輸入改為 '+n(zz,2)+' 做比較。','只換第 '+(j+1)+' 顆的活化函數','先比三欄的輸出，再看最下面的圓形機率。這是三次分開的試算，不用把三個答案加起來。其他十一顆繼續用雙曲正切。',zz);
   add('tanh','h = (exp(2z) − 1) / (exp(2z) + 1)','exp(2z) ≈ '+n(ez,7)+'<br>'+b(ez-1,7)+' ÷ '+n(ez+1,7),'h ≈ '+n(tt.h,8),'雙曲正切保留輸入的正負號，把輸出限制在負一和一之間。',tt.h);
   add('Sigmoid','h = 1 / (1 + exp(−z))','exp(−z) ≈ '+n(en,7)+'<br>1 ÷ (1 + '+n(en,7)+')','h ≈ '+n(ss.h,8),'這個函數把數值轉到零和一之間。輸入為零時，輸出是零點五。這裡的數字只是這一顆的輸出。',ss.h);
   add('ReLU','h = max(0, z)','比較 0 和 '+n(zz,8)+'，取較大的數。','h ≈ '+n(rr.h,8),zz<=0?'輸入沒有大於零，所以這一顆輸出零。其他神經元仍然有輸出。':'輸入大於零，所以這一顆直接傳出原值。',rr.h);
@@ -1507,12 +1516,12 @@ function bcData(page,pixel=-1){
   const g1=v-q,step=.0001,lp=trace(a,z+step*x).L,lm=trace(a,z-step*x).L;
   title='要減少這張圖的損失，權重該往哪邊調？';
   const way=g>0?'調小':g<0?'調大':'先不改';
-  add('先看方向','梯度 = 權重稍微增加時，損失的變化率','目前 '+K+' ≈ '+n(w,8)+'<br>損失 L ≈ '+n(L,10),'g ≈ '+n(g,8)+'，'+(g>0?'調小權重':g<0?'調大權重':'暫不更改'),g===0?'先找出等於零的因子。這一條連線沒有收到更新訊號。':'把權重調大和調小各一次，比較三個損失。這次梯度為'+(g>0?'正，試著調小':'負，試著調大')+'權重。接著用五步算出這個梯度。',g);
-  add('① 差多少','e = p圓 − y',n(p,8)+' − '+y,'e ≈ '+n(m.e,9),'圓形的標籤是一，非圓是零。先比較模型給的圓形機率和正解。這還不是權重的梯度。',m.e);
-  add('② 兩條連線','V差 = V圓 − V非圓',n(v,8)+' − '+b(q,8),'V差 ≈ '+n(g1,9),'這一顆同時連到圓形和非圓。因為兩類分數的梯度正負相反，所以這兩條線的權重要相減。',g1);
-  add('③ 回到活化值','∂L/∂h = e × V差',b(m.e,8)+' × '+b(g1,8),'∂L/∂h ≈ '+n(upstream,9),'把誤差乘上權重差，得到活化值稍微改變時，損失的變化率。',upstream);
-  add('④ 乘曲線斜率','δ = (∂L/∂h) × f′(z)',b(upstream,8)+' × '+n(slope,8),'δ ≈ '+n(delta,9),!slope?'曲線在這裡採用的斜率為零。後面再乘任何特徵，結果都會是零。':'第六步算出的斜率在這裡派上用場。乘上斜率，就從活化值回推到活化前的輸入。',delta);
-  add('⑤ 乘輸入特徵','g = ∂L/∂w = δ × '+X,b(delta,9)+' × '+n(x,9),'g ≈ '+n(g,10),'權重只和對應的特徵相乘，所以最後乘上這個特徵。'+(g===0?'這個梯度是零，下一步不會改變這個權重。':'要讓損失下降，下一步試著'+way+'這個權重。'),g);
+  add('先看方向','梯度 = 權重稍微增加時，損失的變化率','目前 '+K+' ≈ '+n(w,8)+'<br>損失 L = −ln(正解機率) ≈ '+n(L,10)+'<br>損失越小，模型給正解的機率越高。','g ≈ '+n(g,8)+'，'+(g>0?'調小權重':g<0?'調大權重':'暫不更改'),g===0?'先找出等於零的因子。這一條連線沒有收到更新訊號。':'把權重稍微調大和調小，比較三個損失，越低越好。這次梯度為'+(g>0?'正，試著調小':'負，試著調大')+'權重。接著用五步算出這個梯度。',g);
+  add('差多少','e = p圓 − y',n(p,8)+' − '+y,'e ≈ '+n(m.e,9),'圓形的標籤是一，非圓是零。先比較模型給的圓形機率和正解。這還不是權重的梯度。',m.e);
+  add('兩條連線','V差 = V圓 − V非圓',n(v,8)+' − '+b(q,8),'V差 ≈ '+n(g1,9),'這一顆同時連到圓形和非圓。因為兩類分數的梯度正負相反，所以這兩條線的權重要相減。',g1);
+  add('回到活化值','∂L/∂h = e × V差',b(m.e,8)+' × '+b(g1,8),'∂L/∂h ≈ '+n(upstream,9),'把誤差乘上權重差，得到活化值稍微改變時，損失的變化率。',upstream);
+  add('乘曲線斜率','δ = (∂L/∂h) × f′(z)',b(upstream,8)+' × '+n(slope,8),'δ ≈ '+n(delta,9),!slope?'曲線在這裡採用的斜率為零。後面再乘任何特徵，結果都會是零。':'第六步算出的斜率在這裡派上用場。乘上斜率，就從活化值回推到活化前的輸入。',delta);
+  add('乘輸入特徵','g = ∂L/∂w = δ × '+X,b(delta,9)+' × '+n(x,9),'g ≈ '+n(g,10),'權重只和對應的特徵相乘，所以最後乘上這個特徵。'+(g===0?'這個梯度是零，下一步不會改變這個權重。':'要讓損失下降，下一步試著'+way+'這個權重。'),g);
   visual=pc+'只微調 '+K+'，看損失 L</h4>'+bcLine('減 0.0001',n(lm,10),lm<L&&lm<lp)+bcLine('目前',n(L,10),g===0)+bcLine('加 0.0001',n(lp,10),lp<L&&lp<lm)+desc('上面是數值試探。下面四個數相乘，才是反向傳播算出的梯度。')+'<div class="bcChain">'+[m.e,g1,slope,x].map((c,i)=>'<span><small>'+['誤差','權重差','斜率','特徵'][i]+'</small>'+n(c,5)+'</span>').join('<b>×</b>')+'</div>'+bcLine('梯度 g',n(g,9),true);
   more='<details><summary>符號怎麼看？</summary><p>∂L/∂w 讀作「損失對權重的偏微分」。固定其他參數，若權重變動很小，損失改變量約為 g × Δw。</p><p>若 Δw = 0.0001，預估 ΔL ≈ '+n(g*.0001,12)+'，實際 ΔL ≈ '+n(lp-L,12)+'。反向傳播只計算梯度，權重仍然沒動。</p></details>';
  }else if(page===6){
@@ -1540,7 +1549,7 @@ function bcData(page,pixel=-1){
   for(let o=0;o<2;o++)add('新'+columns[o]+'分數','s′ = s + V × (h′ − h)',n(o?t:s,9)+' + '+b(o?q:v,9)+' × '+b(dh,9),'s′'+columns[o]+' ≈ '+n(o?out.t:out.s,10),'輸出層權重沒變，把活化值的變動乘上這條路徑的權重，就能更新分數。',o?out.t:out.s);
   add('重算機率','p′ = 1 / [1 + exp(s′非圓 − s′圓)]','1 ÷ [1 + exp('+n(out.t-out.s,10)+')]','p′ ≈ '+n(out.p,10),'只更新一個權重時，百分比的變化可能很小，多看幾位小數。',out.p);
   add('損失變化','ΔL = L′ − L','−ln('+n(y?out.p:1-out.p,11)+') − '+n(L,11),'ΔL ≈ '+n(dL,11),dL===0?'這次損失沒有變化。請檢查特徵、斜率和梯度。':dL<0?'差值為負，表示這張圖的損失下降。要知道對其他圖有沒有效果，還要看驗證資料。':'這次損失增加了。試著減小學習率，再比較兩次結果。',dL);
-  visual=pc+'單張影像試算 · η = '+limit+'</h4>'+bcLine('原機率',(100*p).toFixed(7)+'%')+bcLine('新機率',(100*out.p).toFixed(7)+'%',true)+bcLine('原損失',n(L,10))+bcLine('新損失',n(out.L,10),true)+bcLine('反著走的損失',n(wrong.L,10))+bcLine('新舊差值',n(dL,10),true)+desc('反著走是改用加法。試試調整學習率，再對照三個損失。')+'<div class="bcSwitch">'+[.01,.05,.2,.5,1].map(l=>'<button data-lr="'+l+'" aria-pressed="'+(l===limit)+'">'+l+'</button>').join('')+'</div>';
+  visual=pc+'單張影像試算 · η = '+limit+'</h4>'+bcAxis(w,u)+bcLine('原機率',(100*p).toFixed(7)+'%')+bcLine('新機率',(100*out.p).toFixed(7)+'%',true)+bcLine('原損失',n(L,10))+bcLine('新損失',n(out.L,10),true)+bcLine('反著走的損失',n(wrong.L,10))+bcLine('新舊差值',n(dL,10),true)+desc('反著走是改用加法。試試調整學習率，再對照三個損失。')+'<div class="bcSwitch">'+[.01,.05,.2,.5,1].map(l=>'<button data-lr="'+l+'" aria-pressed="'+(l===limit)+'">'+l+'</button>').join('')+'</div>';
  }else{
   const E0=epoch||1,rec=bcBatch(E0,j,k);
   const {u,vals,G,old,M,V,M1,V1,rate,diff,next,recorded}=rec;
@@ -1560,7 +1569,7 @@ function bcData(page,pixel=-1){
  return {title,it,visual,more,common}
 }
 
-let refreshCalc=()=>{},stopCalc=()=>{},shortCalc=()=>{},startCalc=()=>{},hidePeek=()=>{};
+let syncBookChapter=()=>{},refreshCalc=()=>{},stopCalc=()=>{},shortCalc=()=>{},startCalc=()=>{},hidePeek=()=>{};
 function setupBook(voice,rate,synth,canSpeak){
  const book=$('calc'),list=$('bcList'),content=$('bcContent'),peek=$('bcPeek');
  const groups=[[0],[1],[2],[9],[3,4],[10],[11,5,6],[7,8]];
@@ -1573,8 +1582,9 @@ function setupBook(voice,rate,synth,canSpeak){
  $('bcTabs').innerHTML=bcNames.map((t,i)=>'<button><b>'+nums(i)+'</b>'+t+'</button>').join('');
  const localValue=val=>val==null?'':bcFixed(val,6);
  function scrollBook(){book.scrollIntoView({block:'start',behavior:'instant'})}
+ const serial=(i,long=false)=>page===11?(i?nums(i)+(long?' / 5':''):'導讀'):nums(i)+(long?' / '+data.it.length:'');
  function viewLine(r,i){
-  return '<div class="bcLabel"><small>'+nums(i)+' / '+data.it.length+'</small>'+r.title+'</div><div class="bcMath">'+r.math+'</div><div class="bcSub">'+r.detail+'</div><div class="bcVal">'+r.result+'</div><div class="bcHint">'+r.note+'</div>'
+  return '<div class="bcLabel"><small>'+serial(i,true)+'</small>'+r.title+'</div><div class="bcMath">'+r.math+'</div><div class="bcSub">'+r.detail+'</div><div class="bcVal">'+r.result+'</div><div class="bcHint">'+r.note+'</div>'
  }
  function controls(){
   $('bcPrev').disabled=idx===0;
@@ -1589,6 +1599,11 @@ function setupBook(voice,rate,synth,canSpeak){
   const selected=list.children[idx];
   if(selected&&list.scrollWidth>list.clientWidth)list.scrollLeft+=selected.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-selected.offsetWidth)/2;
   $('bcFocus').innerHTML=viewLine(data.it[idx],idx);
+  if(page===11){
+   for(const [a,el] of Array.from($('bcVisual').querySelectorAll('.bcChain span')).entries()){
+    el.classList.toggle('on',idx>0&&(idx===5||(a===0&&idx>=1)||(a===1&&idx>=2)||(a===2&&idx>=4)));
+   }
+  }
   if(page===9){
    for(const e of $('bcVisual').querySelectorAll('[data-pos]')){
     const [r,c]=e.dataset.pos.split('-').map(Number);
@@ -1609,7 +1624,7 @@ function setupBook(voice,rate,synth,canSpeak){
   $('bcCase').textContent=(batch?'第 '+(epoch||1)+' 輪 · 最後 32 張 · tanh':names[shape]+' · 第 '+epoch+' 輪'+(updates?'，另更新 '+updates+' 次':'')+' · '+(page===9?'三種函數':fnames[which])+' · 正解 '+(target?'圓形':'非圓'))+' · w['+(unit+1)+','+(k+1)+']';
   $('bcQuestion').textContent=nums(section)+'　'+data.title;
   $('bcSubs').innerHTML=groups[section].length>1?groups[section].map(i=>'<button data-sub="'+i+'" aria-pressed="'+(page===i)+'">'+inside[i]+'</button>').join(''):'';
-  list.innerHTML=data.it.map((r,i)=>'<button><span class="bcNo">'+nums(i)+'</span>'+r.title+'<b>'+localValue(r.value)+'</b></button>').join('');
+  list.innerHTML=data.it.map((r,i)=>'<button><span class="bcNo">'+serial(i)+'</span>'+r.title+'<b>'+localValue(r.value)+'</b></button>').join('');
   Array.from(list.children).forEach((el,i)=>el.onclick=()=>{halt();idx=i;line()});
   $('bcVisual').innerHTML=data.visual;$('bcMore').innerHTML=data.more;
   $('bcExpanded').innerHTML=all?data.it.map((r,i)=>'<article>'+viewLine(r,i)+'</article>').join(''):'';
@@ -1721,6 +1736,7 @@ function setupBook(voice,rate,synth,canSpeak){
   shortCalc(section);if(section===3&&zz!==null){liveZ(zz);shortText()}
   $('micro').scrollIntoView({block:'start'})
  };
+ syncBookChapter=i=>{if(page!==groups[i][0]||section!==i||bcProbe!==null){section=i;page=groups[i][0];idx=0;pixel=-1;bcProbe=null;halt();show()}};
  $('jumpCalc').onclick=()=>startCalc();
  $('bcReview').onclick=()=>{shortCalc(3);startCalc(3)};
  $('bcReplay').onclick=()=>jumpLens(chapter,0,true);
