@@ -319,6 +319,26 @@ button,select{padding:6px 11px;font-size:14px}
  #passMode{font-size:12px;padding:3px 6px}
 }
 @media(max-width:540px){#steps button{font-size:12px;gap:1px;flex-direction:column}#steps button b{font-size:12px}#sceneBox.showPass #scene{min-height:140px}.passRow{font-size:13px}}
+#scene,#sceneBox.showPass #scene{width:100%;max-height:none;min-height:0;aspect-ratio:1200/492;align-self:center}
+#sceneBox{background:#030b17}
+#nerveTools,.nerveControls,.nerveKey,#nerveRead{display:flex;align-items:center;flex-wrap:wrap}
+#nerveTools{justify-content:space-between;padding:9px 14px;gap:8px;border-bottom:1px solid #283b56;background:#091729}
+.nerveControls{gap:6px}
+#nerveTools button{font-size:14px;padding:5px 12px;border-radius:7px}
+#nerveTools button.active{color:#72f7da;border-color:#38ae9c;background:#0d3d43}
+.nerveKey{gap:16px;font-size:14px;color:#b7ccdf}
+.nerveKey>span:first-child{color:#50f1d2}
+.nerveKey>span:nth-child(2){color:#c7a7ff}
+.nerveKey>span:nth-child(3),#nerveRead.feedback b{color:#ff9fbe}
+#nerveRead{font-variant-numeric:tabular-nums;gap:7px 0;padding:10px 12px;justify-content:space-between;color:#dce8fb;font-size:15px;background:#0a1b2f;border-top:1px solid #203651}
+#nerveRead>*{padding:0 12px}
+#nerveRead b{color:#67f5da}
+#nerveRead strong{color:#ffdc8d}
+#nerveRead span{border-left:1px solid #34506a}
+#nerveHelp{color:#acc1d8;font-size:13px;padding:8px 16px;border-top:1px solid #223754;background:#0b192e}
+#network.active{border-color:#45e5c0;color:#64f4d3}
+@media(max-width:1060px){#nerveRead{font-size:14px;justify-content:flex-start}#nerveRead>*{padding:0 7px}.nerveKey{font-size:13px;gap:11px}}
+@media(max-width:780px){#nerveTools{padding:7px 8px}#nerveTools button{padding:4px 7px;font-size:12px}.nerveControls,.nerveKey{gap:6px}.nerveKey{font-size:12px}#nerveRead{font-size:13px;padding:7px 4px}#nerveHelp{padding:6px 9px;font-size:12px}#sceneBox.showPass,#sceneBox{display:block}#netPan{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}#scene,#sceneBox.showPass #scene{min-width:810px;touch-action:pan-x pan-y}}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
@@ -354,7 +374,7 @@ button,select{padding:6px 11px;font-size:14px}
 <button id="home"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重設視角</button>
 <button id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div></header>
-<div class="viewbar" id="topbar"><div class="tools"><button id="closeUp" class="active">放大神經元</button><button id="network">3D 完整網路</button><button id="figOpen" aria-pressed="false">圖上算式</button><button id="wtOpen" disabled>權重怎麼來？</button><button id="jumpCalc">逐行驗算 ↓</button><button id="bcReview">看懂 04・07・08</button></div>
+<div class="viewbar" id="topbar"><div class="tools"><button id="network">3D 完整網路</button><button id="closeUp" class="active">放大神經元</button><button id="figOpen" aria-pressed="false">圖上算式</button><button id="wtOpen" disabled>權重怎麼來？</button><button id="jumpCalc">逐行驗算 ↓</button><button id="bcReview">看懂 04・07・08</button></div>
 <div class="tools" id="functionrow"><label>隱藏層 <select id="neuronNo" aria-label="選取神經元"></select></label>
 <div class="tools" id="actpick"><button id="fun0" class="active">tanh</button><button id="fun1">Sigmoid</button><button id="fun2">ReLU</button></div></div></div>
 <section id="micro">
@@ -460,17 +480,22 @@ button,select{padding:6px 11px;font-size:14px}
 </details>
 </div>
 <section class="stage" id="oldstage" hidden>
-<div style="padding:7px 15px;color:#a8ded9;font-size:14px">拖曳可旋轉，點選編號 1～12 的球體可放大該神經元。完整網路使用 tanh。第 06 步更新後，會自動進入第 07 步重算。</div><nav id="steps" aria-label="點選解說步驟"></nav>
+<div id="nerveTools">
+ <div class="nerveControls"><button id="netAll" aria-pressed="true">全網傳播</button><button id="netOne" aria-pressed="false">聚焦單顆</button><button id="netBack">看梯度回傳</button><button id="netShape">換張圖</button></div>
+ <div class="nerveKey"><span>● 正活化</span><span>● 負活化</span><span>← 梯度</span><span>外圈長度表示 |h|</span></div>
+</div>
+<nav id="steps" aria-label="點選解說步驟"></nav>
 <div id="loading">正在產生 840 張合成圖形，並訓練神經網路…</div>
 <div id="passBar" hidden>
  <div class="passHead"><b id="passMode"></b><span id="passNow" role="status"></span><span id="passCue" hidden></span></div>
  <div class="passHead"><button id="passListen">聽這一步</button><button id="passReplay">重播重算</button><button class="main" id="passApply">套用並重算</button><button id="passReset">還原</button></div>
 </div>
 <div id="sceneBox">
-<canvas id="scene" width="1200" height="410" aria-label="三維網路，拖曳可改變視角" hidden></canvas>
+<div id="netPan" style="min-width:0"><canvas id="scene" width="1200" height="492" aria-label="三維網路，拖曳可改變視角" hidden></canvas></div>
 <div id="passData" hidden></div>
 </div>
 
+<div id="nerveRead"></div>
 <canvas id="board" width="1200" height="248" aria-label="逐項計算與動態公式"></canvas>
 <div id="message"></div>
 <div class="row bar">
@@ -478,7 +503,7 @@ button,select{padding:6px 11px;font-size:14px}
 <select id="speed" aria-label="算式播放速度"><option value=".1">0.1×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
 <input type="range" id="term" min="1" max="9" value="1" aria-label="目前運算項次"><output id="position"></output>
 <label>追蹤<select id="unit" aria-label="追蹤神經元"></select></label>
-</div></section>
+</div><div id="nerveHelp">拖曳可旋轉，窄螢幕可左右滑動。移到神經元上可追線，點選可放大算式。每條連到隱藏層的線彙整同一方向的 36 個特徵。前向傳播時，線越粗表示該組的加權貢獻絕對值越大。分枝是示意，光點表示計算方向。圖下方用活化值乘以輸出權重，算出這顆神經元對兩類分數的貢獻。將一顆的輸出設為 0 時，其餘 11 顆維持原值，重新計算兩類機率。第 06 步後自動用新權重重算。</div></section>
 <section id="lab" hidden><div class="tools"><h2>單張更新實驗</h2>
 <label>正解 y<select id="target"><option value="1">1　圓形</option><option value="0">0　非圓</option></select></label>
 <label>學習率 η<select id="eta"><option>0.01</option><option>0.05</option><option selected>0.20</option><option>0.50</option><option>1.00</option></select></label>
@@ -626,52 +651,173 @@ function disk(c,x,y,r,fill,stroke,width=1){
 function glow(c,x,y,r,col,op){
  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00'); c.save();c.globalAlpha*=op;disk(c,x,y,r,g);c.restore()
 }
-const centers=[-420,-95,193,386],W=1200,V=410;
+// A layer is drawn as a plane in space. The short, branched outlines are a
+// visual metaphor. All inter-layer signals use model values, without extra layers.
+const centers=[-465,-225,136,402],W=1200,V=492,inputSize=222,mapSize=112;
+const hPlus='#50f1d2',hMinus='#bb91ff',returnPink='#ff84ac',focusGold='#ffdb7c';
+let networkSolo=false,hoverCell=-1;
+const posText=x=>(x>0?'+':'')+figNum(x);
+const netDrift=t=>[-.06+.14*sin(.39*t),.036*sin(.67*t)];
+function sampleNetwork(){
+ const run=stage===6,wait=run?CUR.i:5;
+ const w=run?(wait===0?CUR.pass.old.w:CUR.pass.next.w):stage===5?CUR.newW:weight();
+ const r=run?(wait===0?CUR.pass.old.r:CUR.pass.next.r):stage===5?CUR.after:result;
+ const back=stage===4||run&&wait===4,update=stage===5;
+ const follow=hoverCell>=0?hoverCell:networkSolo?unit:CUR.j;
+ const err=r.p-target;
+ const delta=ar(H,j=>err*(w[B+j]-w[B+H+j])*(1-r.h[j]*r.h[j]));
+ const incoming=ar(H,j=>ar(4,g=>{
+   let v=0;for(let k=g*36;k<(g+1)*36;k++){
+    const t=sample.f[k];v+=update?Math.abs(w[j*N+k]-DAT.w[j*N+k]):back?Math.abs(delta[j]*t):t*w[j*N+k]
+   }
+   return v
+ }));
+ const outgoing=ar(H,j=>ar(2,o=>update?w[B+o*H+j]-DAT.w[B+o*H+j]:(back?(o?-err:err):r.h[j])*w[B+o*H+j]));
+ const strength=arr=>{
+  const high=Math.max(1e-20,...arr.flat().map(Math.abs));
+  return arr.map(line=>line.map(v=>Math.sqrt(Math.abs(v)/high)))
+ };
+ return {w,r,follow,back,update,wait,err,delta,incoming,outgoing,into:strength(incoming),out:strength(outgoing)}
+}
+function networkHint(s){
+ const {w,r,follow:j,back,update,wait,err,delta}=s,h=r.h[j],id='h'+sub(j+1),n=figNum;
+ const v=w[B+j],q=w[B+H+j],py=1/(1+Math.exp(r.z[1]-r.z[0]+(v-q)*h));
+ let a=back?'← 反向傳播':update?'更新兩層參數':'前向傳播 →';
+ const product=(label,v)=>label+' '+n(h)+' × '+(v<0?'('+n(v)+')':n(v))+' ≈ '+posText(h*v);
+ let terms;
+ if(wait<2)terms=['特徵 x'+sub(DAT.k+1)+' = '+n(DAT.f[DAT.k]),wait===0?'重新代入 144 個特徵':'12 顆同時活化',wait===0?'使用更新後的權重':'h = tanh(加權和＋偏差)'];
+ else if(back)terms=['圓形回傳 '+posText(err*v),'非圓回傳 '+posText(-err*q),'δ'+sub(j+1)+' = '+posText(delta[j])];
+ else if(update){
+  const idx=j*N+DAT.k;
+  terms=['w['+(j+1)+','+(DAT.k+1)+']　'+n(DAT.w[idx])+' → '+n(w[idx]),'Δw = '+posText(w[idx]-DAT.w[idx]),'依目前學習率試算']
+ }else if(wait===2)terms=[product('圓形',v),product('非圓',q),'累加 12 顆的貢獻與偏差'];
+ else terms=[product('圓形',v),product('非圓',q),'假設 '+id+' = 0，圓形機率 '+figPct(py)];
+ const sHTML='<b>'+a+'</b><strong>'+id+'　'+(wait===0?'等待輸入':posText(h))+'</strong>'+terms.map(v=>'<span>'+v+'</span>').join('');
+ if($('nerveRead').dataset.last!==sHTML){$('nerveRead').innerHTML=sHTML;$('nerveRead').dataset.last=sHTML}
+ $('nerveRead').classList.toggle('feedback',back);
+ const label='3D 類神經網路，144 個特徵連至 12 顆隱藏層神經元，'+a+'，'+id+' 的活化值 '+(wait===0?'等待重算':n(h))+(wait<3?'，重新計算中':'，圓形機率 '+figPct(r.p));
+ if(canvas.getAttribute?.('aria-label')!==label)canvas.setAttribute('aria-label',label)
+}
+function netFocus(v){
+  networkSolo=v;hoverCell=-1;
+  classbtn('netAll',!v);classbtn('netOne',v);dirty=true
+}
+function setupNetwork(){
+ $('netAll').onclick=()=>{
+  netFocus(false);
+  if(!blank){playback(false);setStage(2);togglePlay(true)}
+ };
+ $('netOne').onclick=()=>netFocus(true);
+ $('netShape').onclick=()=>{
+  choose(shape<0||shape>=4?0:shape+1);
+  playback(false);setStage(2);togglePlay(true)
+ };
+ $('netBack').onclick=()=>{if(!blank){playback(false);setStage(4);togglePlay(true)}};
+ canvas.onpointerleave=()=>{if(hoverCell!==-1){hoverCell=-1;dirty=true}};
+ netFocus(false)
+}
+function openNetwork(reveal=false){
+ stopCalc();stopFigTalk();
+ viewMode(false);hoverCell=-1;
+ setStage(2);togglePlay(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ render();
+ const pan=$('netPan');
+ if(pan.clientWidth<canvas.clientWidth)pan.scrollLeft=canvas.clientWidth*.615-pan.clientWidth/2;
+ if(reveal)$('oldstage').scrollIntoView({block:'start',behavior:'instant'})
+}
+// All curves have 3D end points and 3D control points. Norms only rescale
+// line thickness for display. No display-only values enter prediction.
 function scene(c,clock){
- const run=stage===6,waiting=run&&CUR.i<3;
- const netW=run?(CUR.i===0?CUR.pass.old.w:CUR.pass.next.w):stage===5?CUR.newW:weight();
- const res=run?(CUR.i===0?CUR.pass.old.r:CUR.pass.next.r):stage===5?CUR.after:result;
- c.save();c.beginPath();c.rect(0,0,W,V);c.clip();c.fillStyle=bg;c.fillRect(0,0,W,V);
- const yaw=rot+(auto?-.10+.22*sin(clock*.52):0),pitch=.195+tilt+(auto?.045*sin(clock*.81):0),ca=cos(yaw),sa=sin(yaw),ct=cos(pitch),st=sin(pitch);
- const zScale=zoom*(1-.15*Math.abs(yaw)),van=2350;
- function pt(x,y,z){
- let u=ca*x-sa*z,d=sa*x+ca*z,k=van*zScale/(van-(d*ct-st*y));
- return [599+u*k,204+(y*ct+d*st)*k,k]}
- const point=(p)=>pt(...p);
- const ray=(a,b,t)=>a.map((q,i)=>mix(q,b[i],t));
- const proj=(x,y,z,u,v,w=0,ang=.54)=>[x+u*cos(ang)+w*sin(ang),y+v,z-u*sin(ang)+w*cos(ang)];
- for(let x=-1150;x<1200;x+=50)poly(c,[pt(x,163,-800),pt(x,163,640)],null,'#2f5a802e');
- for(let z=-800;z<=650;z+=50)poly(c,[pt(-1500,163,z),pt(1500,163,z)],null,'#2f5a802e');
- let haze=c.createLinearGradient(0,0,0,V);haze.addColorStop(0,bg);haze.addColorStop(.44,bg+'ab');haze.addColorStop(.85,bg+'00');haze.addColorStop(1,bg+'b0');c.fillStyle=haze;c.fillRect(0,0,W,V);
- const beat=(i)=>step===i?.9+.1*sin(clock*5):0;
- centers.forEach((x,i)=>{
- let [u,v,k]=pt(x,0,0);glow(c,u,v,235*k,colors[i],.047+.07*beat(i));
- let [a,b]=pt(x,159,0);c.save();c.translate(a,b);c.scale(1,.17);glow(c,0,0,141*k,colors[i],.15);c.restore()
- });
- let A=centers[0],F=centers[1],Hc=centers[2],D=centers[3];
- const tiles=ar(4,i=>[F+(i%2-.5)*146,(Math.floor(i/2)-.5)*149,(.5-i%2)*44]);
- const ns=ar(H,j=>proj(Hc,0,0,(j%3-1)*59,(Math.floor(j/3)-1.5)*68,0,.68));
- const end=[[D,-61,0],[D,61,0]];
- const active=[];sample.im.forEach((v,i)=>{if(v>.45)active.push(i)});
- function link(a,b,color,i,level,strength){
- let lit=false;
- let p=point(a),q=point(b);c.globalAlpha=(.072+.23*strength)*(lit?1.32:.84);poly(c,[p,q],null,color,.72+strength*.75);
- if((i%3===0||strength>.65)&&lit){
- let t=(clock*.63+i*.381)%1,[x,y,k]=point(ray(a,b,t));c.globalAlpha=.82;
- let m=point(ray(a,b,Math.max(0,t-.085)));poly(c,[m,[x,y]],null,color,1.65*k);disk(c,x,y,2.05*k,white)
+ const S=sampleNetwork(),{r:res,follow,wait,back,update,into,out}=S;
+ const waiting=wait<3,run=stage===6,one=networkSolo||hoverCell>=0;
+ networkHint(S);
+ const t=clock,drift=netDrift(t),yaw=rot+(auto?drift[0]:0),pitch=.13+tilt+(auto?drift[1]:0);
+ const ca=cos(yaw),sa=sin(yaw),ct=cos(pitch),st=sin(pitch),van=2750;
+ const scale=zoom*(1-.13*Math.abs(yaw));
+ const pt=(x,y,z)=>{
+   let u=ca*x-sa*z,d=sa*x+ca*z,k=van*scale/(van-d*ct+st*y);
+   return [600+u*k,250+(y*ct+d*st)*k,k]
+ };
+ const point=p=>pt(...p);
+ const proj=(x,y,z,u,v,w=0,ang=.45)=>[x+u*cos(ang)+w*sin(ang),y+v,z-u*sin(ang)+w*cos(ang)];
+ const [A,F,Hc,D]=centers;
+ const tiles=ar(4,i=>[F+(i%2-.5)*132,(Math.floor(i/2)-.5)*151,(.5-i%2)*41]);
+ const ns=ar(H,j=>proj(Hc,0,0,(j%3-1)*122,(Math.floor(j/3)-1.5)*100,0,.52));
+ const end=[[D,-86,3],[D,86,3]];
+ neuronPositions=ns.map(point);
+ c.save();c.beginPath();c.rect(0,0,W,V);c.clip();c.fillStyle='#030b17';c.fillRect(0,0,W,V);
+ glow(c,656,244,505,'#154466',.32);glow(c,161,241,298,'#126772',.14);
+ glow(c,1020,283,328,'#2e1964',.18);
+ for(let x=-1080;x<1080;x+=52)poly(c,[pt(x,208,-620),pt(x,208,579)],null,'#3a679124',1);
+ for(let z=-620;z<=579;z+=60)poly(c,[pt(-1400,208,z),pt(1400,208,z)],null,'#42749d1c',1);
+ for(let i=0;i<216;i++){
+  const [x,y]=pt(672*sin(i*359.43),237*cos(i*113.4),400*sin(i*31.715));
+  disk(c,x,y,.35+.52*(1+cos(i*7))/2,i%2?'#95bbec52':'#81e8e942')
  }
- c.globalAlpha=1
- }
- tiles.forEach((b,j)=>{
- for(let i=0;i<10&&active.length;i++){
- let ix=active[Math.floor(active.length*(i+j*.22)/10)];
- link(proj(A,0,0,(ix%24-11.5)*11,(Math.floor(ix/24)-11.5)*11),proj(...b,-42,(i-4.5)*9),colors[j],i+j*10,1,.49)}
- ns.forEach((n,i)=>{
- let w=netW,s=0;
- for(let k=j*36;k<j*36+36;k++)s+=sample.f[k]*w[i*N+k];
- link(proj(...b,41,(i-5.5)*8),n,colors[j],i+j*12,2,clamp(Math.abs(s)/1.2))})
+ const focal=back?returnPink:focusGold;
+ const roll=(1-cos(t*4.2))/2;
+ const phase=(t*.33)%1;
+ const travel=(level)=>{
+   if(stage===0||stage===1)return level===0;
+   if(stage===6)return wait===0?level===0:wait===1?level===1:wait===4?level>0:level===2;
+   if(back||update)return level>0;
+   return true
+ };
+ const impulse=(level)=>{
+   if(back)return (level===2?0:.45);
+   return [0,.21,.52][level]
+ };
+ const thread=(first,last,level,id,strength,col,main,fade=1)=>{
+   const dx=last[0]-first[0],dy=last[1]-first[1],bend=sin(7.71*id)*17;
+   const m1=[first[0]+dx*.38,first[1]+dy*.045+bend,first[2]+27*cos(id*.7)];
+   const m2=[last[0]-dx*.35,last[1]-dy*.055-bend*.64,last[2]-30*sin(id*5.9)];
+   const p=point(first),q=point(last),u=point(m1),v=point(m2);
+   const path=()=>{c.beginPath();c.moveTo(p[0],p[1]);c.bezierCurveTo(u[0],u[1],v[0],v[1],q[0],q[1])};
+   const on=travel(level)&&strength>.00001,hot=main;
+   let opacity=fade*(one?(main?1:.085):main?.9:.58);
+   const amp=clamp(strength);
+   const span=level===0?.34:back?.5:.43;
+   const loc=((phase-impulse(level)-.075*(.5+.5*sin(id*4.13))+1)%1)/span;
+   const f=back?1-loc:loc;
+   const lit=on&&loc>=0&&loc<1&&(!one||main);
+   c.save();c.lineCap='round';c.strokeStyle=col;
+   path();
+   c.globalAlpha=opacity*(.045+.10*amp)*(on?1:.55);
+   c.lineWidth=2.4+3.2*amp;c.stroke();
+   c.globalAlpha=opacity*(.25+.62*amp)*(on?1:.55);
+   c.lineWidth=.48+1.78*amp+(hot?.55:0);c.stroke();
+   if(lit){
+    const at=s=>{const b=1-s;return [0,1].map(d=>b*b*b*p[d]+3*b*b*s*u[d]+3*b*s*s*v[d]+s*s*s*q[d])};
+    const head=at(f),tail=at(clamp(f+(back?.15:-.15)));
+    const fadeIn=clamp(Math.min(loc,1-loc)*11);
+    c.globalAlpha=fadeIn*(hot?1:.42+.5*amp)*fade;
+    c.beginPath();c.moveTo(...tail);
+    for(let i=1;i<=4;i++)c.lineTo(...at(clamp(f+(back?1:-1)*.15*(1-i/4))));
+    c.lineWidth=1.4+1.4*amp;c.stroke();
+    glow(c,...head,5+amp*7,col,.86);disk(c,...head,(hot?2.2:1.1)+amp*1.25,white,col,.6)
+   }
+   c.restore()
+ };
+ const active=[];
+ sample.im.forEach((v,i)=>{if(v>.48)active.push(i)});
+ if(!back&&!update)tiles.forEach((b,g)=>{
+  for(let n=0;n<5&&active.length;n++){
+   const m=active[Math.floor((n+g*.23)/5*active.length)];
+   const a=proj(A,0,0,(m%24-11.5)*inputSize/24,(Math.floor(m/24)-11.5)*inputSize/24);
+   thread(a,proj(...b,-46,(n-2)*17),0,6*g+n,.61,colors[g],false,.78)
+  }
  });
- ns.forEach((n,i)=>end.forEach((e,j)=>link(n,e,j?gold:mint,i*2+j,3,clamp(Math.abs(res.h[i]*netW[B+j*H+i])*1.5))));
+ // One strand sums one 36-feature group, preserving the actual 144 × 12 layout.
+ const ordered=ar(H,i=>i).filter(i=>i!==follow).concat(follow);
+ for(const j of ordered){
+  const hot=j===follow,cell=ns[j];
+  for(let g=0;g<4;g++){
+   const from=proj(...tiles[g],53,((j+.5)/12-.5)*101,1);
+   let tone=back?returnPink:update?gold:colors[g];
+   thread(from,cell,1,j*4+g,into[j][g],tone,hot)
+  }
+  for(let o=0;o<2;o++)thread(cell,end[o],2,j*2+o,out[j][o],back?returnPink:update?gold:o?gold:mint,hot)
+ }
  function panel(x,y,z,size,im,col,idx){
  const a=idx<0,s=size/24,r=size/2,depth=a?10:5;
  const p=(u,v,h=0)=>point(proj(x,y,z,u,v,h));
@@ -685,7 +831,7 @@ function scene(c,clock){
  for(let j=0;j<=24;j+=a?1:4){
  let f=j*s-r;poly(c,[p(f,-r),p(f,r)],null,col+'35',.55);poly(c,[p(-r,f),p(r,f)],null,col+'35',.55)}
  let scan=((clock*.41)%1)*size-r;
- if(false){
+ if((a&&stage===0)||(!a&&stage===1&&idx===0)){
  poly(c,box(-r,Math.max(-r,scan-29),r,scan),mint+'19');
  poly(c,[p(-r,scan),p(r,scan)],null,mint,1.7)}
  for(let i=575;i>=0;i--){
@@ -700,28 +846,113 @@ function scene(c,clock){
  let [u,v,k]=p(-r+11,-r+11,4);disk(c,u,v,11*k,'#081422e0',col+'90');
  poly(c,[[u-6*k*sin(idx*TAU/8),v+6*k*cos(idx*TAU/8)],[u+6*k*sin(idx*TAU/8),v-6*k*cos(idx*TAU/8)]],null,col,2*k)}
  }
- panel(A,0,0,264,sample.im,mint,-1);
- [1,3,0,2].forEach(i=>panel(...tiles[i],121,sample.maps[i],colors[i],i));
- function sphere(n,col,val,radius,on){
- let [x,y,k]=point(n),r=k*radius;
- glow(c,x,y,2.65*r,col,.13+.37*val);
- let g=c.createRadialGradient(x-r*.34,y-r*.44,r*.03,x,y,r*1.08);
- g.addColorStop(0,white);g.addColorStop(.25,col);g.addColorStop(.79,col+'50');g.addColorStop(1,'#111c35');
- disk(c,x,y,r,'#091527');c.globalAlpha=.28+.72*val;disk(c,x,y,r,g);c.globalAlpha=1;disk(c,x,y,r,null,col+'cc',1.05*k);
- if(on)disk(c,x,y,r+(4+1.3*sin(clock*4))*k,null,col+'9c',1.3*k);
+
+ panel(A,0,0,inputSize,sample.im,mint,-1);
+ [1,3,0,2].forEach(i=>panel(...tiles[i],mapSize,sample.maps[i],colors[i],i));
+ // A tapered, branched contour belongs to a single soma. It does not
+ // indicate a trainable connection between neurons in the same layer.
+ function soma(loc,idx,tone,amount,r0,peak,focus=false){
+   const [x,y,k]=point(loc),r=r0*k,light=clamp(amount),body=clamp(.25+.7*light+.24*peak);
+   const halo=back?returnPink:tone;
+   c.save();c.translate(x,y);
+   c.globalAlpha=one&&!focus&&idx<H?.35:1;
+   glow(c,0,0,r*(2.4+.62*light+.4*peak),halo,.12+.26*light+.16*peak);
+   c.save();c.scale(r,r);
+   const seed=idx*17.72;
+   const dendrite=(angle,size,az,n)=>{
+    const u=cos(angle),v=sin(angle);
+    const turn=.18*sin(seed+n*5.43),w=.115+.06*az;
+    const tip=size,mid=.78*size,sway=turn*size;
+    c.save();c.transform(u,v,-v,u,0,0);
+    c.beginPath();c.moveTo(.59,-w*2);
+    c.bezierCurveTo(1.08,-w,mid,sway-w,tip,sway*.44);
+    c.bezierCurveTo(mid,sway+w,.99,w,.57,w*1.9);c.closePath();
+    c.fillStyle=tone+'a3';c.fill();
+    c.strokeStyle=tone+'ae';c.lineWidth=.032;c.beginPath();c.moveTo(1,0);
+    c.quadraticCurveTo(mid,sway,tip,sway*.44);c.stroke();
+    if(size>1.49){
+     const fork=n%2===0?-1:1;
+     c.beginPath();c.moveTo(1.16,sway*.41);
+     c.bezierCurveTo(1.36,sway*.55,mid,sway+fork*.23,tip*.92,sway+fork*.34);c.stroke();
+     disk(c,tip*.92,sway+fork*.34,.042,tone+'b0')
+    }
+    disk(c,tip,sway*.44,.041+.024*az,tone);
+    c.restore()
+   };
+   for(let n=0;n<11;n++){
+    const a=(n+.26*sin(seed+n*33.8))*TAU/11+.07*sin(seed);
+    const az=.5+.5*sin(seed+n*231.7);
+    dendrite(a,1.27+.8*az-.23*Math.abs(sin(a)),az,n)
+   }
+   c.restore();
+   const g=c.createRadialGradient(-r*.25,-r*.5,r*.03,0,0,r*1.03);
+   g.addColorStop(0,white);g.addColorStop(.29,tone);g.addColorStop(.58,tone+'cd');g.addColorStop(.88,tone+'42');g.addColorStop(1,tone+'c0');
+   disk(c,0,0,r,'#07192e');c.save();c.globalAlpha*=body;disk(c,0,0,r,g);c.restore();
+   disk(c,0,0,r,null,tone+'af',1.35);
+   disk(c,0,0,r*.66,'#071a31d4',tone+'8f',.9);
+   if(peak>.03){
+    c.save();c.globalAlpha*=peak*.78;disk(c,0,0,r*(1.16+.32*(1-peak)),null,halo,1.5);c.restore()
+   }
+   const arc=(t,col,size)=>{
+    c.beginPath();c.arc(0,0,r+3.4,-Math.PI/2,-Math.PI/2+TAU*clamp(t));c.lineWidth=size;c.strokeStyle=col;c.stroke()
+   };
+   arc(1,tone+'30',1.8);arc(light,tone,2.65);
+   if(focus)disk(c,0,0,r+7+roll*1.6,null,focusGold,2.2);
+   if(idx<H)put(c,0,0,String(idx+1),r*1.19,Math.min(18,r*.87),white,700,'center');
+   else put(c,0,0,idx===H?'圓':'非',r*1.14,r*.75,white,700,'center');
+   c.restore()
  }
- for(let i=H-1;i>=0;i--)sphere(ns[i],res.h[i]>=0?lilac:blue,Math.abs(res.h[i]),15,run&&CUR.i===1);
- end.forEach((n,i)=>{
- let val=waiting?0:i?1-res.p:res.p,col=i?gold:mint,[x,y,k]=point(n);
- sphere(n,col,val,22,val>=.5);
- let u=Math.min(x+40*k,1041),v=y;
- pen(c,u,v-16,i?'非圓':'圓形',17,val>=.5?white:muted,600);
- pen(c,u,v+13,waiting?'計算中':stage>=5?figPct(val):pct(val),waiting?19:24,val>=.5?col:muted,700);
- c.fillStyle='#24374d';c.fillRect(u,v+36,110,4);c.fillStyle=col;c.fillRect(u,v+36,val*110,4)
+ const wave=(center,width=.125)=>{
+   const a=Math.abs(phase-center);return Math.max(0,1-Math.min(a,1-a)/width)
+ };
+ const neuronWave=wave(back?.51:.66);
+ const biggest=Math.max(...DAT.delta.map(Math.abs),1e-20);
+ for(const j of ordered){
+   const h=res.h[j],clr=h>=0?hPlus:hMinus,selected=j===follow;
+   const a=wait<1?0:Math.abs(h);
+   const power=!travel(1)&&!travel(2)?0:update?roll*Math.abs(DAT.delta[j])/biggest:neuronWave;
+   soma(ns[j],j,clr,a,19+4*a,power,selected);
+ }
+ for(const j of ordered){
+   const [x,y,k]=neuronPositions[j],h=res.h[j],clr=h>=0?hPlus:hMinus,selected=j===follow;
+   if(one&&!selected)continue;
+   const lineY=y+39*k;
+   framebox(c,x-34*k,lineY-10*k,68*k,20*k,6,'#061326ec',selected?focusGold:'#17334a');
+   put(c,x,lineY,wait<1?'…':posText(h),63*k,14.3*k,selected?focusGold:clr,700,'center')
+ }
+ end.forEach((e,o)=>{
+  const val=waiting?0:o?1-res.p:res.p,col=o?gold:mint,[x,y,k]=point(e);
+  soma(e,H+o,col,val,28,travel(2)?wave(back?.05:.96)*(.3+.7*val):0);
+  const u=Math.min(x+49*k,1075);
+  put(c,u,y-22,o?'非圓':'圓形',111,17,val>=.5?white:muted,600);
+  put(c,u,y+8,waiting?'計算中':figPct(val),117,waiting?18:25,val>=.5?col:muted,700);
+  c.fillStyle='#1c334b';c.fillRect(u,y+33,105,4);
+  c.fillStyle=col;c.fillRect(u,y+33,105*val,4)
  });
- neuronPositions=ns.map(point);
- neuronPositions.forEach(([x,y,k],ix)=>{disk(c,x,y,11.5*k,'#051629ad');pen(c,x,y,String(ix+1),14*k,white,700,'center')});
- if(DAT)focus3d(c,ns,tiles,end,proj,point,clock);
+ const box=(base,l,t,s,size,clr)=>{
+ let sc=size/24;
+ let xy=(x,y)=>point(proj(...base,(x-12)*sc,(y-12)*sc,10));
+ poly(c,[xy(l,t),xy(l+s,t),xy(l+s,t+s),xy(l,t+s)],clr+'30',clr,2.3);
+ return xy(l+s/2,t+s/2)
+ };
+
+ if(stage===0){
+  const x=DAT.px%24,y=Math.floor(DAT.px/24);
+  box([A,0,0],x-1,y-1,3,inputSize,gold);
+  box([A,0,0],x-1+CUR.i%3,y-1+Math.floor(CUR.i/3),1,inputSize,white);
+  box(tiles[0],x,y,1,mapSize,mint)
+ }else if(stage<=2||stage>=4){
+  const [m,x,y]=getBlock(CUR.a);
+  box(tiles[m],x,y,4,mapSize,focal);
+  if(stage===1)box(tiles[m],x+CUR.i%4,y+Math.floor(CUR.i/4),1,mapSize,white);
+  if(run&&wait===0)box([A,0,0],x,y,4,inputSize,mint)
+ }
+
+ const tag=(x,s,m,color)=>put(c,x,22,s,m,16,color,700,'center');
+ tag(136,'輸入影像　24 × 24',234,'#bdd9e7');
+ tag(374,'4 個方向　144 個特徵',250,'#bdd9e7');
+ tag(736,'同一隱藏層　12 顆神經元 · tanh',375,'#d3deef');
+ tag(1060,'輸出層　Softmax',240,'#bdd9e7');
  c.restore()
 }
 
@@ -876,49 +1107,6 @@ function applyOnce(){
  custom=nw;updates++;refresh();prep()
 }
 function getBlock(a){return [Math.floor(a/36),a%6*4,Math.floor(a%36/6)*4]}
-function focus3d(c,ns,tiles,end,proj,point,clock){
- let d=DAT,{j,i,a}=CUR,col=stage===6&&i===4?rose:inks[stage],f=point(ns[j]);
- const box=(base,l,t,s,size,clr)=>{
- let sc=size/24;
- let xy=(x,y)=>point(proj(...base,(x-12)*sc,(y-12)*sc,10));
- poly(c,[xy(l,t),xy(l+s,t),xy(l+s,t+s),xy(l,t+s)],clr+'30',clr,2.3);
- return xy(l+s/2,t+s/2)
- };
- function path(p,q,clr){
- poly(c,[p,q],null,clr,2);let t=(clock*1.3)%1;
- const angle=Math.atan2(q[1]-p[1],q[0]-p[0]),head=[mix(p[0],q[0],.65),mix(p[1],q[1],.65)];
- poly(c,[head,[head[0]-12*cos(angle-.42),head[1]-12*sin(angle-.42)],[head[0]-12*cos(angle+.42),head[1]-12*sin(angle+.42)]],clr);
- disk(c,mix(p[0],q[0],t),mix(p[1],q[1],t),4.2,white,clr,2)
- }
- if(stage===6){
-  let [m,x,y]=getBlock(a),center=box(tiles[m],x,y,4,121,col);
-  if(i===0){
-    const input=box([centers[0],0,0],x,y,4,264,mint);
-    path(input,center,mint);
-    framebox(c,center[0]-69,center[1]-44,138,30,7,'#092137ed','#3a857e');
-    pen(c,center[0],center[1]-29,'x'+sub(a+1)+' = '+fmt(d.f[a]),17,white,700,'center')
-  }
-  if(i===1)path(center,f,col);
-  if(i===2||i===3)end.forEach((e,o)=>path(f,point(e),o?gold:mint));
-  if(i===4){end.forEach(e=>path(point(e),f,rose));path(f,center,rose)}
- }else if(stage===0){
- let x=d.px%24,y=Math.floor(d.px/24),b=[centers[0],0,0];
- box(b,x-1,y-1,3,264,gold);box(b,x-1+i%3,y-1+Math.floor(i/3),1,264,white);
- path(point(proj(...b,(x-11.5)*11,(y-11.5)*11,12)),box(tiles[0],x,y,1,121,mint),mint)
- }else if(stage<=2||stage>=4){
- let [m,x,y]=getBlock(a);
- let center=box(tiles[m],x,y,4,121,col);
- if(stage===1)box(tiles[m],x+i%4,y+Math.floor(i/4),1,121,white);
- else if(stage===2)path(center,f,col);else path(f,center,col)
- }
- if(stage>=2){
- let [x,y,k]=f;
- if(stage>=3&&stage<6)end.forEach((e,t)=>{let p=point(e);if(stage===3)path(f,p,t?gold:mint);else path(p,f,col)});
- disk(c,x,y,21*k,'#09243c',col,2.7);pen(c,x,y,String(j+1),19,white,700,'center');
- pen(c,x,y+34*k,'h'+sub(j+1),15,col,700,'center')
- }
-}
-
 const MH=248;
 function equation(c,part=0){
  const d=DAT,{w,r,im,f,k,px,vals,pix,kernel,mult,terms,u,scores,delta,e}=d,{i,j,a,n}=CUR,hl=inks[stage],id=sub(j+1),ix=sub(k+1),h=r.h[j],row=j*N;
@@ -1483,12 +1671,12 @@ function figureTick(dt){
 
 function classbtn(id,active){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',active)}
 function viewMode(lens){
- closeFigure();
+ hoverCell=-1;closeFigure();
  lensMode=lens;
  for(let id of ['micro','extra','morelens','functionrow','calc'])$(id).hidden=!lens;
  for(let id of ['oldstage','lab','home','orbit'])$(id).hidden=lens;
  classbtn('closeUp',lens);classbtn('network',!lens);
- $('modeTitle').textContent=lens?'活化函數怎麼改變圓形機率？':'從像素算出圓形機率';
+ $('modeTitle').textContent=lens?'活化函數怎麼改變圓形機率？':'12 顆神經元如何一起認出圓形？';
  if(!lens){if(!blank)$('readout').textContent='圓形分數 '+pct(result.p);setStage(2,false);togglePlay(true)}
  dirty=true
 }
@@ -1563,7 +1751,7 @@ function initMicro(){
  $('zbar').oninput=e=>liveZ(+e.target.value);$('zero').onclick=()=>liveZ(0);
  $('actual').onclick=()=>liveZ(null);
  $('triple').onclick=()=>{const val=probe;shortCalc(3);if(val!==null)liveZ(val)};
- $('network').onclick=()=>viewMode(false);$('closeUp').onclick=()=>{viewMode(true);infoLens();jumpLens(2,1)};
+ setupNetwork();$('network').onclick=()=>openNetwork();$('closeUp').onclick=()=>{viewMode(true);infoLens();jumpLens(2,1)};
  $('truth').onchange=e=>{target=+e.target.value;previous=null;prep();$('target').value=target;labinfo();jumpLens(6,1)};
  $('rate').onchange=e=>{limit=+e.target.value;infoLens();jumpLens(7,1)};
  $('feature').onchange=e=>{manualK=clamp(Math.round(Number(e.target.value)||1),1,144)-1;jumpLens(0,manualK/143);infoLens()};
@@ -1614,7 +1802,7 @@ let neuronPositions=[];
 function pickNeuron(x,y){
  let rect=canvas.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/V),dx=(x-rect.left-(rect.width-W*scale)/2)/scale,dy=(y-rect.top-(rect.height-V*scale)/2)/scale;
  let picks=neuronPositions.map(([a,b,k],i)=>[Math.hypot(dx-a,dy-b),i,k]).sort((a,b)=>a[0]-b[0]);
- return picks.length&&picks[0][0]<=Math.max(22*picks[0][2],9/scale)?picks[0][1]:-1
+ return picks.length&&picks[0][0]<=Math.max(25*picks[0][2],10/scale)?picks[0][1]:-1
 }
 function selectBall(e){
  if(!drag||e.pointerId!==drag.id)return;
@@ -1718,11 +1906,12 @@ function orbit(on){auto=on;$('orbit').classList.toggle('active',on);$('orbit').s
 function render(){
  if(lensMode){drawLens();dirty=false;return}
  drawBoard();
- let w=Math.round(canvas.clientWidth*Math.min(2,window.devicePixelRatio||1)),h=Math.round(canvas.clientHeight*Math.min(2,window.devicePixelRatio||1));
+ const scale3d=Math.min(2,Math.max(1.35,window.devicePixelRatio||1));let w=Math.round(canvas.clientWidth*scale3d),h=Math.round(canvas.clientHeight*scale3d);
  if(!w||!h)return;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  let k=Math.min(w/W,h/V);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.setTransform(k,0,0,k,(w-k*W)/2,(h-k*V)/2);
+ $('nerveRead').hidden=blank;$('netBack').disabled=blank;
  if(!blank)scene(ctx,time);
  else pen(ctx,600,200,'請在下方畫一個圖形，或選取範例',34,muted,500,'center');
  dirty=false
@@ -1758,10 +1947,10 @@ function playback(on){
 }
 function tick(t){
  // Give slow canvas frames time to advance, while keeping hidden tabs still.
- const inPass=!lensMode&&stage>=5&&anim&&!playingTrain;
+ const inPass=!lensMode&&anim&&!playingTrain;
  const dt=(inPass&&document.hidden?0:Math.min(inPass ? .75 : .1,(t-last)/1000))*Number($('speed').value);last=t;
  if(lensMode){if(figureMode)figureTick(dt/Number($('speed').value));else tickLens(dt/Number($('speed').value))}
- if(!lensMode&&anim&&!blank&&!playingTrain){time+=dt;phase+=dt;tau=clamp(phase/durations[stage]);
+ if(!lensMode&&anim&&!blank&&!playingTrain&&!document.hidden){time+=dt;phase+=dt;tau=clamp(phase/durations[stage]);
  if(phase>=durations[stage]+1.6){if(stage===6){togglePlay(false)}else setStage(stage+1)}
  current();dirty=true}
  if(playingTrain){
@@ -1797,11 +1986,16 @@ function init(){
  if(!document.fullscreenEnabled)$('full').hidden=true;
  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
  canvas.onpointerdown=e=>{
- if(drag)return;canvas.setPointerCapture(e.pointerId);
- if(auto){rot=-.10+.22*sin(time*.52);tilt=.045*sin(time*.81);orbit(false)}
+ if(drag)return;if(e.pointerType==='touch'&&canvas.clientWidth>window.innerWidth){drag={id:e.pointerId,x:e.clientX,y:e.clientY,rot,tilt,touch:true};return}canvas.setPointerCapture(e.pointerId);
+ hoverCell=-1;if(auto){[rot,tilt]=netDrift(time);orbit(false)}
  drag={x:e.clientX,y:e.clientY,r:rot,t:tilt,id:e.pointerId}
  };
- canvas.onpointermove=e=>{if(!drag){canvas.style.cursor=!blank&&pickNeuron(e.clientX,e.clientY)>=0?'pointer':'grab';return}if(drag.id!==e.pointerId)return;
+ canvas.onpointermove=e=>{if(!drag){
+   const h=blank||e.pointerType==='touch'?-1:pickNeuron(e.clientX,e.clientY);
+   if(h!==hoverCell){hoverCell=h;dirty=true}
+   canvas.style.cursor=h>=0?'pointer':'grab';return
+  }
+  if(e.pointerId!==drag.id||drag.touch)return;
  rot=clamp(drag.r+(e.clientX-drag.x)*2/canvas.clientWidth,-.47,.42);
  tilt=clamp(drag.t+(e.clientY-drag.y)*1.2/canvas.clientHeight,-.42,.185);
  zoom=1-.22*Math.abs(rot)-.32*Math.abs(tilt);
@@ -2479,6 +2673,7 @@ function setupBook(voice,rate,synth,canSpeak){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
  window.addEventListener('pagehide',()=>halt());
  function enter(){
+  if(window.location?.hash===''||window.location?.hash==='#neural'){openNetwork(window.location.hash==='#neural');return}
   if(['#rerun','#cycle'].includes(window.location?.hash)){
    passView(window.location.hash==='#cycle'?5:6,false,true);return
   }
@@ -2502,9 +2697,9 @@ function setupNarration(){
   {title:'由左往右看完整網路',at:'scene',net:1,
    say:'從左邊的圓往右看。四張小圖分別找出不同方向的邊緣。每張圖分成三十六區，四張合起來，就有一百四十四個特徵。',
    key:'24 × 24 像素 → 4 張方向圖 → 4 × 36 個特徵。'},
-  {title:'找到第 3 顆神經元',at:'scene',net:2,region:[788,51,98,90],
-   say:'看右半部這一排球，找到第一排最右邊，編號三的那顆。這十二顆神經元收到相同的特徵，各自用不同的權重計算。我們把第三顆放大。',
-   key:'每一顆都接收 144 個特徵，使用自己的權重與偏差。'},
+  {title:'找到第 3 顆神經元',at:'scene',net:2,region:[792,45,104,110],
+   say:'看右邊的神經元，找到第一排最右邊，編號三的那顆。這十二顆在同一層，同時接收一百四十四個特徵，各自用不同的權重計算。青色代表正的活化值，紫色代表負的活化值。第三顆是紫色的。看圖下方，它連到圓形的權重也是負的。負乘負得正，所以它反而幫圓形加分。我們把第三顆放大。',
+   key:'12 顆在同一層，各自使用自己的權重與偏差。外圈越長，活化值的絕對值越大。'},
   {title:'橘框的權重怎麼來？',part:0,t:12.5/144,region:[10,122,223,72],
    say:'看左邊橘框。上面的特徵值來自這張圓，下面的權重是模型學來的。它一開始隨機抽到正零點零四八。每三十二張訓練圖更新一次，第六次從正變負。第一輪更新二十次以後，就得到負零點零八七二。現在把上下兩個數相乘，這一項就會把加權和往下拉。',
    key:'x₁₃ × w[3,13] ≈ 0.5330 × (−0.0872) ≈ −0.0465。導覽後點橘框，可逐批查看權重。'},
@@ -2609,8 +2804,8 @@ function setupNarration(){
   status.textContent=done?'完成':waiting?'等你繼續':!playing?'已暫停':!voiceOn||blocked?'字幕模式':tracks.has(now)?'本機錄音':getVoice()?.lang||'zh-TW';
  }
  function capture(){
-  saved={shape,lines,epoch,custom,previous,updates,replayApplied,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,lensMode,rot,tilt,auto,zoom,stage,tau,anim,moving,blank,time,gap,seed,lensElapsed,playingTrain,phase,trainTime};
-  playback(false);custom=null;previous=null;updates=0;limit=.2;eta=.2;unit=2;manualK=12;which=0;target=1;
+  saved={networkSolo,viewLeft:$('netPan').scrollLeft,shape,lines,epoch,custom,previous,updates,replayApplied,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,lensMode,rot,tilt,auto,zoom,stage,tau,anim,moving,blank,time,gap,seed,lensElapsed,playingTrain,phase,trainTime};
+  netFocus(false);playback(false);custom=null;previous=null;updates=0;limit=.2;eta=.2;unit=2;manualK=12;which=0;target=1;
   $('eta').value='0.20';$('rate').value='0.20';$('unit').value=unit;rot=tilt=0;zoom=1;orbit(false);
   epoch=1;choose(0);showEpoch(1)
  }
@@ -2623,7 +2818,7 @@ function setupNarration(){
   $('eta').value=eta.toFixed(2);$('rate').value=limit.toFixed(2);
   const m=historyNet[epoch];
   $('stats').innerHTML='<span>驗證損失 <b>'+m.loss.toFixed(3)+'</b></span><span>驗證正確率 <b>'+(m.hit/2).toFixed(1)+'%（'+m.hit+' / 200）</b></span>';
-  paint();outputs();orbit(s.auto);viewMode(s.lensMode);setStage(s.stage,false,s.tau);togglePlay(s.anim);lensPlay(s.moving);playback(s.playingTrain);
+  paint();outputs();orbit(s.auto);netFocus(s.networkSolo);viewMode(s.lensMode);$('netPan').scrollLeft=s.viewLeft;setStage(s.stage,false,s.tau);togglePlay(s.anim);lensPlay(s.moving);playback(s.playingTrain);
   phase=s.phase;trainTime=s.trainTime;plot();dirty=true
  }
  function view(l){
@@ -2645,6 +2840,10 @@ function setupNarration(){
   if(reveal&&!l.at&&sc.scrollWidth>sc.clientWidth){
    const r=l.region;
    sc.scrollLeft=Math.max(0,(r[0]+r[2]/2)*mag.clientWidth/1200-sc.clientWidth/2)
+  }
+  if(reveal&&l.at==='scene'){
+   const pan=$('netPan');
+   pan.scrollLeft=l.region?(l.region[0]+l.region[2]/2)*canvas.clientWidth/W-pan.clientWidth/2:0
   }
   let box=getBox();
   if(reveal){
@@ -2668,7 +2867,7 @@ function setupNarration(){
    if(key!==token||!playing||!active)return;
    const p=clamp((t-begin)/ms);
    if(l.motion)ratio=ease(p/.85);
-   if(l.net===undefined)lc=(t-begin)/1000;
+   if(l.net===undefined)lc=(t-begin)/1000;else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)time=(t-begin)/1000;
    dirty=true;
    if(p<1.5)travel=requestAnimationFrame(walk)
   }
