@@ -280,6 +280,45 @@ button,select{padding:6px 11px;font-size:14px}
 #micro.flowing{scroll-margin-top:5px}
 @media(max-width:800px){#figureBar{padding:6px 8px;gap:6px}.figureGroup,.figureGroup label{gap:5px}#figureBar button,#figureBar select{font-size:13px;padding:4px 7px}#figTip{font-size:14px}#figScroll{scrollbar-width:thin}#figPlot{min-width:970px}}
 @media(max-width:460px){#figureBar select,#figureBar button{font-size:12px;padding:4px 6px;min-height:30px}#figPlay{min-width:0}#figureBar label{font-size:12px}#figOpen,#wtOpen{grid-column:auto}}
+#steps{grid-template-columns:repeat(7,minmax(0,1fr))}
+#steps button{font-size:14px;gap:6px}
+#oldstage{scroll-margin-top:6px}
+#scene{height:auto;aspect-ratio:1200/410;max-height:390px}
+#sceneBox{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#sceneBox.showPass{grid-template-columns:minmax(0,1fr) minmax(306px,28%)}
+#sceneBox.showPass #scene{max-height:none}
+#passBar,.passHead{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#passBar{justify-content:space-between;background:#102538;padding:8px 12px;border-bottom:1px solid #244158}
+#passMode{display:inline-block;color:#ffd18c;padding:3px 10px;background:#332b27;border-radius:6px;font-size:14px}
+#passMode.applied{background:#123d3c;color:#72f6ce}
+#passNow{color:#e2effb;font-size:15px;font-weight:600}
+#passBar button{font-size:14px;min-height:33px;padding:4px 9px}
+#passBar button:disabled{opacity:.4;cursor:default}
+#passData{align-self:stretch;padding:8px 10px;background:#0c1c30;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #254159;gap:2px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.4}
+.passRow{display:grid;grid-template-columns:1.06fr 1fr 1fr;align-items:center;padding:4px 7px;gap:5px;border-radius:5px;color:#c0d6e9}
+.passRow:nth-child(odd){background:#10223a}
+.passRow>span{text-align:right}
+.passRow>span:last-child{color:#6cebcf;font-weight:650}
+.passRow.active{background:#243340;box-shadow:inset 3px 0 #ffd185;color:#fff}
+.passRow.active>span:last-child{color:#ffda95}
+.passRow.pending>span:last-child{color:#6c829c}
+.passRow.top{background:none;color:#a2bdd6;padding-bottom:6px;border-bottom:1px solid #304761;border-radius:0}
+.passRow small{font-size:13px;white-space:nowrap}
+.passRow span{white-space:nowrap;letter-spacing:-.2px}
+@media(max-width:1020px){#steps button{font-size:13px;gap:4px}#passBar button{font-size:13px}#passData{font-size:13px}.passRow{padding:3px 6px}}
+@media(max-width:900px){
+ #steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #steps button{padding:6px 0;flex-direction:row}
+ #steps button:last-child{grid-column:span 2}
+ #sceneBox.showPass{grid-template-columns:1fr}
+ #passData{border-left:0;border-top:1px solid #254159;padding:5px 9px}
+ .passRow{padding:2px 7px}
+ #passNow{font-size:13px}
+ #passBar{padding:7px;gap:6px}.passHead{gap:5px}
+ #passBar button{font-size:12px;padding:3px 7px;min-height:30px;min-width:0}
+ #passMode{font-size:12px;padding:3px 6px}
+}
+@media(max-width:540px){#steps button{font-size:12px;gap:1px;flex-direction:column}#steps button b{font-size:12px}#sceneBox.showPass #scene{min-height:140px}.passRow{font-size:13px}}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
@@ -421,9 +460,17 @@ button,select{padding:6px 11px;font-size:14px}
 </details>
 </div>
 <section class="stage" id="oldstage" hidden>
-<div style="padding:7px 15px;color:#a8ded9;font-size:14px">拖曳可旋轉，點選編號 1～12 的球體可放大該神經元。完整網路使用 tanh。</div><nav id="steps" aria-label="點選解說步驟"></nav>
+<div style="padding:7px 15px;color:#a8ded9;font-size:14px">拖曳可旋轉，點選編號 1～12 的球體可放大該神經元。完整網路使用 tanh。第 06 步更新後，會自動進入第 07 步重算。</div><nav id="steps" aria-label="點選解說步驟"></nav>
 <div id="loading">正在產生 840 張合成圖形，並訓練神經網路…</div>
+<div id="passBar" hidden>
+ <div class="passHead"><b id="passMode"></b><span id="passNow" role="status"></span><span id="passCue" hidden></span></div>
+ <div class="passHead"><button id="passListen">聽這一步</button><button id="passReplay">重播重算</button><button class="main" id="passApply">套用並重算</button><button id="passReset">還原</button></div>
+</div>
+<div id="sceneBox">
 <canvas id="scene" width="1200" height="410" aria-label="三維網路，拖曳可改變視角" hidden></canvas>
+<div id="passData" hidden></div>
+</div>
+
 <canvas id="board" width="1200" height="248" aria-label="逐項計算與動態公式"></canvas>
 <div id="message"></div>
 <div class="row bar">
@@ -463,7 +510,7 @@ button,select{padding:6px 11px;font-size:14px}
 <p><strong>影像處理</strong>　手繪筆畫先依外接矩形置中，最長邊縮放到 18 格，線寬統一為 1.85 格，再以 24 × 24 灰階影像表示。用固定的 Sobel 運算子得到 Gₓ、Gᵧ，取 |Gₓ cos θ + Gᵧ sin θ|，θ 為 0°、45°、90°、135°。小圓圈內的線段表示敏感的邊緣方向，與梯度垂直。</p>
 <p><strong>神經網路</strong>　每張方向圖以 4 × 4 格取不重疊平均，得到 4 × 6 × 6 = 144 個輸入。隱藏層 h = tanh(W₁x + b₁)，紫球表示非負，藍球表示負，越亮代表絕對值越大。輸出層以 Softmax(W₂h + b₂) 計算兩類分數，分數較高者為預測類別。</p>
 <p><strong>訓練</strong>　每次開啟都在本機用固定亂數種子生成 640 張訓練圖與另外 200 張驗證圖。圓形占一半，其餘為正方形、三角形、橢圓與缺口圓，加入角度、線寬與輪廓變化。每批 32 張，使用交叉熵、反向傳播與 Adam 更新兩層權重與偏差，學習率 0.013。方向濾波器固定。滑桿回放每輪儲存的參數，曲線顯示全部輪次。</p>
-<p><strong>單張更新</strong>　選擇正解 y 與學習率 η 後，按「試算更新」可看 η 從 0 增到設定值。按「套用一次」才會使用設定的 η 對單張圖執行一次梯度下降，同時修正 W、V 和兩組偏差。這是獨立的教學實驗。切換圖形會保留修正後的權重，切換訓練輪次或按「回到原權重」會清除手動更新。驗證曲線和正確率只對應原始模型。手繪圖的正解由使用者指定。</p>
+<p><strong>單張更新</strong>　選擇正解 y 與學習率 η 後，按「試算更新」可看 η 從 0 增到設定值。按「套用一次」才會使用設定的 η 對單張圖執行一次梯度下降，同時修正 W、V 和兩組偏差。第 07 步會讓同一張圖再跑一次，重算活化值、分類機率與損失，並以新參數計算下一次的梯度。按「重播重算」不會再改權重，按「再更新一次」才會用新梯度繼續更新。這是單張圖的教學實驗，正式訓練每次讀入一批 32 張圖。切換圖形會保留修正後的權重，切換訓練輪次或按「回到原權重」會清除手動更新。驗證曲線和正確率只對應原始模型。手繪圖的正解由使用者指定。</p>
 <p><strong>計算符號</strong>　I 是灰階值，K 是 Sobel 係數，m 是方向圖的數值，x 是分區平均。示範從第一張方向圖平均值最大的區塊取樣，依圖形選擇其中一點。W 為隱藏層權重，V 為輸出層權重，兩層各有自己的偏差 b。δ 表示損失對隱藏層加權和的偏導數。反向傳播會依序顯示 12 顆神經元，並停在選定的神經元。</p>
 <p><strong>課堂實驗</strong>　先把輪次拉回 0，再播放訓練。接著改變缺口角度，找出模型第一次改判為非圓的角度。分數不一定隨著角度單調下降。高分不保證圓周封閉或各點等距。驗證正確率僅代表同樣生成方式的合成圖，無法直接推論到手繪圖，更不能用來量測圓度。</p>
 </details>
@@ -581,6 +628,9 @@ function glow(c,x,y,r,col,op){
 }
 const centers=[-420,-95,193,386],W=1200,V=410;
 function scene(c,clock){
+ const run=stage===6,waiting=run&&CUR.i<3;
+ const netW=run?(CUR.i===0?CUR.pass.old.w:CUR.pass.next.w):stage===5?CUR.newW:weight();
+ const res=run?(CUR.i===0?CUR.pass.old.r:CUR.pass.next.r):stage===5?CUR.after:result;
  c.save();c.beginPath();c.rect(0,0,W,V);c.clip();c.fillStyle=bg;c.fillRect(0,0,W,V);
  const yaw=rot+(auto?-.10+.22*sin(clock*.52):0),pitch=.195+tilt+(auto?.045*sin(clock*.81):0),ca=cos(yaw),sa=sin(yaw),ct=cos(pitch),st=sin(pitch);
  const zScale=zoom*(1-.15*Math.abs(yaw)),van=2350;
@@ -617,11 +667,11 @@ function scene(c,clock){
  let ix=active[Math.floor(active.length*(i+j*.22)/10)];
  link(proj(A,0,0,(ix%24-11.5)*11,(Math.floor(ix/24)-11.5)*11),proj(...b,-42,(i-4.5)*9),colors[j],i+j*10,1,.49)}
  ns.forEach((n,i)=>{
- let w=weight(),s=0;
+ let w=netW,s=0;
  for(let k=j*36;k<j*36+36;k++)s+=sample.f[k]*w[i*N+k];
  link(proj(...b,41,(i-5.5)*8),n,colors[j],i+j*12,2,clamp(Math.abs(s)/1.2))})
  });
- ns.forEach((n,i)=>end.forEach((e,j)=>link(n,e,j?gold:mint,i*2+j,3,clamp(Math.abs(result.h[i]*weight()[B+j*H+i])*1.5))));
+ ns.forEach((n,i)=>end.forEach((e,j)=>link(n,e,j?gold:mint,i*2+j,3,clamp(Math.abs(res.h[i]*netW[B+j*H+i])*1.5))));
  function panel(x,y,z,size,im,col,idx){
  const a=idx<0,s=size/24,r=size/2,depth=a?10:5;
  const p=(u,v,h=0)=>point(proj(x,y,z,u,v,h));
@@ -660,13 +710,13 @@ function scene(c,clock){
  disk(c,x,y,r,'#091527');c.globalAlpha=.28+.72*val;disk(c,x,y,r,g);c.globalAlpha=1;disk(c,x,y,r,null,col+'cc',1.05*k);
  if(on)disk(c,x,y,r+(4+1.3*sin(clock*4))*k,null,col+'9c',1.3*k);
  }
- for(let i=H-1;i>=0;i--)sphere(ns[i],result.h[i]>=0?lilac:blue,Math.abs(result.h[i]),15,false);
+ for(let i=H-1;i>=0;i--)sphere(ns[i],res.h[i]>=0?lilac:blue,Math.abs(res.h[i]),15,run&&CUR.i===1);
  end.forEach((n,i)=>{
- let val=i?1-result.p:result.p,col=i?gold:mint,[x,y,k]=point(n);
+ let val=waiting?0:i?1-res.p:res.p,col=i?gold:mint,[x,y,k]=point(n);
  sphere(n,col,val,22,val>=.5);
  let u=Math.min(x+40*k,1041),v=y;
  pen(c,u,v-16,i?'非圓':'圓形',17,val>=.5?white:muted,600);
- pen(c,u,v+13,pct(val),24,val>=.5?col:muted,700);
+ pen(c,u,v+13,waiting?'計算中':stage>=5?figPct(val):pct(val),waiting?19:24,val>=.5?col:muted,700);
  c.fillStyle='#24374d';c.fillRect(u,v+36,110,4);c.fillStyle=col;c.fillRect(u,v+36,val*110,4)
  });
  neuronPositions=ns.map(point);
@@ -677,9 +727,9 @@ function scene(c,clock){
 
 let custom=null,unit=2,target=1,eta=.2,updates=0,stage=0,tau=0,DAT=null,CUR=null,previous=null;
 const weight=()=>custom||historyNet[epoch].w;
-const titles=['邊緣運算','區域平均','加權與活化','分類機率','反向傳播','權重更新'];
-const inks=[mint,blue,lilac,gold,'#ff9eae',mint];
-const durations=[7,7,12,9,9,8],counts=[9,16,144,12,12,100];
+const titles=['邊緣運算','區域平均','加權與活化','分類機率','反向傳播','權重更新','更新後重算'];
+const inks=[mint,blue,lilac,gold,'#ff9eae',mint,'#82cfff'];
+const durations=[7,7,12,9,9,6,18],counts=[9,16,144,12,12,100,5];
 const sub=n=>String(n).replace(/[0-9]/g,a=>'₀₁₂₃₄₅₆₇₈₉'[a]);
 // Only presentation is rounded. Keep tiny, nonzero updates visible in scientific notation.
 const shownPlaces=4;
@@ -720,6 +770,94 @@ function prep(){
  d.curve=ar(51,i=>lossOf(predict(adjust(d,eta*i/50),f),target));
  current()
 }
+// Step 06 sweeps the learning rate without committing. Step 07 replays one
+// parameter transition. Frame changes, scrubbing and narration never write weights.
+let replayApplied=false,cachedPass=null,passSilent=false;
+const passSteps=['沿用同一張圖的特徵','重新加權與活化','重算兩類分數','重算機率與損失','反傳求下一次梯度'];
+function newPass(d){
+ const last=replayApplied&&previous?previous:null;
+ if(cachedPass&&cachedPass.data===d&&cachedPass.last===last&&cachedPass.eta===eta&&cachedPass.unit===unit&&cachedPass.y===target)return cachedPass;
+ const start=last?last.start:d.w,finish=last?d.w:adjust(d,eta);
+ const oldR=last?predict(start,d.f):d.r,newR=predict(finish,d.f);
+ return cachedPass={data:d,last,eta,unit,y:target,rate:last?last.rate:eta,
+    old:passValues(start,oldR,d),next:passValues(finish,newR,d)}
+}
+function passValues(w,r,d){
+ const ix=unit*N+d.k,term=w[ix]*d.f[d.k];
+ let sumWX=0;
+ for(let i=0;i<N;i++)sumWX+=w[unit*N+i]*d.f[i];
+ const h=r.h[unit],v=w[B+unit],q=w[B+H+unit],e=r.p-target,delta=e*(v-q)*(1-h*h);
+ return {w,r,term,sumWX,z:sumWX+w[P+unit],h,v,q,e,delta,grad:delta*d.f[d.k],loss:lossOf(r,target)}
+}
+function passInfo(){
+ const {old:A,next:T,rate}=CUR.pass,d=DAT,j=unit,k=d.k,id=sub(j+1),ix=sub(k+1);
+ const K='w['+(j+1)+','+(k+1)+']',h='h′'+id,n=figNum,b=figB;
+ const diff=T.loss-A.loss,dir=diff===0?'不變':diff<0?'下降':'上升';
+ const classScore=(o,name)=>{
+   const s=T.r.z[o],v=o?T.q:T.v,other=s-v*T.h;
+   return name+'　'+b(v)+' × '+b(T.h)+' + '+b(other)+' ≈ '+n(s)
+ };
+ const pl=target?T.r.p:1-T.r.p;
+ return [
+  {lines:['①　換上新權重，仍用同一張圖',
+    'x'+ix+' = '+n(d.f[k])+'　　'+K+'　'+n(A.w[j*N+k])+' → '+n(T.w[j*N+k]),
+    '原乘積　'+b(A.w[j*N+k])+' × '+n(d.f[k])+' ≈ '+n(A.term),
+    '新乘積　'+b(T.w[j*N+k])+' × '+n(d.f[k])+' ≈ '+n(T.term)],
+    note:'同一張圖的邊緣與區域平均沒有改變。兩層的權重和偏差一起更新，這裡先追蹤第 '+(j+1)+' 顆神經元的第 '+(k+1)+' 條輸入。'},
+  {lines:['②　把 144 個新乘積加總，再加新偏差',
+    'z′'+id+' = Σₖ w′'+id+'ₖ xₖ + b′'+id+' ≈ '+n(T.sumWX)+' + '+b(T.w[P+j])+' ≈ '+n(T.z),
+    h+' = tanh('+n(T.z)+') ≈ '+n(T.h),
+    '第 '+(j+1)+' 顆的活化值　'+n(A.h)+' → '+n(T.h)],
+    note:'看亮起來的神經元。即使輸入特徵相同，換了權重與偏差，活化值也可能改變。十二顆都要重新計算。'},
+  {lines:['③　新輸出權重 × 新活化值 ＋ 其餘項',
+    classScore(0,'圓形'),classScore(1,'非圓'),
+    '分數差　s′非圓 − s′圓 ≈ '+n(T.r.z[1]-T.r.z[0])],
+    note:'順著兩條線看。每一類都要把這顆神經元的貢獻，加上另外十一顆的貢獻和新的輸出偏差，才得到完整分數。'},
+  {lines:['④　Softmax 重新分類，再算交叉熵',
+    'p′(圓) = 1 / [1 + exp('+n(T.r.z[1]-T.r.z[0])+')] ≈ '+n(T.r.p),
+    '圓形　'+figPct(A.r.p)+' → '+figPct(T.r.p)+'　　非圓　'+figPct(1-A.r.p)+' → '+figPct(1-T.r.p),
+    'L′ = −ln p′(正解) ≈ −ln('+n(pl)+') ≈ '+n(T.loss)],
+    note:'這張圖的正解是'+(target?'圓形':'非圓')+'。這次重算後，交叉熵'+dir+'。要判斷模型對沒看過的影像是否進步，還要看驗證集。'},
+  {lines:['⑤　用新機率與新權重，重新算梯度',
+    'e′ = p′(圓) − y ≈ '+n(T.r.p)+' − '+target+' ≈ '+n(T.e),
+    'δ′'+id+' = e′ (V′圓 − V′非圓) (1 − '+h+'²) ≈ '+n(T.delta),
+    'g′ = δ′'+id+' x'+ix+' ≈ '+b(T.delta)+' × '+n(d.f[k])+' ≈ '+n(T.grad)],
+    note:'只重算梯度，還沒做第二次更新。若繼續用同一張圖，下一次要用剛算出的新梯度。正式訓練通常會換下一批資料，再算新的梯度。'}
+ ][CUR.i]
+}
+function drawPass(){
+ const d=DAT,i=CUR.i,preview=stage===5,used=!preview&&!!CUR.pass.last;
+ const A=preview?passValues(d.w,d.r,d):CUR.pass.old,T=preview?passValues(CUR.newW,CUR.after,d):CUR.pass.next;
+ const ix=unit*N+d.k,j=unit+1,k=d.k+1,show=preview?4:i,n=figNum;
+ const line=(s,name,x,y,fmt=n)=>'<div class="passRow'+(s>show?' pending':s===show&&!preview?' active':'')+'"><small>'+name+'</small><span>'+fmt(x)+'</span><span>'+(s>show?'…':fmt(y))+'</span></div>';
+ const table='<div class="passRow top"><small>同一張圖</small><span>更新前</span><span>'+(preview?'試算中':'重算後')+'</span></div>'+
+   line(0,'w['+j+','+k+']',A.w[ix],T.w[ix])+line(1,'活化 h'+sub(j),A.h,T.h)+line(2,'圓形分數',A.r.z[0],T.r.z[0])+line(2,'非圓分數',A.r.z[1],T.r.z[1])+
+   line(3,'圓形機率',A.r.p,T.r.p,figPct)+line(3,'交叉熵 L',A.loss,T.loss)+line(4,'梯度 g',A.grad,T.grad);
+ if($('passData').innerHTML!==table)$('passData').innerHTML=table;
+ const swap=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+ swap('passMode',used?'已套用第 '+updates+' 次':'試算第 '+(updates+1)+' 次 · 尚未套用');
+ $('passMode').classList.toggle('applied',used);
+ swap('passNow',preview?'更新兩層參數，接著自動重算 →':(i+1)+' / 5　'+passSteps[i]);
+ swap('passApply',used?'再更新一次':'套用並重算');
+ $('passReset').disabled=!updates;
+ $('passReplay').hidden=preview;
+ swap('passCue',passSilent?'語音無法播放，請看下方文字。':'');
+ $('passCue').hidden=!passSilent
+}
+function passView(s,applied=false,reveal=false){
+ if(blank)return;
+ stopCalc();stopFigTalk();passSilent=false;
+ if(lensMode)viewMode(false);
+ playback(false);replayApplied=applied&&!!previous;setStage(s);togglePlay(true);
+ render();
+ if(reveal)$('oldstage').scrollIntoView({block:'start',behavior:'instant'})
+}
+function bindPass(){
+ $('passApply').onclick=()=>$('apply').onclick();
+ $('passReplay').onclick=()=>passView(6,replayApplied);
+ $('passReset').onclick=()=>$('restore').onclick();
+}
+
 function current(){
  const n=counts[stage],i=Math.min(n-1,Math.floor(tau*n)),d=DAT;
  let j=stage===3?i:stage===4?(unit+1+i)%H:unit;
@@ -728,17 +866,18 @@ function current(){
  if(stage===5){
  c.rate=Math.round(tau*100)/100*eta;c.newW=adjust(d,c.rate);c.after=predict(c.newW,d.f);c.loss=lossOf(c.after,target)
  }
- step=[0,1,2,3,3,2][stage]
+ if(stage===6)c.pass=newPass(d);
+ step=stage===6?[1,2,3,3,2][i]:[0,1,2,3,3,2][stage]
 }
 function applyOnce(){
  if(!DAT)return;
  let nw=adjust(DAT,eta),after=predict(nw,sample.f);
- previous={p:result.p,l:DAT.loss,newp:after.p,newl:lossOf(after,target)};
+ previous={p:result.p,l:DAT.loss,newp:after.p,newl:lossOf(after,target),start:DAT.w,rate:eta};
  custom=nw;updates++;refresh();prep()
 }
 function getBlock(a){return [Math.floor(a/36),a%6*4,Math.floor(a%36/6)*4]}
 function focus3d(c,ns,tiles,end,proj,point,clock){
- let d=DAT,{j,i,a}=CUR,col=inks[stage],f=point(ns[j]);
+ let d=DAT,{j,i,a}=CUR,col=stage===6&&i===4?rose:inks[stage],f=point(ns[j]);
  const box=(base,l,t,s,size,clr)=>{
  let sc=size/24;
  let xy=(x,y)=>point(proj(...base,(x-12)*sc,(y-12)*sc,10));
@@ -747,9 +886,21 @@ function focus3d(c,ns,tiles,end,proj,point,clock){
  };
  function path(p,q,clr){
  poly(c,[p,q],null,clr,2);let t=(clock*1.3)%1;
+ const angle=Math.atan2(q[1]-p[1],q[0]-p[0]),head=[mix(p[0],q[0],.65),mix(p[1],q[1],.65)];
+ poly(c,[head,[head[0]-12*cos(angle-.42),head[1]-12*sin(angle-.42)],[head[0]-12*cos(angle+.42),head[1]-12*sin(angle+.42)]],clr);
  disk(c,mix(p[0],q[0],t),mix(p[1],q[1],t),4.2,white,clr,2)
  }
- if(stage===0){
+ if(stage===6){
+  let [m,x,y]=getBlock(a),center=box(tiles[m],x,y,4,121,col);
+  if(i===0){
+    const input=box([centers[0],0,0],x,y,4,264,mint);
+    path(input,center,mint);
+    pen(c,center[0],center[1]-28,'x'+sub(a+1)+' = '+fmt(d.f[a]),17,white,700,'center')
+  }
+  if(i===1)path(center,f,col);
+  if(i===2||i===3)end.forEach((e,o)=>path(f,point(e),o?gold:mint));
+  if(i===4){end.forEach(e=>path(point(e),f,rose));path(f,center,rose)}
+ }else if(stage===0){
  let x=d.px%24,y=Math.floor(d.px/24),b=[centers[0],0,0];
  box(b,x-1,y-1,3,264,gold);box(b,x-1+i%3,y-1+Math.floor(i/3),1,264,white);
  path(point(proj(...b,(x-11.5)*11,(y-11.5)*11,12)),box(tiles[0],x,y,1,121,mint),mint)
@@ -761,7 +912,7 @@ function focus3d(c,ns,tiles,end,proj,point,clock){
  }
  if(stage>=2){
  let [x,y,k]=f;
- if(stage>=3)end.forEach((e,t)=>{let p=point(e);if(stage===3)path(f,p,t?gold:mint);else path(p,f,col)});
+ if(stage>=3&&stage<6)end.forEach((e,t)=>{let p=point(e);if(stage===3)path(f,p,t?gold:mint);else path(p,f,col)});
  disk(c,x,y,21*k,'#09243c',col,2.7);pen(c,x,y,String(j+1),19,white,700,'center');
  pen(c,x,y+34*k,'h'+sub(j+1),15,col,700,'center')
  }
@@ -803,14 +954,16 @@ function equation(c,part=0){
  '　 = '+par(e)+' × '+par(v)+' × (1 − '+par(h)+'²) = '+fmt(delta[j],5),
  '∂L/∂w['+(j+1)+','+(k+1)+'] = δ'+id+' x'+ix+' = '+par(delta[j],5)+' × '+fmt(f[k])+' = '+fmt(g,6)];
  caption='指定答案為「'+(target?'圓形':'非圓')+'」。沿著輸出層往回算，看看同一特徵對 12 顆神經元的權重梯度有何不同。'
+ }else if(stage===6){
+ const view=passInfo();title='同一張圖再算一次';badge='η = '+fmt(CUR.pass.rate);lines=view.lines;caption=view.note
  }else{
- title='單張圖的梯度下降';badge='η = '+fmt(CUR.rate,3);
+ title='兩層參數一起更新';badge='η = '+fmt(CUR.rate);
  let wp=w[row+k],g=d.g[row+k];
  lines=['w′ = w − η ∂L/∂w　　追蹤 w['+(j+1)+','+(k+1)+']',
- 'w′ = '+fmt(wp,6)+' − '+fmt(CUR.rate,3)+' × '+par(g,6)+' = '+fmt(CUR.newW[row+k],6),
+ 'w′ = '+fmt(wp,6)+' − '+fmt(CUR.rate)+' × '+par(g,6)+' ≈ '+fmt(CUR.newW[row+k],6),
  '重算　 p(圓)　 '+pct(r.p)+'    →    '+pct(CUR.after.p),
  '交叉熵　 L　 '+fmt(d.loss,6)+'    →    '+fmt(CUR.loss,6)];
- caption='以同一組梯度試算不同學習率。兩層的權重與偏差一起更新，曲線上的每一點都重新跑過前向傳播。'
+ caption='曲線上每一點都從相同的舊權重出發，試算不同的學習率。這裡同步更新兩層權重和偏差。接著用設定的學習率，把同一張圖再算一次。'
  }
  if(part===3)return caption;
  c.save();c.fillStyle='#0e2036';c.fillRect(0,0,1200,MH);
@@ -848,6 +1001,15 @@ function equation(c,part=0){
  poly(c,[[20,138],[390,138]],null,muted);
  delta.forEach((v,b)=>{let x=25+30*b;c.fillStyle=b===j?hl:'#547da2';c.fillRect(x,138,20,-70*v/max);txt(x+10,226,b+1+'',23,14,b===j?hl:muted,600,'center')});
  txt(26,55,'δ',25,18,white)
+ }else if(stage===6){
+ passSteps.forEach((name,t)=>{
+  const y=68+37*t,selected=i===t,clr=t===4?rose:mint;
+  if(selected)framebox(c,16,y-16,375,32,7,'#183446',clr);
+  disk(c,39,y,11,selected?clr:'#24394f');
+  txt(39,y+1,String(t+1),20,14,selected?bg:white,700,'center');
+  txt(63,y,name,285,17,selected?clr:t<i?white:muted,selected?700:500);
+  if(t<i)txt(370,y,'✓',20,17,mint,700,'center')
+ })
  }else{
  let l=Math.min(...d.curve),m=Math.max(...d.curve),x=t=>39+t*319,y=v=>197-117*(v-l)/(m-l||1);
  c.strokeStyle='#4b627a';c.lineWidth=1;c.beginPath();c.moveTo(38,57);c.lineTo(38,207);c.lineTo(378,207);c.stroke();
@@ -1449,7 +1611,7 @@ function drawLens(){
 }
 let neuronPositions=[];
 function pickNeuron(x,y){
- let rect=canvas.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/V),dx=(x-rect.left)/scale,dy=(y-rect.top-(rect.height-V*scale)/2)/scale;
+ let rect=canvas.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/V),dx=(x-rect.left-(rect.width-W*scale)/2)/scale,dy=(y-rect.top-(rect.height-V*scale)/2)/scale;
  let picks=neuronPositions.map(([a,b,k],i)=>[Math.hypot(dx-a,dy-b),i,k]).sort((a,b)=>a[0]-b[0]);
  return picks.length&&picks[0][0]<=Math.max(22*picks[0][2],9/scale)?picks[0][1]:-1
 }
@@ -1470,11 +1632,14 @@ const icons=['<circle cx="12" cy="12" r="9"/>','<rect x="4" y="4" width="16" hei
 let ready=false,playingTrain=false,trainTime=0,phase=0,last=0,dirty=true,drag=null,inking=null,lines=[],blank=false;
 const board=$('board');
 function syncStep(){
+ const show=stage>=5&&!blank;
+ $('passBar').hidden=$('passData').hidden=!show;$('sceneBox').classList.toggle('showPass',show);
  Array.from($('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));dirty=true;
  $('term').min=stage===5?0:1;$('term').max=counts[stage];
 }
 function togglePlay(v){if(playingTrain)playback(false);anim=v;$('play').textContent=v?'Ⅱ 暫停':'▶ 播放';dirty=true}
 function setStage(s,pause=false,progress=0){
+ if(s===5)replayApplied=false;
  stage=s;tau=progress;phase=tau*durations[s];if(pause)togglePlay(false);current();syncStep()
 }
 function setTerm(v){
@@ -1495,6 +1660,7 @@ function drawBoard(){
  c.save();c.beginPath();c.rect(0,0,dw,284);c.clip();c.translate(144,0);c.scale(1.18,1.18);equation(c,1);c.restore();
  c.save();c.translate(-410,292);equation(c,2);c.restore()
  }else equation(c);
+ if(stage>=5)drawPass();
  const n=stage===5?Math.round(tau*100):CUR.i+1;
  $('term').value=n;$('position').textContent=n+' / '+counts[stage];
  let note=equation(c,3);
@@ -1511,23 +1677,27 @@ function labinfo(){
  '試算不改權重。「套用一次」用目前的正解與學習率更新兩層，切換訓練輪次會重設。'
 }
 function labinit(){
+ bindPass();
  $('verify').ontoggle=audit;
  $('unit').innerHTML=ar(12,i=>'<option value="'+i+'">h'+sub(i+1)+'</option>').join('');$('unit').value=unit;
  $('quickEpoch').innerHTML=ar(21,i=>'<option value="'+i+'">第 '+i+' 輪</option>').join('');
- $('unit').onchange=e=>{unit=+e.target.value;prep();infoLens();audit();if(stage!==2&&stage!==5)setStage(2);else dirty=true};
+ $('unit').onchange=e=>{unit=+e.target.value;prep();infoLens();audit();if(stage!==2&&stage<5)setStage(2);else dirty=true};
  $('term').oninput=e=>setTerm(+e.target.value);
  $('prev').onclick=()=>setTerm(+$('term').value-1);
  $('next').onclick=()=>setTerm(+$('term').value+1);
- $('skip').onclick=()=>setTerm(counts[stage]);
- $('play').onclick=()=>{if(!anim&&tau>=1)setStage((stage+1)%6);togglePlay(!anim)};
+ $('skip').onclick=()=>stage===5?passView(6):setTerm(counts[stage]);
+ $('play').onclick=()=>{
+  if(!anim&&tau>=1){if(stage===6){passView(6,replayApplied);return}setStage(stage+1)}
+  togglePlay(!anim)
+ };
  $('target').onchange=e=>{target=+e.target.value;previous=null;prep();labinfo();setStage(4,true,1)};
  $('eta').onchange=e=>{eta=+e.target.value;prep();setStage(5,true,1)};
- $('try').onclick=()=>{playback(false);setStage(5);togglePlay(true)};
+ $('try').onclick=()=>passView(5,false,true);
  $('apply').onclick=()=>{
  if(blank)return;
- playback(false);applyOnce();outputs();setStage(3,true,1)
+ playback(false);applyOnce();outputs();passView(6,true,true)
  };
- $('restore').onclick=()=>{playback(false);showEpoch(epoch)};
+ $('restore').onclick=()=>{playback(false);replayApplied=false;showEpoch(epoch);setStage(3,true,1)};
  $('quickEpoch').onchange=e=>{playback(false);showEpoch(+e.target.value)};
  $('exampleId').onchange=e=>{let k=+e.target.value;if(k<5)choose(k);else{$('clear').onclick();pad.scrollIntoView({block:'center',behavior:'smooth'})}};
 }
@@ -1551,7 +1721,7 @@ function render(){
  if(!w||!h)return;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  let k=Math.min(w/W,h/V);
- ctx.setTransform(k,0,0,k,0,(h-k*V)/2);ctx.fillStyle=bg;ctx.fillRect(0,-V,W,V*3);
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.setTransform(k,0,0,k,(w-k*W)/2,(h-k*V)/2);
  if(!blank)scene(ctx,time);
  else pen(ctx,600,200,'請在下方畫一個圖形，或選取範例',34,muted,500,'center');
  dirty=false
@@ -1567,6 +1737,7 @@ function plot(){
  let [x,y]=ps[epoch];poly(c,[[x,0],[x,66]],null,white+'8a');disk(c,x,y,4,mint,white,1.5)
 }
 function outputs(){
+ if(!previous)replayApplied=false;
  if(figureMode){stopFigTalk();figureZ=null;figureRunning=false}
  if(!blank)prep();else $('message').textContent='等待輸入';
  labinfo();
@@ -1588,7 +1759,7 @@ function tick(t){
  let dt=Math.min(.1,(t-last)/1000)*Number($('speed').value);last=t;
  if(lensMode){if(figureMode)figureTick(dt/Number($('speed').value));else tickLens(dt/Number($('speed').value))}
  if(!lensMode&&anim&&!blank&&!playingTrain){time+=dt;phase+=dt;tau=clamp(phase/durations[stage]);
- if(phase>=durations[stage]+1.6){if(stage===5){togglePlay(false)}else setStage(stage+1)}
+ if(phase>=durations[stage]+1.6){if(stage===6){togglePlay(false)}else setStage(stage+1)}
  current();dirty=true}
  if(playingTrain){
  trainTime+=dt;
@@ -1609,7 +1780,10 @@ function init(){
  train();selectShape(0);prep();labinit();
  $('steps').innerHTML=titles.map((s,i)=>'<button style="--t:'+inks[i]+'"><b>0'+(i+1)+'</b>'+s+'</button>').join('');
  $('choices').innerHTML=icons.map((ic,i)=>'<button><svg viewBox="0 0 24 24">'+ic+'</svg>'+names[i]+'</button>').join('');
- Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>setStage(i,false));
+ Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>{
+  if(i>=5&&!blank)passView(i,i===6&&(stage===6?replayApplied:stage!==5&&!!previous));
+  else setStage(i,false)
+ });
  Array.from($('choices').children).forEach((b,i)=>b.onclick=()=>choose(i));
  $('gap').oninput=e=>{gap=+e.target.value;choose(4)};
  $('epoch').oninput=e=>{showEpoch(+e.target.value);playback(false)};
@@ -2173,7 +2347,7 @@ function setupBook(voice,rate,synth,canSpeak){
    figSpeech.onend=figSpeech.onerror=figSpeech.onstart=null;
    figSpeech=null;synth?.cancel()
   }
-  $('figTalk').textContent='聽這一式'
+  $('figTalk').textContent='聽這一式';$('passListen').textContent='聽這一步'
  };
  $('figTalk').onclick=()=>{
   if(figSpeech){stopFigTalk();return}
@@ -2194,11 +2368,22 @@ function setupBook(voice,rate,synth,canSpeak){
    '最後乘上第'+(k+1)+'個輸入特徵。這條權重的梯度約為'+number(g)+'。'+(g>0?'梯度為正，所以要試著減小權重。':g<0?'梯度為負，所以要試著加大權重。':'這次試算，權重會維持原值。'),
    '請看最下面。舊權重減去學習率乘以梯度，得到新權重。看看右邊重新計算的損失。'+(F.out.L<m.L?'損失下降了。':F.out.L>m.L?'損失增加了。':'損失沒有改變。')+'這是單一權重的試算，原本的模型仍然保留。'
   ];
-  const fail=()=>{figureSilent=true;stopFigTalk();dirty=true};
+  speakOne(lines[figureStep],false)
+ };
+ $('passListen').onclick=()=>{
+  if(figSpeech){stopFigTalk();return}
+  if(blank||stage<5||lensMode)return;
+  halt();togglePlay(false);passSilent=false;dirty=true;
+  const cue=stage===5?equation(null,3):passInfo().note;
+  speakOne(cue,true)
+ };
+ function speakOne(words,network){
+  const fail=()=>{if(network)passSilent=true;else figureSilent=true;stopFigTalk();dirty=true};
+  if(!canSpeak){fail();return}
   try{
-   const v=voice(),u=figSpeech=new SpeechSynthesisUtterance(lines[figureStep]);
+   const v=voice(),u=figSpeech=new SpeechSynthesisUtterance(words);
    if(v)u.voice=v;u.lang=v?.lang||'zh-TW';u.rate=+rate.value||.9;
-   $('figTalk').textContent='停止朗讀';
+   $(network?'passListen':'figTalk').textContent='停止朗讀';
    u.onend=()=>{if(figSpeech===u){figSpeech=null;stopFigTalk()}};
    u.onerror=()=>{if(figSpeech===u)fail()};
    u.onstart=()=>{clearTimeout(figGuard);figGuard=setTimeout(fail,Math.max(18000,u.text.length*600/u.rate))};
@@ -2206,7 +2391,7 @@ function setupBook(voice,rate,synth,canSpeak){
   }catch(e){fail()}
  };
  document.addEventListener('pointerdown',e=>{
-  if(figSpeech&&e.target!==$('figTalk'))stopFigTalk();
+  if(figSpeech&&e.target!==$('figTalk')&&e.target!==$('passListen'))stopFigTalk();
   if(figureRunning&&!$('figureWrap').contains(e.target)){figureRunning=false;dirty=true}
  },true);
  window.addEventListener('pagehide',stopFigTalk);
@@ -2291,6 +2476,9 @@ function setupBook(voice,rate,synth,canSpeak){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
  window.addEventListener('pagehide',()=>halt());
  function enter(){
+  if(['#rerun','#cycle'].includes(window.location?.hash)){
+   passView(window.location.hash==='#cycle'?5:6,false,true);return
+  }
   if(['#flow','#flow-back','#flow-update'].includes(window.location?.hash)){
    const st=window.location.hash==='#flow-back'?5:window.location.hash==='#flow-update'?10:-1;
    shortCalc(st===5?6:st===10?7:4);syncBookChapter(chapter);openFigure(st);return
@@ -2418,7 +2606,7 @@ function setupNarration(){
   status.textContent=done?'完成':waiting?'等你繼續':!playing?'已暫停':!voiceOn||blocked?'字幕模式':tracks.has(now)?'本機錄音':getVoice()?.lang||'zh-TW';
  }
  function capture(){
-  saved={shape,lines,epoch,custom,previous,updates,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,lensMode,rot,tilt,auto,zoom,stage,tau,anim,moving,blank,time,gap,seed,lensElapsed,playingTrain,phase,trainTime};
+  saved={shape,lines,epoch,custom,previous,updates,replayApplied,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,lensMode,rot,tilt,auto,zoom,stage,tau,anim,moving,blank,time,gap,seed,lensElapsed,playingTrain,phase,trainTime};
   playback(false);custom=null;previous=null;updates=0;limit=.2;eta=.2;unit=2;manualK=12;which=0;target=1;
   $('eta').value='0.20';$('rate').value='0.20';$('unit').value=unit;rot=tilt=0;zoom=1;orbit(false);
   epoch=1;choose(0);showEpoch(1)
@@ -2426,7 +2614,7 @@ function setupNarration(){
  function restore(){
   if(!saved)return;
   let s=saved;saved=null;
-  ({shape,lines,epoch,custom,previous,updates,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,rot,tilt,auto,zoom,stage,tau,blank,time,gap,seed,lensElapsed}=s);
+  ({shape,lines,epoch,custom,previous,updates,replayApplied,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,rot,tilt,auto,zoom,stage,tau,blank,time,gap,seed,lensElapsed}=s);
   if(!blank)selectShape(shape,lines);
   $('epoch').value=epoch;$('quickEpoch').value=epoch;$('counter').textContent=epoch;$('unit').value=unit;$('gap').value=gap;
   $('eta').value=eta.toFixed(2);$('rate').value=limit.toFixed(2);
@@ -2445,7 +2633,7 @@ function setupNarration(){
   const l=lessons[now],el=l.at?$(l.at):mag,r=el.getBoundingClientRect();
   if(!l.region)return {x:r.left,y:r.top,w:r.width,h:r.height};
   const [x,y,w,h]=l.region,k=l.at==='scene'?Math.min(r.width/W,r.height/V):r.width/1200;
-  return {x:r.left+x*k,y:r.top+y*k+(l.at==='scene'?(r.height-V*k)/2:0),w:w*k,h:h*k}
+  return {x:r.left+x*k+(l.at==='scene'?(r.width-W*k)/2:0),y:r.top+y*k+(l.at==='scene'?(r.height-V*k)/2:0),w:w*k,h:h*k}
  }
  function reposition(reveal){
   if(!active||done){focusRing.hidden=true;return}
