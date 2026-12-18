@@ -138,6 +138,108 @@ button,select{padding:6px 11px;font-size:14px}
 #tourBar .intro>div.flexline{gap:7px}
 #tourBar #tourQuickTest{color:#98f0df;border-color:#378b8b}
 #tourNotice{white-space:normal;overflow-wrap:anywhere}
+#jumpCalc{color:#ffdb91;border-color:#93744a;background:#302a24}
+#calc{margin-top:15px;background:#0c1e33;scroll-margin-top:10px;font-variant-numeric:tabular-nums;--bc-ink:#f2f7ff;--bc-sub:#a7c3dd;--bc-accent:#ffcf82}
+#calc .bcHead,#bcTitleRow,.bcActions,#bcKeys,#bcSettings,.bcFoot{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#calc .bcHead,#bcTitleRow,.bcFoot{justify-content:space-between}
+#calc .bcHead{padding:13px 17px;background:linear-gradient(105deg,#123354,#0c2036)}
+#calcTitle{display:inline-block;color:#ffdc93;margin-right:16px;font-size:20px}
+#bcCase{font-size:14px;color:#d2e7fb}
+#bcSettings{padding:12px 17px;gap:12px;border-bottom:1px solid #25405d;background:#112740}
+#bcSettings label,.bcOptions label{display:flex;align-items:center;gap:6px;color:#bed5ea;font-size:14px}
+#bcSettings input{padding:7px;border:1px solid #486077;font-size:15px;width:75px;color:white;background:#0f2137;border-radius:8px}
+#bcTabs{display:grid;grid-template-columns:repeat(9,1fr);background:#09182a;border-block:1px solid #2b4662}
+#bcTabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:10px 3px 8px;gap:6px}
+#bcTabs button:hover,#bcList button:hover{background:#192e45}
+#bcTabs b{color:#78aecf;font-size:12px}
+#bcTabs button[aria-pressed=true]{background:#193854;color:white;border-color:#ffcd83}
+#bcTabs button[aria-pressed=true] b{color:#ffcd83}
+#bcContent,#bcEmpty{padding:14px 17px}
+#bcTitleRow h3{font-size:19px;margin:0;color:var(--bc-ink)}
+#bcTitleRow{margin-bottom:12px}
+#bcLayout{display:grid;grid-template-columns:minmax(238px,1fr) minmax(344px,1.76fr) minmax(262px,1.21fr);gap:14px;align-items:start}
+#bcList{display:grid;gap:4px}
+#bcList button{display:flex;padding:8px 10px;gap:8px;text-align:left;justify-content:start;font-weight:500;background:#122941;border-color:transparent;font-size:14px}
+#bcList button b{margin-left:auto;color:#e2f4ff;font-weight:600}
+#bcList .bcNo{font-size:12px;color:#84aed0}
+#bcList button[aria-pressed=true]{background:#342c22;border-color:#cc9b51;color:var(--bc-accent)}
+#bcList button[aria-pressed=true] span,#bcList button[aria-pressed=true] b{color:var(--bc-accent)}
+#bcFocus,#bcExpanded article{background:#071627;border:1px solid #284865;border-radius:12px;padding:16px}
+#bcFocus{min-height:236px}
+.bcLabel{display:flex;gap:10px;align-items:center;color:var(--bc-accent);font-weight:700;font-size:16px}
+.bcLabel small{color:#dbbd88;font:600 13px system-ui}
+#calc .bcMath,#calc .bcSub,#calc .bcVal{overflow-wrap:anywhere;line-height:1.47;font-variant-numeric:tabular-nums}
+#calc .bcMath{font-size:20px;font-weight:600;margin:11px 0 7px;color:#f2f8ff}
+#calc .bcSub{font-size:17px;color:#cbe6ff}
+#calc .bcVal{font-size:21px;color:var(--mint);font-weight:650;margin-top:5px}
+#calc .bcHint{border-top:1px solid #27425c;padding-top:10px;margin-top:10px;color:#b2cee8;line-height:1.65;font-size:15px}
+#bcKeys{margin:11px 0 8px;display:grid;grid-template-columns:1fr 1.35fr 1fr}
+#bcKeys button{padding:8px 4px}#bcKeys button:disabled{opacity:.4;cursor:auto}
+.bcOptions{justify-content:center;gap:12px}.bcOptions input{width:auto}
+#bcAgain{padding:1px 3px;border:0;background:none;font-size:13px;color:#b2daff;text-decoration:underline;text-underline-offset:3px}
+#bcMsg{font-size:13px;color:#ffdb9e}
+#bcVisual{padding:12px;background:#0b192b;border:1px solid #243e58;border-radius:12px;min-width:0}
+#bcVisual h4,#bcExpanded h4{font-size:15px;margin:0 0 9px;color:#b4dafb}
+#bcVisual p{font-size:13px;line-height:1.6;color:var(--bc-sub);margin:8px 0 0}
+#bcVisual svg{display:block;width:100%;height:auto;max-height:251px}
+#bcVisual .bcLine{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid #243d56;color:var(--bc-sub)}
+#bcVisual .bcLine b{color:#e6f3ff;font-weight:550}
+#bcVisual .bcLine.selected b{color:#ffd696}
+#bcVisual .bcLine.selected{color:#ffd696}
+#bcVisual .bcPixel{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+#bcVisual .bcPixel button{font-size:12px;padding:6px 1px;border:1px solid transparent;color:white;border-radius:5px}
+#bcVisual .bcPixel button[aria-pressed=true]{border:1px solid #ffdc86;color:#ffdc86;box-shadow:inset 0 0 0 1px #ffdc86}
+#bcVisual .bcMat{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:6px 0 12px}
+#bcVisual .bcMat span{padding:4px 2px;text-align:center;background:#142c46;font-size:13px;border-radius:4px}
+#bcVisual .bcMat span:nth-child(5){color:var(--bc-accent)}
+#bcVisual .bcBars{display:flex;height:19px;border-radius:6px;overflow:hidden;margin:10px 0}
+#bcVisual .bcBars i{background:#50e5c0}#bcVisual .bcBars i+i{background:#ffbc78}
+#bcExpanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#bcExpanded .bcMath{font-size:17px}#bcExpanded .bcSub,#bcExpanded .bcHint{font-size:14px}#bcExpanded .bcVal{font-size:18px}
+#bcMore details{padding:10px 14px;margin-top:12px;background:#0b192c;border-radius:9px}
+#bcMore .scrollbox{margin-top:8px;max-height:350px}
+#bcMore table{font-size:14px}
+#bcMore thead th{position:sticky;top:0}
+#bcMore tr.key,#bcMore tr.key td{background:#413328;color:#ffd996}
+#bcMore p,.bcFoot{font-size:13px;color:#a5bfd9}
+.bcFoot{margin-top:12px;padding-top:11px;border-top:1px solid #26415c}
+.bcFoot span{flex:1;min-width:min(100%,245px)}
+#bcFollowing{color:var(--mint);background:#123439;border-color:#377873}
+@media(max-width:1030px){#bcTabs{grid-template-columns:repeat(5,1fr)}#bcLayout{grid-template-columns:minmax(240px,1fr) minmax(320px,1.65fr)}#bcVisual{grid-column:1/-1}#bcVisual .bcMat,#bcVisual .bcPixel{max-width:400px;margin-left:auto;margin-right:auto}#bcVisual .bcLine{max-width:490px;margin:auto}}
+@media(max-width:690px){#bcContent,#calc .bcHead,#bcSettings{padding:10px}#bcLayout,#bcExpanded{grid-template-columns:minmax(0,1fr)}#bcTabs{grid-template-columns:repeat(3,1fr)}#bcTabs button{font-size:13px;padding:8px 1px;gap:4px}#bcList{display:flex;overflow:auto;scrollbar-width:thin}#bcList button{padding:5px 8px;font-size:13px}#bcList button b{display:none}#bcCase{display:block;font-size:13px}#bcTitleRow h3{font-size:16px}#bcTitleRow button{font-size:12px}#bcFocus{padding:12px;min-height:0}#calc .bcMath{font-size:18px}#calc .bcSub{font-size:15px}#calc .bcVal{font-size:19px}#bcKeys{gap:5px}#bcSettings label{font-size:13px}#bcKeys button{font-size:13px}#bcSettings{gap:7px}.bcFoot{gap:8px}}
+#bcTabs{grid-template-columns:repeat(8,minmax(0,1fr))}
+#bcSubs,.bcSwitch,#bcPeek,#bcShort{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#bcSubs:not(:empty){margin:0 0 12px}
+#bcSubs button,.bcSwitch button{font-size:13px;padding:5px 9px}
+#bcSubs button[aria-pressed=true],.bcSwitch button[aria-pressed=true]{background:#103b40;color:var(--mint);border-color:#39b8a6}
+.bcSwitch{margin:8px 0}
+#bcPeek{padding:11px 16px;background:#142d46;border-bottom:1px solid #27455f}
+#bcShort{flex:1;min-width:min(310px,100%);gap:3px}
+#bcShort strong,#bcShort span{display:block;width:100%}
+#bcShort strong{color:#ffdb97;font-size:17px}
+#bcShort span{font-size:15px;color:#deedfa}
+#bcPeek button{padding:6px 10px}
+.bcCompare{display:grid;grid-template-columns:1.16fr 1fr 1.12fr 1fr;font-size:13px}
+.bcCompare span{padding:7px 2px;text-align:center;color:#def0ff;border-bottom:1px solid #23425e}
+.bcCompare span:nth-child(4n+1){text-align:left;color:#a7c8e4}
+.bcCompare span.emph{background:#3d3229;color:#ffda8e;font-weight:600}
+.bcChain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:end;margin:10px auto;color:#eeefff;font-size:12px;text-align:center}
+.bcChain span small{display:block;color:#92bada}
+.bcChain b{color:#ffc78a}
+#bcLayout{grid-template-columns:minmax(262px,1.04fr) minmax(330px,1.6fr) minmax(300px,1.2fr)}
+#bcList button{gap:5px;padding:8px}
+#bcList button b{font-size:13px}
+#bcFocus{border-top:2px solid #efb977}
+#bcReturn{color:#b5dcff}
+#bcVisual .bcLine{flex-wrap:wrap}
+@media(max-width:1090px){#bcTabs{grid-template-columns:repeat(4,1fr)}#bcLayout{grid-template-columns:minmax(245px,1fr) minmax(320px,1.65fr)}#bcVisual{grid-column:1/-1}.bcChain,.bcCompare{max-width:510px;margin:auto}.bcSwitch{justify-content:center}}
+@media(max-width:690px){#bcLayout{grid-template-columns:minmax(0,1fr)}#bcTabs button{flex-direction:column;gap:0;font-size:12px;white-space:normal}#bcList button{padding:6px 8px}.bcCompare{font-size:12px}.bcChain{font-size:11px}#bcPeek{padding:10px}#bcShort span{font-size:14px}#bcShort strong{font-size:15px}#bcPeek button{font-size:13px}#bcTabs b{font-size:11px}#bcSubs button{font-size:12px}}
+@media(max-width:370px){.bcChain{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;font-size:10px}.bcCompare{font-size:11px}#bcVisual{padding:7px}#bcTitleRow h3{overflow-wrap:anywhere}}
+#bcReview{color:#aaf6dd;border-color:#388d87;background:#12373d}
+#topbar>.tools:first-child{flex-wrap:wrap}
+#bcChain{font-variant-numeric:tabular-nums}
+#bcPeek .main{color:#062336}
+@media(max-width:460px){#topbar>.tools:first-child{display:grid;grid-template-columns:1fr 1fr;width:100%}#topbar>.tools:first-child button{font-size:13px}}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
 <aside id="tourBar" aria-label="語音導覽">
@@ -173,12 +275,12 @@ button,select{padding:6px 11px;font-size:14px}
 <button id="home"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重設視角</button>
 <button id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div></header>
-<div class="viewbar" id="topbar"><div class="tools"><button id="closeUp" class="active">放大神經元</button><button id="network">3D 完整網路</button></div>
+<div class="viewbar" id="topbar"><div class="tools"><button id="closeUp" class="active">放大神經元</button><button id="network">3D 完整網路</button><button id="jumpCalc">逐行驗算 ↓</button><button id="bcReview">看懂 04・07・08</button></div>
 <div class="tools" id="functionrow"><label>隱藏層 <select id="neuronNo" aria-label="選取神經元"></select></label>
 <div class="tools" id="actpick"><button id="fun0" class="active">tanh</button><button id="fun1">Sigmoid</button><button id="fun2">ReLU</button></div></div></div>
 <section id="micro">
 <nav id="chapters" aria-label="神經元八個計算步驟"></nav>
-<div id="pending">正在訓練圓形分類器…</div>
+<div id="bcPeek" hidden><div id="bcShort"></div><button id="bcListen" class="main">▶ 聽這一步</button><button id="bcQuick">拆解這一步</button><button id="bcReplay">重播動畫</button></div><div id="pending">正在訓練圓形分類器…</div>
 <div class="lensholder"><canvas id="lenspic" width="1200" height="566" aria-label="從三個輸入範例經過加總、偏差和活化函數到圓形機率，點擊曲線可試算"></canvas></div>
 <div id="guide"></div>
 <div class="row bar">
@@ -189,6 +291,38 @@ button,select{padding:6px 11px;font-size:14px}
 <label for="zbar">試算 z</label><input id="zbar" type="range" min="-6" max="6" step=".001" value="0">
 <output id="zvalue"></output><div class="tools"><button id="zero">z = 0</button><button id="actual">回到原始 z</button><button id="triple">並排比較</button></div>
 </div>
+</section>
+<section id="calc" aria-labelledby="calcTitle">
+ <div class="bcHead">
+  <div><h2 id="calcTitle">逐行驗算</h2><span id="bcCase"></span></div>
+  <div class="bcActions"><button id="bcTune" aria-expanded="false">調整條件</button><button id="bcReturn">回看動畫 ↑</button></div>
+ </div>
+ <div id="bcSettings" hidden>
+  <label>輸入<select id="bcShape" aria-label="驗算圖形"></select></label>
+  <label>輪次<select id="bcEpoch" aria-label="驗算輪次"></select></label>
+  <label>神經元<select id="bcUnit" aria-label="驗算神經元"></select></label>
+  <label>特徵 k<input type="number" id="bcK" min="1" max="144" step="1"></label>
+  <label>活化函數<select id="bcFn" aria-label="驗算活化函數"><option value="0">tanh</option><option value="1">Sigmoid</option><option value="2">ReLU</option></select></label>
+  <label>正解<select id="bcY" aria-label="驗算正解"><option value="1">圓形</option><option value="0">非圓</option></select></label>
+  <label>學習率<select id="bcLR" aria-label="試算學習率"></select></label>
+ </div>
+ <div id="bcTabs" role="group" aria-label="驗算章節"></div>
+ <div id="bcEmpty" hidden>請先在下方手繪區畫圖，或從「調整條件」選擇範例。</div>
+ <div id="bcContent">
+  <div id="bcTitleRow"><h3 id="bcQuestion"></h3><button id="bcAll" aria-expanded="false">展開全部算式</button></div>
+  <div id="bcSubs"></div><div id="bcLayout">
+   <div id="bcList" aria-label="選擇計算行"></div>
+   <div id="bcCenter">
+    <div id="bcFocus" aria-live="polite" aria-atomic="true"></div>
+    <div id="bcKeys"><button id="bcPrev">上一步</button><button id="bcRun" class="main">▶ 逐行講解</button><button id="bcNext">下一步</button></div>
+    <div class="bcActions bcOptions"><label><input type="checkbox" id="bcSound" checked> 合成旁白</label><button id="bcAgain">重聽本行</button><span id="bcMsg" role="status"></span></div>
+   </div>
+   <div id="bcVisual"></div>
+  </div>
+  <div id="bcExpanded" hidden></div>
+  <div id="bcMore"></div>
+  <div class="bcFoot"><span id="bcScope"></span><button id="bcFollowing"></button></div>
+ </div>
 </section>
 <section id="extra">
 <div class="row"><h2>追蹤一個權重</h2><span id="caseInfo"></span></div>
@@ -343,7 +477,7 @@ function predict(w,f){
  for(let j=0;j<2;j++){let s=w[O+j];for(let k=0;k<H;k++)s+=w[B+j*H+k]*h[k];z[j]=s}
  return {h,z,p:1/(1+Math.exp(z[1]-z[0]))}
 }
-const historyNet=[];
+const historyNet=[],trainRecords=[];
 function train(){
  function dataset(n){return ar(n,i=>{let k=i%2?1+(i>>1)%4:0;return {k,f:readShape(example(k,true),1.85+.42*sym()).f,y:+(k===0)}})}
  let data=dataset(640),test=dataset(200),w=vec(O+2),g=vec(w.length),m=vec(w.length),v=vec(w.length),t=0;
@@ -356,6 +490,7 @@ function train(){
  if(e===E)break;
  for(let i=data.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[data[i],data[j]]=[data[j],data[i]]}
  for(let i=0;i<data.length;i+=32){
+ if(i+32===data.length)trainRecords[e+1]={w:w.slice(),m:m.slice(),v:v.slice(),t:t+1,batch:data.slice(i,i+32)};
  g.fill(0);
  for(let q=i;q<i+32;q++){
  let {f,y}=data[q],{p,h}=predict(w,f),err=(p-y)/32;
@@ -890,16 +1025,16 @@ const mag=document.getElementById('lenspic'),brush=mag.getContext('2d');
 function classbtn(id,active){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',active)}
 function viewMode(lens){
  lensMode=lens;
- for(let id of ['micro','extra','morelens','functionrow'])$(id).hidden=!lens;
+ for(let id of ['micro','extra','morelens','functionrow','calc'])$(id).hidden=!lens;
  for(let id of ['oldstage','lab','home','orbit'])$(id).hidden=lens;
  classbtn('closeUp',lens);classbtn('network',!lens);
  $('modeTitle').textContent=lens?'活化函數怎麼改變圓形機率？':'從像素算出圓形機率';
  if(!lens){if(!blank)$('readout').textContent='圓形分數 '+pct(result.p);setStage(2,false);togglePlay(true)}
  dirty=true
 }
-function lensPlay(v){moving=v;$('runlens').textContent=v?'Ⅱ 暫停':'▶ 播放';dirty=true}
+function lensPlay(v){if(v)hidePeek();moving=v;$('runlens').textContent=v?'Ⅱ 暫停':'▶ 播放';dirty=true}
 function jumpLens(n,t=0,play=false){
- chapter=n;ratio=t;lensElapsed=seconds[n]*t;probe=null;
+ hidePeek();chapter=n;ratio=t;lensElapsed=seconds[n]*t;probe=null;
  if(playingTrain)playback(false);
  lensPlay(play);dirty=true
 }
@@ -910,6 +1045,7 @@ function atTerm(v){
  infoLens()
 }
 function liveZ(z){
+ hidePeek();
  if(chapter!==3)chapter=2;
  ratio=1;lensElapsed=seconds[chapter];probe=z;lensPlay(false);dirty=true
 }
@@ -921,7 +1057,7 @@ function testWeight(){
  return {k,z,m,x,w,g,l1,l0,fd,out,kink}
 }
 function infoLens(){
- if(!$('neuronNo'))return;
+ if(!$('neuronNo'))return;refreshCalc();
  $('neuronNo').value=unit;$('truth').value=target;
  $('comparegrad').disabled=$('updateone').disabled=blank;
  if(blank){$('caseInfo').textContent='請在下方畫圖';$('auditLens').innerHTML='';$('neurontable').innerHTML='';$('totals').textContent='';return}
@@ -944,7 +1080,7 @@ function focusUnit(i){
 function initMicro(){
  $('neuronNo').innerHTML=ar(H,i=>'<option value="'+i+'">h'+sub(i+1)+'</option>').join('');
  $('chapters').innerHTML=chapters.map((title,i)=>'<button style="--t:'+([blue,blue,mint,lilac,gold,gold,rose,rose][i])+'"><b>0'+(i+1)+'</b>'+title+'</button>').join('');
- Array.from($('chapters').children).forEach((b,i)=>b.onclick=()=>jumpLens(i,0,true));
+ Array.from($('chapters').children).forEach((b,i)=>b.onclick=()=>[3,6,7].includes(i)?shortCalc(i):jumpLens(i,0,true));
  $('units').ontoggle=infoLens;
  $('neurontable').onclick=e=>{if(e.target.dataset.row!==undefined){focusUnit(+e.target.dataset.row);$('topbar').scrollIntoView({block:'start'})}};
  $('neuronNo').onchange=e=>focusUnit(+e.target.value);
@@ -961,7 +1097,7 @@ function initMicro(){
  $('move').oninput=e=>atTerm(+e.target.value);
  $('zbar').oninput=e=>liveZ(+e.target.value);$('zero').onclick=()=>liveZ(0);
  $('actual').onclick=()=>liveZ(null);
- $('triple').onclick=()=>{chapter=3;liveZ(probe)};
+ $('triple').onclick=()=>{const val=probe;shortCalc(3);if(val!==null)liveZ(val)};
  $('network').onclick=()=>viewMode(false);$('closeUp').onclick=()=>{viewMode(true);infoLens();jumpLens(2,1)};
  $('truth').onchange=e=>{target=+e.target.value;previous=null;prep();$('target').value=target;labinfo();jumpLens(6,1)};
  $('rate').onchange=e=>{limit=+e.target.value;infoLens();jumpLens(7,1)};
@@ -1201,6 +1337,429 @@ function init(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){orbit(false);togglePlay(false);lensPlay(false)}
  window.addEventListener('resize',()=>{dirty=true;plot()});requestAnimationFrame(tick)
 }
+// The notebook reads the same feature tensor, weights, and selected class as the animation.
+const bcNames=chapters;let bcProbe=null;
+const bcFixed=(x,n=7)=>{
+ if(x===0)return '0';
+ if(Math.abs(x)<.5*10**-n)return x.toExponential(3).replace('-','−');
+ return x.toFixed(n).replace(/^-/,'−');
+};
+const bcB=(x,n=7)=>x<0?'('+bcFixed(x,n)+')':bcFixed(x,n);
+const bcLine=(name,v,chosen=false)=>'<div class="bcLine'+(chosen?' selected':'')+'"><span>'+name+'</span><b>'+v+'</b></div>';
+const bcTable=(label,heads,rows,key=-1,note='')=>'<details><summary>'+label+'</summary>'+(note?'<p>'+note+'</p>':'')+'<div class="scrollbox"><table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===key?' class="key"':'')+'>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+function bcBatch(epoch,j,k){
+ const rec=trainRecords[epoch];
+ if(!rec)return null;
+ const ix=j*N+k,vals=rec.batch.map(({f,y,k:shapeId})=>{
+  const r=predict(rec.w,f),h=r.h[j],v=rec.w[B+j]-rec.w[B+H+j];
+  return {y,shapeId,p:r.p,h,x:f[k],grad:(r.p-y)*v*(1-h*h)*f[k]}
+ });
+ const G=vals.reduce((a,i)=>a+i.grad/32,0),old=rec.w[ix],M=rec.m[ix],V=rec.v[ix],u=rec.t;
+ const M1=.9*M+.1*G,V1=.999*V+.001*G*G,rate=.013*Math.sqrt(1-.999**u)/(1-.9**u),diff=rate*M1/(Math.sqrt(V1)+1e-8);
+ return {u,vals,G,old,M,V,M1,V1,rate,diff,next:old-diff,recorded:historyNet[epoch].w[ix]}
+}
+function bcCurve(a,z,h,slope){
+ const R=Math.max(4,Math.ceil(Math.abs(z)*1.18)),S=a===2?R*1.1:1.32;
+ const X=x=>162+132*x/R,Y=y=>a===2?163-y*137/S:98-72*y/S;
+ let path=ar(161,i=>{let x=R*(i/80-1);return X(x).toFixed(2)+','+Y(activation(a,x)).toFixed(2)}).join(' ');
+ let q=X(z),o=Y(h),l=R*.18,cl=fc[a];
+ return '<svg viewBox="0 0 320 202" role="img" aria-label="活化函數曲線，金點是目前神經元的輸入與輸出"><defs><clipPath id="bcBounds"><rect x="24" y="9" width="275" height="173"/></clipPath></defs>'+
+ '<path d="M24 '+Y(0)+'H302 M162 10V181" stroke="#577994" fill="none"/><g clip-path="url(#bcBounds)"><polyline fill="none" stroke="'+cl+'" stroke-width="3.5" points="'+path+'"/>'+
+ '<path d="M'+q+' '+Y(0)+' V'+o+' H162" fill="none" stroke="#ffc67b" stroke-dasharray="4,3" stroke-width="1.7"/>'+
+ (a===2&&z===0?'':'<path d="M'+X(z-l)+' '+Y(h-l*slope)+' L'+X(z+l)+' '+Y(h+l*slope)+'" stroke="white" stroke-width="1.8"/>')+
+ '<circle cx="'+q+'" cy="'+o+'" r="5" fill="#ffcd71" stroke="white"/></g>'+
+ '<g font-size="13" fill="#b5cee3"><text x="170" y="14">h</text><text x="304" y="'+(Y(0)+5)+'">z</text><text x="20" y="197">−'+R+'</text><text x="158" y="197">0</text><text x="286" y="197">'+R+'</text></g></svg>'
+}
+function bcData(page,pixel=-1){
+ const A=testWeight(),{k,z,m,x,w,g,l1,l0,fd,out,kink}=A,{h,p,L,slope,v,q,s,t,upstream,delta}=m,d=DAT,j=unit,a=which,y=target;
+ const W=d.w,X='x'+sub(k+1),Z='z'+sub(j+1),U='h'+sub(j+1),K='w['+(j+1)+','+(k+1)+']';
+ const n=bcFixed,b=bcB,F=fnames[a],it=[],add=(title,math,detail,result,note,value,spoken)=>it.push({title,math,detail,result,note,value,spoken});
+ let title='',visual='',more='',pc='<h4>',desc=t=>'<p>'+t+'</p>';
+ const row=(l,o,on=false)=>bcLine(l,n(o,7),on),columns=['圓','非圓'];
+ const common={k,z,m,x,w,g,l1,l0,fd,out,kink};
+ if(page===0){
+  const di=Math.floor(k/36),ang=di*45,rad=di*Math.PI/4,xx=k%6*4,yy=Math.floor(k%36/6)*4;
+  const cells=ar(16,i=>(yy+(i>>2))*24+xx+(i%4)),vals=cells.map(i=>sample.maps[di][i]);
+  const valid=i=>i%24>0&&i%24<23&&i>=24&&i<552;
+  const r=pixel<0?argmax(vals.map((v,i)=>valid(cells[i])?v:-1)):pixel;
+  const c=cells[r],cx=c%24,cy=Math.floor(c/24),edge=!valid(c),pix=ar(9,i=>{let a=cx+i%3-1,t=cy+Math.floor(i/3)-1;return a<0||a>23||t<0||t>23?null:d.im[t*24+a]});
+  const kx=[-1,0,1,-2,0,2,-1,0,1],ky=[-1,-2,-1,0,0,0,1,2,1];
+  const sx=pix.map((e,i)=>e*kx[i]),sy=pix.map((e,i)=>e*ky[i]),dx=sum(sx)/4,dy=sum(sy)/4;
+  title='第 '+(k+1)+' 個特徵為什麼是 '+n(x)+'？';
+  add('像素灰階','I = 筆畫覆蓋格數 ÷ 64','第 '+(cy+1)+' 列、第 '+(cx+1)+' 欄，'+Math.round(64*pix[4])+' ÷ (8 × 8)','I = '+n(pix[4],6),'先把輪廓置中縮放，再用 8 × 8 個小格估計一個像素的覆蓋率。全黑背景為 0，筆畫蓋滿為 1。',pix[4]);
+  if(edge){
+   add('邊界處理','最外圈的方向反應設為 0','這個位置沒有完整的 3 × 3 鄰域。','m = 0','這個模型跳過邊界的梯度計算。改點同區的內側格子，就能看兩個方向的乘加。',0);
+  }else{
+   
+   for(const op of [0,1]){
+    const pos=op?[6,7,8]:[2,5,8],neg=op?[0,1,2]:[0,3,6],sides=op?['下','上']:['右','左'],fn=op?'Gᵧ':'Gₓ';
+    let lines=[pos,neg].map(([a,b,c])=>pix[a]+2*pix[b]+pix[c]);
+    const q0=op?dy:dx;
+    add(op?'垂直梯度':'水平梯度',fn+' = ('+sides[0]+'側加權和 − '+sides[1]+'側加權和) ÷ 4',
+     [pos,neg].map(([v,c,w],i)=>sides[i]+'側 = '+n(pix[v],6)+' + 2 × '+n(pix[c],6)+' + '+n(pix[w],6)+' ≈ '+n(lines[i],6)).join('<br>'),
+     fn+' ≈ ('+n(lines[0],6)+' − '+n(lines[1],6)+') ÷ 4 ≈ '+n(q0,7),
+     (op?'下方減上方，影像座標朝下為正。':'右側減左側，往右變亮時是正值。')+'中間的像素算兩次，除以四是這裡採用的尺度。',q0)
+   }
+   add('方向反應','m = |Gₓ cos θ + Gᵧ sin θ|','θ = '+ang+'°<br>|'+b(dx)+' × '+b(Math.cos(rad))+' + '+b(dy)+' × '+b(Math.sin(rad))+'|','m ≈ '+n(vals[r]),'把兩個梯度投影到指定方向，再取絕對值。同一方向由亮變暗或由暗變亮，都能產生反應。',vals[r]);
+  }
+  const sums=ar(4,q=>sum(vals.slice(4*q,4*q+4)));
+  add('區塊小計','T = 四列方向反應的總和',sums.map((u,i)=>'第 '+(i+1)+' 列 ≈ '+n(u)).join('<br>'),'T ≈ '+n(sum(vals)),'每一列有四個方向反應。可在區塊圖逐格選取，下方也能展開十六格完整數值。',sum(vals));
+  add('平均特徵',X+' = T ÷ (4 × 4)',n(sum(vals),9)+' ÷ 16',X+' ≈ '+n(x,10),'每個方向有六列、六欄，共三十六個區塊。四個方向總共得到一百四十四個特徵。',x);
+  visual=pc+'方向 '+ang+'°　區塊第 '+(yy/4+1)+' 列、第 '+(xx/4+1)+' 欄</h4><div class="bcPixel">'+vals.map((o,i)=>'<button data-pixel="'+i+'" aria-label="區塊第 '+(i+1)+' 格" aria-pressed="'+(i===r)+'" style="background:rgba(36,156,143,'+(.11+Math.min(1,o)*.54)+')">'+o.toFixed(4)+'</button>').join('')+'</div>'+desc('點任一格，檢查該處的 3 × 3 灰階值。')+'<div class="bcMat">'+pix.map(u=>'<span>'+(u===null?'界外':u.toFixed(6))+'</span>').join('')+'</div>'+desc('上圖顯示方向反應，下圖顯示原始灰階。金色數字標出選定位置。');
+  more=(edge?'':bcTable('展開 3 × 3 的九次乘法',['格子','灰階 I','水平係數','I × 水平係數','垂直係數','I × 垂直係數'],pix.map((o,i)=>[i+1,n(o,6),kx[i],n(sx[i],6),ky[i],n(sy[i],6)]),4,'兩欄乘積各自加總後除以 4。水平梯度為 '+n(dx)+'，垂直梯度為 '+n(dy)+'。'))+
+  bcTable('展開 4 × 4 的十六個方向反應',['格子','影像列','影像欄','反應 m','累加值'],cells.map((o,i)=>['<button data-pixel="'+i+'">'+(i+1)+'</button>',1+Math.floor(o/24),o%24+1,n(vals[i],9),n(sum(vals.slice(0,i+1)),9)]),r);
+  Object.assign(common,{r,dx,dy,edge,vals,rad});
+ }else if(page===1){
+  const vals=d.terms,old=sum(vals.slice(0,k)),term=vals[k],tail=sum(vals.slice(k+1)),total=sum(vals),bias=W[P+j];
+  title='第 '+(k+1)+' 項怎麼影響第 '+(j+1)+' 顆神經元？';
+  add('連線乘積','t'+sub(k+1)+' = '+X+' × '+K,n(x,9)+' × '+b(w,9),'t'+sub(k+1)+' ≈ '+n(term,9),term===0?'這項乘積為零，對加權和沒有貢獻。':term<0?'正負號不同，這一項降低加權和。':'這一項為正，會提高加權和。',term);
+  add('前面各項','S₀ = 0，Sᵢ = Sᵢ₋₁ + tᵢ',k?'把第 1 項到第 '+k+' 項相加。':'還沒有加入任何乘積。','S'+sub(k)+' ≈ '+n(old,9),'累加時先不放入偏差。下方可以展開每一項的輸入、權重、乘積與部分和。',old);
+  add('目前部分和','S'+sub(k+1)+' = S'+sub(k)+' + t'+sub(k+1),n(old,9)+' + '+b(term,9),'S'+sub(k+1)+' ≈ '+n(old+term,9),'把剛剛算出的單項乘積加到前面的部分和。',old+term);
+  add('完整加權和','S = Σᵢ wⱼᵢ xᵢ',n(old+term,9)+' + '+b(tail,9),'S ≈ '+n(total,9),k===143?'目前已是最後一項。':'還要加上第 '+(k+2)+' 項到第一百四十四項。四個方向的小計也可以相加驗算。',total);
+  add('加一次偏差',Z+' = S + b'+sub(j+1),n(total,9)+' + '+b(bias,9),Z+' ≈ '+n(z,9),'偏差是這顆神經元共用的一個參數。只加一次，結果才送進活化函數。',z);
+  visual=pc+'四個方向的乘積小計</h4>'+ar(4,i=>row((45*i)+'°　'+(i*36+1)+'～'+(i*36+36),sum(vals.slice(i*36,(i+1)*36)),i===Math.floor(k/36))).join('')+row('合計 S',total)+row('偏差 b',bias)+row('活化前 '+Z,z,true);
+  let run=0;
+  more=bcTable('展開 144 項乘積與部分和，點編號可改追蹤項目',['k','方向','特徵 x','權重 w','乘積 t','部分和 S'],vals.map((v,i)=>['<button data-k="'+i+'">'+(i+1)+'</button>',45*Math.floor(i/36)+'°',n(d.f[i],8),n(W[j*N+i],8),n(v,9),n(run+=v,9)]),k,'這一表的部分和從 0 開始，最後再加入偏差。');
+ }else if(page===2){
+  title=F+' 怎麼把 '+n(z,5)+' 轉成 '+n(h,5)+'？';
+  add('活化前的值',Z+' = Σᵢ wⱼᵢ xᵢ + bⱼ',n(sum(d.terms),9)+' + '+b(W[P+j],9),Z+' ≈ '+n(z,9),'先看橫軸。這個數是所有乘積相加後再加一次偏差。',z);
+  if(a===0){
+   const e=Math.exp(2*z),up=e-1,dn=e+1;
+   add('指數的輸入','u = 2z','2 × '+b(z,9),'u ≈ '+n(2*z,9),'雙曲正切的分子與分母同乘以 e 的 z 次方，就會出現兩倍的 z。',2*z);
+   add('指數運算','E = exp(u) = eᵘ','exp('+n(2*z,9)+')'+(z<0?'<br>≈ 1 ÷ '+n(Math.exp(-2*z),9):''),'E ≈ '+n(e,9),'自然常數 e 約為二點七一八二八。負指數表示取倒數，結果仍然大於零。',e);
+   add('分子','A = E − 1',n(e,9)+' − 1','A ≈ '+n(up,9),e<1?'指數值小於一，所以分子是負數。':'從同一個指數值減掉一，得到分子。',up);
+   add('分母','B = E + 1',n(e,9)+' + 1','B ≈ '+n(dn,9),'分母使用相同的指數值，這次改成加一，因此一定是正數。',dn);
+   add('活化輸出',U+' = tanh(z) = A ÷ B',b(up,9)+' ÷ '+n(dn,9),U+' ≈ '+n(h,9),'分子除以分母。這個數是縱軸的活化值，還要經過輸出層才能得到分類機率。',h);
+   add('輸出平方','h² = h × h',b(h,9)+' × '+b(h,9),'h² ≈ '+n(h*h,9),'負數平方也會變成正數。這一步用來求切線斜率。',h*h);
+   add('局部斜率','dh/dz = 1 − h²','1 − '+n(h*h,9),'f′(z) ≈ '+n(slope,9),'白線的斜率告訴我們，當輸入只改變一點點，輸出大約會跟著改變多少。',slope);
+   more='<details><summary>為什麼 tanh 的斜率是 1 − h²？</summary><p>令 E = e²ᶻ，則 dE/dz = 2E。將 h = (E − 1)/(E + 1) 代入商數微分法。</p><p>dh/dz = [2E(E + 1) − (E − 1)2E] / (E + 1)² = 4E / (E + 1)²。</p><p>另一方面，1 − h² = [(E + 1)² − (E − 1)²] / (E + 1)² = 4E / (E + 1)² ≈ '+n(4*e/dn**2,9)+'。</p></details>';
+  }else if(a===1){
+   const e=Math.exp(-z);
+   add('反轉正負號','u = −z','−1 × '+b(z,9),'u ≈ '+n(-z,9),'先把原來輸入的正負號反過來。',-z);
+   add('指數運算','E = exp(−z)','exp('+n(-z,9)+')','E ≈ '+n(e,9),'自然常數的指數運算，結果一定是正數。',e);
+   add('分母','D = 1 + E','1 + '+n(e,9),'D ≈ '+n(1+e,9),'分母大於一。',1+e);
+   add('活化輸出',U+' = 1 ÷ D','1 ÷ '+n(1+e,9),U+' ≈ '+n(h,9),'取倒數後，輸出落在零與一之間。此處仍是隱藏層的活化值。',h);
+   add('局部斜率','dh/dz = h(1 − h)',n(h,9)+' × (1 − '+n(h,9)+')','f′(z) ≈ '+n(slope,9),'輸出是零點五時，斜率最大，等於零點二五。',slope);
+  }else{
+   add('取較大值',U+' = max(0, z)','max(0, '+n(z,9)+')',U+' ≈ '+n(h,9),z>0?'輸入為正，保留原值。':'輸入小於或等於零，所以輸出為零。',h);
+   add('局部斜率','z < 0 時為 0，z > 0 時為 1','z '+(z<0?'&lt;':z>0?'&gt;':'=')+' 0',z?'f′(z) = '+slope:'不可微，反向傳播取 0',z?'斜率為零時，這一筆資料沿這條路徑傳回的梯度也會歸零。':'原點左右的斜率不同，程式在這裡選用零。',slope);
+  }
+  visual=pc+F+'　金點讀值</h4>'+bcCurve(a,z,h,slope)+row('橫軸 z',z)+row('縱軸 h',h,true)+(z===0&&a===2?bcLine('原點','不可微'):row('切線斜率',slope));
+ }else if(page===3){
+  title='同一個活化值，如何改變兩類分數？';
+  const hs=ar(H,i=>i===j?h:d.r.h[i]),vs=ar(2,o=>hs.map((u,i)=>u*W[B+o*H+i]));
+  for(const o of [0,1]){
+   const label=columns[o],now=vs[o][j],rest=sum(vs[o].filter((_,i)=>i!==j)),bias=W[O+o];
+   add(label+'的貢獻','t'+label+' = '+U+' × V'+label+','+(j+1),b(h,9)+' × '+b(o?q:v,9),'t'+label+' ≈ '+n(now,9),now<0?'這一項會降低'+label+'的分數。':now>0?'兩個因子同號，因此提高'+label+'的分數。':'這個神經元在這條路徑上的貢獻為零。',now);
+   add(label+'的總分','s'+label+' = 其他 11 項 + t'+label+' + c'+label,n(rest,8)+' + '+b(now,8)+' + '+b(bias,8),'s'+label+' ≈ '+n(o?t:s,9),'先加總十二顆神經元的貢獻，再加上這個類別自己的輸出偏差。分數還可以是負值。',o?t:s);
+  }
+  add('兩類分數差','D = s圓 − s非圓',n(s,9)+' − '+b(t,9),'D ≈ '+n(s-t,9),s===t?'分數相等，兩類機率都是一半。':s>t?'圓形總分較高，換算後圓形機率會超過一半。':'非圓總分較高，換算後圓形機率會低於一半。',s-t);
+  visual=pc+'沿著兩條連線看正負號</h4>'+row('共用 '+U,h,true)+row('往圓形的權重',v)+row('圓形貢獻',v*h,true)+row('往非圓的權重',q)+row('非圓貢獻',q*h,true)+row('對分數差的貢獻',h*(v-q));
+  more=bcTable('展開 12 顆神經元的兩條乘法路徑',['編號','活化 h','圓形權重','圓形乘積','非圓權重','非圓乘積','分數差貢獻'],hs.map((hh,l)=>['h'+sub(l+1),n(hh),n(W[B+l]),n(vs[0][l]),n(W[B+H+l]),n(vs[1][l]),n(vs[0][l]-vs[1][l])]),j,'圓形偏差 '+n(W[O])+'，非圓偏差 '+n(W[O+1])+'。');
+ }else if(page===4){
+  const e1=Math.exp(s),e2=Math.exp(t),den=e1+e2,py=y?p:1-p;
+  title='兩個分數怎麼換成機率，再算出損失？';
+  add('圓形指數','A = exp(s圓)','exp('+n(s,9)+')','A ≈ '+n(e1,9),'先對圓形分數做指數運算，得到第一個正數。',e1);
+  add('非圓指數','B = exp(s非圓)','exp('+n(t,9)+')','B ≈ '+n(e2,9),'非圓分數也要做同樣的運算，兩者才能比較。',e2);
+  add('共同分母','D = A + B',n(e1,9)+' + '+n(e2,9),'D ≈ '+n(den,9),'兩個類別使用同一個分母，才能讓機率加總為一。',den);
+  add('圓形機率','p = A ÷ D',n(e1,9)+' ÷ '+n(den,9),'p ≈ '+n(p,9)+' ≈ '+(p*100).toFixed(4)+'%','用圓形的指數值除以總和。乘上一百，就得到畫面上的百分比。',p);
+  add('非圓機率','q = B ÷ D = 1 − p',n(e2,9)+' ÷ '+n(den,9),'q ≈ '+n(1-p,9),'將這個數和圓形機率相加，應該等於一。',1-p);
+  add('正解機率','p正解 = yp + (1 − y)q',y+' × '+n(p,9)+' + '+(1-y)+' × '+n(1-p,9),'p正解 ≈ '+n(py,9),'這張圖的正解標為'+(y?'圓形，因此取圓形':'非圓，因此取非圓')+'的機率。標籤只改變損失與梯度，不會直接改變模型的預測。',py);
+  add('交叉熵','L = −ln(p正解)','−ln('+n(py,10)+')','L ≈ '+n(L,10),'取自然對數再加負號。正解機率越接近一，損失越接近零。這裡只算一張圖。',L);
+  visual=pc+'Softmax 的兩類機率</h4><div class="bcBars"><i style="width:'+p*100+'%"></i><i style="width:'+(1-p)*100+'%"></i></div>'+bcLine('圓形',(p*100).toFixed(5)+'%',!!y)+bcLine('非圓',((1-p)*100).toFixed(5)+'%',!y)+bcLine('合計','100%')+row('本圖損失',L,true)+desc('金色字標出正解。試著只改正解標籤，再回來比較。');
+  more='<details><summary>為什麼動畫只算一次 exp，也能得到相同機率？</summary><p>將分子與分母同除以 exp(s圓)，得到 p = 1 / [1 + exp(s非圓 − s圓)]。</p><p>p ≈ 1 / [1 + exp('+n(t-s,9)+')] ≈ '+n(p,10)+'。</p></details>';
+ }else if(page===5){
+  const e=p-y,ga=e*v,gb=-e*q,lp=y?-1/p:1/(1-p),dps=p*(1-p);
+  title='為什麼誤差要乘上斜率與特徵？';
+  add('損失對機率','L = −ln('+(y?'p':'1 − p')+')','∂L/∂p = '+(y?'−1 / p':'1 / (1 − p)')+' ≈ '+(y?'−1 ÷ '+n(p,9):'1 ÷ '+n(1-p,9)),'∂L/∂p ≈ '+n(lp,9),'先固定正解。圓形是正解時，提高圓形機率會降低損失。非圓是正解時則相反。',lp);
+  add('機率對分數','∂p/∂s圓 = p(1 − p)',n(p,9)+' × '+n(1-p,9),'∂p/∂s圓 ≈ '+n(dps,9),'兩類的機率只由分數差決定。對非圓分數微分時，大小相同，符號相反。',dps);
+  add('分數的梯度','e = (∂L/∂p)(∂p/∂s圓) = p − y',b(lp,8)+' × '+n(dps,9)+'<br>≈ '+n(p,9)+' − '+y,'e ≈ '+n(e,9),'前面兩項相乘可化簡成圓形機率減掉正解標籤。非圓分數的梯度是這個值的相反數。',e);
+  add('圓形路徑','g圓 = e × V圓,'+(j+1),b(e,9)+' × '+b(v,9),'g圓 ≈ '+n(ga,9),'從圓形分數沿連線往回走，乘上這條連線的權重。',ga);
+  add('非圓路徑','g非圓 = (−e) × V非圓,'+(j+1),b(-e,9)+' × '+b(q,9),'g非圓 ≈ '+n(gb,9),'走另一條連線時，記得把誤差的正負號反過來，再乘上非圓權重。',gb);
+  add('合併兩路','∂L/∂h = g圓 + g非圓',n(ga,9)+' + '+b(gb,9),'∂L/∂h ≈ '+n(upstream,9),'同一顆神經元會影響兩個分數，所以兩條路徑的梯度必須相加。',upstream);
+  add('穿過活化函數','δ = ∂L/∂z = (∂L/∂h) × f′(z)',b(upstream,9)+' × '+n(slope,9),'δ ≈ '+n(delta,9),a===2&&z<=0?'這裡的反向傳播採用零，所以這條路徑沒有梯度。':'乘上切線斜率，將活化值的梯度換成輸入的梯度。偏差的梯度也等於這個數。',delta);
+  add('輸入權重梯度','∂L/∂w = δ × '+X,b(delta,9)+' × '+n(x,9),'∂L/∂w ≈ '+n(g,10),'只有一項含有這個權重。加權和對這個權重微分，留下的就是對應特徵。',g);
+  visual=pc+'由輸出層往回算</h4>'+row('圓形路徑',ga)+row('非圓路徑',gb)+row('相加 ∂L/∂h',upstream,true)+row('× 活化斜率',slope)+row('得到 δ',delta,true)+row('× 特徵 '+X,x)+row('得到 ∂L/∂w',g,true);
+  more='<details><summary>展開微分，推導 p − y</summary><p>令 A = exp(s圓)、B = exp(s非圓)。對 s圓 微分時，A′ = A、B′ = 0。</p><p>∂p/∂s圓 = [A(A + B) − A²] / (A + B)² = AB / (A + B)² = p(1 − p)。</p><p>∂L/∂p = −y/p + (1 − y)/(1 − p)。兩式相乘，得到 −y(1 − p) + (1 − y)p = p − y。</p><p>兩個輸出權重的梯度分別為 e × h ≈ '+n(e*h,9)+' 和 −e × h ≈ '+n(-e*h,9)+'。它們與本節追蹤的輸入權重梯度不同。</p></details>';
+ }else if(page===9){
+  const zz=bcProbe??z,hs=ar(3,o=>trace(o,zz)),tt=hs[0],ss=hs[1],rr=hs[2],ez=Math.exp(2*zz),en=Math.exp(-zz);
+  title='同一個 z，為什麼會有三個答案？';
+  add('固定輸入','同一張圖、同一顆神經元、三種規則',bcProbe===null?'固定 '+Z+' ≈ '+n(zz,7):'只把輸入改為 '+n(zz,2)+' 做比較。','只換第 '+(j+1)+' 顆的活化函數','三欄是三次分開的試算。請橫著看同一列，不用把三個答案加起來。其他十一顆繼續用雙曲正切。',zz);
+  add('tanh','h = (exp(2z) − 1) / (exp(2z) + 1)','exp(2z) ≈ '+n(ez,7)+'<br>'+b(ez-1,7)+' ÷ '+n(ez+1,7),'h ≈ '+n(tt.h,8),'雙曲正切保留輸入的正負號，把輸出限制在負一和一之間。',tt.h);
+  add('Sigmoid','h = 1 / (1 + exp(−z))','exp(−z) ≈ '+n(en,7)+'<br>1 ÷ (1 + '+n(en,7)+')','h ≈ '+n(ss.h,8),'這個函數把數值轉到零和一之間。輸入為零時，輸出是零點五。這裡的數字只是這一顆的輸出。',ss.h);
+  add('ReLU','h = max(0, z)','比較 0 和 '+n(zz,8)+'，取較大的數。','h ≈ '+n(rr.h,8),zz<=0?'輸入沒有大於零，所以這一顆輸出零。其他神經元仍然有輸出。':'輸入大於零，所以這一顆直接傳出原值。',rr.h);
+  add('比較斜率','斜率 ≈ 輸出改變量 ÷ 輸入改變量','tanh　1 − '+b(tt.h,6)+'² ≈ '+n(tt.slope,6)+'<br>Sigmoid　'+n(ss.h,6)+' × '+n(1-ss.h,6)+' ≈ '+n(ss.slope,6)+'<br>ReLU　'+(zz===0?'原點不可微':zz<0?'負側為 0':'正側為 1'),'看同一位置的切線有多陡','斜率會在第七步乘進梯度。若這一段是水平的，這筆資料經過它的梯度會變成零。',null);
+  add('比較分類機率','s圓 = 其他項與偏差 + V圓 × h','以 tanh 為例，圓形貢獻<br>'+b(v,7)+' × '+b(tt.h,7)+' ≈ '+n(v*tt.h,7)+'<br>非圓貢獻 ≈ '+n(q*tt.h,7),'整體圓形機率 ≈ '+pct(tt.p),'線上的權重也有正負號。比較最後一列時，要把全部神經元的貢獻算進去。單一神經元的輸出越大，圓形機率未必越高。',null);
+  visual='<h4>固定 z = '+n(zz,5)+'，橫向比較</h4><div class="bcSwitch">'+[['原始 z','raw'],['−1','-1'],['0','0'],['＋1','1']].map(([l,v])=>'<button data-z="'+v+'" aria-pressed="'+(bcProbe===null?v==='raw':String(bcProbe)===v)+'">'+l+'</button>').join('')+'</div><div class="bcCompare">'+
+   [['看哪裡','tanh','Sigmoid','ReLU'],['輸入 z',...hs.map(o=>n(zz,4))],['輸出 h',...hs.map(o=>n(o.h,4))],['斜率',...hs.map((o,i)=>zz===0&&i===2?'不可微':n(o.slope,4))],['圓形機率',...hs.map(o=>pct(o.p))]].map((a,i)=>a.map((e,o)=>'<span data-pos="'+i+'-'+o+'">'+e+'</span>').join('')).join('')+'</div>'+desc('先比輸出 h，再比斜率，最後看整體機率。切換 z 只供本步試算，不改模型。');
+  more=bcTable('展開三次分類計算，查看完整分數',['只換一顆','h','圓形貢獻','非圓貢獻','圓形總分','非圓總分','圓形機率'],hs.map((o,i)=>[fnames[i],n(o.h),n(o.h*v),n(o.h*q),n(o.s),n(o.t),pct(o.p)]),-1,'每一列都保留其他 11 顆的輸出和兩個偏差。第 05 步會把總分換成機率。');
+ }else if(page===10){
+  const e=.001,hn=activation(a,z+e),dh=hn-h;
+  title='輸入往右移一小格，輸出變多少？';
+  add('起點','h = f(z)',F+'('+n(z,8)+')','h ≈ '+n(h,9),'先讀曲線上的原始點。',h);
+  add('往右移','z新 = z + Δz',n(z,8)+' + 0.001','z新 ≈ '+n(z+e,9),'向右移動千分之一，這是輸入的變化。',z+e);
+  add('新輸出','h新 = f(z新)',F+'('+n(z+e,8)+')','h新 ≈ '+n(hn,9),'沿著同一條曲線找新的輸出。',hn);
+  add('輸出差','Δh = h新 − h',n(hn,9)+' − '+b(h,9),'Δh ≈ '+n(dh,10),'用新輸出減掉原輸出，得到垂直方向的變化。',dh);
+  add('割線斜率','斜率 = Δh / Δz',n(dh,10)+' ÷ 0.001','右側割線斜率 ≈ '+n(dh/e,9),'輸出差除以輸入差，得到兩點之間的平均變化率。',dh/e);
+  add('切線斜率',derivativeEq[a],'讓 Δz 接近 0',a===2&&z===0?'左右斜率不同，原點不可微':'f′(z) ≈ '+n(slope,9),'在可微的位置，兩點越靠近，割線的斜率越接近切線斜率。這就是反向傳播要用的倍率。',slope);
+  visual=pc+'右側割線的斜率</h4>'+[1,.1,.01,.001,.0001,.00001].map(e=>row('Δz = '+e,(activation(a,z+e)-h)/e,e===.001)).join('')+(a===2&&z===0?bcLine('原點','不可微'):row('解析斜率',slope,true));
+ }else if(page===11){
+  const g1=v-q,step=.0001,lp=trace(a,z+step*x).L,lm=trace(a,z-step*x).L;
+  title='要減少這張圖的損失，權重該往哪邊調？';
+  const way=g>0?'調小':g<0?'調大':'先不改';
+  add('先看方向','梯度 = 權重稍微增加時，損失的變化率','目前 '+K+' ≈ '+n(w,8)+'<br>損失 L ≈ '+n(L,10),'g ≈ '+n(g,8)+'，'+(g>0?'調小權重':g<0?'調大權重':'暫不更改'),g===0?'先找出等於零的因子。這一條連線沒有收到更新訊號。':'把權重調大和調小各一次，比較三個損失。這次梯度為'+(g>0?'正，試著調小':'負，試著調大')+'權重。接著用五步算出這個梯度。',g);
+  add('① 差多少','e = p圓 − y',n(p,8)+' − '+y,'e ≈ '+n(m.e,9),'圓形的標籤是一，非圓是零。先比較模型給的圓形機率和正解。這還不是權重的梯度。',m.e);
+  add('② 兩條連線','V差 = V圓 − V非圓',n(v,8)+' − '+b(q,8),'V差 ≈ '+n(g1,9),'這一顆同時連到圓形和非圓。因為兩類分數的梯度正負相反，所以這兩條線的權重要相減。',g1);
+  add('③ 回到活化值','∂L/∂h = e × V差',b(m.e,8)+' × '+b(g1,8),'∂L/∂h ≈ '+n(upstream,9),'把誤差乘上權重差，得到活化值稍微改變時，損失的變化率。',upstream);
+  add('④ 乘曲線斜率','δ = (∂L/∂h) × f′(z)',b(upstream,8)+' × '+n(slope,8),'δ ≈ '+n(delta,9),!slope?'曲線在這裡採用的斜率為零。後面再乘任何特徵，結果都會是零。':'第六步算出的斜率在這裡派上用場。乘上斜率，就從活化值回推到活化前的輸入。',delta);
+  add('⑤ 乘輸入特徵','g = ∂L/∂w = δ × '+X,b(delta,9)+' × '+n(x,9),'g ≈ '+n(g,10),'權重只和對應的特徵相乘，所以最後乘上這個特徵。'+(g===0?'這個梯度是零，下一步不會改變這個權重。':'要讓損失下降，下一步試著'+way+'這個權重。'),g);
+  visual=pc+'只微調 '+K+'，看損失 L</h4>'+bcLine('減 0.0001',n(lm,10),lm<L&&lm<lp)+bcLine('目前',n(L,10),g===0)+bcLine('加 0.0001',n(lp,10),lp<L&&lp<lm)+desc('上面是數值試探。下面四個數相乘，才是反向傳播算出的梯度。')+'<div class="bcChain">'+[m.e,g1,slope,x].map((c,i)=>'<span><small>'+['誤差','權重差','斜率','特徵'][i]+'</small>'+n(c,5)+'</span>').join('<b>×</b>')+'</div>'+bcLine('梯度 g',n(g,9),true);
+  more='<details><summary>符號怎麼看？</summary><p>∂L/∂w 讀作「損失對權重的偏微分」。固定其他參數，若權重變動很小，損失改變量約為 g × Δw。</p><p>若 Δw = 0.0001，預估 ΔL ≈ '+n(g*.0001,12)+'，實際 ΔL ≈ '+n(lp-L,12)+'。反向傳播只計算梯度，權重仍然沒動。</p></details>';
+ }else if(page===6){
+  const ep=1e-5;
+  title='不用微分，能驗算同一個梯度嗎？';
+  add('增加權重','w₊ = w + ε',n(w,10)+' + 0.00001','w₊ ≈ '+n(w+ep,10),'選很小的擾動，這裡是十萬分之一。其他所有參數維持原值。',w+ep);
+  add('重算正側損失','z₊ = z + εx','z₊ ≈ '+n(z+ep*x,11)+'<br>p圓₊ ≈ '+n(trace(a,z+ep*x).p,12),'L₊ ≈ '+n(l1,13),'權重只增加一點點，也要把活化、兩個分數、機率與損失重新算一遍。',l1);
+  add('減少權重','w₋ = w − ε',n(w,10)+' − 0.00001','w₋ ≈ '+n(w-ep,10),'回到原本的權重，再往負方向移動相同距離。',w-ep);
+  add('重算負側損失','z₋ = z − εx','z₋ ≈ '+n(z-ep*x,11)+'<br>p圓₋ ≈ '+n(trace(a,z-ep*x).p,12),'L₋ ≈ '+n(l0,13),'這是另一側的損失。請多保留幾位小數，否則兩邊看起來會一樣。',l0);
+  add('損失差','ΔL = L₊ − L₋',n(l1,13)+' − '+n(l0,13),'ΔL ≈ '+n(l1-l0,13),'兩個損失相減，順序要和權重的差一致。',l1-l0);
+  add('中心差分','g數值 = ΔL / (2ε)',n(l1-l0,13)+' ÷ 0.00002','g數值 ≈ '+n(fd,10),'兩側各移動一個小量，所以分母是擾動量的兩倍。',fd);
+  add('絕對差','|g數值 − g反傳|','|'+n(fd,12)+' − '+b(g,12)+'|','絕對差 ≈ '+Math.abs(fd-g).toExponential(3),kink?'擾動可能跨過折點，這個差分不能直接驗證單側斜率。':'兩個梯度越接近，越支持這一步的推導。擾動過小也可能放大浮點數誤差。',Math.abs(fd-g));
+  visual=pc+'改變 ε 看中心差分</h4>'+[1e-1,1e-2,1e-3,1e-4,1e-5,1e-6].map(v=>bcLine('ε = '+String(v),n((trace(a,z+v*x).L-trace(a,z-v*x).L)/(2*v),10),v===ep)).join('')+bcLine('鏈鎖律',n(g,10),true);
+ }else if(page===7){
+  const u=w-limit*g,dh=out.h-h,dL=out.L-L;
+  title='只改一個權重，這張圖的損失變多少？';
+  const wrong=trace(a,z+limit*g*x);
+  add('為什麼用減法','新權重 = 舊權重 − 學習率 × 梯度','w′ = w − η × g<br>≈ '+n(w,9)+' − '+limit+' × '+b(g,9)+'<br>≈ '+n(u,9),
+   g>0?'梯度為正，往數線左邊走':g<0?'梯度為負，往數線右邊走':'梯度為零，權重不變',
+   g===0?'這條連線的梯度為零。這次學習率再大，更新量也會是零。':'梯度告訴我們哪邊會讓損失上升，所以要往反方向走。學習率決定這一步走多大。'+(g>0&&w<0?'原本的權重是負數，往左走就會更負。':''),null);
+  add('權重改變量','Δw = −η × ∂L/∂w','−'+limit+' × '+b(g,10),'Δw ≈ '+n(-limit*g,10),'梯度指出損失上升最快的方向，更新時往反方向走。這裡用單張圖做一次試算。',-limit*g);
+  add('更新權重','w′ = w + Δw',n(w,10)+' + '+b(-limit*g,10),'w′ ≈ '+n(u,10),'新的權重是舊權重加上剛剛算出的改變量。',u);
+  add('重算輸入','z′ = z + Δw × x',n(z,9)+' + '+b(-limit*g,9)+' × '+n(x,9),'z′ ≈ '+n(out.z,10),'只有一個乘積改變，所以新舊加權和只差這一項。',out.z);
+  add('重算活化','h′ = f(z′)',F+'('+n(out.z,10)+')','h′ ≈ '+n(out.h,10),'把新輸入代回同一個活化函數。',out.h);
+  for(let o=0;o<2;o++)add('新'+columns[o]+'分數','s′ = s + V × (h′ − h)',n(o?t:s,9)+' + '+b(o?q:v,9)+' × '+b(dh,9),'s′'+columns[o]+' ≈ '+n(o?out.t:out.s,10),'輸出層權重沒變，把活化值的變動乘上這條路徑的權重，就能更新分數。',o?out.t:out.s);
+  add('重算機率','p′ = 1 / [1 + exp(s′非圓 − s′圓)]','1 ÷ [1 + exp('+n(out.t-out.s,10)+')]','p′ ≈ '+n(out.p,10),'只更新一個權重時，百分比的變化可能很小，多看幾位小數。',out.p);
+  add('損失變化','ΔL = L′ − L','−ln('+n(y?out.p:1-out.p,11)+') − '+n(L,11),'ΔL ≈ '+n(dL,11),dL===0?'這次損失沒有變化。請檢查特徵、斜率和梯度。':dL<0?'差值為負，表示這張圖的損失下降。要知道對其他圖有沒有效果，還要看驗證資料。':'這次損失增加了。試著減小學習率，再比較兩次結果。',dL);
+  visual=pc+'單張影像試算 · η = '+limit+'</h4>'+bcLine('原機率',(100*p).toFixed(7)+'%')+bcLine('新機率',(100*out.p).toFixed(7)+'%',true)+bcLine('原損失',n(L,10))+bcLine('新損失',n(out.L,10),true)+bcLine('反著走的損失',n(wrong.L,10))+bcLine('新舊差值',n(dL,10),true)+desc('反著走是改用加法。試試調整學習率，再對照三個損失。')+'<div class="bcSwitch">'+[.01,.05,.2,.5,1].map(l=>'<button data-lr="'+l+'" aria-pressed="'+(l===limit)+'">'+l+'</button>').join('')+'</div>';
+ }else{
+  const E0=epoch||1,rec=bcBatch(E0,j,k);
+  const {u,vals,G,old,M,V,M1,V1,rate,diff,next,recorded}=rec;
+  const sg=G*32,root=Math.sqrt(V1);
+  title='第 '+E0+' 輪最後一批，Adam 如何更新 '+K+'？';
+  add('批次梯度總和','gᵢ = (pᵢ − yᵢ)(V圓 − V非圓)(1 − hᵢ²)xᵢ','第 1 張 ≈ '+n(vals[0].grad,10)+'<br>其餘 31 張合計 ≈ '+n(sg-vals[0].grad,10),'Σ gᵢ ≈ '+n(sg,10),'下表列出這一批真正參與訓練的三十二張圖。每一張先獨立求同一個權重的梯度。',sg);
+  add('平均梯度','G = Σ gᵢ ÷ 32',n(sg,10)+' ÷ 32','G ≈ '+n(G,11),'一批的梯度要先取平均。正負方向可能會彼此抵銷。',G);
+  add('一階動差','m = 0.9 m舊 + 0.1 G','0.9 × '+b(M,10)+' + 0.1 × '+b(G,10),'m ≈ '+n(M1,11),'把之前的梯度方向保留九成，再加入這一批的一成。',M1);
+  add('二階動差','v = 0.999 v舊 + 0.001 G²','0.999 × '+n(V,12)+' + 0.001 × '+b(G,10)+'²','v ≈ '+n(V1,13),'這裡先算平均梯度再平方，用來調整每個權重的更新幅度。',V1);
+  add('修正步長','αₜ = 0.013 √(1 − 0.999ᵗ) / (1 − 0.9ᵗ)','t = '+E0+' × 20 = '+u+'<br>0.013 × '+n(Math.sqrt(1-.999**u),9)+' ÷ '+n(1-.9**u,9),'αₜ ≈ '+n(rate,11),'一輪有六百四十張圖，分成二十批。這裡的次數是從訓練開始累計的更新次數。',rate);
+  add('更新步幅','D = αₜ m / (√v + 10⁻⁸)',n(rate,10)+' × '+b(M1,11)+' ÷ ('+n(root,11)+' + 0.00000001)','D ≈ '+n(diff,11),'一階動差決定方向，二階動差調整幅度。分母加一個很小的數，避免除以零。',diff);
+  add('核對訓練權重','w新 = w舊 − D',n(old,11)+' − '+b(diff,11),'w新 ≈ '+n(next,11),'請和這一輪儲存的模型權重核對。這次使用整批訓練資料，也考慮前面各批的動差。',next);
+  visual=pc+'實際紀錄 · 第 '+u+' 次更新</h4>'+bcLine('訓練樣本','640 張 / 輪')+bcLine('這一批','第 609～640 張')+row('批次更新前',old)+bcLine('逐行算得',n(next,10),true)+bcLine('模型紀錄',n(recorded,10),true)+bcLine('絕對差',Math.abs(next-recorded).toExponential(2))+desc('每輪先洗牌。表內的次序只代表這一批的排列。');
+  more=bcTable('展開這批 32 張訓練圖的梯度與累加值',['序號','圖形','y','p圓','活化 h','特徵 x','單張梯度','梯度累加'],vals.map((r,i)=>[i+1,names[r.shapeId],r.y,n(r.p),n(r.h),n(r.x),n(r.grad,10),n(sum(vals.slice(0,i+1).map(u=>u.grad)),10)]),-1,'全部使用這一批更新前的模型，所有隱藏層神經元都採用 tanh。');
+  common.batch=rec;
+ }
+ return {title,it,visual,more,common}
+}
+
+let refreshCalc=()=>{},stopCalc=()=>{},shortCalc=()=>{},startCalc=()=>{},hidePeek=()=>{};
+function setupBook(voice,rate,synth,canSpeak){
+ const book=$('calc'),list=$('bcList'),content=$('bcContent'),peek=$('bcPeek');
+ const groups=[[0],[1],[2],[9],[3,4],[10],[11,5,6],[7,8]];
+ const inside={3:'兩類分數',4:'Softmax 與損失',11:'五步看懂方向',5:'展開鏈鎖律',6:'差分驗算',7:'試改一個權重',8:'實際批次訓練'};
+ const nums=i=>String(i+1).padStart(2,'0'),mark=(b,on)=>b.setAttribute('aria-pressed',on);
+ let section=2,page=2,idx=0,pixel=-1,data,stamp,lastD,reading=false,silent=false,all=false,token=0,handle,guard,utter=null;
+ const opt=(id,labels)=>{$(id).innerHTML=labels.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')};
+ opt('bcShape',names);opt('bcEpoch',ar(E+1,i=>'第 '+i+' 輪'));opt('bcUnit',ar(H,i=>'h'+sub(i+1)));
+ $('bcLR').innerHTML=$('rate').innerHTML;
+ $('bcTabs').innerHTML=bcNames.map((t,i)=>'<button><b>'+nums(i)+'</b>'+t+'</button>').join('');
+ const localValue=val=>val==null?'':bcFixed(val,6);
+ function scrollBook(){book.scrollIntoView({block:'start',behavior:'instant'})}
+ function viewLine(r,i){
+  return '<div class="bcLabel"><small>'+nums(i)+' / '+data.it.length+'</small>'+r.title+'</div><div class="bcMath">'+r.math+'</div><div class="bcSub">'+r.detail+'</div><div class="bcVal">'+r.result+'</div><div class="bcHint">'+r.note+'</div>'
+ }
+ function controls(){
+  $('bcPrev').disabled=idx===0;
+  $('bcNext').textContent=idx===data.it.length-1?'回第一行':'下一步';
+  $('bcRun').textContent=reading?'Ⅱ 暫停講解':'▶ 逐行講解';
+  $('bcAgain').textContent=$('bcSound').checked?'重聽本行':'重看本行';
+  $('bcAll').setAttribute('aria-expanded',all);$('bcAll').textContent=all?'收起全部算式':'展開全部算式';
+  $('bcExpanded').hidden=!all;
+ }
+ function line(){
+  Array.from(list.children).forEach((v,i)=>mark(v,i===idx));
+  const selected=list.children[idx];
+  if(selected&&list.scrollWidth>list.clientWidth)list.scrollLeft+=selected.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-selected.offsetWidth)/2;
+  $('bcFocus').innerHTML=viewLine(data.it[idx],idx);
+  if(page===9){
+   for(const e of $('bcVisual').querySelectorAll('[data-pos]')){
+    const [r,c]=e.dataset.pos.split('-').map(Number);
+    e.classList.toggle('emph',idx===0?r===1:idx<4?c===idx&&(r===2||r===0):r===idx-1);
+   }
+  }
+  controls()
+ }
+ function show(){
+  $('bcEmpty').hidden=!blank;content.hidden=blank;
+  Array.from($('bcTabs').children).forEach((el,i)=>mark(el,i===section));
+  $('bcShape').value=shape<0?5:shape;$('bcEpoch').value=epoch;$('bcK').value=(manualK??DAT.k)+1;
+  $('bcUnit').value=unit;$('bcFn').value=which;$('bcY').value=target;$('bcLR').value=limit.toFixed(2);
+  const batch=page===8;
+  for(const id of ['bcShape','bcFn','bcY','bcLR'])$(id).disabled=batch&&!blank;
+  if(blank){$('bcCase').textContent='等待輸入';return}
+  data=bcData(page,pixel);const k=data.common.k;
+  $('bcCase').textContent=(batch?'第 '+(epoch||1)+' 輪 · 最後 32 張 · tanh':names[shape]+' · 第 '+epoch+' 輪'+(updates?'，另更新 '+updates+' 次':'')+' · '+(page===9?'三種函數':fnames[which])+' · 正解 '+(target?'圓形':'非圓'))+' · w['+(unit+1)+','+(k+1)+']';
+  $('bcQuestion').textContent=nums(section)+'　'+data.title;
+  $('bcSubs').innerHTML=groups[section].length>1?groups[section].map(i=>'<button data-sub="'+i+'" aria-pressed="'+(page===i)+'">'+inside[i]+'</button>').join(''):'';
+  list.innerHTML=data.it.map((r,i)=>'<button><span class="bcNo">'+nums(i)+'</span>'+r.title+'<b>'+localValue(r.value)+'</b></button>').join('');
+  Array.from(list.children).forEach((el,i)=>el.onclick=()=>{halt();idx=i;line()});
+  $('bcVisual').innerHTML=data.visual;$('bcMore').innerHTML=data.more;
+  $('bcExpanded').innerHTML=all?data.it.map((r,i)=>'<article>'+viewLine(r,i)+'</article>').join(''):'';
+  $('bcScope').textContent=(batch?(epoch?'':'第 0 輪尚未訓練，改看第 1 輪。')+'實際訓練採用整批資料及原始 tanh，不含手動更新。':page===9?'只有本步可替換 z。回到第 07、08 步時以圖形的原始 z 計算。':'依圖形算出的原始 z 驗算，不套用動畫滑桿的試算值。')+' 中間值保留完整精度，僅顯示時四捨五入。';
+  const ids=groups[section],next=ids[ids.indexOf(page)+1];
+  $('bcFollowing').textContent=next!==undefined?inside[next]+' →':section===3?'接著看 07 反向傳播 →':section===7?'回到 01 特徵乘積 →':nums(section+1)+' '+bcNames[section+1]+' →';
+  if(page===11)$('bcFollowing').textContent='接著看 08 權重更新 →';
+  if(section===0)$('bcFollowing').textContent='02 加總與偏差 →';
+  idx=clamp(idx,0,data.it.length-1);line()
+ }
+ function halt(keep=false){
+  ++token;clearTimeout(handle);clearTimeout(guard);
+  if(utter){utter.onend=utter.onerror=utter.onstart=null;utter=null;synth?.cancel()}
+  reading=false;if(!keep)$('bcMsg').textContent='';
+  if(data)controls()
+ }
+ stopCalc=halt;
+ hidePeek=()=>{peek.hidden=true};
+ function shortText(){
+  if(blank||![3,6,7].includes(chapter)){hidePeek();return}
+  const {x,w,k,z,m,g,out}=testWeight(),zz=chapter===3?(probe??z):z,n=bcFixed;
+  const a='w['+(unit+1)+','+(k+1)+']';
+  let label,words;
+  if(chapter===3){
+   label='04　只換一顆的函數，看同一個 z 會變成什麼。';
+   words='固定 z ≈ '+n(zz,5)+'，三次分別得到 '+fnames.map((t,i)=>t+' '+n(activation(i,zz),5)).join('、')+'。這是三種選擇，彼此不相加。先看 h，再看整體機率。'
+  }else if(chapter===6){
+   label='07　如果把 '+a+' 加大一點，損失會上升還是下降？';
+   words='梯度 ≈ '+n(g,8)+'。'+(g>0?'梯度為正，增加權重會讓損失在附近上升。下一步試著減小權重。':g<0?'梯度為負，增加權重會讓損失在附近下降。下一步試著加大權重。':'梯度為零，檢查特徵值、權重差和斜率。')+'這一步還沒更改權重。'
+  }else{
+   label='08　沿著梯度的反方向走一步，損失有下降嗎？';
+   words=a+' 從 '+n(w,7)+' 變成 '+n(w-limit*g,7)+'，損失 '+n(m.L,8)+' → '+n(out.L,8)+'。'+(out.L<m.L?'這張圖的損失下降了。':out.L>m.L?'損失上升了，試試較小的學習率。':'這次損失不變。')+'這是學習率 '+limit+' 的單次試算。'
+  }
+  $('bcShort').innerHTML='<strong>'+label+'</strong><span>'+words+'</span>';
+  $('bcQuick').textContent='拆解第 '+nums(chapter)+' 步';
+  peek.hidden=false
+ }
+ shortCalc=i=>{
+   halt();if(playingTrain)playback(false);
+   
+   const t=i<2?((manualK??DAT.k)+.5)/144:1;
+   jumpLens(i,t);infoLens();shortText()
+ };
+ function select(s,p=groups[s][0],scroll=false){
+  halt();if(playingTrain)playback(false);lensPlay(false);
+  section=s;page=p;idx=0;pixel=-1;bcProbe=s===3&&chapter===3?probe:null;
+  show();if(scroll)scrollBook()
+ }
+ startCalc=(s=chapter,run=false)=>{
+   if(!lensMode){viewMode(true);jumpLens(s,1);infoLens()}
+   select(s,groups[s][0],true);
+   if(run&&!blank)playLine(true)
+ };
+ refreshCalc=()=>{
+  const signature=[blank,shape,epoch,unit,which,manualK,target,limit,updates].join('/');
+  if(lastD===DAT&&signature===stamp)return;
+  lastD=DAT;stamp=signature;pixel=-1;bcProbe=null;
+  halt();show();if(!peek.hidden)shortText()
+ };
+ const asWords=num=>{
+  const digits='零一二三四五六七八九',abs=Math.abs(num);
+  if(!Number.isFinite(num)||abs>=10)return '';
+  if(abs!==0&&abs<.000005)return '非常接近零';
+  return (num<0?'負':'')+abs.toFixed(5).replace(/0+$/,'').replace(/\.$/,'').replace('.', '點').replace(/[0-9]/g,d=>digits[d])
+ };
+ function playLine(continuous){
+  halt();if(blank)return;
+  lensPlay(false);if(playingTrain)playback(false);reading=true;controls();
+  const id=token,entry=data.it[idx],v=entry.value===null?'':asWords(entry.value);
+  const words=entry.note+(v?' 這一行的結果'+(v==='非常接近零'?'':'約為')+v+'。':'');
+  const finish=()=>{if(id!==token)return;clearTimeout(guard);utter=null;
+   if(!continuous||idx+1>=data.it.length){halt(true);return}
+   handle=setTimeout(()=>{if(id!==token)return;idx++;line();playLine(true)},650)
+  };
+  const timed=()=>{
+   if(id!==token)return;
+   if(silent&&$('bcSound').checked)$('bcMsg').textContent='無法朗讀，改用字幕';
+   handle=setTimeout(finish,Math.max(3600,words.length*205/(+rate.value||.9)))
+  };
+  if(!$('bcSound').checked||silent){timed();return}
+  if(!canSpeak){silent=true;timed();return}
+  const parts=words.match(/[^。！？]+[。！？]?/g)||[words];
+  function read(i){
+   if(id!==token)return;
+   let u;
+   const fail=()=>{
+    if(id!==token||(u&&u!==utter))return;
+    clearTimeout(guard);if(u){u.onstart=u.onend=u.onerror=null;utter=null;synth.cancel()}silent=true;timed()
+   };
+   try{
+    const v=voice();u=new SpeechSynthesisUtterance(parts[i]);utter=u;
+    u.lang=v?.lang||'zh-TW';if(v)u.voice=v;u.rate=+rate.value||.9;
+    u.onstart=()=>{if(id!==token||utter!==u)return;clearTimeout(guard);guard=setTimeout(fail,Math.max(10000,u.text.length*600/u.rate+4000))};
+    u.onerror=fail;u.onend=()=>{if(id!==token||utter!==u)return;clearTimeout(guard);utter=null;if(i+1<parts.length)read(i+1);else finish()};
+    guard=setTimeout(fail,6000);if(synth.paused)synth.resume();synth.speak(u)
+   }catch(e){fail()}
+  }
+  read(0)
+ }
+ $('bcPrev').onclick=()=>{halt();idx=Math.max(0,idx-1);line()};
+ $('bcNext').onclick=()=>{halt();idx=(idx+1)%data.it.length;line()};
+ $('bcRun').onclick=()=>{if(reading){halt();return}if(idx===data.it.length-1)idx=0;line();playLine(true)};
+ $('bcAgain').onclick=()=>{silent=false;playLine(false)};
+ $('bcSound').onchange=()=>{halt();silent=false};
+ $('bcAll').onclick=()=>{halt();all=!all;$('bcExpanded').innerHTML=all?data.it.map((r,i)=>'<article>'+viewLine(r,i)+'</article>').join(''):'';controls();if(all)$('bcExpanded').scrollIntoView({block:'start'})};
+ $('bcTune').onclick=()=>{const s=$('bcSettings');s.hidden=!s.hidden;$('bcTune').setAttribute('aria-expanded',!s.hidden)};
+ $('bcReturn').onclick=()=>{
+  halt();const zz=bcProbe;
+  shortCalc(section);if(section===3&&zz!==null){liveZ(zz);shortText()}
+  $('micro').scrollIntoView({block:'start'})
+ };
+ $('jumpCalc').onclick=()=>startCalc();
+ $('bcReview').onclick=()=>{shortCalc(3);startCalc(3)};
+ $('bcReplay').onclick=()=>jumpLens(chapter,0,true);
+ $('bcQuick').onclick=()=>startCalc();
+ $('bcListen').onclick=()=>{silent=false;$('bcSound').checked=true;startCalc(chapter,true)};
+ $('bcFollowing').onclick=()=>{
+  const ids=groups[section],nx=ids[ids.indexOf(page)+1];
+  if(page===11)select(7,7,true);
+  else if(nx!==undefined)select(section,nx,true);
+  else select(section===3?6:(section+1)%8,undefined,true)
+ };
+ Array.from($('bcTabs').children).forEach((b,i)=>b.onclick=()=>select(i));
+ $('bcSubs').onclick=e=>{if(e.target.dataset.sub!==undefined)select(section,+e.target.dataset.sub)};
+ $('bcShape').onchange=e=>{playback(false);lensPlay(false);$('exampleId').onchange(e)};
+ $('bcUnit').onchange=e=>focusUnit(+e.target.value);
+ $('bcEpoch').onchange=e=>{lensPlay(false);$('quickEpoch').onchange(e)};
+ $('bcK').onchange=e=>$('feature').onchange(e);
+ $('bcFn').onchange=e=>$('fun'+e.target.value).onclick();
+ $('bcY').onchange=e=>$('truth').onchange(e);
+ $('bcLR').onchange=e=>{$('rate').value=e.target.value;$('rate').onchange(e)};
+ function pick(e){
+  const a=e.target.dataset;if(!a)return;
+  if(a.pixel!==undefined){halt();const below=$('bcMore').contains(e.target);pixel=+a.pixel;idx=0;show();if(below)scrollBook()}
+  if(a.k!==undefined){$('feature').onchange({target:{value:+a.k+1}});scrollBook()}
+  if(a.z!==undefined){halt();bcProbe=a.z==='raw'?null:+a.z;show()}
+  if(a.lr!==undefined){halt();$('bcLR').onchange({target:{value:(+a.lr).toFixed(2)}})}
+ }
+ $('bcMore').onclick=pick;$('bcVisual').onclick=pick;
+ document.addEventListener('pointerdown',e=>{if(reading&&!book.contains(e.target))halt()},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+ window.addEventListener('pagehide',()=>halt());
+ function enter(){
+  const hit=String(window.location?.hash).match(/^#calc(?:-0?([1-8]))?$/);
+  if(hit){let i=hit[1]?+hit[1]-1:2;shortCalc(i);startCalc(i);requestAnimationFrame(scrollBook)}
+ }
+ window.addEventListener('hashchange',enter);
+ refreshCalc();enter()
+}
+
 function setupNarration(){
  const lessons=[
   {title:'先看輸入和訓練輪次',at:'quick',part:2,
@@ -1296,6 +1855,7 @@ function setupNarration(){
   quote.replaceChildren(...sentences)
  }
  function stopSound(){
+  stopCalc();
   markSentence(-1);
   if(testMode)sayNotice('');
   ++token;clearTimeout(nextTimer);clearTimeout(guard);
@@ -1461,7 +2021,7 @@ function setupNarration(){
  function play(n,autoplay=true){
   if(!ready)return;
   stopSound();if(!blocked)sayNotice('');done=false;waiting=false;
-  if(!active){capture();active=true}
+  if(!active){hidePeek();capture();active=true}
   now=clamp(n,0,lessons.length-1);const l=lessons[now];playing=autoplay;folder.hidden=true;
   showSentences(l.say);$('tourPoint').textContent=l.key;
   ask(l);controls();view(l);reposition(true);
@@ -1532,7 +2092,7 @@ function setupNarration(){
  $('tourClear').onclick=()=>{stopSound();tracks.forEach(u=>URL.revokeObjectURL(u));tracks.clear();$('tourClear').hidden=true;$('tourFiles').textContent='已移除本機錄音，將使用合成旁白。'};
  updateVoices();synth?.addEventListener?.('voiceschanged',updateVoices);
  document.addEventListener('pointerdown',e=>{
-  if(!active||bar.contains(e.target)||e.target===document.documentElement)return;
+  if(!active){if(testMode&&!bar.contains(e.target))stopSound();return}if(bar.contains(e.target)||e.target===document.documentElement)return;
   if(!e.target.closest('button,select,input,canvas,summary,a'))return;
   if(e.target===pad){leave();return}
   endForPractice()
@@ -1547,7 +2107,7 @@ function setupNarration(){
  window.addEventListener('scroll',schedulePosition,{passive:true});window.addEventListener('resize',()=>{if(active)requestAnimationFrame(()=>reposition(true))});
  mag.parentElement.addEventListener('scroll',schedulePosition,{passive:true});
  window.addEventListener('pagehide',()=>{if(active)pauseTour();else stopSound()});
- $('tourStart').disabled=false;$('tourRead').disabled=false
+ setupBook(getVoice,rate,synth,canSpeak);$('tourStart').disabled=false;$('tourRead').disabled=false
 }
 
 setTimeout(()=>{init();setupNarration()},40)
