@@ -85,8 +85,81 @@ button,select{padding:6px 11px;font-size:14px}
 .scrollbox td,.scrollbox th{padding:7px 12px;border-bottom:1px solid #294359}.scrollbox th{background:#162f4a}.scrollbox table button{padding:3px 8px}#morelens p{line-height:1.8}
 @media(max-width:1000px){#chapters{grid-template-columns:repeat(4,1fr)}#auditLens{grid-template-columns:repeat(2,minmax(0,1fr))}.chooser{gap:6px}}
 @media(max-width:760px){#chapters button{font-size:12px;flex-direction:column;padding:6px 0;gap:0}#lenspic{min-width:850px}#guide{font-size:13px}#functionrow{width:100%;justify-content:space-between}.viewbar:after{content:"左右滑動可查看完整算式與曲線";font-size:12px;color:#97b3d0}#extra{padding:11px}#auditLens strong{font-size:15px}#topbar button{padding:5px 8px}#micro .tools{gap:4px;flex-wrap:wrap}#micro .tools button{padding:6px 7px}#micro .tools .main{min-width:61px}}
+#tourBar{position:relative;margin:8px 0 15px;padding:12px 16px;background:linear-gradient(105deg,#11334a,#0b1c31 73%);border:1px solid #32637b;border-radius:14px;z-index:20;color:#effaff}
+#tourBar.live{position:sticky;top:4px;background:#0c2035;box-shadow:0 8px 32px #040e1cc9;border-color:#427694}
+#tourBar .flexline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#tourBar .intro{justify-content:space-between}
+#tourBar p,#tourBar summary{font-size:14px;color:#bbd5e8}
+#tourBar h2{font-size:17px;line-height:1.4}
+#tourBar .intro span{display:block;font-size:13px;color:#b9d3e9}
+#tourBar button,#tourBar select{font-size:14px;min-height:34px;padding:6px 10px;cursor:pointer}
+#tourBar button:disabled{opacity:.48;cursor:default}
+#tourBar button.main{font-weight:700;font-size:15px}
+#tourBar .primary{color:#092033;background:#ffcf78;font-weight:700;border-color:#ffcf78}
+#tourBar .row2{margin-top:8px;display:flex;align-items:center;gap:11px}
+#tourIndex{font-size:14px;font-weight:700;color:#ffd182;white-space:nowrap}
+#tourQuote{font-size:17px!important;line-height:1.5;color:#fff!important;min-height:1.5em}
+#tourPoint{font-size:15px;color:#72eed0;font-weight:650;line-height:1.6}
+#tourPoint::before{content:"記住　";color:#ffce78;font-weight:600}
+#tourBar .tourMeter{height:4px;flex:1;background:#2d465d;overflow:hidden;border-radius:4px;min-width:55px}
+#tourProgress{height:100%;background:var(--mint);transition:width .28s}
+#tourControls{gap:7px!important}#tourMenu{max-width:265px}
+#tourBar .quiet{padding:4px 7px;background:none;border:none;color:#b5d4eb}
+#tourNotice{font-size:13px;color:#ffda95;margin-top:4px}
+#tourPanel{padding:11px 0 4px;border-top:1px solid #34546f;margin-top:11px}
+#tourPanel .flexline{margin-bottom:6px}
+#tourVoice{max-width:min(280px,75vw)}
+#tourPanel label{font-size:14px;color:#c9e1f3;display:flex;align-items:center;gap:6px}
+#tourPanel input[type=checkbox]{width:auto}
+#tourPanel .intro{margin-top:6px}
+#tourPanel input[type=file]{font-size:13px;max-width:215px}
+#tourQuestion{margin-top:6px}#tourFeedback{font-size:15px;color:#ffda95}
+#tourFocus{position:fixed;pointer-events:none;z-index:15;border:3px solid #ffd274;border-radius:10px;box-shadow:0 0 0 2px #081526,0 0 20px #ffc76240;transition:opacity .18s}
+#tourFocus::before{content:attr(data-step);position:absolute;left:6px;top:-14px;padding:1px 8px;font-size:13px;line-height:21px;color:#1f2230;background:#ffcf78;font-weight:800;border-radius:7px}
+#tourScript{margin-bottom:12px}
+#tourScript ol{padding-left:26px}
+#tourScript li{padding:6px 0 12px;border-bottom:1px solid #30465d}
+#tourScript em{font-style:normal;color:#ffce78}
+#tourScript p{margin:4px 0}
+#tourScript .inline{display:inline-flex;padding:4px 10px;margin-right:10px;white-space:normal}
+#tourCaption{margin-top:6px}
+#tourVoiceStatus{color:#b0c9df;font-size:12px}
+#tourBar.live #tourPanel{max-height:32vh;overflow:auto}
+#tourBar.live #tourControls{gap:6px}
+#tourBar .iconbox{display:flex;align-items:center;gap:6px}
+#tourClose{margin-left:auto}
+#tourBar .choice{white-space:normal;text-align:left}
+#tourFocus[hidden]{display:none!important}
+@media(max-width:860px){#tourBar{padding:11px}#tourBar button,#tourBar select{font-size:13px;padding:5px 8px}#tourBar .flexline{gap:6px}#tourBar .intro h2{font-size:16px}#tourMenu{max-width:205px}#tourQuote{font-size:15px!important}#tourPoint{font-size:14px}#tourBar .intro span{font-size:12px}#tourClose{margin-left:0}#tourPanel .flexline{gap:6px}}
+@media(max-width:600px){#tourBar{padding:9px 8px}#tourBar.live{top:0;max-height:54svh;overflow:auto}#tourMenu{max-width:100%;flex:1 1 145px}#tourBar button,#tourBar select{min-height:30px;font-size:12px;padding:4px 7px}#tourBar button.main{font-size:13px;min-width:65px}#tourQuote{font-size:14px!important;line-height:1.4}#tourPoint{font-size:13px}#tourControls{gap:4px!important}#tourBar .row2{margin-top:4px}#tourIndex{font-size:12px}#tourNotice{font-size:12px}}
+@media(max-height:525px){#tourBar.live{position:relative}#tourBar.live #tourControls{max-height:none}}
 </style>
 <main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:15px"><a href="../../" style="color:#b2c9e0">← 學習世界首頁</a><a href="roi.html" style="padding:7px 14px;background:#5df3d0;color:#072436;border-radius:8px;text-decoration:none;font-weight:700">圈選實驗｜背景留多少？</a><a href="activation-lab.mp4" style="color:#5df3d0">播放 2 分 14 秒教學影片</a></div>
+<aside id="tourBar" aria-label="語音導覽">
+<div id="tourWelcome" class="flexline intro">
+<div><h2 class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14m4-17v20m4-15v10m4-12v14m4-9v4"/></svg> 第一次看？跟著黃框聽解說</h2><span>從一個圓開始，找出活化值和分類機率的差別。臺灣華語合成旁白，附字幕與隨堂題。</span></div>
+<div class="flexline"><button id="tourStart" class="main" disabled>▶ 開始語音導覽</button><button id="tourRead" disabled>只看字幕</button><button id="tourSetup" class="quiet">聲音設定</button></div></div>
+<div id="tourActive" hidden>
+<div id="tourControls" class="flexline">
+<select id="tourMenu" aria-label="跳至導覽段落"></select>
+<button id="tourBack">上一段</button><button id="tourPlay" class="main">暫停</button><button id="tourReplay">重聽</button><button id="tourNext">下一段</button>
+<button id="tourAudio" aria-pressed="true">旁白開</button><button id="tourOptions" class="quiet">設定</button><button id="tourClose">結束導覽</button>
+</div>
+<div class="row2"><span id="tourIndex"></span><div class="tourMeter"><div id="tourProgress"></div></div><span id="tourVoiceStatus"></span></div>
+<div id="tourCaption" aria-live="polite"><p id="tourQuote"></p><div id="tourPoint"></div></div>
+<div id="tourQuestion" class="flexline" hidden></div><div id="tourFeedback" role="status"></div>
+</div>
+<div id="tourNotice" role="status" hidden></div>
+<div id="tourPanel" hidden>
+<div class="flexline"><label>旁白<select id="tourVoice"><option value="auto">自動選擇臺灣華語</option></select></label>
+<label>語速<select id="tourRate"><option value=".72">慢速</option><option value=".9" selected>教學</option><option value="1">一般</option><option value="1.16">快速</option></select></label>
+<button id="tourTest">試聽</button><label><input type="checkbox" id="tourWait">每段停下，按下一段繼續</label><button id="tourHide">收起</button></div>
+<p id="tourSupport">使用裝置或瀏覽器提供的合成語音，優先選擇臺灣華語。若沒有聲音，可切換語音或改用字幕。</p>
+<div class="flexline intro"><button id="tourText">查看逐段講稿</button><label>以本機錄音取代旁白<input type="file" id="tourImport" accept="audio/*" multiple></label><button id="tourClear" hidden>移除錄音</button></div>
+<p id="tourFiles">可選用自己的錄音。檔名以兩位段號開頭，例如 01.mp3、02.mp3。僅在本次開啟的頁面播放，不會上傳。</p>
+</div>
+</aside>
+<div id="tourFocus" hidden aria-hidden="true"></div>
 <header>
 <div><div class="name"><i class="logo"></i>機器視覺實驗室　/　神經網路逐項計算</div><h1 id="modeTitle">活化函數怎麼改變圓形機率？</h1></div>
 <div id="quick"><label for="exampleId">輸入</label><select id="exampleId"><option value="0">圓形</option><option value="1">正方形</option><option value="2">三角形</option><option value="3">橢圓</option><option value="4">缺口圓</option><option value="5">手繪圖</option></select><label for="quickEpoch">訓練輪次</label><select id="quickEpoch"></select></div>
@@ -195,6 +268,7 @@ button,select{padding:6px 11px;font-size:14px}
 <div class="stats" id="stats"></div>
 </section>
 </div>
+<details id="tourScript"><summary>語音導覽講稿與重點　／　逐段選聽</summary><p>選取段落可從該處開始。要練習錄音，可先下載講稿，每段錄一個音檔。</p><button id="tourDownload">下載講稿</button><ol id="tourLines"></ol></details>
 <details id="verify"><summary>完整 tanh 模型驗算與 144 項乘積　／　比較中心差分與反向傳播</summary>
 <p id="proof"></p><div><table id="table"></table></div></details>
 <details><summary>完整 tanh 模型怎麼學習？　展開看計算方式與實驗限制</summary>
@@ -1122,6 +1196,328 @@ function init(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){orbit(false);togglePlay(false);lensPlay(false)}
  window.addEventListener('resize',()=>{dirty=true;plot()});requestAnimationFrame(tick)
 }
-setTimeout(init,40)
+function setupNarration(){
+ const lessons=[
+  {title:'先看輸入和訓練輪次',at:'quick',part:2,
+   say:'同學，先看上方的輸入。我們選一個圓，固定在第一輪訓練。等一下有一顆神經元會輸出負數。你猜，電腦還會認為它是圓嗎？',
+   key:'固定同一張圖、同一輪權重，才看得出函數造成的差別。'},
+  {title:'由左往右看完整網路',at:'scene',net:1,
+   say:'從左邊的圓往右看。四張小圖分別找出不同方向的邊緣。每張圖分成三十六區，四張合起來，就有一百四十四個特徵。',
+   key:'24 × 24 像素 → 4 張方向圖 → 4 × 36 個特徵。'},
+  {title:'找到第 3 顆神經元',at:'scene',net:2,region:[788,51,98,90],
+   say:'看右半部這一排球，找到第一排最右邊，編號三的那顆。這十二顆神經元收到相同的特徵，各自用不同的權重計算。我們把第三顆放大。',
+   key:'每一顆都接收 144 個特徵，使用自己的權重與偏差。'},
+  {title:'左上方的特徵和權重',part:0,t:12.5/144,region:[10,122,223,72],
+   say:'看左邊橘框裡的第十三個特徵。上面那個數大約是零點五三，下面的權重是負的。正數乘上負數，這一項會把加權和往下拉。',
+   key:'x₁₃ × w[3,13] ≈ 0.5330 × (−0.08723) ≈ −0.04649。'},
+  {title:'加總後只加一次偏差',part:1,region:[270,14,226,244],
+   say:'順著線看藍色的加總符號。把一百四十四個乘積加起來，大約是負零點八二。再看紫色加號，偏差只加一次，得到的輸入大約是負零點七九。',
+   key:'z₃ = −0.82324 + 0.03360 ≈ −0.78965。'},
+  {title:'曲線上的輸入和輸出',part:2,region:[510,7,367,304],
+   say:'看正中央的綠色曲線，這是雙曲正切函數。先從橫軸的負零點七九，沿橘色虛線往下，碰到亮點後，水平往右讀。輸出約為負零點六六。',
+   key:'橫軸讀輸入 z，縱軸讀輸出 h。亮點是 (−0.78965, −0.65821)。'},
+  {title:'先猜猜看，負值代表什麼？',part:2,region:[879,81,132,165],
+   say:'看右邊這顆球。它的輸出是負的。只憑這個負號，能確定整個模型把這張圖判為非圓嗎？請先選一個答案。',
+   key:'分清楚單一神經元和整個分類器。',quiz:['能，負值表示非圓','不能，還要看輸出層'],correct:1,why:'這是第 3 顆的活化值，還要結合其他 11 顆與輸出層權重。'},
+  {title:'右側才是分類機率',part:4,region:[1023,37,169,244],
+   say:'現在看最右側。圓形機率是百分之九十三點一四。剛剛的負數只是其中一個訊號，模型會先算出兩個類別的分數，再換成機率。',
+   key:'h₃ = −0.65821，整體 p(圓) = 93.14%。兩個數字的意義不同。'},
+  {title:'往下看，負負得正',part:4,t:2.5/12,region:[410,377,776,117],
+   say:'往下看這兩行乘法。第三顆的活化值是負的。通往圓形的權重也是負的，兩個負數相乘，反而替圓形加分。再看下一行，非圓的分數被扣了。',
+   key:'第 3 顆對圓形分數約加 0.122，對非圓分數約減 0.137。這裡只累加到第 3 項。'},
+  {title:'兩類分數一起換算',part:4,region:[410,493,776,65],
+   say:'看最下面這一行。十二顆全部算完，才用這兩類分數換成機率。下方算出的百分之九十三點一四，現在和右上角相同了。',
+   key:'Softmax 比較兩類分數，圓形與非圓的機率合計為 100%。'},
+  {title:'同一個輸入，換三種函數',part:3,region:[7,322,1185,237],
+   say:'看下方三張圖。左邊的雙曲正切保留負號，中間的西格莫伊德輸出約零點三一，右邊的瑞路函數把負值變成零。三張圖的縱軸範圍不同，請比較數字。',
+   key:'同一個 z，tanh 得 −0.65821，Sigmoid 得 0.31224，ReLU 得 0。'},
+  {title:'調到零，看曲線交點',part:3,z:0,region:[7,322,1185,237],
+   say:'我把輸入調成零。左邊和右邊的輸出都是零，中間卻是零點五。比較下一行斜率，右邊還有一個折角。輸出相同，斜率也可能不同。',
+   key:'試算 z = 0。tanh 斜率為 1，Sigmoid 為 0.25，ReLU 在原點不可微。'},
+  {title:'看白色切線的斜率',part:5,region:[512,6,361,303],
+   say:'回到原來這張圓。看綠色曲線上的白色切線。輸入只變動一點點，輸出大約變動多少，就看這裡的斜率。',
+   key:'這一點的 tanh 斜率約為 0.567。輸入若增加 0.001，輸出約增加 0.000567。'},
+  {title:'往下驗算斜率',part:5,region:[406,321,780,239],
+   say:'再往下看。用輸出差除以輸入差，會得到割線斜率。當兩點愈靠愈近，這個值就會接近最後一行算出的切線斜率。',
+   key:'比較 Δh / Δz 與 1 − h²。兩者愈接近，代表割線愈接近切線。',motion:'slope'},
+  {title:'反向傳播，從右往左讀',part:6,region:[14,37,1168,249],
+   say:'注意現在光點改成由右往左。正確答案是圓，模型還有一些誤差。沿著連線倒著算，就能知道左邊這個權重改一點，損失會怎麼變。',
+   key:'反向傳播計算梯度。要改變權重，還需要執行更新。'},
+  {title:'斜率為零，梯度會怎樣？',part:6,a:2,region:[14,341,375,220],
+   say:'看左下方的五步計算。我只把第三顆換成瑞路函數。這次輸入為負，所以第四步乘上的斜率是零。這個輸入權重的梯度會是多少？',
+   key:'找出鏈鎖律裡，哪一個因子會讓整串乘積歸零。',quiz:['這筆樣本的梯度為 0','整個網路都不會再學習'],correct:0,why:'只影響這筆樣本經過這顆神經元的梯度。其他神經元、其他樣本仍可能有梯度。'},
+  {title:'試算更新一個權重',part:7,region:[407,321,782,237],motion:'update',
+   say:'換回雙曲正切。看第二行，舊權重減掉學習率乘上梯度。再看最後一行，損失只下降了一點點。因為這次只試著調整一個權重。',
+   key:'學習率 η = 0.2。權重約從 −0.08723 變成 −0.08886。試算保留原始模型。'},
+  {title:'下面的四格，怎麼驗算？',part:7,at:'auditLens',
+   say:'再往下看這四格。第二格用鏈鎖律，第三格用同一個權重，稍微加一點、減一點來驗算。兩個數都接近零點零零八一五，表示兩種方法吻合。',
+   key:'第 2 格與第 3 格都在估算同一個梯度。最右格才是更新後的權重。'},
+  {title:'最後，分清楚兩種曲線',part:2,at:'loss',
+   say:'最後看下方的訓練曲線。這次橫軸是訓練輪次，縱軸是驗證損失。它回答的是模型學得如何，和剛剛那條把輸入換成輸出的曲線，用途不同。',
+   key:'活化曲線看 z 和 h，驗證損失曲線看輪次和損失。'},
+  {title:'換你畫一個缺口圓',part:2,at:'pad',
+   say:'換你試試看。結束導覽後，先畫一個圓，再留一個小缺口。固定同一輪模型，觀察圓形機率怎麼變。想一想，高分就能證明輪廓真的封閉嗎？',
+   key:'把觀察分成三層。先看輸入，再看神經元的反應，最後看分類機率。'}
+ ];
+ const bar=$('tourBar'),folder=$('tourPanel'),status=$('tourVoiceStatus'),focusRing=$('tourFocus'),menu=$('tourMenu'),voiceList=$('tourVoice');
+ const synth=window.speechSynthesis,canSpeak=!!(synth&&window.SpeechSynthesisUtterance);
+ const hold=$('tourWait'),rate=$('tourRate'),num=n=>String(n+1).padStart(2,'0');
+ const tracks=new Map();
+ let active=false,now=0,playing=false,voiceOn=true,blocked=false,done=false,waiting=false,chosen=false,token=0,
+    nextTimer=0,guard=0,playbackEl=null,utter=null,saved=null,voices=[],scrollFrame=0,travel=0,testMode=false;
+ function sayNotice(s){$('tourNotice').textContent=s;$('tourNotice').hidden=!s}
+ function voiceScore(v){
+   const tw=/(?:^|[-_])TW(?:$|[-_])/i.test(v.lang)||/Taiwan|臺灣|台灣|Mei-Jia|HsiaoChen|HsiaoYu|YunJhe/i.test(v.name);
+   return (tw?100:0)+(/Natural|自然|premium|enhanced/i.test(v.name)?25:0)+(/HsiaoChen|YunJhe|Mei-Jia/i.test(v.name)?9:0);
+ }
+ function updateVoices(){
+  const prev=voiceList.value;
+  voices=(canSpeak?synth.getVoices():[]).filter(v=>/^(zh|cmn)(-|_|$)/i.test(v.lang)&&!/HK|yue|cantonese/i.test(v.lang+' '+v.name)).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  voiceList.replaceChildren(new Option('自動選擇臺灣華語','auto'));
+  voices.forEach(v=>voiceList.add(new Option(v.name+' · '+v.lang,v.voiceURI)));
+  if(voices.some(v=>v.voiceURI===prev))voiceList.value=prev;
+  $('tourSupport').textContent=!canSpeak?'這個瀏覽器未提供語音合成，可看字幕或載入本機錄音。':voices.some(v=>voiceScore(v)>=100)?'自動模式優先選擇臺灣華語。可試聽後改選其他聲音，實際音色由裝置或瀏覽器提供。':'尚未列出臺灣華語音色。自動模式會請裝置朗讀 zh-TW，若無聲可改選中文語音或使用字幕。';
+ }
+ function getVoice(){return voices.find(v=>v.voiceURI===voiceList.value)||voices.find(v=>voiceScore(v)>=100)}
+ function stopSound(){
+  ++token;clearTimeout(nextTimer);clearTimeout(guard);
+  if(utter){utter.onend=utter.onerror=utter.onstart=null;utter=null;if(synth)synth.cancel()}
+  if(playbackEl){playbackEl.onended=playbackEl.onerror=null;playbackEl.pause();playbackEl=null}
+  cancelAnimationFrame(travel);testMode=false
+ }
+ function controls(){
+  $('tourWelcome').hidden=active;$('tourActive').hidden=!active;
+  bar.classList.toggle('live',active);
+  $('tourPlay').textContent=done?'從頭再聽':playing?'Ⅱ 暫停':waiting?'▶ 下一段':'▶ 繼續';
+  $('tourBack').disabled=now===0;$('tourNext').textContent=now===lessons.length-1?'完成':'下一段';
+  $('tourAudio').textContent=voiceOn&&!blocked?'旁白開':'開啟旁白';$('tourAudio').setAttribute('aria-pressed',voiceOn&&!blocked);
+  $('tourReplay').textContent=voiceOn&&!blocked?'重聽':'重看';
+  menu.value=String(now);$('tourProgress').style.width=((now+1)*100/lessons.length)+'%';
+  $('tourIndex').textContent=num(now)+' / '+lessons.length+'　'+lessons[now].title;
+  status.textContent=done?'完成':waiting?'等你繼續':!playing?'已暫停':!voiceOn||blocked?'字幕模式':tracks.has(now)?'本機錄音':getVoice()?.lang||'zh-TW';
+ }
+ function capture(){
+  saved={shape,lines,epoch,custom,previous,updates,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,lensMode,rot,tilt,auto,zoom,stage,tau,anim,moving,blank,time,gap,seed,lensElapsed,playingTrain,phase,trainTime};
+  playback(false);custom=null;previous=null;updates=0;limit=.2;eta=.2;unit=2;manualK=12;which=0;target=1;
+  $('eta').value='0.20';$('rate').value='0.20';$('unit').value=unit;rot=tilt=0;zoom=1;orbit(false);
+  epoch=1;choose(0);showEpoch(1)
+ }
+ function restore(){
+  if(!saved)return;
+  let s=saved;saved=null;
+  ({shape,lines,epoch,custom,previous,updates,unit,which,manualK,probe,target,limit,eta,chapter,ratio,lc,rot,tilt,auto,zoom,stage,tau,blank,time,gap,seed,lensElapsed}=s);
+  if(!blank)selectShape(shape,lines);
+  $('epoch').value=epoch;$('quickEpoch').value=epoch;$('counter').textContent=epoch;$('unit').value=unit;$('gap').value=gap;
+  $('eta').value=eta.toFixed(2);$('rate').value=limit.toFixed(2);
+  const m=historyNet[epoch];
+  $('stats').innerHTML='<span>驗證損失 <b>'+m.loss.toFixed(3)+'</b></span><span>驗證正確率 <b>'+(m.hit/2).toFixed(1)+'%（'+m.hit+' / 200）</b></span>';
+  paint();outputs();orbit(s.auto);viewMode(s.lensMode);setStage(s.stage,false,s.tau);togglePlay(s.anim);lensPlay(s.moving);playback(s.playingTrain);
+  phase=s.phase;trainTime=s.trainTime;plot();dirty=true
+ }
+ function view(l){
+  which=l.a||0;viewMode(l.net===undefined);togglePlay(false);lensPlay(false);time=0;
+  if(l.net!==undefined)setStage(l.net,true,1);
+  else{jumpLens(l.part,l.motion?0:l.t??1);probe=l.z??null}
+  infoLens();render();
+ }
+ function getBox(){
+  const l=lessons[now],el=l.at?$(l.at):mag,r=el.getBoundingClientRect();
+  if(!l.region)return {x:r.left,y:r.top,w:r.width,h:r.height};
+  const [x,y,w,h]=l.region,k=l.at==='scene'?Math.min(r.width/W,r.height/V):r.width/1200;
+  return {x:r.left+x*k,y:r.top+y*k+(l.at==='scene'?(r.height-V*k)/2:0),w:w*k,h:h*k}
+ }
+ function reposition(reveal){
+  if(!active||done){focusRing.hidden=true;return}
+  const l=lessons[now];
+  const sc=mag.parentElement;
+  if(reveal&&!l.at&&sc.scrollWidth>sc.clientWidth){
+   const r=l.region;
+   sc.scrollLeft=Math.max(0,(r[0]+r[2]/2)*mag.clientWidth/1200-sc.clientWidth/2)
+  }
+  let box=getBox();
+  if(reveal){
+   let space=innerHeight>525?bar.offsetHeight+16:10;
+   const pos=box.y+window.scrollY-space-Math.max(0,(innerHeight-space-box.h)*.36);
+   window.scrollTo({top:Math.max(0,pos),behavior:'instant'});
+   box=getBox()
+  }
+  let left=box.x,right=left+box.w;
+  if(!l.at){let bounds=sc.getBoundingClientRect();left=Math.max(left,bounds.left+3);right=Math.min(right,bounds.right-3)}
+  let top=box.y,bottom=box.y+box.h;
+  if(innerHeight>525)top=Math.max(top,bar.getBoundingClientRect().bottom+10);
+  focusRing.hidden=bottom-top<10||right-left<10||top>innerHeight||bottom<0;
+  focusRing.dataset.step=num(now);
+  Object.assign(focusRing.style,{left:Math.max(2,left-3)+'px',top:top-3+'px',width:Math.min(innerWidth-left-1,right-left+6)+'px',height:bottom-top+6+'px'})
+ }
+ function schedulePosition(){cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(()=>reposition(false))}
+ function animateStep(l,key,ms){
+  const begin=performance.now();
+  function walk(t){
+   if(key!==token||!playing||!active)return;
+   const p=clamp((t-begin)/ms);
+   if(l.motion)ratio=ease(p/.85);
+   if(l.net===undefined)lc=(t-begin)/1000;
+   dirty=true;
+   if(p<1.5)travel=requestAnimationFrame(walk)
+  }
+  travel=requestAnimationFrame(walk)
+ }
+ function timedCaption(key,l,duration){
+  animateStep(l,key,duration);nextTimer=setTimeout(()=>finish(key),duration)
+ }
+ function speechError(key,l,ms){
+  if(token!==key)return;
+  const testing=testMode;stopSound();
+  sayNotice('這次無法朗讀。請在「設定」選擇中文語音並試聽，或使用字幕。');
+  if(testing)return;
+  blocked=true;controls();timedCaption(token,l,ms)
+ }
+ function speak(l,test=false){
+  const key=token,ms=Math.max(4200,l.say.length*211)/Number(rate.value);
+  testMode=test;
+  if(!test&&(!voiceOn||blocked)){timedCaption(key,l,ms);return}
+  if(!test&&tracks.has(now)){
+   playbackEl=new Audio(tracks.get(now));playbackEl.playbackRate=Number(rate.value)/.9;
+   playbackEl.onended=()=>finish(key);playbackEl.onerror=()=>speechError(key,l,ms);
+   playbackEl.onplaying=()=>{if(key===token)animateStep(l,key,Number.isFinite(playbackEl.duration)?playbackEl.duration*1000/playbackEl.playbackRate:ms)};
+   playbackEl.play().catch(()=>speechError(key,l,ms));return
+  }
+  if(!canSpeak){speechError(key,l,ms);return}
+  try{
+   const v=getVoice(),u=new SpeechSynthesisUtterance(l.say);utter=u;
+   if(v)u.voice=v;u.lang=v?v.lang:'zh-TW';u.rate=Number(rate.value);u.pitch=1;u.volume=1;
+   u.onstart=()=>{
+    if(key!==token)return;
+    clearTimeout(guard);
+    guard=setTimeout(()=>speechError(key,l,ms),ms*2.5+6000);
+    if(!test)animateStep(l,key,ms)
+   };
+   u.onend=()=>{
+    if(key!==token)return;
+    clearTimeout(guard);
+    if(test){testMode=false;utter=null;blocked=false;sayNotice('試聽結束。可在設定中更換朗讀聲音。');controls()}
+    else finish(key)
+   };
+   u.onerror=()=>speechError(key,l,ms);
+   guard=setTimeout(()=>speechError(key,l,ms),5200);
+   if(synth.paused)synth.resume();synth.speak(u)
+  }catch(e){speechError(key,l,ms)}
+ }
+ function finish(key){
+  if(key!==token||!active||!playing)return;
+  clearTimeout(guard);cancelAnimationFrame(travel);utter=null;playbackEl=null;
+  if(lessons[now].motion){ratio=1;dirty=true}
+  if(lessons[now].quiz||hold.checked){
+   waiting=true;playing=false;controls();reposition(true);return
+  }
+  nextTimer=setTimeout(()=>{if(key===token)advance()},900)
+ }
+ function pauseTour(){
+  stopSound();playing=false;controls()
+ }
+ function ask(l){
+  const q=$('tourQuestion');q.replaceChildren();q.hidden=!l.quiz;$('tourFeedback').textContent='';
+  if(l.quiz)l.quiz.forEach((word,idx)=>{
+   let b=document.createElement('button');b.className='choice';b.textContent=word;
+   b.onclick=()=>{
+    pauseTour();waiting=true;
+    Array.from(q.children).forEach((o,i)=>{o.classList.toggle('active',i===l.correct)});
+    const feedback=(idx===l.correct?'答對了。':'再看一次。')+l.why;
+    $('tourFeedback').textContent=feedback;controls();reposition(true);
+    if(voiceOn&&!blocked&&canSpeak){
+     const u=new SpeechSynthesisUtterance(feedback),v=getVoice();if(v)u.voice=v;u.lang=v?.lang||'zh-TW';u.rate=Number(rate.value);utter=u;synth.speak(u)
+    }
+   };
+   q.append(b)
+  })
+ }
+ function play(n,autoplay=true){
+  if(!ready)return;
+  stopSound();done=false;waiting=false;
+  if(!active){capture();active=true}
+  now=clamp(n,0,lessons.length-1);const l=lessons[now];playing=autoplay;folder.hidden=true;
+  $('tourQuote').textContent=l.say;$('tourPoint').textContent=l.key;
+  ask(l);controls();view(l);reposition(true);
+  if(autoplay)speak(l)
+ }
+ function advance(){
+  if(now<lessons.length-1){play(now+1);return}
+  stopSound();playing=false;waiting=false;done=true;controls();focusRing.hidden=true;
+  $('tourQuote').textContent='導覽完成。點「結束導覽」會回到原本的練習，也可直接在下方手繪區畫圖。';
+  $('tourPoint').textContent='z 是活化前的輸入，h 是一顆神經元的輸出，p 才是整個模型的分類機率。'
+ }
+ function leave(){
+  stopSound();active=false;playing=false;waiting=false;done=false;focusRing.hidden=true;folder.hidden=true;
+  controls();sayNotice('');restore()
+ }
+ function openSettings(){
+  if(playing)pauseTour();else if(testMode)stopSound();
+  folder.hidden=!folder.hidden;updateVoices();if(active)reposition(true)
+ }
+ function start(on,n=0){
+  if(on)updateVoices();voiceOn=on;blocked=false;sayNotice('');play(n)
+ }
+ function showScript(){
+  if(active)leave();else stopSound();
+  folder.hidden=true;$('tourScript').open=true;$('tourScript').scrollIntoView({block:'start'})
+ }
+ const script=$('tourLines');
+ lessons.forEach((l,i)=>{
+   menu.add(new Option(num(i)+'　'+l.title,String(i)));
+   const row=document.createElement('li'),b=document.createElement('button');
+   b.type='button';b.textContent='▶ '+l.title;b.className='inline';b.onclick=()=>{$('tourScript').open=false;start(true,i)};
+   const text=document.createElement('p');text.textContent=l.say;
+   const key=document.createElement('em');key.textContent=l.key+(l.why?' '+l.why:'');
+   row.append(b,text,key);script.append(row)
+ });
+ $('tourDownload').onclick=()=>{
+  let s=lessons.map((l,i)=>num(i)+'　'+l.title+'\n'+l.say+'\n重點　'+l.key+(l.why?'\n'+l.why:'')).join('\n\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+s],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='神經網路教學導覽講稿.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ };
+ $('tourStart').onclick=()=>start(true);$('tourRead').onclick=()=>start(false);
+ $('tourBack').onclick=()=>play(now-1);$('tourNext').onclick=()=>advance();$('tourReplay').onclick=()=>play(now);
+ $('tourPlay').onclick=()=>{if(done)start(voiceOn);else if(playing)pauseTour();else if(waiting)advance();else play(now)};
+ $('tourClose').onclick=()=>{leave();bar.scrollIntoView({block:'start'})};
+ $('tourAudio').onclick=()=>{voiceOn=!(voiceOn&&!blocked);blocked=false;sayNotice('');play(now)};
+ $('tourTest').onclick=()=>{stopSound();sayNotice('');speak({say:'同學，請看黃色方框。這裡顯示的是第三顆神經元的輸出。'},true)};
+ $('tourSetup').onclick=$('tourOptions').onclick=$('tourHide').onclick=openSettings;
+ $('tourText').onclick=showScript;menu.onchange=()=>play(Number(menu.value));
+ voiceList.onchange=()=>{blocked=false;voiceOn=true;stopSound();sayNotice('');controls()};
+ rate.onchange=()=>{stopSound();if(active)controls()};
+ $('tourImport').onchange=e=>{
+  let added=0;
+  for(let file of e.target.files){
+   const m=file.name.match(/^(\d{2})(?!\d)/);if(!m||+m[1]<1||+m[1]>lessons.length||!file.type.startsWith('audio/'))continue;
+   let id=+m[1]-1;if(tracks.has(id))URL.revokeObjectURL(tracks.get(id));
+   tracks.set(id,URL.createObjectURL(file));added++
+  }
+  if(added){blocked=false;voiceOn=true}
+  $('tourClear').hidden=!tracks.size;
+  $('tourFiles').textContent=added?'已載入 '+tracks.size+' 段本機錄音，其他段落仍使用合成旁白。':'請選擇檔名前兩碼為 01 至 '+lessons.length+' 的音訊檔。';
+  e.target.value=''
+ };
+ $('tourClear').onclick=()=>{stopSound();tracks.forEach(u=>URL.revokeObjectURL(u));tracks.clear();$('tourClear').hidden=true;$('tourFiles').textContent='已移除本機錄音，將使用合成旁白。'};
+ updateVoices();synth?.addEventListener?.('voiceschanged',updateVoices);
+ document.addEventListener('pointerdown',e=>{
+  if(!active||bar.contains(e.target)||e.target===document.documentElement)return;
+  if(!e.target.closest('button,select,input,canvas,summary,a'))return;
+  if(e.target===pad){leave();return}
+  endForPractice()
+ },true);
+ function endForPractice(){
+   if(!active)return;
+   stopSound();active=false;playing=false;waiting=false;done=false;focusRing.hidden=true;folder.hidden=true;controls();sayNotice('');
+   if(saved?.updates||saved?.shape===5)restore();else saved=null
+ }
+ document.addEventListener('keydown',e=>{if(!active)return;if(e.key==='Escape')leave();else if(!bar.contains(e.target)&&e.target.closest('button,select,input,canvas,summary,a')&&['Enter',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))endForPractice()},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&playing)pauseTour()});
+ window.addEventListener('scroll',schedulePosition,{passive:true});window.addEventListener('resize',()=>{if(active)requestAnimationFrame(()=>reposition(true))});
+ mag.parentElement.addEventListener('scroll',schedulePosition,{passive:true});
+ window.addEventListener('pagehide',()=>{if(active)pauseTour();else stopSound()});
+ $('tourStart').disabled=false;$('tourRead').disabled=false
+}
+
+setTimeout(()=>{init();setupNarration()},40)
 </script>
 </html>
