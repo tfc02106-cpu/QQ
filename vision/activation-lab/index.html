@@ -681,7 +681,16 @@ const titles=['邊緣運算','區域平均','加權與活化','分類機率','�
 const inks=[mint,blue,lilac,gold,'#ff9eae',mint];
 const durations=[7,7,12,9,9,8],counts=[9,16,144,12,12,100];
 const sub=n=>String(n).replace(/[0-9]/g,a=>'₀₁₂₃₄₅₆₇₈₉'[a]);
-const fmt=(x,d=4)=>Math.abs(x)>0&&Math.abs(x)<.5*10**(-d)?x.toExponential(2):Number(x).toFixed(d);
+// Only presentation is rounded. Keep tiny, nonzero updates visible in scientific notation.
+const shownPlaces=4;
+function fmt(x,d=shownPlaces){
+ d=Math.min(d,shownPlaces);
+ if(x!==0 && Math.abs(x)<.5*10**(-d)){
+  const [coef,exp]=Number(x).toExponential(d).split('e');
+  return coef.replace(/\.?0+$/,'')+'×10'+exp.replace(/[-+0-9]/g,c=>c==='-'?'⁻':c==='+'?'⁺':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c])
+ }
+ return Number(x).toFixed(d)
+}
 const par=(x,d=4)=>x<0?'('+fmt(x,d)+')':fmt(x,d);
 const frac=x=>Math.max(0,Math.min(1,x));
 const sum=arr=>arr.reduce((a,b)=>a+b,0);
@@ -870,8 +879,8 @@ function trace(a,z,j=unit,d=DAT){
  let upstream=e*(v-q),delta=upstream*slope;
  return {a,z,h,slope,v,q,s,t,p,e,L,upstream,delta}
 }
-const linear=(v,b=5)=>Math.abs(v)<1e-14?'0.'+'0'.repeat(b):fmt(v,b);
-const br=(v,b=5)=>v<0?'('+linear(v,b)+')':linear(v,b);
+const linear=(v,b=shownPlaces)=>fmt(v,b);
+const br=(v,b=shownPlaces)=>v<0?'('+linear(v,b)+')':linear(v,b);
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
 function lensState(){
  let d=DAT,r=d.r,w=d.w,j=unit,J=j+1,K=manualK??d.k,c=chapter,i=Math.min(lensCounts[c]-1,Math.floor(ratio*lensCounts[c])),k=c<2?i:K;
@@ -1063,7 +1072,7 @@ function mathLens(c,F){
  cap='其他參數保持原值，這裡只做試算。';
  lines=['w′ = w − η ∂L/∂w','w′ = '+linear(ww,7)+' − '+linear(lr,3)+' × '+br(grad,7)+' = '+linear(nw,7),
  'z′ = z + (w′ − w) x'+ix+' = '+linear(t.z,7),
- '交叉熵 L　 '+linear(m.L,9)+'   →   '+linear(t.L,9)]
+ '交叉熵 L　'+linear(m.L)+' → '+linear(t.L)+'　ΔL ≈ '+linear(t.L-m.L)]
  }
  txt(19,28,side,233,19,col,700);txt(379,28,badge,124,17,white,600,'right');
  vals.forEach(([label,value],o)=>{
@@ -1097,8 +1106,8 @@ function flowState(){
 let figureMode=false,figureStep=-1,figureRunning=false,figureClock=0,figureElapsed=0,figureZ=null,stopFigTalk=()=>{},figureSilent=false;
 const figureTitles=['活化輸出','乘上兩條權重','算兩類總分','指數與共同分母','換成機率','機率減正解','沿兩條線回傳','加總兩路梯度','乘上活化斜率','乘上輸入特徵','試改一個權重'];
 const figureWhere=[134,452,514,823,1090,1017,695,366,366,114,300];
-const figNum=(q,p=5)=>Math.abs(q)<1e-14?'0':linear(q,p).replace(/^-/,'−');
-const figB=(q,p=5)=>q<0?'('+figNum(q,p)+')':figNum(q,p);
+const figNum=(q,p=shownPlaces)=>linear(q,p).replace(/^-/,'−');
+const figB=(q,p=shownPlaces)=>q<0?'('+figNum(q,p)+')':figNum(q,p);
 const figPct=p=>p>0&&p<.00005?'<0.01%':p<1&&p>.99995?'>99.99%':(100*p).toFixed(2)+'%';
 const figPads=[];
 function drawFlow(c,F,clock){
@@ -1206,8 +1215,8 @@ function drawFlow(c,F,clock){
  frame(14,569,1172,60,10,10,'#2e696d','#0c2731');
  header(28,588,'⑪　試改 '+K+'　　新權重 = 舊權重 − 學習率 × 梯度',mint,581);
  putAt(29,613,n(w,8)+' − '+limit+' × '+b(g,8)+' ≈ '+n(newW,8),580,18,fg,700);
- putAt(627,588,'重算這張圖的損失　'+n(m.L,9)+' → '+n(out.L,9),543,17,fg,600);
- putAt(627,613,'ΔL ≈ '+n(out.L-m.L,10)+'　·　只試算，保留原權重',543,16,pale,500);
+ putAt(627,588,'重算這張圖的損失　'+n(m.L)+' → '+n(out.L)+(m.L===out.L?'（不變）':out.L<m.L?'（下降）':'（上升）'),543,17,fg,600);
+ putAt(627,613,'ΔL ≈ '+n(out.L-m.L)+'　·　只試算，保留原權重',543,16,pale,500);
  c.restore()
 }
 function flowDescribe(F){
@@ -1246,7 +1255,7 @@ function figureRepaint(){
  if(blank){c.fillStyle=bg;c.fillRect(0,0,1200,640);put(c,600,320,'請先手繪圖形或選擇輸入範例',800,24,white,600,'center');$('figTip').textContent='等待輸入';return}
  const F=flowState();
  drawFlow(c,F,figureClock);
- const txt=(figureSilent?'<b>此裝置無法朗讀，請看字幕。</b>':'')+(figureZ===null?'':'<b>試算 z，固定偏移量 '+figNum(F.z-DAT.u)+'。下方逐行驗算採原始 z。</b>')+(figureStep<0?'<b>點圖中的算式看說明</b>上半部由左往右讀，下半部沿粉紅箭頭往左讀。計算保留完整精度，顯示時才四捨五入。':'<b>'+String(figureStep+1).padStart(2,'0')+' / 11　'+figureTitles[figureStep]+'</b>'+flowDescribe(F)[figureStep]);
+ const txt=(figureSilent?'<b>此裝置無法朗讀，請看字幕。</b>':'')+(figureZ===null?'':'<b>試算 z，固定偏移量 '+figNum(F.z-DAT.u)+'。下方逐行驗算採原始 z。</b>')+(figureStep<0?'<b>點圖中的算式看說明</b>上半部由左往右讀，下半部沿粉紅箭頭往左讀。計算保留完整精度，畫面顯示至小數點後四位。':'<b>'+String(figureStep+1).padStart(2,'0')+' / 11　'+figureTitles[figureStep]+'</b>'+flowDescribe(F)[figureStep]);
  if($('figTip').innerHTML!==txt)$('figTip').innerHTML=txt;
  const desc='第 '+(unit+1)+' 顆神經元的活化值 '+figNum(F.m.h,6)+'，圓形機率 '+figPct(F.m.p)+'，非圓機率 '+figPct(1-F.m.p)+'，輸入權重梯度 '+figNum(F.g,8)+'。';
  if(can.getAttribute('aria-label')!==desc)can.setAttribute('aria-label',desc)
@@ -1528,7 +1537,7 @@ function audit(){
  const d=DAT,j=unit,k=d.k,idx=j*N+k,w=d.w.slice(),eps=.00001;
  w[idx]+=eps;const lp=lossOf(predict(w,d.f),target);w[idx]-=2*eps;const lm=lossOf(predict(w,d.f),target);
  let fd=(lp-lm)/(2*eps),g=d.g[idx];
- $('proof').innerHTML='追蹤 <strong>w['+(j+1)+','+(k+1)+'] = '+fmt(d.w[idx],8)+'</strong>，固定其餘參數。令 ε = 0.00001，分別向上、向下微調這個權重。<br>中心差分　[L(w + ε) − L(w − ε)] / (2ε) = ('+fmt(lp,12)+' − '+fmt(lm,12)+') / 0.00002 ≈ <strong>'+fmt(fd,9)+'</strong><br>反向傳播　δ'+sub(j+1)+' x'+sub(k+1)+' = <strong>'+fmt(g,9)+'</strong>　兩者絕對差 = '+Math.abs(fd-g).toExponential(3)+'<br>下表從 b'+sub(j+1)+' = '+fmt(d.w[P+j],7)+' 開始累加。標記列是上方驗算的權重。表中顯示值經過四捨五入。';
+ $('proof').innerHTML='追蹤 <strong>w['+(j+1)+','+(k+1)+'] = '+fmt(d.w[idx],8)+'</strong>，固定其餘參數。令 ε = 10⁻⁵，分別向上、向下微調這個權重。<br>中心差分　[L(w + ε) − L(w − ε)] / (2ε) ≈ ('+fmt(lp-lm,12)+') / (2 × 10⁻⁵) ≈ <strong>'+fmt(fd,9)+'</strong><br>反向傳播　δ'+sub(j+1)+' x'+sub(k+1)+' = <strong>'+fmt(g,9)+'</strong>　兩者絕對差 = '+Math.abs(fd-g).toExponential(3)+'<br>下表從 b'+sub(j+1)+' = '+fmt(d.w[P+j],7)+' 開始累加。標記列是上方驗算的權重。表中顯示值經過四捨五入。';
  let total=d.w[P+j];
  $('table').innerHTML='<thead><tr><th>k</th><th>方向 θ</th><th>特徵 xₖ</th><th>權重 w['+(j+1)+',k]</th><th>乘積</th><th>累加值</th></tr></thead><tbody>'+d.terms.map((v,i)=>{
  total+=v;return '<tr'+(i===k?' class="key"':'')+'><td>'+(i+1)+'</td><td>'+Math.floor(i/36)*45+'°</td><td>'+fmt(d.f[i],7)+'</td><td>'+fmt(d.w[j*N+i],7)+'</td><td>'+fmt(v,7)+'</td><td>'+fmt(total,7)+'</td></tr>'
@@ -1639,17 +1648,13 @@ function bcAxis(w,u){
  const a=bcFixed(w,7),b=bcFixed(u,7);
  if(w===u)return '<p>新舊權重相同，數線上的位置不變。</p>';
  const left=u<w,x=left?242:78,y=320-x,sign=left?-1:1,diff=Math.abs(u-w);
- const label=(v,other)=>bcFixed(v,7)!==bcFixed(other,7)?bcFixed(v,7):bcFixed(v,11);
- return '<svg viewBox="0 0 320 100" role="img" aria-label="權重由 '+a+' 移到 '+b+'，向'+(left?'左':'右')+'移動"><path d="M12 53H308m-7-4l7 4-7 4" stroke="#7c9bb7" stroke-width="1.6" fill="none"/><path d="M'+x+' 53 H'+(y-sign*10)+' l'+(-sign*7)+' -5 m0 10 l'+(sign*7)+' -5" fill="none" stroke="#64ebc9" stroke-width="3"/><circle cx="'+x+'" cy="53" r="5" fill="#bdd9f5"/><circle cx="'+y+'" cy="53" r="6" fill="#67efc9"/><g text-anchor="middle" font-size="14" fill="#c1d7ea"><text x="'+x+'" y="17">原權重</text><text x="'+x+'" y="37">'+label(w,u)+'</text><g fill="#64ebc9"><text x="'+y+'" y="17">新權重</text><text x="'+y+'" y="37">'+label(u,w)+'</text></g><text x="160" y="83" fill="#ffd18c">向'+(left?'左':'右')+'移動 '+bcFixed(diff,8)+'</text></g></svg>';
+ const label=v=>bcFixed(v);
+ return '<svg viewBox="0 0 320 100" role="img" aria-label="權重由 '+a+' 移到 '+b+'，向'+(left?'左':'右')+'移動"><path d="M12 53H308m-7-4l7 4-7 4" stroke="#7c9bb7" stroke-width="1.6" fill="none"/><path d="M'+x+' 53 H'+(y-sign*10)+' l'+(-sign*7)+' -5 m0 10 l'+(sign*7)+' -5" fill="none" stroke="#64ebc9" stroke-width="3"/><circle cx="'+x+'" cy="53" r="5" fill="#bdd9f5"/><circle cx="'+y+'" cy="53" r="6" fill="#67efc9"/><g text-anchor="middle" font-size="14" fill="#c1d7ea"><text x="'+x+'" y="17">原權重</text><text x="'+x+'" y="37">'+label(w)+'</text><g fill="#64ebc9"><text x="'+y+'" y="17">新權重</text><text x="'+y+'" y="37">'+label(u)+'</text></g><text x="160" y="83" fill="#ffd18c">向'+(left?'左':'右')+'移動 '+bcFixed(diff,8)+'</text></g></svg>';
 }
 // The notebook reads the same feature tensor, weights, and selected class as the animation.
 const bcNames=chapters;let bcProbe=null;
-const bcFixed=(x,n=7)=>{
- if(x===0)return '0';
- if(Math.abs(x)<.5*10**-n)return x.toExponential(3).replace('-','−');
- return x.toFixed(n).replace(/^-/,'−');
-};
-const bcB=(x,n=7)=>x<0?'('+bcFixed(x,n)+')':bcFixed(x,n);
+const bcFixed=(x,n=shownPlaces)=>fmt(x,n).replace(/^-/,'−');
+const bcB=(x,n=shownPlaces)=>x<0?'('+bcFixed(x,n)+')':bcFixed(x,n);
 const bcLine=(name,v,chosen=false)=>'<div class="bcLine'+(chosen?' selected':'')+'"><span>'+name+'</span><b>'+v+'</b></div>';
 const bcTable=(label,heads,rows,key=-1,note='')=>'<details><summary>'+label+'</summary>'+(note?'<p>'+note+'</p>':'')+'<div class="scrollbox"><table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===key?' class="key"':'')+'>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
 function bcBatch(epoch,j,k){
@@ -1719,8 +1724,8 @@ function originBook(){
     '每一批的圖形不同，更新的方向和大小也可能改變。權重可以一直保持同一個正負號。',steps[10].w,10)
  }
  add(preview?'第一輪預覽':'核對輪末權重','第 '+(epoch||1)+' 輪 · 第 '+end.t+' 次更新',n(end.prev,10)+' − '+b(end.step,10)+'<br>≈ '+n(end.w,10),
-  (preview?'第一輪預覽 ':updates?'手動更新前 ':'畫面四捨五入到五位 ')+n(end.w,5),
-  preview?'目前選的是第零輪，畫面用的還是初始值。這裡先預覽第一輪訓練完成的結果。':'這是本輪最後一次更新。把結果四捨五入到小數點後五位，就能和這一輪的訓練紀錄核對。',end.w,end.t);
+  (preview?'第一輪預覽 ':updates?'手動更新前 ':'畫面四捨五入到四位 ')+n(end.w,5),
+  preview?'目前選的是第零輪，畫面用的還是初始值。這裡先預覽第一輪訓練完成的結果。':'這是本輪最後一次更新。把結果四捨五入到小數點後四位，就能和這一輪的訓練紀錄核對。',end.w,end.t);
  if(updates)add('另做手動更新','目前權重 = 輪末紀錄 + 手動累積變化',n(now.w,9)+' + '+b(w-now.w,9),'手動更新 '+updates+' 次後 ≈ '+n(w,9),'手動更新會額外改變權重。圖中的訓練紀錄保留原值，方便和手動練習比較。',w,final);
  add('代回這張圖',X+' × '+K,n(x,9)+' × '+b(w,9),'這一項 ≈ '+n(x*w,9),'現在才把這張圖的特徵乘上已經取得的權重。'+(x*w<0?'這一項把加權和往下拉。':x*w>0?'這一項把加權和往上推。':'這一項沒有改變加權和。')+'還要加上其他一百四十三項和一次偏差，才是活化函數的輸入。',x*w,final);
  const visual='<div class="wtPanel"><div class="wtTitle"><b>權重變化</b><span id="wtEpoch"></span></div><div id="wtChart"></div><label for="wtStep" id="wtRead"></label><input id="wtStep" type="range" min="0" max="20" step="1" aria-label="追蹤批次"><div class="wtTools"><button id="wtBack">上一批</button><button id="wtPlay">▶ 逐批播放</button><button id="wtNext">下一批</button></div><div id="wtMath"></div></div>';
@@ -1752,7 +1757,7 @@ function adamCalculation(d){
  ['一階動差 m','0.9 × '+b(d.m0,12)+' + 0.1 × '+b(d.g,12)+' ≈ '+n(d.m,12)],
  ['二階動差 v','0.999 × '+n(d.v0,14)+' + 0.001 × '+b(d.g,12)+'² ≈ '+n(d.v,14)],
  ['修正步長 α','0.013 × √(1 − 0.999^'+d.t+') ÷ (1 − 0.9^'+d.t+') ≈ '+n(d.rate,11)],
- ['帶正負號的步幅 D','α × m ÷ (√v + 10⁻⁸) ≈ '+n(d.rate,11)+' × '+b(d.m,11)+' ÷ ('+n(Math.sqrt(d.v),12)+' + 0.00000001) ≈ '+n(d.step,11)],
+ ['帶正負號的步幅 D','α × m ÷ (√v + 10⁻⁸) ≈ '+n(d.rate,11)+' × '+b(d.m,11)+' ÷ ('+n(Math.sqrt(d.v),12)+' + 10⁻⁸) ≈ '+n(d.step,11)],
  ['新權重','舊權重 − D ≈ '+n(d.prev,11)+' − '+b(d.step,11)+' ≈ '+n(d.w,11)]
  ].map(([l,r])=>'<div><b>'+l+'</b><span>'+r+'</span></div>').join('')+'</div>'
 }
@@ -1798,12 +1803,12 @@ function bcData(page,pixel=-1){
      fn+' ≈ ('+n(lines[0],6)+' − '+n(lines[1],6)+') ÷ 4 ≈ '+n(q0,7),
      (op?'下方減上方，影像座標朝下為正。':'右側減左側，往右變亮時是正值。')+'中間的像素算兩次，除以四是這裡採用的尺度。',q0)
    }
-   add('方向反應','m = |Gₓ cos θ + Gᵧ sin θ|','θ = '+ang+'°<br>|'+b(dx)+' × '+b(Math.cos(rad))+' + '+b(dy)+' × '+b(Math.sin(rad))+'|','m ≈ '+n(vals[r]),'把兩個梯度投影到指定方向，再取絕對值。同一方向由亮變暗或由暗變亮，都能產生反應。',vals[r]);
+   add('方向反應','m = |Gₓ cos θ + Gᵧ sin θ|','θ = '+ang+'°<br>|'+b(dx)+' × '+b(ang===90?0:Math.cos(rad))+' + '+b(dy)+' × '+b(Math.sin(rad))+'|','m ≈ '+n(vals[r]),'把兩個梯度投影到指定方向，再取絕對值。同一方向由亮變暗或由暗變亮，都能產生反應。',vals[r]);
   }
   const sums=ar(4,q=>sum(vals.slice(4*q,4*q+4)));
   add('區塊小計','T = 四列方向反應的總和',sums.map((u,i)=>'第 '+(i+1)+' 列 ≈ '+n(u)).join('<br>'),'T ≈ '+n(sum(vals)),'每一列有四個方向反應。可在區塊圖逐格選取，下方也能展開十六格完整數值。',sum(vals));
   add('平均特徵',X+' = T ÷ (4 × 4)',n(sum(vals),9)+' ÷ 16',X+' ≈ '+n(x,10),'每個方向有六列、六欄，共三十六個區塊。四個方向總共得到一百四十四個特徵。',x);
-  visual=pc+'方向 '+ang+'°　區塊第 '+(yy/4+1)+' 列、第 '+(xx/4+1)+' 欄</h4><div class="bcPixel">'+vals.map((o,i)=>'<button data-pixel="'+i+'" aria-label="區塊第 '+(i+1)+' 格" aria-pressed="'+(i===r)+'" style="background:rgba(36,156,143,'+(.11+Math.min(1,o)*.54)+')">'+o.toFixed(4)+'</button>').join('')+'</div>'+desc('點任一格，檢查該處的 3 × 3 灰階值。')+'<div class="bcMat">'+pix.map(u=>'<span>'+(u===null?'界外':u.toFixed(6))+'</span>').join('')+'</div>'+desc('上圖顯示方向反應，下圖顯示原始灰階。金色數字標出選定位置。');
+  visual=pc+'方向 '+ang+'°　區塊第 '+(yy/4+1)+' 列、第 '+(xx/4+1)+' 欄</h4><div class="bcPixel">'+vals.map((o,i)=>'<button data-pixel="'+i+'" aria-label="區塊第 '+(i+1)+' 格" aria-pressed="'+(i===r)+'" style="background:rgba(36,156,143,'+(.11+Math.min(1,o)*.54)+')">'+bcFixed(o)+'</button>').join('')+'</div>'+desc('點任一格，檢查該處的 3 × 3 灰階值。')+'<div class="bcMat">'+pix.map(u=>'<span>'+(u===null?'界外':bcFixed(u))+'</span>').join('')+'</div>'+desc('上圖顯示方向反應，下圖顯示原始灰階。金色數字標出選定位置。');
   more=(edge?'':bcTable('展開 3 × 3 的九次乘法',['格子','灰階 I','水平係數','I × 水平係數','垂直係數','I × 垂直係數'],pix.map((o,i)=>[i+1,n(o,6),kx[i],n(sx[i],6),ky[i],n(sy[i],6)]),4,'兩欄乘積各自加總後除以 4。水平梯度為 '+n(dx)+'，垂直梯度為 '+n(dy)+'。'))+
   bcTable('展開 4 × 4 的十六個方向反應',['格子','影像列','影像欄','反應 m','累加值'],cells.map((o,i)=>['<button data-pixel="'+i+'">'+(i+1)+'</button>',1+Math.floor(o/24),o%24+1,n(vals[i],9),n(sum(vals.slice(0,i+1)),9)]),r);
   Object.assign(common,{r,dx,dy,edge,vals,rad});
@@ -1824,7 +1829,7 @@ function bcData(page,pixel=-1){
   if(a===0){
    const e=Math.exp(2*z),up=e-1,dn=e+1;
    add('指數的輸入','u = 2z','2 × '+b(z,9),'u ≈ '+n(2*z,9),'雙曲正切的分子與分母同乘以 e 的 z 次方，就會出現兩倍的 z。',2*z);
-   add('指數運算','E = exp(u) = eᵘ','exp('+n(2*z,9)+')'+(z<0?'<br>≈ 1 ÷ '+n(Math.exp(-2*z),9):''),'E ≈ '+n(e,9),'自然常數 e 約為二點七一八二八。負指數表示取倒數，結果仍然大於零。',e);
+   add('指數運算','E = exp(u) = eᵘ','exp('+n(2*z,9)+')'+(z<0?'<br>≈ 1 ÷ '+n(Math.exp(-2*z),9):''),'E ≈ '+n(e,9),'自然常數 e 約為二點七一八三。負指數表示取倒數，結果仍然大於零。',e);
    add('分子','A = E − 1',n(e,9)+' − 1','A ≈ '+n(up,9),e<1?'指數值小於一，所以分子是負數。':'從同一個指數值減掉一，得到分子。',up);
    add('分母','B = E + 1',n(e,9)+' + 1','B ≈ '+n(dn,9),'分母使用相同的指數值，這次改成加一，因此一定是正數。',dn);
    add('活化輸出',U+' = tanh(z) = A ÷ B',b(up,9)+' ÷ '+n(dn,9),U+' ≈ '+n(h,9),'分子除以分母。這個數是縱軸的活化值，還要經過輸出層才能得到分類機率。',h);
@@ -1860,11 +1865,11 @@ function bcData(page,pixel=-1){
   add('圓形指數','A = exp(s圓)','exp('+n(s,9)+')','A ≈ '+n(e1,9),'先對圓形分數做指數運算，得到第一個正數。',e1);
   add('非圓指數','B = exp(s非圓)','exp('+n(t,9)+')','B ≈ '+n(e2,9),'非圓分數也要做同樣的運算，兩者才能比較。',e2);
   add('共同分母','D = A + B',n(e1,9)+' + '+n(e2,9),'D ≈ '+n(den,9),'兩個類別使用同一個分母，才能讓機率加總為一。',den);
-  add('圓形機率','p = A ÷ D',n(e1,9)+' ÷ '+n(den,9),'p ≈ '+n(p,9)+' ≈ '+(p*100).toFixed(4)+'%','用圓形的指數值除以總和。乘上一百，就得到畫面上的百分比。',p);
+  add('圓形機率','p = A ÷ D',n(e1,9)+' ÷ '+n(den,9),'p ≈ '+n(p,9)+' ≈ '+(p*100).toFixed(2)+'%','用圓形的指數值除以總和。乘上一百，就得到畫面上的百分比。',p);
   add('非圓機率','q = B ÷ D = 1 − p',n(e2,9)+' ÷ '+n(den,9),'q ≈ '+n(1-p,9),'將這個數和圓形機率相加，應該等於一。',1-p);
   add('正解機率','p正解 = yp + (1 − y)q',y+' × '+n(p,9)+' + '+(1-y)+' × '+n(1-p,9),'p正解 ≈ '+n(py,9),'這張圖的正解標為'+(y?'圓形，因此取圓形':'非圓，因此取非圓')+'的機率。標籤只改變損失與梯度，不會直接改變模型的預測。',py);
   add('交叉熵','L = −ln(p正解)','−ln('+n(py,10)+')','L ≈ '+n(L,10),'取自然對數再加負號。正解機率越接近一，損失越接近零。這裡只算一張圖。',L);
-  visual=pc+'Softmax 的兩類機率</h4><div class="bcBars"><i style="width:'+p*100+'%"></i><i style="width:'+(1-p)*100+'%"></i></div>'+bcLine('圓形',(p*100).toFixed(5)+'%',!!y)+bcLine('非圓',((1-p)*100).toFixed(5)+'%',!y)+bcLine('合計','100%')+row('本圖損失',L,true)+desc('金色字標出正解。試著只改正解標籤，再回來比較。');
+  visual=pc+'Softmax 的兩類機率</h4><div class="bcBars"><i style="width:'+p*100+'%"></i><i style="width:'+(1-p)*100+'%"></i></div>'+bcLine('圓形',(p*100).toFixed(2)+'%',!!y)+bcLine('非圓',((1-p)*100).toFixed(2)+'%',!y)+bcLine('合計','100%')+row('本圖損失',L,true)+desc('金色字標出正解。試著只改正解標籤，再回來比較。');
   more='<details><summary>為什麼動畫只算一次 exp，也能得到相同機率？</summary><p>將分子與分母同除以 exp(s圓)，得到 p = 1 / [1 + exp(s非圓 − s圓)]。</p><p>p ≈ 1 / [1 + exp('+n(t-s,9)+')] ≈ '+n(p,10)+'。</p></details>';
  }else if(page===5){
   const e=p-y,ga=e*v,gb=-e*q,lp=y?-1/p:1/(1-p),dps=p*(1-p);
@@ -1900,7 +1905,7 @@ function bcData(page,pixel=-1){
   add('輸出差','Δh = h新 − h',n(hn,9)+' − '+b(h,9),'Δh ≈ '+n(dh,10),'用新輸出減掉原輸出，得到垂直方向的變化。',dh);
   add('割線斜率','斜率 = Δh / Δz',n(dh,10)+' ÷ 0.001','右側割線斜率 ≈ '+n(dh/e,9),'輸出差除以輸入差，得到兩點之間的平均變化率。',dh/e);
   add('切線斜率',derivativeEq[a],'讓 Δz 接近 0',a===2&&z===0?'左右斜率不同，原點不可微':'f′(z) ≈ '+n(slope,9),'在可微的位置，兩點越靠近，割線的斜率越接近切線斜率。這就是反向傳播要用的倍率。',slope);
-  visual=pc+'右側割線的斜率</h4>'+[1,.1,.01,.001,.0001,.00001].map(e=>row('Δz = '+e,(activation(a,z+e)-h)/e,e===.001)).join('')+(a===2&&z===0?bcLine('原點','不可微'):row('解析斜率',slope,true));
+  visual=pc+'右側割線的斜率</h4>'+[1,.1,.01,.001,.0001,.00001].map(e=>row('Δz = '+n(e),(activation(a,z+e)-h)/e,e===.001)).join('')+(a===2&&z===0?bcLine('原點','不可微'):row('解析斜率',slope,true));
  }else if(page===11){
   const g1=v-q,step=.0001,lp=trace(a,z+step*x).L,lm=trace(a,z-step*x).L;
   title='要減少這張圖的損失，權重該往哪邊調？';
@@ -1916,14 +1921,14 @@ function bcData(page,pixel=-1){
  }else if(page===6){
   const ep=1e-5;
   title='不用微分，能驗算同一個梯度嗎？';
-  add('增加權重','w₊ = w + ε',n(w,10)+' + 0.00001','w₊ ≈ '+n(w+ep,10),'選很小的擾動，這裡是十萬分之一。其他所有參數維持原值。',w+ep);
+  add('增加權重','w₊ = w + ε',n(w,10)+' + 10⁻⁵','w₊ ≈ '+n(w+ep,10),'選很小的擾動，這裡是十萬分之一。其他所有參數維持原值。',w+ep);
   add('重算正側損失','z₊ = z + εx','z₊ ≈ '+n(z+ep*x,11)+'<br>p圓₊ ≈ '+n(trace(a,z+ep*x).p,12),'L₊ ≈ '+n(l1,13),'權重只增加一點點，也要把活化、兩個分數、機率與損失重新算一遍。',l1);
-  add('減少權重','w₋ = w − ε',n(w,10)+' − 0.00001','w₋ ≈ '+n(w-ep,10),'回到原本的權重，再往負方向移動相同距離。',w-ep);
-  add('重算負側損失','z₋ = z − εx','z₋ ≈ '+n(z-ep*x,11)+'<br>p圓₋ ≈ '+n(trace(a,z-ep*x).p,12),'L₋ ≈ '+n(l0,13),'這是另一側的損失。請多保留幾位小數，否則兩邊看起來會一樣。',l0);
-  add('損失差','ΔL = L₊ − L₋',n(l1,13)+' − '+n(l0,13),'ΔL ≈ '+n(l1-l0,13),'兩個損失相減，順序要和權重的差一致。',l1-l0);
-  add('中心差分','g數值 = ΔL / (2ε)',n(l1-l0,13)+' ÷ 0.00002','g數值 ≈ '+n(fd,10),'兩側各移動一個小量，所以分母是擾動量的兩倍。',fd);
+  add('減少權重','w₋ = w − ε',n(w,10)+' − 10⁻⁵','w₋ ≈ '+n(w-ep,10),'回到原本的權重，再往負方向移動相同距離。',w-ep);
+  add('重算負側損失','z₋ = z − εx','z₋ ≈ '+n(z-ep*x,11)+'<br>p圓₋ ≈ '+n(trace(a,z-ep*x).p,12),'L₋ ≈ '+n(l0,13),'這是另一側的損失。顯示到小數點後四位時，兩側可能看起來相同。下一行可看實際差值。',l0);
+  add('損失差','ΔL = L₊ − L₋',n(l1,13)===n(l0,13)?'兩側顯示相同，程式以未四捨五入的損失相減。':n(l1,13)+' − '+n(l0,13),'ΔL ≈ '+n(l1-l0,13),'兩個損失相減，順序要和權重的差一致。',l1-l0);
+  add('中心差分','g數值 = ΔL / (2ε)',n(l1-l0,13)+' ÷ (2 × 10⁻⁵)','g數值 ≈ '+n(fd,10),'兩側各移動一個小量，所以分母是擾動量的兩倍。',fd);
   add('絕對差','|g數值 − g反傳|','|'+n(fd,12)+' − '+b(g,12)+'|','絕對差 ≈ '+Math.abs(fd-g).toExponential(3),kink?'擾動可能跨過折點，這個差分不能直接驗證單側斜率。':'兩個梯度越接近，越支持這一步的推導。擾動過小也可能放大浮點數誤差。',Math.abs(fd-g));
-  visual=pc+'改變 ε 看中心差分</h4>'+[1e-1,1e-2,1e-3,1e-4,1e-5,1e-6].map(v=>bcLine('ε = '+String(v),n((trace(a,z+v*x).L-trace(a,z-v*x).L)/(2*v),10),v===ep)).join('')+bcLine('鏈鎖律',n(g,10),true);
+  visual=pc+'改變 ε 看中心差分</h4>'+[1e-1,1e-2,1e-3,1e-4,1e-5,1e-6].map(v=>bcLine('ε = '+n(v),n((trace(a,z+v*x).L-trace(a,z-v*x).L)/(2*v),10),v===ep)).join('')+bcLine('鏈鎖律',n(g,10),true);
  }else if(page===7){
   const u=w-limit*g,dh=out.h-h,dL=out.L-L;
   title='只改一個權重，這張圖的損失變多少？';
@@ -1936,9 +1941,9 @@ function bcData(page,pixel=-1){
   add('重算輸入','z′ = z + Δw × x',n(z,9)+' + '+b(-limit*g,9)+' × '+n(x,9),'z′ ≈ '+n(out.z,10),'只有一個乘積改變，所以新舊加權和只差這一項。',out.z);
   add('重算活化','h′ = f(z′)',F+'('+n(out.z,10)+')','h′ ≈ '+n(out.h,10),'把新輸入代回同一個活化函數。',out.h);
   for(let o=0;o<2;o++)add('新'+columns[o]+'分數','s′ = s + V × (h′ − h)',n(o?t:s,9)+' + '+b(o?q:v,9)+' × '+b(dh,9),'s′'+columns[o]+' ≈ '+n(o?out.t:out.s,10),'輸出層權重沒變，把活化值的變動乘上這條路徑的權重，就能更新分數。',o?out.t:out.s);
-  add('重算機率','p′ = 1 / [1 + exp(s′非圓 − s′圓)]','1 ÷ [1 + exp('+n(out.t-out.s,10)+')]','p′ ≈ '+n(out.p,10),'只更新一個權重時，百分比的變化可能很小，多看幾位小數。',out.p);
+  add('重算機率','p′ = 1 / [1 + exp(s′非圓 − s′圓)]','1 ÷ [1 + exp('+n(out.t-out.s,10)+')]','p′ ≈ '+n(out.p,10),'只改一個權重時，百分比可能看起來一樣。下一行顯示損失的改變量。',out.p);
   add('損失變化','ΔL = L′ − L','−ln('+n(y?out.p:1-out.p,11)+') − '+n(L,11),'ΔL ≈ '+n(dL,11),dL===0?'這次損失沒有變化。請檢查特徵、斜率和梯度。':dL<0?'差值為負，表示這張圖的損失下降。要知道對其他圖有沒有效果，還要看驗證資料。':'這次損失增加了。試著減小學習率，再比較兩次結果。',dL);
-  visual=pc+'單張影像試算 · η = '+limit+'</h4>'+bcAxis(w,u)+bcLine('原機率',(100*p).toFixed(7)+'%')+bcLine('新機率',(100*out.p).toFixed(7)+'%',true)+bcLine('原損失',n(L,10))+bcLine('新損失',n(out.L,10),true)+bcLine('反著走的損失',n(wrong.L,10))+bcLine('新舊差值',n(dL,10),true)+desc('反著走是改用加法。試試調整學習率，再對照三個損失。')+'<div class="bcSwitch">'+[.01,.05,.2,.5,1].map(l=>'<button data-lr="'+l+'" aria-pressed="'+(l===limit)+'">'+l+'</button>').join('')+'</div>';
+  visual=pc+'單張影像試算 · η = '+limit+'</h4>'+bcAxis(w,u)+bcLine('原機率',(100*p).toFixed(2)+'%')+bcLine('新機率',(100*out.p).toFixed(2)+'%',true)+bcLine('原損失',n(L,10))+bcLine('新損失',n(out.L,10),true)+bcLine('反著走的損失',n(wrong.L,10))+bcLine('新舊差值',n(dL,10),true)+desc('反著走是改用加法。試試調整學習率，再對照三個損失。')+'<div class="bcSwitch">'+[.01,.05,.2,.5,1].map(l=>'<button data-lr="'+l+'" aria-pressed="'+(l===limit)+'">'+l+'</button>').join('')+'</div>';
  }else{
   const E0=epoch||1,rec=bcBatch(E0,j,k);
   const {u,vals,G,old,M,V,M1,V1,rate,diff,next,recorded}=rec;
@@ -1949,7 +1954,7 @@ function bcData(page,pixel=-1){
   add('一階動差','m = 0.9 m舊 + 0.1 G','0.9 × '+b(M,10)+' + 0.1 × '+b(G,10),'m ≈ '+n(M1,11),'把之前的梯度方向保留九成，再加入這一批的一成。',M1);
   add('二階動差','v = 0.999 v舊 + 0.001 G²','0.999 × '+n(V,12)+' + 0.001 × '+b(G,10)+'²','v ≈ '+n(V1,13),'這裡先算平均梯度再平方，用來調整每個權重的更新幅度。',V1);
   add('修正步長','αₜ = 0.013 √(1 − 0.999ᵗ) / (1 − 0.9ᵗ)','t = '+E0+' × 20 = '+u+'<br>0.013 × '+n(Math.sqrt(1-.999**u),9)+' ÷ '+n(1-.9**u,9),'αₜ ≈ '+n(rate,11),'一輪有六百四十張圖，分成二十批。這裡的次數是從訓練開始累計的更新次數。',rate);
-  add('更新步幅','D = αₜ m / (√v + 10⁻⁸)',n(rate,10)+' × '+b(M1,11)+' ÷ ('+n(root,11)+' + 0.00000001)','D ≈ '+n(diff,11),'一階動差決定方向，二階動差調整幅度。分母加一個很小的數，避免除以零。',diff);
+  add('更新步幅','D = αₜ m / (√v + 10⁻⁸)',n(rate,10)+' × '+b(M1,11)+' ÷ ('+n(root,11)+' + 10⁻⁸)','D ≈ '+n(diff,11),'一階動差決定方向，二階動差調整幅度。分母加一個很小的數，避免除以零。',diff);
   add('核對訓練權重','w新 = w舊 − D',n(old,11)+' − '+b(diff,11),'w新 ≈ '+n(next,11),'請和這一輪儲存的模型權重核對。這次使用整批訓練資料，也考慮前面各批的動差。',next);
   visual=pc+'實際紀錄 · 第 '+u+' 次更新</h4>'+bcLine('訓練樣本','640 張 / 輪')+bcLine('這一批','第 609～640 張')+row('批次更新前',old)+bcLine('逐行算得',n(next,10),true)+bcLine('模型紀錄',n(recorded,10),true)+bcLine('絕對差',Math.abs(next-recorded).toExponential(2))+desc('每輪先洗牌。表內的次序只代表這一批的排列。');
   more=bcTable('展開這批 32 張訓練圖的梯度與累加值',['序號','圖形','y','p圓','活化 h','特徵 x','單張梯度','梯度累加'],vals.map((r,i)=>[i+1,names[r.shapeId],r.y,n(r.p),n(r.h),n(r.x),n(r.grad,10),n(sum(vals.slice(0,i+1).map(u=>u.grad)),10)]),-1,'全部使用這一批更新前的模型，所有隱藏層神經元都採用 tanh。');
@@ -2095,12 +2100,12 @@ function setupBook(voice,rate,synth,canSpeak){
   Array.from(list.children).forEach((el,i)=>el.onclick=()=>{halt();idx=i;line()});
   $('bcVisual').innerHTML=data.visual;$('bcMore').innerHTML=data.more;
   $('bcExpanded').innerHTML=all?data.it.map((r,i)=>'<article>'+viewLine(r,i)+'</article>').join(''):'';
-  $('bcScope').textContent=(batch?(epoch?'':'第 0 輪尚未訓練，改看第 1 輪。')+'實際訓練採用整批資料及原始 tanh，不含手動更新。':page===9?'只有本步可替換 z。回到第 07、08 步時以圖形的原始 z 計算。':'依圖形算出的原始 z 驗算，不套用動畫滑桿的試算值。')+' 中間值保留完整精度，僅顯示時四捨五入。';
+  $('bcScope').textContent=(batch?(epoch?'':'第 0 輪尚未訓練，改看第 1 輪。')+'實際訓練採用整批資料及原始 tanh，不含手動更新。':page===9?'只有本步可替換 z。回到第 07、08 步時以圖形的原始 z 計算。':'依圖形算出的原始 z 驗算，不套用動畫滑桿的試算值。')+' 計算保留完整精度，畫面顯示至小數點後四位。極小值以科學記號表示。';
   const ids=groups[section],next=ids[ids.indexOf(page)+1];
   $('bcFollowing').textContent=next!==undefined?inside[next]+' →':section===3?'接著看 07 反向傳播 →':section===7?'回到 01 特徵乘積 →':nums(section+1)+' '+bcNames[section+1]+' →';
   if(page===11)$('bcFollowing').textContent='接著看 08 權重更新 →';
   if(page===12){
-   bindOrigin();$('bcScope').textContent='曲線記錄每輪 20 批的訓練權重，不含手動更新。可在「調整條件」更換圖形、輪次、神經元或特徵。顯示值經四捨五入。';
+   bindOrigin();$('bcScope').textContent='曲線記錄每輪 20 批的訓練權重，不含手動更新。可在「調整條件」更換圖形、輪次、神經元或特徵。顯示值四捨五入至小數點後四位。';
   }
   idx=clamp(idx,0,data.it.length-1);line()
  }
@@ -2126,7 +2131,7 @@ function setupBook(voice,rate,synth,canSpeak){
    words='梯度 ≈ '+n(g,8)+'。'+(g>0?'梯度為正，增加權重會讓損失在附近上升。下一步試著減小權重。':g<0?'梯度為負，增加權重會讓損失在附近下降。下一步試著加大權重。':'梯度為零，檢查特徵值、權重差和斜率。')+'這一步還沒更改權重。'
   }else{
    label='08　沿著梯度的反方向走一步，損失有下降嗎？';
-   words=a+' 從 '+n(w,7)+' 變成 '+n(w-limit*g,7)+'，損失 '+n(m.L,8)+' → '+n(out.L,8)+'。'+(out.L<m.L?'這張圖的損失下降了。':out.L>m.L?'損失上升了，試試較小的學習率。':'這次損失不變。')+'這是學習率 '+limit+' 的單次試算。'
+   words=a+' 從 '+n(w,7)+' 變成 '+n(w-limit*g,7)+'，損失 '+n(m.L,8)+' → '+n(out.L,8)+'，ΔL ≈ '+n(out.L-m.L)+'。'+(out.L<m.L?'這張圖的損失下降了。':out.L>m.L?'損失上升了，試試較小的學習率。':'這次損失不變。')+'這是學習率 '+limit+' 的單次試算。'
   }
   $('bcShort').innerHTML='<strong>'+label+'</strong><span>'+words+'</span>';
   $('bcQuick').textContent='拆解第 '+nums(chapter)+' 步';
@@ -2157,8 +2162,8 @@ function setupBook(voice,rate,synth,canSpeak){
  const asWords=num=>{
   const digits='零一二三四五六七八九',abs=Math.abs(num);
   if(!Number.isFinite(num)||abs>=10)return '';
-  if(abs!==0&&abs<.000005)return '非常接近零';
-  return (num<0?'負':'')+abs.toFixed(5).replace(/0+$/,'').replace(/\.$/,'').replace('.', '點').replace(/[0-9]/g,d=>digits[d])
+  if(abs!==0&&abs<.00005)return '非常接近零';
+  return (num<0?'負':'')+abs.toFixed(shownPlaces).replace(/0+$/,'').replace(/\.$/,'').replace('.', '點').replace(/[0-9]/g,d=>digits[d])
  };
  // The diagram and the calculation book share the selected Taiwanese Mandarin voice.
  let figSpeech=null,figGuard=0;
@@ -2310,20 +2315,20 @@ function setupNarration(){
    say:'看右半部這一排球，找到第一排最右邊，編號三的那顆。這十二顆神經元收到相同的特徵，各自用不同的權重計算。我們把第三顆放大。',
    key:'每一顆都接收 144 個特徵，使用自己的權重與偏差。'},
   {title:'橘框的權重怎麼來？',part:0,t:12.5/144,region:[10,122,223,72],
-   say:'看左邊橘框。上面的特徵值來自這張圓，下面的權重是模型學來的。它一開始隨機抽到正零點零四八。每三十二張訓練圖更新一次，第六次從正變負。第一輪更新二十次以後，就得到負零點零八七二三。現在把上下兩個數相乘，這一項就會把加權和往下拉。',
-   key:'x₁₃ × w[3,13] ≈ 0.5330 × (−0.08723) ≈ −0.04649。導覽後點橘框，可逐批查看權重。'},
+   say:'看左邊橘框。上面的特徵值來自這張圓，下面的權重是模型學來的。它一開始隨機抽到正零點零四八。每三十二張訓練圖更新一次，第六次從正變負。第一輪更新二十次以後，就得到負零點零八七二。現在把上下兩個數相乘，這一項就會把加權和往下拉。',
+   key:'x₁₃ × w[3,13] ≈ 0.5330 × (−0.0872) ≈ −0.0465。導覽後點橘框，可逐批查看權重。'},
   {title:'加總後只加一次偏差',part:1,region:[270,14,226,244],
    say:'順著線看藍色的加總符號。把一百四十四個乘積加起來，大約是負零點八二。再看紫色加號，偏差只加一次，得到的輸入大約是負零點七九。',
-   key:'z₃ = −0.82324 + 0.03360 ≈ −0.78965。'},
+   key:'z₃ = −0.8232 + 0.0336 ≈ −0.7896。'},
   {title:'曲線上的輸入和輸出',part:2,region:[510,7,367,304],
    say:'看正中央的綠色曲線，這是雙曲正切函數。先從橫軸的負零點七九，沿橘色虛線往下，碰到亮點後，水平往右讀。輸出約為負零點六六。',
-   key:'橫軸讀輸入 z，縱軸讀輸出 h。亮點是 (−0.78965, −0.65821)。'},
+   key:'橫軸讀輸入 z，縱軸讀輸出 h。亮點是 (−0.7896, −0.6582)。'},
   {title:'先猜猜看，負值代表什麼？',part:2,region:[879,81,132,165],
    say:'看右邊這顆球。它的輸出是負的。只憑這個負號，能確定整個模型把這張圖判為非圓嗎？請先選一個答案。',
    key:'分清楚單一神經元和整個分類器。',quiz:['能，負值表示非圓','不能，還要看輸出層'],correct:1,why:'這是第 3 顆的活化值，還要結合其他 11 顆與輸出層權重。'},
   {title:'右側才是分類機率',part:4,region:[1023,37,169,244],
    say:'現在看最右側。圓形機率是百分之九十三點一四。剛剛的負數只是其中一個訊號，模型會先算出兩個類別的分數，再換成機率。',
-   key:'h₃ = −0.65821，整體 p(圓) = 93.14%。兩個數字的意義不同。'},
+   key:'h₃ = −0.6582，整體 p(圓) = 93.14%。兩個數字的意義不同。'},
   {title:'往下看，負負得正',part:4,t:2.5/12,region:[410,377,776,117],
    say:'往下看這兩行乘法。第三顆的活化值是負的。通往圓形的權重也是負的，兩個負數相乘，反而替圓形加分。再看下一行，非圓的分數被扣了。',
    key:'第 3 顆對圓形分數約加 0.122，對非圓分數約減 0.137。這裡只累加到第 3 項。'},
@@ -2332,13 +2337,13 @@ function setupNarration(){
    key:'Softmax 比較兩類分數，圓形與非圓的機率合計為 100%。'},
   {title:'同一個輸入，換三種函數',part:3,region:[7,322,1185,237],
    say:'看下方三張圖。左邊的雙曲正切保留負號，中間的西格莫伊德輸出約零點三一，右邊的瑞路函數把負值變成零。三張圖的縱軸範圍不同，請比較數字。',
-   key:'同一個 z，tanh 得 −0.65821，Sigmoid 得 0.31224，ReLU 得 0。'},
+   key:'同一個 z，tanh 得 −0.6582，Sigmoid 得 0.3122，ReLU 得 0。'},
   {title:'調到零，看曲線交點',part:3,z:0,region:[7,322,1185,237],
    say:'我把輸入調成零。左邊和右邊的輸出都是零，中間卻是零點五。比較下一行斜率，右邊還有一個折角。輸出相同，斜率也可能不同。',
    key:'試算 z = 0。tanh 斜率為 1，Sigmoid 為 0.25，ReLU 在原點不可微。'},
   {title:'看白色切線的斜率',part:5,region:[512,6,361,303],
    say:'回到原來這張圓。看綠色曲線上的白色切線。輸入只變動一點點，輸出大約變動多少，就看這裡的斜率。',
-   key:'這一點的 tanh 斜率約為 0.567。輸入若增加 0.001，輸出約增加 0.000567。'},
+   key:'這一點的 tanh 斜率約為 0.5668。輸入若增加 0.001，輸出約增加 0.0006。'},
   {title:'往下驗算斜率',part:5,region:[406,321,780,239],
    say:'再往下看。用輸出差除以輸入差，會得到割線斜率。當兩點愈靠愈近，這個值就會接近最後一行算出的切線斜率。',
    key:'比較 Δh / Δz 與 1 − h²。兩者愈接近，代表割線愈接近切線。',motion:'slope'},
@@ -2350,9 +2355,9 @@ function setupNarration(){
    key:'找出鏈鎖律裡，哪一個因子會讓整串乘積歸零。',quiz:['這筆樣本的梯度為 0','整個網路都不會再學習'],correct:0,why:'只影響這筆樣本經過這顆神經元的梯度。其他神經元、其他樣本仍可能有梯度。'},
   {title:'試算更新一個權重',part:7,region:[407,321,782,237],motion:'update',
    say:'換回雙曲正切。看第二行，舊權重減掉學習率乘上梯度。再看最後一行，損失只下降了一點點。因為這次只試著調整一個權重。',
-   key:'學習率 η = 0.2。權重約從 −0.08723 變成 −0.08886。試算保留原始模型。'},
+   key:'學習率 η = 0.2。權重約從 −0.0872 變成 −0.0889。試算保留原始模型。'},
   {title:'下面的四格，怎麼驗算？',part:7,at:'auditLens',
-   say:'再往下看這四格。第二格用鏈鎖律，第三格用同一個權重，稍微加一點、減一點來驗算。兩個數都接近零點零零八一五，表示兩種方法吻合。',
+   say:'再往下看這四格。第二格用鏈鎖律，第三格用同一個權重，稍微加一點、減一點來驗算。兩個數都接近零點零零八二，表示兩種方法吻合。',
    key:'第 2 格與第 3 格都在估算同一個梯度。最右格才是更新後的權重。'},
   {title:'最後，分清楚兩種曲線',part:2,at:'loss',
    say:'最後看下方的訓練曲線。這次橫軸是訓練輪次，縱軸是驗證損失。它回答的是模型學得如何，和剛剛那條把輸入換成輸出的曲線，用途不同。',
