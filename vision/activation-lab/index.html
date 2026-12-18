@@ -579,6 +579,7 @@ button,select{padding:6px 11px;font-size:14px}
     <div><h3>找出整支螺絲在哪裡</h3><p>畫 YOLO 偵測標註框時，框住螺絲頭、螺紋和尾端，四邊貼近可見外緣。框的座標是要教模型預測的答案。</p><a href="roi.html?v=frame2#label">試畫一個螺絲標註框 →</a></div>
     <div><h3>裁一張小圖判斷是不是圓</h3><p>分類模型會將框內影像縮成固定大小。框太緊容易切邊，太鬆會讓細節變小。先估定位誤差，再用新圖比較。</p><a href="roi.html?v=frame2#crop">比較留白 0%、15%、60% →</a></div>
    </div>
+   <div class="lcNote"><a href="screw.html" target="_blank" rel="noopener">螺絲與光桿實驗 → 同一個框從裁切、擴增、訓練到辨識</a></div>
    <div class="lcNote">換個任務想想。若只要判斷螺絲頭有沒有缺角，裁切時要保留完整頭部和缺角。若要分辨螺距，就要看清連續幾牙螺紋。</div>
   </div>
   <div id="lcSpeak" hidden></div>
