@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認識二維 FFT</title>
+<meta name="claude:search" content="互動網頁，介紹影像的二維離散傅立葉轉換（2D DFT／FFT）。拖拉滑桿改變條紋的粗細與方向，旁邊的頻譜圖即時跟著變；另有公式拆解、逐列加總動畫、用條紋把影像拼回來的動畫，以及常見頻譜圖的判讀範例。適合影像處理課程的頻率域入門。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--soft:light-dark(#4a5260,#a9b1be);--line:light-dark(#d9dde4,#2a313c);--panel:light-dark(#f3f5f8,#161b22);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#6fb3ff);--hl:light-dark(#fff3b0,#4a4220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,"Noto Serif TC","Microsoft JhengHei",serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+section{padding:56px 20px;border-top:1px solid var(--line)}
+.w{max-width:1240px;margin:0 auto}
+p{max-width:70ch}
+.f{font-family:Literata,"Times New Roman",serif;font-size:1.05em;white-space:nowrap}
+.fr{color:var(--red);font-weight:600}.fb{color:var(--blue);font-weight:600}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line);background:#000;touch-action:none}
+.cap{font-size:14px;color:var(--soft);margin:6px 0 0}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button[aria-pressed=true],button.on{background:var(--blue);color:var(--bg)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+label.s{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:6px 0;font-size:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+output{font-variant-numeric:tabular-nums;text-align:end}
+.box{background:var(--panel);border-radius:10px;padding:16px 18px}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-top:40px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.read{font-size:19px;margin:10px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="w hero" style="padding:40px 20px 48px">
+  <div>
+    <h1>二維 FFT：影像是一堆條紋疊出來的</h1>
+    <p>任何一張灰階影像，都可以拆成很多組不同粗細、不同方向的條紋。二維傅立葉轉換算的，就是<b>每一組條紋佔了多少</b>；頻譜圖把這些「多少」畫成亮度。</p>
+    <p>右邊這組條紋正在轉動。看它的頻譜：<b>永遠是一對亮點加中心一點</b>，亮點跟著條紋轉，而且方向和條紋垂直。</p>
+    <p class="cap">本頁影像都是 64 × 64 像素，頻譜用 JavaScript 直接計算，不是事先畫好的圖。</p>
+  </div>
+  <div>
+    <div class="pair">
+      <div><canvas id="h1img" width="64" height="64" aria-label="一組會轉動的條紋影像"></canvas><p class="cap">原影像 f(m, n)</p></div>
+      <div><canvas id="h1spec" width="64" height="64" aria-label="條紋影像的頻譜，有一對亮點與中心亮點"></canvas><p class="cap">頻譜 log(1 + |F(k, l)|)，中心是 (0, 0)</p></div>
+    </div>
+    <p class="read" id="hRead"></p>
+  </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="s1"><div class="w">
+  <h2>一、一組條紋，在頻譜上就是一對點</h2>
+  <p>先只看一組條紋：<span class="f">f(m, n) = 0.5 + A·cos(2π(<span class="fr">k</span>·m/N + <span class="fb">l</span>·n/N))</span>。m 是第幾列（往下），n 是第幾行（往右），N = 64。<span class="fr">k</span> 是「往下走一整張圖，條紋重複幾次」，<span class="fb">l</span> 是「往右走一整張圖，重複幾次」。</p>
+  <div class="two">
+    <div class="pair">
+      <div><canvas id="c1img" width="64" height="64" aria-label="由滑桿控制的條紋影像"></canvas><p class="cap">原影像</p></div>
+      <div><canvas id="c1spec" width="64" height="64" aria-label="條紋影像的頻譜"></canvas><p class="cap">頻譜：紅圈是 (k, l)，藍圈是 (−k, −l)</p></div>
+    </div>
+    <div>
+      <label class="s">k（垂直方向）<input type="range" id="k1" min="-12" max="12" step="1" value="0"><output id="k1o">0</output></label>
+      <label class="s">l（水平方向）<input type="range" id="l1" min="-12" max="12" step="1" value="4"><output id="l1o">4</output></label>
+      <label class="s">振幅 A<input type="range" id="a1" min="0" max="0.5" step="0.05" value="0.5"><output id="a1o">0.5</output></label>
+      <div class="btns">
+        <button id="b1rot" type="button">轉動動畫</button>
+        <button id="b1fine" type="button">由粗變細動畫</button>
+        <button id="b1amp" type="button">振幅變化動畫</button>
+      </div>
+      <div class="box">
+        <p id="r1" class="num" style="margin:0"></p>
+      </div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:20px">
+    <h3>從這組練習可以看到三件事</h3>
+    <p style="margin:.3em 0"><b>離中心的距離 = 條紋多細。</b>點在 (k, l)，距離中心 √(k² + l²)；條紋的週期是 N ÷ √(k² + l²) 個像素。距離越遠，週期越短，條紋越細。<br>為什麼？因為 k、l 數的是「整張圖重複幾次」。同樣 64 個像素，重複 2 次，每次 32 像素，條紋很粗；重複 16 次，每次只剩 4 像素，條紋很細。離中心越遠 = 重複越多次 = 每一條越窄。</p>
+    <p style="margin:.3em 0"><b>點的方向 = 條紋的垂直方向。</b>直條紋（只有 l）亮點左右排；橫條紋（只有 k）亮點上下排。</p>
+    <p style="margin:.3em 0"><b>亮點有多亮 = 這組條紋有多強。</b>把振幅 A 調成 0，那一對點就消失，只剩中心的平均亮度 0.5。</p>
+  </div>
+</div></section>
+
+<style>
+.eq{font-family:Literata,"Times New Roman",serif;font-size:clamp(20px,2.6vw,28px);line-height:1.6;text-align:center;padding:18px 10px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.legend div{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:16px}
+.tri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.tri{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="s2"><div class="w">
+  <h2>二、公式拆開看：乘上條紋樣板，再全部加起來</h2>
+  <div class="box eq scroll">
+    F(<span class="fr">k</span>, <span class="fb">l</span>) = <span style="font-size:1.2em">Σ</span><sub>m=0</sub><sup>N−1</sup> <span style="font-size:1.2em">Σ</span><sub>n=0</sub><sup>N−1</sup>
+    <span style="background:var(--hl);padding:0 4px;border-radius:4px">f(m, n)</span> ·
+    <span style="border-bottom:3px solid var(--red)">e<sup>−j2π(<span class="fr">k</span>m/N + <span class="fb">l</span>n/N)</sup></span>
+  </div>
+  <div class="legend">
+    <div><b>f(m, n)</b>：原影像第 m 列、第 n 行的像素值。</div>
+    <div><b style="color:var(--red)">e<sup>−jθ</sup> = cos θ − j sin θ</b>：就是一組 (k, l) 的「條紋樣板」，一個 cos 條紋、一個 sin 條紋。</div>
+    <div><b>Σ Σ 乘完全部加</b>：影像和樣板越像，加起來越大；不像的地方正負抵消。這就是「相似度」。</div>
+    <div><b>|F(k, l)|</b>：F 是複數，取大小 √(實部² + 虛部²)，就是頻譜圖上 (k, l) 那一點的亮度。</div>
+  </div>
+  <p style="margin-top:24px">下面用一張螺絲示意圖實際算一次。<b>點一下右邊的頻譜</b>選一個 (k, l)，或用滑桿選，再按「逐列加總」看 Σ 是怎麼一列一列累積出來的。</p>
+  <div class="tri">
+    <div><canvas id="c2img" width="64" height="64" aria-label="螺絲示意影像"></canvas><p class="cap">① 影像 f(m, n)</p></div>
+    <div><canvas id="c2cos" width="64" height="64" aria-label="選定頻率的 cos 條紋樣板"></canvas><p class="cap">② cos 樣板（紅正、藍負）</p></div>
+    <div><canvas id="c2prod" width="64" height="64" aria-label="影像乘上樣板的結果"></canvas><p class="cap">③ ① × ②，逐點相乘</p></div>
+    <div><canvas id="c2spec" width="64" height="64" tabindex="0" aria-label="螺絲影像的頻譜，可點選一個頻率"></canvas><p class="cap">④ 頻譜，點一下可選 (k, l)</p></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div>
+      <label class="s">k<input type="range" id="k2" min="-31" max="31" step="1" value="0"><output id="k2o">0</output></label>
+      <label class="s">l<input type="range" id="l2" min="-31" max="31" step="1" value="3"><output id="l2o">3</output></label>
+      <div class="btns"><button id="b2run" type="button">逐列加總</button><button id="b2dc" type="button">看 (0, 0)</button></div>
+    </div>
+    <div class="box num" id="r2"></div>
+  </div>
+  <p class="cap">影像 f 本身沒有負值；樣板有正有負。③ 裡紅色和藍色差不多多時，加起來接近 0，代表影像裡幾乎沒有這組條紋。</p>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="s3"><div class="w">
+  <h2>三、從 F(k, l) 到頻譜圖：要做三步</h2>
+  <p>算出來的 F(k, l) 是 64 × 64 個複數，要變成一張看得到的圖，還要三步。下面是同一張螺絲示意圖，三步分開看：</p>
+  <div class="three">
+    <div><canvas id="c3a" width="64" height="64" aria-label="只取大小的頻譜，幾乎全黑"></canvas><p class="cap"><b>① 只取 |F|</b>：(0, 0) 比其他點大上千倍，整張幾乎全黑，只剩左上角一點。</p></div>
+    <div><canvas id="c3b" width="64" height="64" aria-label="取對數後的頻譜，低頻在四個角落"></canvas><p class="cap"><b>② 再取 log(1 + |F|)</b>：細節出來了，但低頻散在四個角落。</p></div>
+    <div><canvas id="c3c" width="64" height="64" aria-label="平移後的頻譜，低頻在中央"></canvas><p class="cap"><b>③ 再平移（fftshift）</b>：把 (0, 0) 搬到正中央，低頻在中間、高頻在外圈。</p></div>
+  </div>
+  <pre class="box" style="margin-top:16px;font-size:15px"><code>F = np.fft.fft2(img)          # 二維 FFT，得到複數 F(k, l)
+S = np.log1p(np.abs(F))        # ① 取大小  ② 取 log(1 + |F|)
+S = np.fft.fftshift(S)         # ③ 把 (0, 0) 搬到中央</code></pre>
+</div></section>
+
+<section id="s4"><div class="w">
+  <h2>四、反過來：用條紋把影像拼回來</h2>
+  <p>反轉換 <span class="f">f(m, n) = (1/N²) Σ Σ F(k, l) · e<sup>+j2π(km/N + ln/N)</sup></span> 就是把每一組條紋乘上它的份量，全部疊起來。下面從中心開始，只留半徑 r 以內的頻率，r 慢慢變大，看影像怎麼一步一步長出來。</p>
+  <div class="two">
+    <div class="pair">
+      <div><canvas id="c4spec" width="64" height="64" aria-label="只保留圓內頻率的頻譜"></canvas><p class="cap">保留的頻率（圓外變黑）</p></div>
+      <div><canvas id="c4img" width="64" height="64" aria-label="用保留的頻率拼回來的影像"></canvas><p class="cap">拼回來的影像</p></div>
+    </div>
+    <div>
+      <label class="s">半徑 r<input type="range" id="r4" min="0" max="46" step="1" value="6"><output id="r4o">6</output></label>
+      <div class="btns">
+        <button id="b4play" type="button">從中心長出來</button>
+        <button id="b4lp" type="button" aria-pressed="true">留圓內（低通）</button>
+        <button id="b4hp" type="button" aria-pressed="false">挖掉圓內（高通）</button>
+      </div>
+      <div class="box"><p id="r4t" style="margin:0"></p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--panel);border-radius:10px;padding:12px}
+.card .pair{gap:8px}
+.card h3{font-size:18px;margin:0 0 8px}
+.card p{font-size:15px;margin:8px 0 0}
+</style>
+<section id="s5"><div class="w">
+  <h2>五、頻譜圖怎麼看：八個例子</h2>
+  <p>口訣：<b>中心是平均亮度，越外面越細，亮點方向和條紋垂直，穿過中心的亮線和邊緣垂直。</b></p>
+  <div class="gal" id="gal"></div>
+  <div class="box" style="margin-top:24px">
+    <h3>接到課本哪裡</h3>
+    <p style="margin:.3em 0">CH04 4-6：二維 DFT 的定義與性質（本頁第二節的公式）。</p>
+    <p style="margin:.3em 0">CH05 5-5：頻域的影像增強，理想低通、高通與巴特沃斯濾波器，截止頻率 D₀ 就是第四節的半徑 r。</p>
+    <p style="margin:.3em 0">CH09 9-5-3：紋理的頻譜法，粗紋理能量在中心附近，細紋理能量往外散。</p>
+  </div>
+</div></section>
+
+<script>
+{
+const N=64,TW=2*Math.PI;
+const C=new Float64Array(N*N),S=new Float64Array(N*N);
+for(let a=0;a<N;a++)for(let b=0;b<N;b++){C[a*N+b]=Math.cos(TW*a*b/N);S[a*N+b]=Math.sin(TW*a*b/N)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function dft2(re,im,inv){
+  const sg=inv?1:-1,tr=new Float64Array(N*N),ti=new Float64Array(N*N),or=new Float64Array(N*N),oi=new Float64Array(N*N);
+  for(let m=0;m<N;m++)for(let l=0;l<N;l++){let sr=0,si=0;
+    for(let n=0;n<N;n++){const c=C[l*N+n],s=sg*S[l*N+n],xr=re[m*N+n],xi=im?im[m*N+n]:0;sr+=xr*c-xi*s;si+=xr*s+xi*c}
+    tr[m*N+l]=sr;ti[m*N+l]=si}
+  for(let k=0;k<N;k++)for(let l=0;l<N;l++){let sr=0,si=0;
+    for(let m=0;m<N;m++){const c=C[k*N+m],s=sg*S[k*N+m],xr=tr[m*N+l],xi=ti[m*N+l];sr+=xr*c-xi*s;si+=xr*s+xi*c}
+    or[k*N+l]=inv?sr/(N*N):sr;oi[k*N+l]=inv?si/(N*N):si}
+  return [or,oi];
+}
+const mag=(r,i)=>{const o=new Float64Array(N*N);for(let x=0;x<N*N;x++)o[x]=Math.hypot(r[x],i[x]);return o};
+const idx=(k,l)=>(((k%N)+N)%N)*N+(((l%N)+N)%N);
+
+function paint(cv,val,mode){
+  const g=cv.getContext('2d'),d=g.createImageData(N,N);
+  let lo=Infinity,hi=-Infinity;for(const v of val){if(v<lo)lo=v;if(v>hi)hi=v}
+  const mx=Math.max(Math.abs(lo),Math.abs(hi))||1;
+  for(let x=0;x<N*N;x++){let r,gg,b;const v=val[x];
+    if(mode==='div'){const t=v/mx;if(t>=0){r=255;gg=b=Math.round(255*(1-t))}else{b=255;r=gg=Math.round(255*(1+t))}}
+    else{const t=mode==='fix'?Math.min(1,Math.max(0,v)):(hi>lo?(v-lo)/(hi-lo):0);r=gg=b=Math.round(255*t)}
+    d.data[4*x]=r;d.data[4*x+1]=gg;d.data[4*x+2]=b;d.data[4*x+3]=255}
+  g.putImageData(d,0,0);
+}
+function specVals(re,im,shift,log){
+  const a=mag(re,im),o=new Float64Array(N*N);
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const src=shift?idx(r-N/2,c-N/2):r*N+c;o[r*N+c]=log?Math.log1p(a[src]):a[src]}
+  return o;
+}
+function mark(cv,k,l,col){const g=cv.getContext('2d');g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.arc(N/2+l+.5,N/2+k+.5,2.6,0,TW);g.stroke()}
+
+function stripes(k,l,A){const f=new Float64Array(N*N);for(let m=0;m<N;m++)for(let n=0;n<N;n++)f[m*N+n]=.5+A*Math.cos(TW*(k*m+l*n)/N);return f}
+function screw(){const f=new Float64Array(N*N);
+  for(let m=0;m<N;m++)for(let n=0;n<N;n++){let v=.08;
+    if(m>=8&&m<18&&n>=18&&n<46)v=.9;
+    if(m>=18&&m<58&&n>=26&&n<38){v=.75;if(((m+ (n-26)*0.4)|0)%5<2)v=.45}
+    f[m*N+n]=v}
+  return f}
+const css=(v)=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* 上方動畫 */
+const H1=document.getElementById('h1img'),H2=document.getElementById('h1spec'),hR=document.getElementById('hRead');
+function drawPair(ci,cs,k,l,A,readout){
+  const f=stripes(k,l,A);paint(ci,f,'fix');
+  const [re,im]=dft2(f,null,false);paint(cs,specVals(re,im,true,true));
+  if(k||l){mark(cs,k,l,'#ff4d4d');mark(cs,-k,-l,'#5aa9ff')}
+  return re;
+}
+let hAng=0;
+function hero(){const r=6,k=Math.round(r*Math.sin(hAng)),l=Math.round(r*Math.cos(hAng));
+  drawPair(H1,H2,k,l,.5);hR.textContent=`現在 (k, l) = (${k}, ${l})，亮點在 (${k}, ${l}) 和 (${-k}, ${-l})。`}
+hero();
+if(!reduce)setInterval(()=>{hAng+=Math.PI/16;hero()},450);
+
+/* 第一節 */
+const k1=document.getElementById('k1'),l1=document.getElementById('l1'),a1=document.getElementById('a1'),r1=document.getElementById('r1');
+const I1=document.getElementById('c1img'),S1=document.getElementById('c1spec');
+function s1(){const k=+k1.value,l=+l1.value,A=+a1.value;
+  document.getElementById('k1o').value=k;document.getElementById('l1o').value=l;document.getElementById('a1o').value=A.toFixed(2);
+  const re=drawPair(I1,S1,k,l,A);const d=Math.hypot(k,l);
+  const Fk=Math.hypot(re[idx(k,l)],0),F0=re[0];
+  let dir='';if(d===0)dir='沒有條紋，整張一樣亮';else if(k===0)dir='直條紋（亮點左右排）';else if(l===0)dir='橫條紋（亮點上下排）';else dir='斜條紋（亮點斜排）';
+  r1.innerHTML=`(k, l) = (${k}, ${l})：${dir}<br>離中心距離 √(k² + l²) = ${d.toFixed(2)}`+
+   (d?`<br>條紋週期 = 64 ÷ ${d.toFixed(2)} ≈ <b>${(64/d).toFixed(1)} 像素</b>`:'')+
+   `<br>|F(0, 0)| = 平均亮度 × 64² = ${F0.toFixed(0)}`+(d?`<br>|F(k, l)| = A × 64² ÷ 2 = ${Fk.toFixed(0)}`:'');
+}
+[k1,l1,a1].forEach(e=>e.addEventListener('input',()=>{stop1();s1()}));
+let t1=null;const B1=['b1rot','b1fine','b1amp'].map(i=>document.getElementById(i));
+function stop1(){if(t1){clearInterval(t1);t1=null}B1.forEach(b=>b.classList.remove('on'))}
+function run1(btn,step,ms){if(t1&&btn.classList.contains('on')){stop1();return}stop1();btn.classList.add('on');let i=0;t1=setInterval(()=>{if(step(i++)===false)stop1();s1()},ms)}
+B1[0].onclick=()=>run1(B1[0],i=>{const a=i*Math.PI/12;k1.value=Math.round(8*Math.sin(a));l1.value=Math.round(8*Math.cos(a));a1.value=.5;if(i>24)return false},380);
+B1[1].onclick=()=>run1(B1[1],i=>{k1.value=0;l1.value=i+1;a1.value=.5;if(i>=11)return false},500);
+B1[2].onclick=()=>run1(B1[2],i=>{a1.value=(0.25+0.25*Math.cos(i*Math.PI/8)).toFixed(2);if(i>32)return false},220);
+s1();
+
+/* 第二節 */
+const img=screw(),[FR,FI]=dft2(img,null,false);
+const k2=document.getElementById('k2'),l2=document.getElementById('l2'),r2=document.getElementById('r2');
+const I2=document.getElementById('c2img'),T2=document.getElementById('c2cos'),P2=document.getElementById('c2prod'),S2=document.getElementById('c2spec');
+paint(I2,img,'fix');
+let t2=null;
+function s2(rows){
+  const k=+k2.value,l=+l2.value;document.getElementById('k2o').value=k;document.getElementById('l2o').value=l;
+  const cs=new Float64Array(N*N),pr=new Float64Array(N*N);let sc=0,ss=0;const R=rows==null?N:rows;
+  for(let m=0;m<N;m++)for(let n=0;n<N;n++){const th=TW*(k*m+l*n)/N,c=Math.cos(th);cs[m*N+n]=c;
+    const p=img[m*N+n]*c;pr[m*N+n]=m<R?p:0;if(m<R){sc+=img[m*N+n]*c;ss+=img[m*N+n]*Math.sin(th)}}
+  paint(T2,cs,'div');paint(P2,pr,'div');
+  if(R<N){const g=P2.getContext('2d');g.fillStyle='rgba(255,220,0,.9)';g.fillRect(0,R,N,1)}
+  paint(S2,specVals(FR,FI,true,true));mark(S2,k,l,'#ff4d4d');if(k||l)mark(S2,-k,-l,'#5aa9ff');
+  const re=sc,im=-ss,M=Math.hypot(re,im);
+  r2.innerHTML=`${R<N?`已加到第 ${R} 列（共 64 列）<br>`:''}Σ Σ f · cos = <b>${re.toFixed(2)}</b>（實部）<br>Σ Σ f · sin = ${ss.toFixed(2)}，虛部 = −(Σ Σ f · sin) = <b>${im.toFixed(2)}</b><br>|F(${k}, ${l})| = √(${re.toFixed(1)}² + ${im.toFixed(1)}²) = <b>${M.toFixed(2)}</b>`+
+   (R===N?`<br>頻譜上這一點的亮度 = log(1 + ${M.toFixed(1)}) = ${Math.log1p(M).toFixed(2)}`:'');
+}
+function stop2(){if(t2){clearInterval(t2);t2=null}document.getElementById('b2run').classList.remove('on')}
+[k2,l2].forEach(e=>e.addEventListener('input',()=>{stop2();s2()}));
+document.getElementById('b2run').onclick=e=>{if(t2){stop2();s2();return}e.currentTarget.classList.add('on');let r=0;t2=setInterval(()=>{r+=2;s2(r);if(r>=N)stop2()},110)};
+document.getElementById('b2dc').onclick=()=>{stop2();k2.value=0;l2.value=0;s2()};
+function pick(ev){const b=S2.getBoundingClientRect(),c=Math.floor((ev.clientX-b.left)/b.width*N),r=Math.floor((ev.clientY-b.top)/b.height*N);
+  k2.value=Math.max(-31,Math.min(31,r-N/2));l2.value=Math.max(-31,Math.min(31,c-N/2));stop2();s2()}
+S2.addEventListener('pointerdown',pick);
+S2.addEventListener('keydown',e=>{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();k2.value=+k2.value+m[0];l2.value=+l2.value+m[1];stop2();s2()});
+s2();
+
+/* 第三節 */
+paint(document.getElementById('c3a'),specVals(FR,FI,false,false));
+paint(document.getElementById('c3b'),specVals(FR,FI,false,true));
+paint(document.getElementById('c3c'),specVals(FR,FI,true,true));
+
+/* 第四節 */
+const r4=document.getElementById('r4'),r4t=document.getElementById('r4t'),lp=document.getElementById('b4lp'),hp=document.getElementById('b4hp');
+const S4=document.getElementById('c4spec'),I4=document.getElementById('c4img');let high=false,t4=null;
+const full=specVals(FR,FI,true,true);
+function s4(){const R=+r4.value;document.getElementById('r4o').value=R;
+  const mr=new Float64Array(N*N),mi=new Float64Array(N*N),sv=new Float64Array(N*N);let kept=0;
+  for(let k=-N/2;k<N/2;k++)for(let l=-N/2;l<N/2;l++){const inside=Math.hypot(k,l)<=R,keep=high?!inside:inside,j=idx(k,l),p=(k+N/2)*N+(l+N/2);
+    if(keep){mr[j]=FR[j];mi[j]=FI[j];sv[p]=full[p];kept++}}
+  const fm=Math.max(...full);for(let x=0;x<N*N;x++)sv[x]/=fm;
+  paint(S4,sv,'fix');const g=S4.getContext('2d');g.strokeStyle='#ff4d4d';g.lineWidth=.8;g.beginPath();g.arc(N/2+.5,N/2+.5,Math.max(R,.5),0,TW);g.stroke();
+  const [rr]=dft2(mr,mi,true);paint(I4,high?rr:rr.map(v=>v),high?'auto':'fix');
+  r4t.innerHTML=high?`挖掉半徑 ${R} 以內的頻率，留下 ${kept} 組條紋（共 4096 組）。<br>低頻沒了，平坦的地方變暗，<b>只剩邊緣和螺紋</b>：這就是高通濾波。`
+   :`留下半徑 ${R} 以內的 ${kept} 組條紋（共 4096 組，約 ${(kept/40.96).toFixed(1)}%）。<br>`+(R===0?'只有 (0, 0)：整張只剩平均亮度。':R<6?'只有很粗的條紋：看得出大致位置，邊緣很模糊。':R<16?'外形出來了，但邊緣還有波紋（振鈴效應）：這就是低通濾波。':'細的條紋也加進來，邊緣和螺紋越來越清楚。');
+}
+r4.addEventListener('input',()=>{if(t4){clearInterval(t4);t4=null;document.getElementById('b4play').classList.remove('on')}s4()});
+lp.onclick=()=>{high=false;lp.setAttribute('aria-pressed','true');hp.setAttribute('aria-pressed','false');s4()};
+hp.onclick=()=>{high=true;hp.setAttribute('aria-pressed','true');lp.setAttribute('aria-pressed','false');s4()};
+document.getElementById('b4play').onclick=e=>{const b=e.currentTarget;if(t4){clearInterval(t4);t4=null;b.classList.remove('on');return}
+  b.classList.add('on');let R=0;r4.value=0;s4();t4=setInterval(()=>{R++;r4.value=R;s4();if(R>=32){clearInterval(t4);t4=null;b.classList.remove('on')}},260)};
+s4();
+
+/* 第五節 */
+function sq(){const f=new Float64Array(N*N);for(let m=24;m<40;m++)for(let n=24;n<40;n++)f[m*N+n]=1;return f}
+function circ(){const f=new Float64Array(N*N);for(let m=0;m<N;m++)for(let n=0;n<N;n++)f[m*N+n]=Math.hypot(m-31.5,n-31.5)<12?1:0;return f}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(TW*rnd());
+const P=[
+ ['全部一樣亮',()=>new Float64Array(N*N).fill(.5),'只有中心一點：只有平均亮度，沒有任何條紋。'],
+ ['粗的直條紋',()=>stripes(0,3,.5),'一對亮點左右排，離中心很近：條紋是直的、很粗。'],
+ ['細的直條紋',()=>stripes(0,14,.5),'一對亮點離中心較遠：條紋越細，點越往外。'],
+ ['斜條紋',()=>stripes(6,6,.5),'條紋是「/」方向，亮點排成「\\」：兩者垂直。'],
+ ['方塊',sq,'穿過中心的十字亮線：方塊有上下、左右的邊，亮線和邊緣垂直。'],
+ ['圓',circ,'一圈一圈的同心環：圓的邊緣每個方向都有，所以亮線變成一圈。'],
+ ['方塊＋雜訊',()=>{const f=sq();for(let x=0;x<N*N;x++)f[x]=Math.min(1,Math.max(0,f[x]+.3*gauss()));return f},'外圈整片變亮：雜訊每種頻率都有一點，高頻也被填滿。'],
+ ['方塊＋週期雜訊',()=>{const f=sq(),g=stripes(10,-10,.15);for(let x=0;x<N*N;x++)f[x]=Math.min(1,f[x]*.85+g[x]-.5+.1);return f},'十字之外多了一對孤立亮點：那就是週期雜訊。把這兩點挖掉再做反轉換，雜訊就去掉了。']
+];
+document.getElementById('gal').innerHTML=P.map((p,i)=>`<div class="card"><h3>${i+1}. ${p[0]}</h3><div class="pair"><canvas id="g${i}a" width="64" height="64" aria-label="${p[0]}的影像"></canvas><canvas id="g${i}b" width="64" height="64" aria-label="${p[0]}的頻譜"></canvas></div><p>${p[2]}</p></div>`).join('');
+P.forEach((p,i)=>{const f=p[1]();paint(document.getElementById(`g${i}a`),f,'fix');const [re,im]=dft2(f,null,false);paint(document.getElementById(`g${i}b`),specVals(re,im,true,true))});
+}
+</script>
+</body>
+</html>
