@@ -72,6 +72,10 @@ ol.q p{margin:0}
 #mathFFT{background:#ddf1eb;padding:14px;border-radius:9px;font-weight:bold;margin:14px 0}
 #fftCurve{cursor:crosshair}#fftLab details{margin-top:15px}
 @media(max-width:820px){.fftGrid,.fftGrid.twoFFT{grid-template-columns:1fr 1fr}.fftGraph{grid-column:1/-1}.twoFFT .fftGraph{grid-column:1/-1}.twoFFT>div:nth-child(2){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.twoFFT #fftBlur{grid-row:2}.twoFFT small{margin:0}}
+.thetaActions{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;margin:18px 0 10px}
+.thetaManual{display:flex;flex-wrap:wrap;gap:10px}
+#thetaAuto{justify-self:end}
+@media(max-width:640px){.thetaActions{grid-template-columns:1fr;gap:12px}.thetaManual button{padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -100,7 +104,7 @@ ol.q p{margin:0}
 <label for="thetaFFT"><b>先找角度 θ　<span id="thetaNum">0°</span></b>　讓青線垂直穿過暗紋，右上為正、右下為負。</label>
 <input type="range" id="thetaFFT" min="-90" max="90" step="1" value="0">
 <div style="display:flex;justify-content:space-between"><small>−90°</small><small>水平 0°</small><small>+90°</small></div>
-<div class="row"><button id="thetaAuto" class="main">自動找角度</button><button id="thetaBack" hidden>回到我的角度</button><button id="thetaReset">重新練習</button></div>
+<div class="thetaActions"><div class="thetaManual"><button id="thetaBack" hidden>回到我的角度</button><button id="thetaReset">重新練習</button></div><button id="thetaAuto" class="main">自動找角度</button></div>
 <p id="thetaHint" role="status"></p></div>
 <div class="fftGrid">
 <div id="refRow"><b>原始賽車</b><canvas id="carOrig"></canvas><small>原圖頻譜</small><canvas id="specOrig"></canvas></div>
