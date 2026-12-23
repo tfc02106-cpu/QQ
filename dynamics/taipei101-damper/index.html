@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>台北 101｜地震與阻尼模擬</title>
+<meta name="description" content="觀察台北 101 不同樓層的變形、阻尼球擺動與頂樓位移歷時，透過參數公式探索結構動力學。">
+<style>:root{color-scheme:dark;--bg:#080f1b;--panel:#101c2c;--line:#253648;--muted:#a1b2c8;--text:#edf4ff;--cyan:#53e2da;--gold:#ffd073;--amber:#ffbe60;--blue:#80adff;--pink:#ff8f99;--ui:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:clamp(12px,1.18vw,22px);--edge:clamp(16px,2vw,36px)}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1rem/1.5 var(--ui);font-variant-numeric:tabular-nums}svg{flex:none}button,input,select{font:inherit;color:inherit;margin:0}button,select{cursor:pointer;border:1px solid #30435a;background:#18283c;border-radius:8px;font-size:.9rem;font-weight:500;min-height:36px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px;white-space:nowrap;transition:background .14s,border-color .14s}button:hover,select:hover{border-color:#57768f;background-color:#20354c}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #88f4e7;outline-offset:2px}button:active{transform:translateY(1px)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23bcd2e4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding:4px 31px 4px 11px}option{background:#132338;color:var(--text)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.22rem,1.62vw,1.65rem);letter-spacing:.035em;font-weight:680}h1 span{white-space:nowrap}h2{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:650;letter-spacing:.025em;white-space:nowrap}.ic{width:19px;height:19px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.tint,a{color:var(--cyan)}.amber{color:var(--gold)}header{background:#0c1625;border-bottom:1px solid #203043}.top,main{width:100%;max-width:1780px;margin:auto;padding-inline:var(--edge)}.top,.brand,nav,.phead,.wave,.caption,.tools,.clock,.sceneFoot,.playtools,.timeOpts,.dlghead{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{height:68px}.brand{gap:13px}nav button{background:transparent;font-size:.9rem;color:#dae7f6}nav .ic{width:17px}.exports{position:relative}#exportMenu{position:absolute;right:0;top:calc(100% + 6px);padding:6px;border:1px solid #38536f;border-radius:10px;background:#13243a;z-index:12;box-shadow:0 16px 40px #02081599}#exportMenu button{width:100%;justify-content:flex-start;border:none}
+main{display:grid;grid-template-columns:clamp(306px,23.2vw,360px) minmax(0,1fr);gap:var(--g);margin-block:var(--g);height:clamp(712px,calc(100dvh - 69px - 2 * var(--g)),1080px)}.card{border-radius:15px;background:var(--panel);border:1px solid var(--line);overflow:hidden;min-width:0;min-height:0}.mobile,[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;--pad:clamp(15px,1.35vw,23px)}.phead{padding:13px var(--pad);border-bottom:1px solid var(--line);min-height:57px}.mini,.link,.fullLink{background:none;border:1px solid transparent;min-height:30px;padding:3px;color:var(--muted);border-radius:6px}.mini{width:32px}.link{font-size:.875rem;gap:5px}.link .ic{width:15px;height:15px}.mini:hover,.link:hover,.fullLink:hover{color:var(--text);border-color:transparent;background:#20344a}.settings{padding:15px var(--pad) 14px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#32475d transparent;flex:1;display:flex;flex-direction:column}.settings>*{flex-shrink:0}
+.seg{display:flex;align-items:center;background:#091320;border:1px solid #24364b;border-radius:9px;padding:3px;gap:3px}.seg button{border-color:transparent;background:transparent;flex:1;color:#a9bacd;min-height:32px;padding:4px 7px;border-radius:6px;font-size:.9rem;letter-spacing:.02em}.seg button:hover{color:#fff;background:#172b3d}.seg button[aria-pressed="true"]{background:#183d49;border:1px solid #27606c;color:#7df5e9;font-weight:600}.wave{margin:13px 0 5px;font-size:.94rem}.wave select{min-height:32px;width:57%;font-size:.9rem}.field{padding:clamp(7px,1.03vh,15px) 0}.field label{display:flex;align-items:center;justify-content:space-between;font-size:.94rem;gap:5px;font-weight:500}.field output{font:600 .96rem/1.3 var(--mono);color:var(--cyan)}.formula{font-size:.88rem;color:#adc3d7;line-height:1.45;letter-spacing:.005em}.formula i,.math i{font:italic 1.09em Georgia,serif}.formula sub,.math sub{font-size:.78em;vertical-align:-.25em}.formula b{font-weight:500;color:#d3e1f0}.divider{display:flex;align-items:center;gap:12px;font-size:.9rem;color:#89acbe;margin:7px 0 1px;font-weight:600}.divider:after{content:'';height:1px;flex:1;background:#2a3b4e}.fullLink{font-size:.88rem;color:var(--cyan);padding:4px 8px;margin-top:auto;width:100%}
+input[type=range]{--track:#32465e;--active:var(--cyan);--pos:0%;appearance:none;display:block;background:transparent;width:100%;height:22px;cursor:pointer;border-radius:4px;margin:2px 0 1px}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--active) 0 var(--pos),var(--track) var(--pos) 100%)}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--active);margin-top:-5px;border:2px solid #a4fff4;box-shadow:0 0 0 3px #48dfce12}input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:var(--track)}input[type=range]::-moz-range-progress{height:4px;background:var(--active)}input[type=range]::-moz-range-thumb{background:var(--active);border:1px solid #adfff3;border-radius:50%;width:13px;height:13px}
+.work,.readouts,.visual{display:grid;gap:var(--g);min-height:0;min-width:0}.work{grid-template-rows:minmax(0,1fr) auto}.visual{grid-template-columns:minmax(0,1.47fr) minmax(333px,1fr);grid-template-rows:minmax(0,1fr)}.readouts{grid-template-rows:1.04fr 1fr}.scene{display:flex;flex-direction:column;background:#0e1b2d}.choices{display:flex;gap:6px;padding:13px 15px;border-bottom:1px solid var(--line);align-items:center}.scenes{width:100%}#vcase{line-height:39px;text-align:center;flex:1;color:var(--cyan)}#view{position:relative;isolation:isolate;overflow:hidden;flex:1;background:#0b1829}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.over{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;pointer-events:none}.over select{pointer-events:auto;background-color:#0c1b2bea;color:#c6dbed;font-size:.87rem;min-height:31px;padding:3px 26px 3px 9px;background-position:right 7px center;border-color:#30445a}.over select:last-child{width:128px}.over select:first-child{width:111px}.sceneFoot{padding:10px 18px;background:#0f1d2e;font-size:.91rem;color:#b6c9dc;border-top:1px solid var(--line)}.sceneFoot b{font:500 1rem var(--mono);color:#ffac97;margin-left:5px}.sceneFoot button{color:var(--cyan)}.mark,.goldLabel{position:absolute;transform:translateY(-50%);background:transparent;border:1px solid transparent;line-height:1.25;box-shadow:none;text-align:left;padding:4px 5px;min-height:0;gap:3px;display:flex;flex-direction:column;align-items:start;left:3%;width:96px;text-shadow:0 1px 3px #07111e,0 0 10px #07111e}.mark span{color:#d7e6f4;font-size:.88rem;letter-spacing:.05em;font-weight:600}.mark b{font:600 1.02rem var(--mono);color:var(--cyan)}.mark small{font:400 .82rem var(--ui);margin-left:3px}.goldLabel{width:auto;left:auto;right:2.5%;font-size:.86rem;color:#ffda8d;align-items:end}.mark:hover,.goldLabel:hover{border-color:#536881;background:#172b40}.mark:active,.goldLabel:active{transform:translateY(-50%)}#alert{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#37231bf5;padding:6px 12px;color:#ffcf93;font-size:.84rem;text-align:center;border:1px solid #845c38;border-radius:7px;width:max-content;max-width:95%}
+.pend,.trends{display:flex;flex-direction:column}.caption{padding:14px 17px 8px;min-height:51px}.caption .ic{width:20px;height:20px}#massTag{font-size:.95rem;font-weight:550}.cut,.plotArea{position:relative;flex:1;min-height:0}.cut{margin:0 1px;background:radial-gradient(ellipse at center,#1f3041 0%,#101c2c 70%)}.pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;border-top:1px solid var(--line);padding:12px 0 14px}.pair>div+div{border-left:1px solid #2d3e52}.pair span,.metric span{color:#a9bbcf;font-size:.87rem}.pair b,.metric b{display:block;font:600 clamp(1.1rem,1.48vw,1.5rem) var(--mono);margin-top:3px}.pair small,.metric small{font:400 .86rem var(--ui);margin-left:4px}
+.tools{gap:6px}.tools select{min-height:32px;font-size:.875rem;background-color:#14253a;padding-left:9px}.tools .mini{width:24px}.tools .ic{width:17px}.trends .caption{padding-bottom:4px}.trends h2{white-space:nowrap}.trends #legend,.bigLegend{display:flex;flex-wrap:wrap;gap:4px 13px;padding:4px 18px;color:#b8cbe1;font-size:.85rem}.key{display:inline-flex;align-items:center;gap:6px}.key:before{content:'';width:16px;border-top:2px solid var(--tone);display:block}.key.dash:before{border-top-style:dashed}.plotArea{margin:2px 12px 6px 8px}.plotArea canvas,#bigPlot{touch-action:none;cursor:crosshair}.summary{border-top:1px solid var(--line);padding:11px 8px 13px;display:flex;justify-content:space-evenly;align-items:center;text-align:center}.summary .metric{flex:1}.metric b{font-size:clamp(1rem,1.2vw,1.35rem)}.metric small{font-size:.79rem}.summary .metric+.metric{border-left:1px solid var(--line)}
+.transport{display:flex;gap:18px;align-items:center;padding:12px 18px}.primary,.okay{border-color:transparent;color:#071c25;background:var(--cyan);font-weight:700;min-height:40px;padding:8px 17px;font-size:1rem}.primary:hover,.okay:hover{background:#92f8e9;border-color:transparent}.scrub{flex:1;min-width:0}.clock{font-size:.85rem;line-height:1.6;color:var(--muted)}#clock{font:600 1rem var(--mono);color:#e9f7ff;white-space:nowrap}#clock small{font-size:.84rem;font-weight:400;color:var(--muted)}#seek{height:18px;margin:3px 0 0}#phase{color:var(--cyan)}.timeOpts select{min-width:72px}.timeOpts .ic{color:var(--cyan)}
+dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:0;background:#111f32;border:1px solid #384f69;color:var(--text);border-radius:16px;box-shadow:0 24px 100px #0008;scrollbar-width:thin}dialog::backdrop,#backdrop{background:#010612b0;backdrop-filter:blur(5px)}.dlghead{position:sticky;top:0;z-index:3;padding:15px 22px;border-bottom:1px solid #2a4055;background:#111f32}.dlghead h2{font-size:1.2rem}#dbody{padding:18px 23px 24px;line-height:1.72;color:#cbd9e9}#dbody h3{font-size:1.05rem;color:#fff;margin:18px 0 6px}#dbody h3:first-child{margin-top:0}#dbody p+p{margin-top:10px}.math{background:#0a1729;border-radius:8px;padding:12px 14px;margin:10px auto;color:#95eee4;font:1.07rem/1.8 Georgia,var(--ui);overflow-wrap:anywhere}.ref{font-size:.91rem}.wide{width:min(1120px,96vw)}.bigFig{height:min(50dvh,440px);min-height:200px;position:relative}#dbody .summary{margin-top:14px}.dataTable{width:100%;text-align:right;border-collapse:collapse;margin:10px auto;font-size:.92rem}.dataTable td,.dataTable th{border-bottom:1px solid var(--line);padding:6px 3px}.dataTable td:first-child,.dataTable th:first-child{text-align:left}.floorBar{display:flex;align-items:center;gap:12px;margin:12px auto}.floorBar b{white-space:nowrap;min-width:50px;color:var(--cyan)}.floorBar input{flex:1;min-width:40px}
+@media(min-width:1051px) and (max-height:990px){.field{padding:6px 0}.settings{padding-block:12px}.wave{margin:10px 0 2px}.phead{padding-block:9px;min-height:50px}.divider{margin:5px 0 1px}.pair{padding-block:9px}.caption{padding-block:10px 5px}.choices{padding:10px 12px}.transport{padding-block:10px}.sceneFoot{padding-block:7px}}
+@media(max-width:1200px){:root{--edge:12px;--g:12px}main{grid-template-columns:284px minmax(0,1fr)}.visual{grid-template-columns:minmax(0,1fr) 322px}.caption{padding-inline:12px}h2{font-size:1rem}.mark b{font-size:.94rem}.mark{left:2%}.goldLabel{right:1.5%;font-size:.8rem}.transport,.timeOpts{gap:9px}.transport{padding-inline:12px}.scenes button{padding-inline:4px;font-size:.875rem}.choices{padding-inline:9px}.field label,.wave{font-size:.9rem}.field output{font-size:.91rem}.formula{font-size:.85rem}.metric span{font-size:.81rem}.metric small{font-size:.76rem}.metric b{font-size:.98rem}}
+@media(max-width:1050px){main{display:block;height:auto}.work{min-height:710px;height:calc(100dvh - 100px);max-height:1020px}.mobile{display:inline-flex!important}aside.card{display:none;position:fixed;inset:0 auto 0 0;z-index:22;width:min(360px,96vw);border-radius:0 12px 12px 0}#backdrop{position:fixed;inset:0;z-index:21}aside.show{display:flex}.okay{margin:10px var(--pad) 16px}.phead{gap:5px}.phead .link{margin-left:auto}#mobileParams{width:auto;color:var(--cyan);gap:5px;padding:5px}.visual{grid-template-columns:minmax(0,1fr) minmax(312px,40%)}.top{height:62px}.brand{gap:9px}.transport{gap:14px}.choices{padding-inline:6px}.scenes button{font-size:.85rem;padding-inline:1px}.sceneFoot{padding-inline:12px}.over{inset:12px 10px auto}.primary{padding-inline:12px}}
+@media(max-width:775px){.top{height:58px}.brand>svg{width:30px}.brand{gap:7px}h1{font-size:1.06rem;letter-spacing:0}nav{gap:6px}nav button{border:none;padding:3px 5px;font-size:.85rem;gap:4px}.visual{display:flex;flex-direction:column}.work{height:auto;max-height:none;display:flex;flex-direction:column}.scene{height:clamp(542px,calc(100svh - 200px),720px);flex:none}.readouts{grid-template-columns:1fr 1fr;grid-template-rows:315px}.transport{order:-1;position:sticky;top:5px;z-index:6;gap:10px;flex-wrap:wrap;padding:9px 11px;box-shadow:0 8px 16px #040b1540}.timeOpts{gap:5px}.timeOpts button,.timeOpts select{font-size:.85rem;min-height:32px}.timeOpts button{padding-inline:8px}.playtools{gap:4px}.primary{font-size:.91rem;min-height:34px;padding:6px 11px}.choices{padding:9px}.sceneFoot{padding-block:6px}.scenes button{font-size:.88rem}.mark b{font-size:1rem}.mark{left:3%}.goldLabel{font-size:.86rem}.caption{padding-block:12px 7px}.clock{font-size:.82rem}}
+@media(max-width:675px){:root{--edge:9px;--g:9px}.readouts{display:flex;flex-direction:column}.pend{height:310px}.trends{height:335px}.scrub{flex-basis:100%;order:3}.timeOpts{margin-left:auto}.transport{row-gap:5px}.clock{line-height:1.35}#clock{font-size:.91rem}#seek{margin-top:1px;height:16px}.scene{height:clamp(493px,calc(100svh - 190px),665px)}.mark{left:1.4%;padding-inline:3px}.mark b{font-size:.9rem}.mark span,.goldLabel{font-size:.81rem}.mark small{font-size:.75rem}.over select{font-size:.8rem}.choices{padding:7px 5px;gap:3px}.scenes{gap:1px;padding:2px}.scenes button{font-size:.81rem;letter-spacing:0}.sceneFoot{font-size:.85rem}.sceneFoot b{font-size:.86rem}.pair b{font-size:1.24rem}.metric b{font-size:1.09rem}.caption{padding-inline:16px}#download span{display:none}#help{font-size:.83rem}.top .ic{width:18px}#dbody{padding:14px 15px 18px}.dlghead{padding:12px 14px}.dataTable{font-size:.83rem}}
+@media(max-width:405px){h1{font-size:.95rem}.brand>svg{width:24px}nav button{padding:2px}#help .ic{display:none}.top{gap:5px}#mobileParams{font-size:.81rem;padding:2px}.mark b{font-size:.85rem}.mark small{font-size:.75rem}.mark{width:84px}.goldLabel{right:.5%;font-size:.75rem}.scenes button{font-size:.78rem}.caption{padding-inline:12px}.timeOpts button{padding-inline:5px}.transport{gap:5px 4px}.timeOpts .ic{display:none}.timeOpts select{padding-left:8px;min-width:63px}.summary .metric b{font-size:.96rem}}
+
+#vertEq{margin-top:14px;font-size:.91rem;color:#b8cada}#waveEq{margin:0 0 3px;line-height:1.5}
+@media (min-width:1051px) and (max-height:865px){.field{padding:5px 0}.field input[type=range]{height:19px;margin:1px 0}.phead{min-height:47px;padding-block:7px}.wave{margin:8px 0 3px}.settings{padding-block:10px}.divider{margin:3px 0}.field label{font-size:.9rem}.formula{font-size:.86rem}.fullLink{min-height:24px;padding-block:3px}.seg.direction button{min-height:28px}.wave select{min-height:30px}}
+@media (min-width:1051px) and (max-height:811px){main{min-height:690px;height:calc(100dvh - 86px)}.top{height:57px}main{margin-block:12px}.field{padding:4px 0}.settings{padding-block:8px}.wave{margin:6px 0 2px}}
+@media (max-width:1050px){.field{padding:6px 0}.settings{padding-top:10px}.phead{padding-block:7px;min-height:44px}.wave{margin:9px 0 4px}.divider{margin:4px 0}.settings input{height:20px}}
+@media(max-width:775px){.mark{pointer-events:auto}.over select:last-child{width:119px}.over select:first-child{width:106px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tuning" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4.5q4.5-2 9 1q4.5-3 9-1v15q-4.5-2-9 1q-4.5-3-9-1zM12 5.5v15"/></symbol>
+<symbol id="reseticon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6.7"/><path d="m8 2 2 7m6-7-2 7M4 2h16M6 14q6 3 12 0"/></symbol>
+<symbol id="charticon" viewBox="0 0 24 24"><path d="M2 12h4l3-9 5 18 3-12 2 3h3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5v17L20 12Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 5v14m9-14v14" stroke-width="4"/></symbol>
+<symbol id="peak" viewBox="0 0 24 24"><path d="m2 19 5-7 3 4 6-12 6 15M12 4h8" /></symbol>
+</defs></svg>
+<header><div class="top">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" width="39" height="39"><g fill="none" stroke="#57e3e0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h6l3-9 5 19 5-27 5 22 4-13 3 8h5"/><path opacity=".45" stroke-width="1.4" d="M4 15v-5m3 4V7m27 22v4m-4-7v8"/></g></svg><h1>台北 101 <span>地震與阻尼模擬</span></h1></div>
+<nav><button id="help"><svg class="ic"><use href="#book"/></svg>模型說明</button>
+<div class="exports"><button id="download" aria-label="下載" aria-expanded="false" aria-controls="exportMenu"><svg class="ic"><use href="#dl"/></svg><span>下載</span></button>
+<div id="exportMenu" hidden><button id="csv">模擬數據 · CSV</button><button id="htmlfile">離線網頁 · HTML</button></div></div></nav>
+</div></header>
+<main>
+<div id="backdrop" hidden></div>
+<aside class="card" id="params">
+<div class="phead"><h2><svg class="ic tint"><use href="#tuning"/></svg>參數與公式</h2><button class="link" id="reset"><svg class="ic"><use href="#reseticon"/></svg>還原預設</button><button class="mini mobile" id="closeSide" aria-label="關閉參數"><svg class="ic"><use href="#cross"/></svg></button></div>
+<div class="settings">
+<div class="seg direction" role="group" aria-label="地震方向"><button id="hor" aria-pressed="true">水平地震</button><button id="ver" aria-pressed="false">垂直地震</button></div>
+<label class="wave" for="wave">地震波形<select id="wave"><option value="quake">合成地震波</option><option value="sine">正弦波</option></select></label>
+<div class="formula" id="waveEq"></div><div id="earthInputs"></div>
+<div class="divider" id="sysTitle">結構與阻尼球</div>
+<div id="systemInputs"></div><div id="vertEq" hidden><div class="formula">fᵥ = 2.00 Hz，Tᵥ = 1 / fᵥ = 0.50 s</div><div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)</div><p>樓層愈高，垂直伸縮量愈大。此模式不耦合水平阻尼球。</p></div>
+<button class="fullLink" id="equations">查看完整運動方程式</button>
+</div>
+<button class="mobile okay" id="return">回到模擬</button>
+</aside>
+<section class="work">
+<div class="visual">
+<article class="card scene">
+<div class="choices">
+<button id="mobileParams" class="mobile mini" aria-label="調整參數與公式"><svg class="ic"><use href="#tuning"/></svg>參數</button>
+<div class="seg scenes" id="cases" role="group" aria-label="示範情境">
+<button data-p="mixed" aria-pressed="true">合成地震</button><button data-p="first" aria-pressed="false">第一模態</button><button data-p="second" aria-pressed="false">第二模態</button><button data-p="third" aria-pressed="false">第三模態</button>
+</div>
+<div id="vcase" hidden>垂直地震 · 軸向伸縮</div>
+</div>
+<div id="view">
+<canvas id="tower" aria-label="大樓逐層變形與樓層位移"></canvas>
+<div class="over">
+<select id="frame" aria-label="位移參考座標"><option value="rel">相對地基</option><option value="abs">含地面位移</option></select>
+<select id="zoom" aria-label="變形顯示倍率"><option value="auto">自動放大</option><option value="1">原比例 ×1</option><option value="10">固定 ×10</option><option value="25">固定 ×25</option><option value="50">固定 ×50</option><option value="100">固定 ×100</option><option value="150">固定 ×150</option><option value="200">固定 ×200</option><option value="300">固定 ×300</option><option value="500">固定 ×500</option><option value="1000">固定 ×1000</option></select>
+</div>
+<div id="marks"></div>
+<button class="goldLabel" id="goldLink" title="查看 92 樓的位移計算">92F 阻尼球</button>
+<div id="alert" hidden></div>
+</div>
+<div class="sceneFoot"><span id="inputRead">地表加速度 <b id="acc"></b></span><button class="link" id="floorOpen">逐層計算</button></div>
+</article>
+<section class="readouts">
+<article class="card pend">
+<div class="caption"><h2><svg class="ic amber"><use href="#ball"/></svg><span id="pendTitle">阻尼球特寫</span></h2><span id="massTag" class="amber"></span></div>
+<div class="cut"><canvas id="bob" aria-label="阻尼球相對 92 樓支承的擺動示意"></canvas></div>
+<div class="pair"><div><span id="rLabel">相對 92F 位移</span><b id="rNow" class="amber"></b></div><div><span id="rPeakLabel">最大擺幅</span><b id="rPeak"></b></div></div>
+</article>
+<article class="card trends">
+<div class="caption">
+<h2><svg class="ic tint"><use href="#charticon"/></svg><span id="chartTitle">頂樓位移</span></h2>
+<div class="tools"><select id="graph" aria-label="切換曲線"><option value="compare">有無阻尼球</option><option value="floors">各樓層</option><option value="damping">三種阻尼比</option><option value="input">地震輸入</option><option value="ball">阻尼球擺動</option></select>
+<button id="maximize" class="mini" aria-label="放大曲線"><svg class="ic"><use href="#expand"/></svg></button></div>
+</div>
+<div id="legend"></div><div class="plotArea"><canvas id="chart" aria-label="時間歷程曲線，可拖曳選取時間"></canvas></div>
+<div class="summary" id="summary"></div>
+</article>
+</section>
+</div>
+<section class="card transport">
+<div class="playtools"><button id="toggle" class="primary"><svg class="ic"><use href="#play"/></svg><span>播放</span></button>
+<button id="rewind" title="回到起點" class="mini" aria-label="回到起點"><svg class="ic"><use href="#reseticon"/></svg></button></div>
+<div class="scrub">
+<div class="clock"><strong id="clock"></strong><span id="phase"></span></div>
+<input type="range" aria-label="模擬時間" id="seek" min="0" max="1000" step="1">
+</div>
+<div class="timeOpts"><button id="jump" title="前往頂樓位移絕對值最大時刻"><svg class="ic"><use href="#peak"/></svg>頂樓峰值</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
+</section>
+</section>
+</main>
+<dialog id="dialog"><div class="dlghead"><h2 id="dtitle"></h2><button class="mini" id="xclose" aria-label="關閉"><svg class="ic"><use href="#cross"/></svg></button></div><div id="dbody"></div></dialog>
+<script>
+const source="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+'use strict';
+// All dynamic quantities use SI units. The tower is sampled at 101 elevations.
+const G=9.80665, HZ=240, DT=1/HZ, M=132000000, FREQ=[.15,.43,.78], FV=2.0, TAU=2*Math.PI;
+const roots=[1.875104068711961,4.694091132974175,7.854757438237612];
+function shape(j,z) {
+  const b=roots[j], k=(Math.cosh(b)+Math.cos(b))/(Math.sinh(b)+Math.sin(b));
+  const x=b*z;
+  return (Math.cosh(x)-Math.cos(x)-k*(Math.sinh(x)-Math.sin(x)))/(j===1?-2:2);
+}
+// Modal participation for a uniform idealized cantilever, tip normalized.
+const gamma=roots.map((b,i)=> {
+  let n=0,d=0;
+  for(let a=0;a<4096;a++){let v=shape(i,(a+.5)/4096); n+=v;d+=v*v}
+  return n/d;
+});
+const phi=Array.from({length:102},(_,floor)=>roots.map((b,j)=>shape(j,floor/101)));
+const support=phi[92], tip=phi[101], PV=Array.from({length:102},(_,i)=>Math.sin(Math.PI*.5*i/101));
+function dot(p,y,i=0){return p[0]*y[i]+p[1]*y[i+1]+p[2]*y[i+2]}
+function waveform(s){
+  // Specify a ground displacement, differentiate it analytically, then normalize
+  // both by the sampled peak acceleration. Ends have zero motion and acceleration.
+  const parts=s.wave==='sine'?[[1,1,0]]:
+    [[1,1,0],[.15/.78,.36,1.5],[.43/.78,.48,.9],[.63,.32,-1.7],[.89,.42,2.6],
+     [1.24,.56,1.3],[1.76,.62,.84],[2.31,.38,-2.1],[1.06,.32,1.7],[.37,.16,-1.1]];
+  const rows=parts.map(([r,a,phase])=>[TAU*s.f*r,a/(TAU*s.f*r)**2,phase]);
+  const end=s.dur*2*HZ, ag=new Float64Array(end+1), xg=new Float64Array(end+1);
+  const ramp=s.wave==='sine'?Math.min(.32*s.dur,1/s.f):.36*s.dur;
+  let peak=0;
+  for(let n=1;n<end;n++){
+    const t=n*DT/2,k=Math.min(t,s.dur-t)/ramp;
+    let e=1,de=0,dde=0;
+    if(k<1){
+      e=k**3*(10-15*k+6*k*k);
+      de=30*k*k*(1-k)**2/ramp*(t<s.dur/2?1:-1);
+      dde=60*k*(1-3*k+2*k*k)/(ramp*ramp);
+    }
+    let x=0, a=0;
+    for(const [w,b,phase] of rows){
+      const angle=w*t+phase,sn=Math.sin(angle);
+      x+=b*e*sn;
+      a+=b*((dde-w*w*e)*sn+2*w*de*Math.cos(angle));
+    }
+    ag[n]=a;xg[n]=x;peak=Math.max(peak,Math.abs(a));
+  }
+  const scale=(s.wave==='sine'?1:-1)*s.amp*G/(peak||1);
+  for(let n=0;n<=end;n++){ag[n]*=scale; xg[n]*=scale}
+  return {ag,xg};
+}
+function integrate(s,ground,withTMD=true){
+  const vert=s.vertical, dim=vert?1:3, use=withTMD && !vert;
+  const modes=vert?[TAU*FV]:FREQ.map(x=>x*TAU);
+  const wd=TAU*FREQ[0]*s.tune, kd=wd**2, cd=2*s.zd*wd;
+  const W2=modes.map(w=>w*w), C=modes.map(w=>2*w*s.zeta);
+  const n=(s.dur+120)*HZ+1;
+  const q=Array.from({length:3},()=>new Float64Array(n));
+  const roof=new Float64Array(n),r=new Float64Array(n),a92=new Float64Array(n);
+  const y=new Float64Array(8),tmp=y.slice(),a=y.slice(),b=y.slice(),c=y.slice(),d=y.slice();
+  const p=vert?[4/Math.PI]:gamma;
+  function slope(x,acc,out){
+    let force=0;
+    if(use){
+      const rel=x[3]-dot(support,x), vr=x[7]-dot(support,x,4);
+      force=kd*rel+cd*vr;
+      out[3]=x[7]; out[7]=-acc-force;
+    }
+    for(let j=0;j<dim;j++){
+      out[j]=x[j+4];
+      out[j+4]=-C[j]*x[j+4]-W2[j]*x[j]-p[j]*acc+(use?s.mu*support[j]*force:0);
+    }
+  }
+  function plus(k,h){
+    for(let j=0;j<8;j++)tmp[j]=y[j]+k[j]*h;
+  }
+  let roofPeak=0,peakAt=0,stroke=0,highest=0,maxAbs=0,quiet=0,settled=null;
+  const broad=[0,0,0], {ag,xg}=ground;
+  for(let i=1;i<n;i++){
+    const half=ag[2*i-1]||0;
+    slope(y,ag[2*i-2]||0,a);plus(a,DT/2);
+    slope(tmp,half,b);plus(b,DT/2);
+    slope(tmp,half,c);plus(c,DT);
+    slope(tmp,ag[2*i]||0,d);
+    for(let j=0;j<8;j++) y[j]+=DT*(a[j]+2*b[j]+2*c[j]+d[j])/6;
+    for(let j=0;j<dim;j++){
+      q[j][i]=y[j]; broad[j]=Math.max(broad[j],Math.abs(y[j]));
+    }
+    roof[i]=vert?y[0]:dot(tip,y);
+    a92[i]=vert?PV[92]*y[0]:dot(support,y);
+    r[i]=use?y[3]-a92[i]:0;
+    if(Math.abs(roof[i])>roofPeak){roofPeak=Math.abs(roof[i]);peakAt=i}
+    stroke=Math.max(stroke,Math.abs(r[i]));
+    if(withTMD){
+      // Determine fixed per-record display scales and verify settling at every level.
+      const x=xg[2*i]||0;
+      let still=Math.abs(r[i])<.003&&(!use||Math.abs(y[7]-dot(support,y,4))<.003);
+      let low=0,high=0;
+      if(vert){
+        low=Math.min(0,y[0]);high=Math.max(0,y[0]);if(Math.abs(y[4])>=.003)still=false;
+      }else for(let l=1;l<=101;l++){
+        let v=dot(phi[l],y); if(v<low)low=v;if(v>high)high=v;
+        if(still && Math.abs(dot(phi[l],y,4))>=.003)still=false;
+      }
+      highest=Math.max(highest,-low,high);maxAbs=Math.max(maxAbs,-low-x,high+x);
+      if(i>s.dur*HZ && settled===null){
+        if(still&&high<.003&&low>-.003){quiet++;if(quiet===2*HZ)settled=i}
+        else quiet=0;
+      }
+    }
+  }
+  return {q,roof,r,a92,roofPeak,peakAt,stroke,highest,maxAbs,settled,n,broad};
+}
+function level(sim,s,floor,i){
+  if(s.vertical)return PV[floor]*sim.q[0][i];
+  const p=phi[floor];
+  return p[0]*sim.q[0][i]+p[1]*sim.q[1][i]+p[2]*sim.q[2][i];
+}
+function compute(s){
+  const ground=waveform(s),run=integrate(s,ground),bare=s.vertical?null:integrate(s,ground,false);
+  return {s,ground,run,bare,end:run.settled??run.n-1};
+}
+const presets={
+  mixed:{amp:.032,f:.78,dur:24,wave:'quake'},
+  first:{amp:.002,f:.15,dur:40,wave:'sine'},
+  second:{amp:.025,f:.43,dur:26,wave:'sine'},
+  third:{amp:.06,f:.78,dur:20,wave:'sine'},
+  vertical:{amp:.12,f:1.8,dur:12,wave:'sine'}
+};
+const defaults={zeta:.02,mu:.005,tune:1,zd:.10,vertical:false,...presets.mixed};
+
+const $=id=>document.getElementById(id);
+const cyan='#53e2da',gold='#ffd073',pink='#ff968a',blue='#94adff',muted='#abc0d3';
+const fix=(x,d=2)=>(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d);
+const sign=(x,d=2)=>(x>=.5*10**(-d)?'+':'')+fix(x,d).replace('-','−');
+const cm=x=>sign(x*100,Math.abs(x)>=10?0:Math.abs(x)>=1?1:2);
+const font=(size,bold=false)=>(bold?'600 ':'')+size+'px system-ui,"Microsoft JhengHei",sans-serif';
+function canvas(el){
+  const w=el.clientWidth,h=el.clientHeight,dpr=Math.min(2.5,Math.max(1.5,window.devicePixelRatio||1));
+  if(!w||!h)return null;
+  const W=Math.round(w*dpr),H=Math.round(h*dpr);
+  if(el.width!==W||el.height!==H){el.width=W;el.height=H}
+  const c=el.getContext('2d');c.setTransform(W/w,0,0,H/h,0,0);c.clearRect(0,0,w,h);return {c,w,h};
+}
+function stroke(c,x,y,X,Y,col,w=1,dash=[]){
+  c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;
+  if(dash.length)c.setLineDash(dash);c.stroke();if(dash.length)c.setLineDash([]);
+}
+function circle(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=col;c.fill()}
+function fill(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function poly(c,p,color){c.beginPath();c.moveTo(...p[0]);for(let i=1;i<p.length;i++)c.lineTo(...p[i]);c.closePath();c.fillStyle=color;c.fill()}
+function lin(c,a,b,x,y,colors){const g=c.createLinearGradient(a,b,x,y);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g}
+function glow(c,x,y,r,hex,opacity=1){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hex);g.addColorStop(1,hex+'00');c.save();c.globalAlpha=opacity;circle(c,x,y,r,g);c.restore()}
+function label(c,x,y,text,col,size=13,align='center',bold=false){
+  c.fillStyle=col;c.textAlign=align;c.font=font(size,bold);c.textBaseline='middle';c.fillText(text,x,y)
+}
+function noise(seed){
+  let k=seed>>>0;
+  return ()=>{k=(Math.imul(k,1664525)+1013904223)>>>0;return k/4294967296}
+}
+let skyCache;
+function city(c,w,h,base){
+  const id=[w,h,base].join(',');
+  if(skyCache?.id===id){c.drawImage(skyCache.el,0,0,w,h);return}
+  const el=document.createElement('canvas');el.width=w*2;el.height=h*2;
+  const t=el.getContext('2d'),rand=noise(331);
+  t.scale(2,2);
+  const sky=t.createLinearGradient(0,0,0,h);
+  for(let [n,col] of [[0,'#091827'],[.25,'#10263f'],[.57,'#1e4161'],[.74,'#416788'],[.86,'#967c80'],[1,'#121f31']])sky.addColorStop(n,col);
+  fill(t,0,0,w,h,sky);
+  glow(t,.68*w,.69*h,.44*h,'#6ab5cf',.22);
+  for(let i=0;i<220;i++){let x=rand()*w,y=rand()*h*.68;t.globalAlpha=rand()*.55;circle(t,x,y,.23+rand()*.52,'#d3f5ff')}
+  t.globalAlpha=1;
+  for(let i=0;i<48;i++){
+    const y=(.45+rand()*.39)*h,x=rand()*w;
+    t.save();t.translate(x,y);t.scale(1,.01+rand()*.03);glow(t,0,0,w*(rand()*.43+.14),'#9ed6f2',rand()*.08);t.restore()
+  }
+  for(let j=0;j<4;j++){
+    let v=rand(),off=rand()*6;
+    t.beginPath();t.moveTo(0,h);
+    for(let x=0;x<=w+2;x+=2){
+      v=.82*v+.18*rand();
+      let y=base-h*(.225-j*.027)+(.022*Math.sin(x*.021+off)+.013*Math.cos(x*.044+off)+.006*Math.sin(x*.129+off)+.054*(v-.5)+.044*Math.sin(x/w*3))*h;
+      t.lineTo(x,y)
+    }
+    t.lineTo(w,h);t.closePath();t.fillStyle=['#30496694','#273e59bd','#1a334cdb','#112942'][j];t.fill()
+  }
+  for(let j=0;j<4;j++){
+    let x=-12;
+    while(x<w){
+      const ww=4+rand()*(9+j*5),height=(.022+rand()*.083+(rand()<.13?rand()*.092:0)+(3-j)*.018)*h;
+      const y=base-height;
+      const color=['#1b354e','#132a40','#0f2136','#0b192c'][j];
+      fill(t,x,y,ww,height+1,color);fill(t,x,y,ww*.19,height,'#11243bb0');
+      if(rand()<.4)fill(t,x+ww*.2,y-3,ww*.6,4,color);
+      if(rand()<.16){fill(t,x+ww*.45,y-8,1,9,color);circle(t,x+ww*.45,y-8,.85,'#ff9275')}
+      for(let l=y+3;l<base;l+=j*.58+2.7)for(let m=x+1.8;m<x+ww-1;m+=2.7+j*.38){
+        if(rand()<.52)continue;t.globalAlpha=.23+rand()*.57;fill(t,m,l,1.15+j*.28,.8+j*.17,rand()<.59?'#ffcd85':'#9bd6ff')
+      }
+      t.globalAlpha=1;x+=ww+rand()*3
+    }
+  }
+  for(let i=0;i<38;i++)glow(t,rand()*w,base-rand()*h*.083,3+rand()*14,'#ffb65e',rand()*.22);
+  const side=t.createLinearGradient(0,0,w,0);side.addColorStop(0,'#030e22ad');side.addColorStop(.33,'#06172c08');side.addColorStop(.74,'#07112100');side.addColorStop(1,'#02112463');fill(t,0,0,w,h,side);
+  fill(t,0,base,w,h-base,lin(t,0,base,0,h,['#132737','#0b1929']));
+  for(let x=-8;x<w;x+=10)stroke(t,x,base+9,x+9,base+1,'#3a5568',1);
+  stroke(t,0,base,w,base,'#839fb1',1);
+  skyCache={id,el};c.drawImage(el,0,0,w,h)
+}
+const tier=[[0,25,1.32,.88],...Array.from({length:8},(_,i)=>[25+8*i,33+8*i,.78,1.05]),[89,92,.78,.78],[92,96,.53,.57],[96,100,.42,.42],[100,101,.32,.32]];
+function halfAt(l){
+  const [a,b,r,s]=tier.find(row=>l>=row[0]&&l<=row[1])||tier.at(-1);
+  return r+(s-r)*(l-a)/(b-a)
+}
+function towerDraw(){
+  const box=canvas($('tower'));if(!box)return;
+  const {c,w,h}=box, {s,run,ground}=record, absolute=$('frame').value==='abs';
+  const unit=h*(s.vertical?.70:.803)-25, base=h-(s.vertical?Math.round(.117*h):32), cx=w*.492;
+  const width=Math.min(unit*.087,w*.085), edge=Math.max(19,Math.min(unit*.173,w*.5-(w<415?84:102)-width*1.2));
+  const max=absolute?run.maxAbs:run.highest,scale=unit/448;
+  const dominant=run.broad.indexOf(Math.max(...run.broad));
+  const limit=(s.vertical?.077*h:Math.min(edge,unit*[.164,.108,.074][dominant]))/(max||1);
+  const auto=max?Math.max(.01,Math.floor(limit/scale*100)/100)*scale:scale;
+  const option=$('zoom').value;
+  const mag=option==='auto'?auto:+option*scale;
+  const multiplier=mag/scale;
+  const zoom=$('zoom');
+  const formatZoom=z=>z>=10?fix(z,0):fix(z,2);
+  if(zoom.dataset.scale!==String(limit/scale)||zoom.dataset.zero!==String(!max)){
+    zoom.dataset.scale=String(limit/scale);zoom.dataset.zero=String(!max);
+    zoom.options[0].textContent='自動 ×'+formatZoom(auto/scale);
+    for(const opt of zoom.options)if(opt.value!=='auto')opt.disabled=!!max&&+opt.value*scale>limit;
+  }
+  if(option!=='auto'&&+option*scale>limit&&max){zoom.value='auto';return towerDraw()}
+  zoom.title='位移顯示倍率 ×'+formatZoom(multiplier)+'，超出畫面時改用自動倍率。';
+  const g=absolute?(ground.xg[2*at]||0):0;
+  const X=[],Y=[],L=[];
+  for(let j=0;j<=101;j++){
+    const u=level(run,s,j,at)+g;
+    L.push(u);X.push(cx+(s.vertical?0:u*mag));Y.push(base-unit*j/101-(s.vertical?u*mag:0))
+  }
+  city(c,w,h,base);
+  const gy=Y[0],gx=X[0];
+  if(s.vertical){
+    if(gy>base)fill(c,0,base,w,gy-base,'#101f2f');
+    fill(c,0,gy,w,h-gy,'#0e2131');
+  }
+  for(let x=gx-10*Math.ceil(w/10);x<w;x+=10)stroke(c,x,gy+9,x+9,gy+1,'#476881');
+  stroke(c,0,gy,w,gy,'#9eb4c5',1.5);
+  // The pale dashed axis is the undeformed line through the moving support.
+  stroke(c,gx,gy-1.085*unit,gx,gy,'#c2d9e3aa',1,[4,5]);
+  const rand=noise(101);
+  const glass=['#66c5bd','#245b64','#317f84','#459b9e','#2e757d','#2d777d','#2c7d83','#1c626a','#102f42','#143849','#0e3040'];
+  for(const [start,stop,r1,r2] of tier){
+    const radius=i=>width*(r1+(r2-r1)*(i-start)/(stop-start));
+    for(let j=start;j<stop;j++){
+      let a=X[j],b=X[j+1],p=Y[j],q=Y[j+1],r=radius(j),u=radius(j+1);
+      const pt=(k,f)=>[a+(b-a)*f+(r+(u-r)*f)*k,p+(q-p)*f];
+      const section=(l,t,d,e,col)=>poly(c,[pt(l,d),pt(t,d),pt(t,e),pt(l,e)],col);
+      let gradient=lin(c,a-r,p,a+r,p,glass);
+      section(-1,1,-.04,1.04,gradient);
+      section(.45,1,0,1,'#071f34a8');
+      for(let k=0;k<19;k++){
+        let left=-1+k*.1,right=left+.074;
+        if(rand()<.34) section(left,right,.24,.72,rand()<.34?'#ffde8cd6':'#acfaef98');
+        else if(rand()<.51)section(left,right,.24,.72,'#031b30a1');
+      }
+      section(-1,1,0,.16,'#071b2ee8');section(-.99,.46,.16,.235,'#6ccdccbb');
+      for(const k of [-.98,-.87,-.57,-.24,.1,.4,.47,.75,.98]){
+        const lineWidth=k===.47||k===-.98?.038:.021;
+        section(k-lineWidth,k+.002,0,1,k===.47||k===-.98?'#a4ede2':k>.5?'#3e7a7d':'#6ec2bfcc')
+      }
+      for(let k of [-1,1]){
+        stroke(c,...pt(k,0),...pt(k,1.01),k===1?'#4ca9ac':'#76eee0',1)
+      }
+    }
+    const a=X[stop],p=Y[stop],r=radius(stop);
+    fill(c,a-r-1,p-1,r*2+2,3.4,'#082436');
+    fill(c,a-r-1,p-.75,r*2+2,1.35,'#b5ffec');
+    fill(c,a-r,p+1.6,r*1.45,.75,'#64dacb');
+    if(start>=25&&stop<=89){
+      for(let k of [-1,1]){
+        const x=a+k*r;
+        poly(c,[[x-3*k,p+3],[x+k*2.4,p+1],[x+k*2,p-4],[x,p-3.2],[x,p-.5],[x-k*3,p]],'#5ba9a2');
+        circle(c,x+k*.9,p-2.8,1.15,'#b8fbda');
+      }
+      const m=a-r*.28;
+      fill(c,m-2.8,p-1,5.6,3.2,'#ad8e55');fill(c,m-1.5,p-.2,3,1.5,'#ffe594');
+    }
+    if(stop===25){
+      const m=a-r*.24;circle(c,m,p+4,width*.162,'#c4aa61');circle(c,m,p+4,width*.122,'#23434d');fill(c,m-width*.05,p+4-width*.05,width*.1,width*.1,'#ecc475');
+    }
+  }
+  // The spire follows the top tangent. It is not an additional dynamic DOF.
+  const mast=unit*.108,xx=X[101],yy=Y[101],sx=(xx-X[99])*.5;
+  c.save();c.translate(xx,yy);c.transform(1,0,-sx*101/unit,1,0,0);
+  for(const [a,b,r] of [[0,.22,.21],[.22,.55,.123],[.55,.85,.054],[.85,1,.019]]){
+    fill(c,-width*r,-mast*b,2*width*r,mast*(b-a)+1,lin(c,-width*r,0,width*r,0,['#81bdbd','#b1e6df','#24596b','#326578']));
+    fill(c,-width*r-1,-mast*b,2*width*r+2,1.2,'#a3e8de')
+  }
+  glow(c,0,-mast,10,'#fc5539',.62);circle(c,0,-mast,1.7,'#ff7970');circle(c,0,-mast,.7,'#fff');c.restore();
+  fill(c,gx-width*1.52,gy-5,width*3.04,6,'#102332');fill(c,gx-width*1.46,gy-6,width*2.92,1.5,'#72afbd');
+  fill(c,gx-width*1.61,gy,width*3.22,4,'#7796a4');
+  for(const k of [-1,-.6,-.2,.2,.6,1])fill(c,gx+width*k-1.5,gy+4,3,9,'#4d697e');
+  if(!s.vertical&&max>.0001){
+    stroke(c,gx,gy-unit-11,gx,gy,'#d2e8f299',1,[4,5]);
+    if(Math.abs(xx-gx)>13){
+      stroke(c,gx,yy-8,xx,yy-8,'#65e7db',1.2);
+      for(const z of [gx,xx])stroke(c,z,yy-12,z,yy-4,'#65e7db',1.3);
+    }
+  }
+  for(const j of [101,75,50,25,0]){
+    const point=$('mark'+j),y=Y[j],x=X[j]-width*halfAt(j)-1;
+    const dy=Math.min(h-24,Math.max(70,y));
+    const start=point.offsetLeft+Math.min(point.offsetWidth,w<410?78:90);
+    point.style.top=dy+'px';
+    point.querySelector('b').innerHTML=cm(L[j])+'<small>cm</small>';
+    stroke(c,start,dy,x-5,y,'#97d3dbb0',1,[3,3]);
+    circle(c,x,y,4.3,'#0d3343');circle(c,x,y,2.7,'#7ffdef');
+  }
+  if(!s.vertical){
+    const ax=X[92],ay=Y[92],bx=X[89],by=Y[89],lbl=$('goldLink');
+    const tx=lbl.offsetLeft+2,ty=Math.max(75,ay+Math.min(52,unit*.095));
+    lbl.style.top=ty+'px';
+    const lineX=Math.max(bx+9,Math.min(tx-8,Math.max(bx+width*1.32,tx-30)));
+    stroke(c,bx+6,by,lineX,by,'#fbd475');stroke(c,lineX,by,tx-3,ty,'#fbd475');
+    stroke(c,ax-4,ay,bx-3,by,'#ffe59a',1.4);stroke(c,ax+4,ay,bx+3,by,'#ffe59a',1.4);
+    glow(c,bx,by,19,'#ffad36',.64);circle(c,bx,by,6.2,'#513e1e');circle(c,bx,by,5,'#ffc454');circle(c,bx-1,by-1,2.4,'#fff6b4');
+  }
+}
+function pendulumDraw(){
+  const box=canvas($('bob'));if(!box)return;
+  const {c,w,h}=box,{s,run}=record;
+  if(s.vertical){verticalDiagram(c,w,h);return}
+  const cx=w/2,span=Math.min(w*.397,h*.96),ay=h*.064,by=h*.855;
+  const R=Math.min(h*.207,w*.119),range=Math.max(1.5,run.stroke*1.04);
+  const L=h*.485,strokePx=run.r[at]/range*Math.min(h*.32,w*.19);
+  const bx=cx+strokePx,cy=ay+Math.sqrt(L*L-strokePx*strokePx);
+  const steel=lin(c,0,ay-4,0,ay+5,['#263646','#9ab1c1','#52697e','#243347','#13253a']);
+  // Supporting frame and gallery, shown in the 92nd-floor reference frame.
+  for(let side of [-1,1]){
+    const x=cx+side*span;
+    for(let j=0;j<3;j++){
+      const y=ay+(by-ay)/3*j;
+      stroke(c,x,y,x+side*span*.2,y+(by-ay)/3,'#354b62',3);
+      stroke(c,x+side*span*.2,y,x,y+(by-ay)/3,'#27394e',3);
+      stroke(c,x,y,x+side*span*.24,y,'#677b8b',2);
+    }
+    fill(c,x-4,ay,8,by-ay,lin(c,x-4,0,x+4,0,['#18293b','#45596c','#273b50','#67798b']));
+    for(let j=0;j<3;j++)circle(c,x,ay+10+j*(by-ay-20)/2,1.4,'#96a9b8');
+  }
+  fill(c,cx-span-9,ay-5,span*2+18,10,steel);
+  for(let x=cx-span;x<cx+span;x+=14)circle(c,x,ay,1,'#122538');
+  stroke(c,cx,ay+5,cx,by,'#7b9ca780',.9,[3,4]);
+  const beam=lin(c,0,by-4,0,by+3,['#728291','#38495a','#172b3f']);
+  fill(c,cx-span-8,by-4,span*2+16,8,beam);
+  for(let side of [-1,1]){
+    let x=cx+side*span*.86,y=by-5,a=bx+side*R*.6,b=cy+R*.59;
+    const length=Math.hypot(a-x,b-y);
+    c.save();c.translate(x,y);c.rotate(Math.atan2(b-y,a-x));
+    const metal=lin(c,0,-4,0,4,['#253647','#8699a7','#e0eef1','#546879','#0d1824']);
+    fill(c,0,-2.5,length,5,metal);fill(c,0,-4,length*.58,8,metal);
+    for(const v of [5,length*.58-3]) fill(c,v,-4.6,3,9.2,'#c28d40');
+    circle(c,0,0,5,'#657e8d');circle(c,0,0,2.2,'#132439');c.restore()
+  }
+  for(let k of [-.83,-.68,-.53,-.38,.38,.53,.68,.83]){
+    const x=cx+k*R;
+    stroke(c,x,ay+2,bx+k*R,cy,'#bdd2de',1.5);
+    stroke(c,x+.9,ay+2,bx+k*R+.9,cy,'#506677',.8);
+    fill(c,x-1.7,ay+3,3.4,6,'#8999a2')
+  }
+  glow(c,bx,cy,R*1.65,'#e3ad48',.19);
+  let sphere=c.createRadialGradient(bx-R*.33,cy-R*.52,R*.03,bx,cy,R*1.06);
+  for(let [n,col] of [[0,'#fffbd9'],[.21,'#ffe4a0'],[.48,'#eeb75c'],[.76,'#cb8126'],[.94,'#87501b'],[1,'#f8cb80']])sphere.addColorStop(n,col);
+  circle(c,bx,cy,R,sphere);
+  c.save();c.beginPath();c.arc(bx,cy,R,0,TAU);c.clip();
+  const shade=c.createLinearGradient(bx-R,0,bx+R,0);
+  for(const [n,col] of [[0,'#fff4b493'],[.08,'#ffce670a'],[.23,'#73380a44'],[.3,'#fee58329'],[.42,'#ffffe430'],[.59,'#cf762006'],[.78,'#62340372'],[.96,'#ffcf7388'],[1,'#ffedb6ac']])shade.addColorStop(n,col);
+  fill(c,bx-R,cy-R,2*R,2*R,shade);
+  for(let i=1;i<41;i++){
+    const z=i/41*2-1, dx=Math.sqrt(1-z*z)*R,y=cy+z*R;
+    for(let j=0;j<2;j++){c.beginPath();c.moveTo(bx-dx,y+j*.7);c.quadraticCurveTo(bx,y+dx*.18+j*.7,bx+dx,y+j*.7);c.strokeStyle=j?'#fff7bc61':'#5a330c85';c.lineWidth=.62;c.stroke()}
+  }
+  c.restore();c.beginPath();c.arc(bx,cy,R,0,TAU);c.lineWidth=1;c.strokeStyle='#ffe3a7';c.stroke();
+  const ky=by+7,bar=Math.min(w*.325,h*.84);
+  stroke(c,cx-bar,ky,cx+bar,ky,'#475b6c');
+  for(let j=-5;j<=5;j++)stroke(c,cx+j*bar/5,ky,cx+j*bar/5,ky+(j%5===0?5:2),'#96aaba');
+  const x=cx+run.r[at]/range*bar;
+  poly(c,[[x-4,ky-3],[x+4,ky-3],[x,ky+4]],gold);
+  const tick=range===1.5?'150':fix(range*100,0);
+  label(c,cx-bar,h-7,'−'+tick,muted,12);label(c,cx+bar,h-7,'+'+tick+' cm',muted,12);label(c,cx,h-7,'0',muted,12);
+}
+function verticalDiagram(c,w,h){
+  const {run}=record,cx=w/2;
+  for(let l of [0,25,50,75,101]){
+    const y=h*(.88-.76*l/101),u=level(run,record.s,l,at),target=y-u/(run.highest||1)*h*.097;
+    stroke(c,w*.28,y,w*.85,y,'#64798d',1,[3,4]);
+    stroke(c,w*.31,target,w*.72,target,cyan,3);
+    label(c,w*.22,target,l?l+'F':'地基',muted,13,'right');circle(c,cx,target,3,cyan)
+  }
+}
+
+let record,at=0,playing=false,lastTime=0,carry=0,scenario='mixed',settings={...defaults};
+let delay=null,curves=[],domain=0,yLabel='',chartEnd=0,chartStart=0,big=false;
+const pm=[101,75,50,25,0], f1=s=>s.vertical?FV:FREQ[0], motion=()=>record.s.vertical?'上':'右';
+const number=(x,d=2)=>fix(x,d);
+const metric=(name,data,col='',unit='cm')=>'<div class="metric"><span>'+name+'</span><b style="color:'+col+'">'+data+'<small>'+unit+'</small></b></div>';
+const fields=[
+ ['amp','尖峰地表加速度',0,145,1,v=>v<=50?v*.001:.05+(v-50)*.01,a=>a<=.05?a*1000:50+(a-.05)*100,v=>fix(v,3)+' g',s=>'<i>a</i><sub>max</sub> = '+fix(s.amp,3)+' × <i>g</i> = <b>'+fix(s.amp*G,5)+' m/s²</b>'],
+ ['f','輸入主頻',.10,3,.01,null,null,v=>fix(v,2)+' Hz',s=>'<i>T</i> = 1 / <i>f</i> = 1 / '+fix(s.f)+' = <b>'+fix(1/s.f)+' s</b>'],
+ ['dur','地震持續時間',5,40,1,null,null,v=>v+' s',s=>'<i>N</i> = <i>f D</i> = '+fix(s.f)+' × '+s.dur+' = <b>'+fix(s.f*s.dur,2)+' 週期</b>'],
+ ['zeta','結構阻尼比 ζ',0,148,1,v=>v<=100?v*.001:.10+(v-100)*.05,v=>v<=.1?v*1000:100+(v-.1)*20,v=>fix(v*100,1)+'%',s=>'<i>ζ</i> = <i>c</i> / (2<i>Mω</i>) = <b>'+fix(s.zeta,3)+'</b> · '+(s.zeta===0?'無阻尼':s.zeta<1?'欠阻尼':s.zeta>1?'過阻尼':'臨界阻尼')],
+ ['mu','阻尼球質量比 μ',.001,.05,.0005,null,null,v=>fix(v*100,2)+'%',s=>'<i>μ</i> = <i>m</i><sub>d</sub> / <i>M</i>₁ = <b>'+Math.round(s.mu*M/1000)+'</b> / 132000'],
+ ['tune','調諧頻率比 r',.75,1.25,.01,null,null,v=>fix(v),s=>'<i>f</i><sub>d</sub> = <i>r f</i>₁ = '+fix(s.tune)+' × 0.15 = <b>'+fix(s.tune*.15,4)+' Hz</b>'],
+ ['zd','阻尼球阻尼比 ζ<sub>d</sub>',0,.4,.005,null,null,v=>fix(v*100,1)+'%',s=>'<i>c</i><sub>d</sub> = 2<i>ζ</i><sub>d</sub> <i>m</i><sub>d</sub> <i>ω</i><sub>d</sub> = <b>'+fix(2*s.zd*s.mu*M*TAU*s.tune*.15/1000,1)+' kN·s/m</b>']
+];
+function paintSlider(el){
+  el.style.setProperty('--pos',(100*(+el.value-Number(el.min))/(Number(el.max)-Number(el.min)))+'%');
+}
+for(const [index,[key,name,min,max,step,decode,encode,show]] of fields.entries()){
+  $(index<3?'earthInputs':'systemInputs').insertAdjacentHTML('beforeend','<div class="field" id="wrap'+key+'"><label for="'+key+'"><span>'+name+'</span><output id="out'+key+'"></output></label><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'"><div class="formula" id="eq'+key+'"></div></div>');
+  $(key).oninput=e=>{
+    const n=+e.target.value;
+    settings[key]=Number((decode?decode(n):n).toFixed(6));
+    if(index<3)scenario='';
+    syncSettings();
+    refreshSoon();
+  };
+  $(key).onchange=()=>{if(delay)rebuild()};
+}
+function syncSettings(){
+  const s=settings;
+  for(const [key,name,min,max,step,decode,encode,show,eq] of fields){
+    const v=s[key],slider=$(key);
+    slider.value=encode?Math.round(encode(v)):v;
+    paintSlider(slider);
+    $('out'+key).textContent=show(v);$('eq'+key).innerHTML=eq(s);
+    slider.setAttribute('aria-valuetext',show(v));
+    $('wrap'+key).hidden=s.vertical&&['mu','tune','zd'].includes(key);
+  }
+  $('wave').value=s.wave;
+  $('waveEq').innerHTML=s.wave==='sine'?'x<sub>g</sub> = C e(t) sin(2πft)':'x<sub>g</sub> = C e(t) Σ bₖ sin(ωₖt + θₖ)';
+  $('vertEq').hidden=!s.vertical;
+  $('hor').setAttribute('aria-pressed',String(!s.vertical));
+  $('ver').setAttribute('aria-pressed',String(s.vertical));
+  $('cases').hidden=s.vertical;$('vcase').hidden=!s.vertical;
+  $('sysTitle').textContent=s.vertical?'垂直等效系統':'結構與阻尼球';
+  for(const b of $('cases').children)b.setAttribute('aria-pressed',String(scenario===b.dataset.p));
+}
+function refreshSoon(){stop();clearTimeout(delay);delay=setTimeout(rebuild,80)}
+function rebuild(){
+  stop();clearTimeout(delay);delay=null;
+  const s={...settings};record=compute(s);at=record.run.peakAt;
+  $('seek').max=record.run.n-1;
+  $('seek').style.setProperty('--end',s.dur*HZ/record.end*100+'%');
+  $('goldLink').hidden=s.vertical;
+  $('massTag').textContent=s.vertical?'2.00 Hz':Math.round(s.mu*M/1000).toLocaleString('en-US')+' 公噸';
+  $('pendTitle').textContent=s.vertical?'垂直伸縮':'阻尼球特寫';
+  $('bob').setAttribute('aria-label',s.vertical?'不同高度的垂直變形':'阻尼球相對 92 樓支承的擺動示意');
+  $('rLabel').textContent=s.vertical?'頂樓相對地基':'相對 92F 位移';
+  $('rPeakLabel').textContent=s.vertical?'頂樓位移峰值':'最大擺幅';
+  const over=!s.vertical&&record.run.stroke>1.5;
+  $('rPeak').innerHTML=number((s.vertical?record.run.roofPeak:record.run.stroke)*100)+'<small>cm</small>';
+  $('rPeak').style.color=over?pink:'';
+  $('alert').hidden=!(over||record.run.highest>4.48);
+  $('alert').textContent=over?'擺幅超過 150 cm，線性模型未計入限位碰撞。':'變形較大，線性模型僅供概念示範。';
+  for(const option of $('graph').options)option.disabled=s.vertical&&['compare','ball'].includes(option.value);
+  if($('graph').selectedOptions[0].disabled)$('graph').value='floors';
+  buildGraph();draw();
+}
+function selectCase(p){
+  scenario=p;Object.assign(settings,presets[p],{vertical:p==='vertical'});
+  syncSettings();rebuild()
+}
+$('wave').onchange=e=>{settings.wave=e.target.value;scenario='';syncSettings();rebuild()};
+$('hor').onclick=()=>{if(settings.vertical)selectCase('mixed')};
+$('ver').onclick=()=>{if(!settings.vertical)selectCase('vertical')};
+for(let b of $('cases').children)b.onclick=()=>selectCase(b.dataset.p);
+$('reset').onclick=()=>{
+  settings={...defaults};scenario='mixed';$('speed').value='1';$('zoom').value='auto';$('graph').value='floors';$('frame').value='rel';$('params').querySelector('.settings').scrollTop=0;syncSettings();rebuild();
+};
+for(let f of pm){
+  const b=document.createElement('button');b.className='mark';b.id='mark'+f;
+  b.innerHTML='<span>'+(f?f+'F':'地基')+'</span><b></b>';b.title='查看位移計算';b.onclick=()=>openFloor(f);$('marks').append(b)
+}
+$('frame').onchange=()=>{towerDraw();drawValues()};
+$('zoom').onchange=towerDraw;
+function buildGraph(){
+  const {s,run:r,bare,ground,end}=record;
+  const type=$('graph').value;
+  let summary='',title='',unit='cm';
+  curves=[];
+  function add(name,data,col,dash=false){
+    curves.push({name,data,col,dash});
+  }
+  function peak(l,c,a){return metric(l,fix(a*100),c)}
+  if(type==='compare'){
+    title='頂樓位移';
+    add('無阻尼球',bare.roof,pink,true);add('有阻尼球',r.roof,cyan);
+    const reduction=bare.roofPeak?100*(1-r.roofPeak/bare.roofPeak):null;
+    summary=peak('有球峰值',cyan,r.roofPeak)+peak('無球峰值',pink,bare.roofPeak)+metric(reduction<0?'峰值增加':'峰值降低',reduction===null?'—':fix(Math.abs(reduction),2),reduction<0?pink:cyan,'%');
+  }else if(type==='floors'){
+    title='樓層位移';
+    for(let [floor,col] of [[101,cyan],[75,gold],[50,blue]]){
+      const data=floor===101?r.roof:Float64Array.from({length:r.n},(_,i)=>level(r,s,floor,i));
+      add(floor+'F',data,col);
+      summary+=peak(floor+'F 峰值',col,maxValue(data))
+    }
+  }else if(type==='input'){
+    title='地表加速度';unit='g';
+    add('地表加速度',Float64Array.from({length:r.n},(_,i)=>(ground.ag[i*2]||0)/G),pink);
+    summary=metric('峰值',fix(s.amp,3),pink,'g')+metric('主頻',fix(s.f),cyan,'Hz')+metric('持續時間',s.dur,muted,'s');
+  }else if(type==='ball'){
+    title='阻尼球位移';add('球相對地基',Float64Array.from(r.r,(x,i)=>x+r.a92[i]),gold);add('92F 相對地基',r.a92,cyan);add('球相對 92F',r.r,blue,true);
+    summary=peak('球對地基',gold,maxValue(curves[0].data))+peak('92F 對地基',cyan,maxValue(r.a92))+peak('球對 92F',blue,r.stroke);
+  }else{
+    title='頂樓位移';
+    if(!record.ratios)record.ratios=[.04,1,2.2].map(z=>integrate({...s,zeta:z},ground,false));
+    for(let [i,l,col] of [[0,'欠阻尼',cyan],[1,'臨界',gold],[2,'過阻尼',pink]]){
+      const sample=record.ratios[i];
+      add('ζ='+['0.04','1.00','2.20'][i],sample.roof,col);
+      summary+=peak(l+'峰值',col,sample.roofPeak)
+    }
+    title=s.vertical?'垂直位移':'無球頂樓';
+  }
+  $('chartTitle').textContent=title;
+  $('summary').innerHTML=summary;
+  $('legend').innerHTML=curves.map(g=>'<span class="key'+(g.dash?' dash':'')+'" style="--tone:'+g.col+'">'+g.name+'</span>').join('');
+  yLabel=unit;
+  let mx=Math.max(...curves.map(g=>maxValue(g.data)))*(unit==='g'?1:100)||1;
+  const base=10**Math.floor(Math.log10(mx));domain=Math.ceil(mx/base*2)*base/2;
+}
+function maxValue(arr){let peak=0;for(let k=0;k<arr.length;k++)peak=Math.max(peak,Math.abs(arr[k]));return peak}
+function plot(el,full=false){
+  const box=canvas(el);if(!box)return;
+  const {w,h,c}=box,hi=yLabel==='g'?1:100;
+  const {s,end,run}=record;
+  const near=$('graph').value==='input'?s.dur+2:Math.max(24,s.dur+12);
+  const right=Math.min(run.n-1,full?run.n-1:Math.max(near*HZ,at+HZ*4));
+  const left=full?0:Math.max(0,right-near*HZ);
+  const pad=full?62:46,bottom=full?29:22,top=full?23:15,dx=w-pad-13,dy=h-top-bottom;
+  const X=n=>pad+(n-left)/(right-left)*dx,Y=v=>top+dy*(.5-.5*v*hi/domain);
+  el.dataset.left=left;el.dataset.right=right;el.dataset.pad=pad;el.dataset.dx=dx;
+  const fontSize=full?14:12;
+  for(let j of [-1,0,1]){
+    const y=Y(j*domain/hi);
+    stroke(c,pad,y,pad+dx,y,j===0?'#52677f':'#2a3f54',1,j?[3,3]:[]);
+    label(c,pad-6,y,String(+(j*domain).toPrecision(3)).replace('-','−'),'#acbfd3',fontSize,'right')
+  }
+  label(c,3,top+dy*.25,yLabel,muted,fontSize,'left');
+  const step=full?(w<500?30:15):(near>40?10:5);
+  for(let j=Math.ceil(left/HZ/step)*step;j<=right/HZ;j+=step){
+    let x=X(j*HZ);
+    if(x>pad+dx-13&&j!==0)continue;
+    stroke(c,x,top,x,top+dy,'#2c405972');
+    label(c,x,h-bottom*.42,j+'',muted,fontSize)
+  }
+  label(c,w-3,h-bottom*.42,'s',muted,fontSize,'right');
+  const cut=X(s.dur*HZ);
+  if(cut>pad&&cut<w-12){
+    fill(c,pad,top,cut-pad,dy,'#79beb505');stroke(c,cut,top,cut,top+dy,'#9bafbe9c',1,[4,4]);
+    if(full)label(c,cut,10,'輸入結束',muted,13)
+  }
+  c.save();c.beginPath();c.rect(pad,top-2,dx,dy+4);c.clip();
+  for(const g of curves){
+    c.beginPath();c.strokeStyle=g.col;c.lineWidth=full?1.8:1.5;c.setLineDash(g.dash?[5,3]:[]);
+    const step=Math.max(1,Math.floor((right-left)/dx/4));
+    for(let i=left;i<=right;i+=step){
+      if(i===left)c.moveTo(X(i),Y(g.data[i]));else c.lineTo(X(i),Y(g.data[i]))
+    }
+    c.lineTo(X(right),Y(g.data[right]));c.stroke()
+  }
+  c.restore();
+  const px=X(at);
+  stroke(c,px,top-4,px,h-bottom+1,'#ccdae9bd',1);
+  for(let g of curves){const y=Y(g.data[at]);circle(c,px,y,4,'#0b1c2a');circle(c,px,y,2.8,g.col)}
+  if(full){
+    $('plotNow').innerHTML='<b>'+fix(at/HZ)+' s</b>　'+curves.map(g=>'<span style="color:'+g.col+'">'+g.name+' '+sign(g.data[at]*hi,hi===1?4:2)+' '+yLabel+'</span>').join('　')
+  }
+}
+function addSeek(el){
+  let frame;
+  const move=e=>{
+    const p=Math.min(1,Math.max(0,(e.clientX-frame.x)/frame.w));
+    at=Math.round(frame.start+(frame.end-frame.start)*p);draw()
+  };
+  el.onpointerdown=e=>{
+    stop();el.setPointerCapture(e.pointerId);
+    frame={x:el.getBoundingClientRect().left+Number(el.dataset.pad),w:Number(el.dataset.dx),start:Number(el.dataset.left),end:Number(el.dataset.right)};
+    move(e)
+  };
+  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))move(e)};
+}
+addSeek($('chart'));
+$('graph').onchange=()=>{buildGraph();plot($('chart'))};
+function drawValues(){
+  const {s,ground,run,end}=record;
+  const t=at/HZ;
+  $('acc').textContent=sign((ground.ag[at*2]||0)/G,4)+' g';
+  $('rNow').innerHTML=cm(s.vertical?run.roof[at]:run.r[at])+'<small>cm</small>';
+  $('seek').value=at;paintSlider($('seek'));
+  $('clock').innerHTML=number(t)+' s <small>/ '+fix((run.n-1)/HZ,0)+' s</small>';
+  let phase=at===0?'起點':at===run.peakAt&&run.roofPeak>0?'頂樓峰值':t<s.dur?'地震輸入':at>=end&&run.settled!==null?'已平穩':at>=end?'觀察結束':'震後 '+fix(t-s.dur,1)+' s';
+  $('phase').textContent=phase==='頂樓峰值'?(t<s.dur?'地震輸入':'震後 '+fix(t-s.dur,1)+' s'):phase;
+  $('seek').setAttribute('aria-valuetext',fix(t)+' 秒，'+phase);
+}
+function draw(){
+  towerDraw();pendulumDraw();plot($('chart'));drawValues();
+  if(big&&$('bigPlot'))plot($('bigPlot'),true)
+}
+let animation=0;
+function stop(){
+  playing=false;cancelAnimationFrame(animation);
+  $('toggle').innerHTML='<svg class="ic"><use href="#play"/></svg><span>播放</span>';
+}
+function playLoop(t){
+  if(!playing)return;
+  const delta=Math.min(.12,(t-lastTime)/1000);lastTime=t;
+  carry+=delta*HZ*(+$('speed').value);
+  if(carry>=1){
+    at+=Math.floor(carry);carry%=1;
+    if(at>=record.run.n-1){at=record.run.n-1;stop()}
+    draw();
+  }
+  if(playing)animation=requestAnimationFrame(playLoop);
+}
+$('toggle').onclick=()=>{
+  if(playing){stop();return}
+  if(delay)rebuild();
+  if(at===record.run.n-1)at=0;
+  playing=true;lastTime=performance.now();carry=0;
+  $('toggle').innerHTML='<svg class="ic"><use href="#pause"/></svg><span>暫停</span>';
+  animation=requestAnimationFrame(playLoop)
+};
+$('rewind').onclick=()=>{stop();at=0;draw()};
+$('jump').onclick=()=>{stop();at=record.run.peakAt;draw()};
+$('seek').oninput=e=>{stop();at=+e.target.value;draw()};
+function side(show){
+  $('params').classList.toggle('show',show);$('backdrop').hidden=!show;document.body.style.overflow=show?'hidden':'';
+  if(show)$('closeSide').focus()
+}
+$('mobileParams').onclick=()=>side(true);
+for(const id of ['backdrop','return','closeSide'])$(id).onclick=()=>side(false);
+window.addEventListener('keydown',e=>{
+  if($('dialog').open)return;
+  if(e.key==='Escape'){side(false);$('exportMenu').hidden=true;$('download').setAttribute('aria-expanded','false')}
+  if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('toggle').click()}
+});
+
+function modal(title,content,wide=false){
+  stop();$('dialog').classList.toggle('wide',wide);$('dtitle').textContent=title;
+  $('dbody').innerHTML=content;$('dialog').showModal();$('dialog').scrollTop=0
+}
+$('xclose').onclick=()=>$('dialog').close();
+$('dialog').onclose=()=>{big=false;$('dbody').innerHTML=''};
+$('dialog').onclick=e=>{if(e.target===$('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
+$('maximize').onclick=()=>{
+  big=true;
+  const {s,run}=record;
+  modal($('chartTitle').textContent+' · 全時段', '<div class="bigLegend">'+$('legend').innerHTML+'</div><div class="bigFig"><canvas id="bigPlot" aria-label="全時段歷時曲線"></canvas></div><p id="plotNow"></p><div class="summary">'+$('summary').innerHTML+'</div><p>拖曳曲線可查看各時刻的數值。垂直虛線標示 '+s.dur+' 秒的地震輸入終點。'+($('graph').value==='input'?'':'位移均相對地基，阻尼球對支承的位移另行標示。')+'</p><p>目前設定下，主模型'+(run.settled===null?'在震後 120 秒內仍未達平穩條件。':'在震後 '+fix(run.settled/HZ-s.dur)+' 秒達到平穩條件。')+'</p>',true);
+  addSeek($('bigPlot'));plot($('bigPlot'),true);
+};
+function openFloor(f){
+  const {run,s,ground}=record;
+  modal('逐層位移計算','<p>時間 '+fix(at/HZ)+' s，正值表示向'+motion()+'。拖曳滑桿可比較同一時刻的不同樓層。</p><div class="floorBar"><b id="floorLabel"></b><input id="floor" aria-label="選取樓層" type="range" min="0" max="101" step="1"></div><div id="mathBox"></div>');
+  const update=()=>{
+    let l=+$('floor').value;paintSlider($('floor'));
+    $('floorLabel').textContent=l?l+'F':'地基';
+    const u=level(run,s,l,at),g=ground.xg[at*2]||0;
+    let parts=s.vertical?[PV[l]]:phi[l];
+    const items=parts.map((v,i)=>'<tr><td>'+(s.vertical?'軸向':'第 '+(i+1)+' 模態')+'</td><td>'+fix(v,4)+'</td><td>'+sign(100*run.q[i][at],3)+'</td><td>'+sign(100*v*run.q[i][at],3)+'</td></tr>').join('');
+    let html='<div class="math">u(z,t) = '+(s.vertical?'sin(πz/2) qᵥ(t)':'Σ φⱼ(z) qⱼ(t)')+'，z = '+l+' / 101 = '+fix(l/101,4)+'</div>'+
+      '<table class="dataTable"><thead><tr><th>分量</th><th>振型 φ</th><th>q (cm)</th><th>φq (cm)</th></tr></thead><tbody>'+items+'</tbody></table>'+
+      '<p>相對地基位移</p><div class="math">u = '+parts.map((v,i)=>'('+sign(100*v*run.q[i][at],3)+')').join(' + ')+' ≈ '+sign(100*u,3)+' cm</div>'+
+      '<p>含地面位移</p><div class="math">x = x<sub>g</sub> + u = ('+sign(100*g,3)+') + ('+sign(100*u,3)+') ≈ '+sign(100*(u+g),3)+' cm</div>';
+    if(l>0)html+='<p>與下方相鄰高度的位移差為 <b class="tint">'+sign(1000*(u-level(run,s,l-1,at)),3)+' mm</b>。各樓層採等間距示意，計算值取到小數第三位。</p>';
+    if(!s.vertical)html+='<h3>為什麼有些樓層方向相反？</h3><p>第一模態沿高度往同側彎曲。第二與第三模態在不同高度會改變正負號，各樓層將三個分量相加後，就可能分別往左和往右。地基的振型值均為 0。</p>';
+    $('mathBox').innerHTML=html;
+  };
+  $('floor').value=f;$('floor').oninput=update;update()
+}
+$('floorOpen').onclick=()=>openFloor(50);
+$('goldLink').onclick=()=>openFloor(92);
+function help(){
+  const {s,run}=record;
+  modal('模型說明與公式',`
+    <h3>如何觀察大樓彎曲</h3>
+    <p>畫面先停在頂樓相對地基的位移峰值，按回轉圖示可回到 0 秒。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
+    <p>「相對地基」扣除地面運動，虛線是未變形時的中心軸。「含地面位移」會加回地面位移。正向為右或上。比較不同地震強度時，可選同一個固定倍率。超出畫面時會改回自動倍率。放大倍率僅改變顯示，以塔身高度約 448 m 換算，樓高、外觀與阻尼球特寫採示意比例。曲線與峰值採相對地基位移，另有標示者除外。</p>
+    <h3>地震加速度如何輸入</h3>
+    <div class="math">x<sub>g</sub>(t) = C e(t) Σ [Aₖ / ωₖ²] sin(ωₖt + θₖ)<br>a<sub>g</sub>(t) = d²x<sub>g</sub> / dt²，ωₖ = 2π fₖ<br>max |a<sub>g</sub>| = ${fix(s.amp,3)} g = ${fix(s.amp*G,5)} m/s²</div>
+    <p>正弦波使用單一頻率，合成地震波疊加十個頻率，左側公式以 bₖ = Aₖ / ωₖ² 表示各項係數。主頻 f 控制整組頻率，N = fD 是主頻在持續時間 D 內的名目週期數。起迄用五次多項式 e = 10τ³ − 15τ⁴ + 6τ⁵ 平滑過渡，τ 為過渡段的時間比例。C 依取樣峰值縮放。地震結束時位移、速度與加速度都回到 0。g = 9.80665 m/s²。</p>
+    <h3>水平三模態與阻尼球耦合</h3>
+    <div class="math">u(z,t) = Σ φⱼ(z) qⱼ(t)，z = 樓層 / 101<br>δ = y − u(92/101,t)<br>F<sub>d</sub> = k<sub>d</sub> δ + c<sub>d</sub> δ̇<br>q̈ⱼ + 2ζωⱼ q̇ⱼ + ωⱼ² qⱼ = −Γⱼ a<sub>g</sub> + φⱼ(92/101) F<sub>d</sub> / Mⱼ<br>ÿ = −a<sub>g</sub> − F<sub>d</sub> / m<sub>d</sub></div>
+    <p>qⱼ 是第 j 模態的廣義位移，y 是阻尼球相對地基的位移。球與 92F 等效支承的相對運動 δ 產生作用力，並透過支承位置的振型值回饋到各模態。特寫將球的水平行程映射為擺弧，球的位置由運動方程式計算。</p>
+    <table class="dataTable"><thead><tr><th>模態</th><th>f (Hz)</th><th>T (s)</th><th>參與係數 Γ</th><th>φ(92F)</th></tr></thead><tbody>${FREQ.map((f,i)=>'<tr><td>'+(i+1)+'</td><td>'+fix(f)+'</td><td>'+fix(1/f)+'</td><td>'+fix(gamma[i],4)+'</td><td>'+fix(support[i],4)+'</td></tr>').join('')}</tbody></table>
+    <p>採均勻懸臂梁前三個彎曲振型，將頂樓振型值正規化為 1，搭配公開觀測頻率。這些振型是教學近似，實際建築的剛度與質量分布更複雜。</p>
+    <div class="math">Bⱼ(z) = cosh(βⱼz) − cos(βⱼz) − σⱼ [sinh(βⱼz) − sin(βⱼz)]<br>σⱼ = (cosh βⱼ + cos βⱼ) / (sinh βⱼ + sin βⱼ)<br>φⱼ(z) = Bⱼ(z) / Bⱼ(1)，βⱼ ≈ 1.8751、4.6941、7.8548<br>Γⱼ = ∫₀¹ φⱼ dz / ∫₀¹ φⱼ² dz</div>
+    <h3>參數與力學關係</h3>
+    <p>本模型假設各水平模態的廣義質量 Mⱼ 均為 132,000 公噸。預設 μ = 0.5%，對應 660 公噸。改變質量比即改變模擬球重。實際鋼索長度與等效擺長不同，調諧頻率由 r 設定。</p>
+    <div class="math">ωⱼ = 2πfⱼ，kⱼ = Mⱼωⱼ²，cⱼ = 2ζMⱼωⱼ<br>m<sub>d</sub> = μM₁ = ${Math.round(s.mu*M/1000)} 公噸<br>ω<sub>d</sub> = 2π r f₁ = ${fix(TAU*.15*s.tune,4)} rad/s<br>k<sub>d</sub> = m<sub>d</sub>ω<sub>d</sub>² = ${fix(M*s.mu*(TAU*.15*s.tune)**2/1000,2)} kN/m<br>c<sub>d</sub> = 2ζ<sub>d</sub>m<sub>d</sub>ω<sub>d</sub> = ${fix(2*s.zd*M*s.mu*TAU*.15*s.tune/1000,2)} kN·s/m</div>
+    <h3>垂直模式與拉普拉斯變換</h3>
+    <p>垂直模式採均勻桿的軸向第一模態，假設 fᵥ = 2 Hz、Γᵥ = 4/π，不耦合水平阻尼球。零初始條件下，單一未耦合模態的拉普拉斯轉換為</p>
+    <div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)<br>Qⱼ(s) / A<sub>g</sub>(s) = −Γⱼ / (s² + 2ζωⱼs + ωⱼ²)</div>
+    <h3>曲線比較與適用範圍</h3>
+    <p>使用四階 Runge–Kutta 法，時間步長 1/240 秒。比較曲線採同一地表加速度，皆從靜止開始。三種阻尼比比較移除阻尼球，以單獨觀察結構阻尼。峰值取完整時段內的絕對值最大值。阻尼球可能減少或放大特定輸入的反應。</p>
+    <p>地震輸入停止後再計算 120 秒。各樓層的相對位移與速度，以及水平模式下球相對支承的位移與速度，連續 2 秒小於 3 mm 和 3 mm/s 即標記平穩。依目前設定，${run.settled===null?'震後 120 秒內未達門檻。':'震後 '+fix(run.settled/HZ-s.dur)+' 秒達門檻。'}</p>
+    <p>此為線性教學模型，地震波為合成訊號。未模擬扭轉、材料降伏、土壤與基礎互制或阻尼球碰撞。超過 150 cm 設計擺幅時，顯示的是未受限的理論值。模擬結果不可用於結構安全判定。</p>
+    <h3>公開資料</h3>
+    <p class="ref"><a href="https://pr.ntnu.edu.tw/ntnunews/index.php?id=21710&amp;mode=data" target="_blank" rel="noopener">國立臺灣師範大學｜101 大樓振動觀測</a><br>2014 年連續振動紀錄分析得到前三個平移主頻 0.15、0.43 及 0.78 Hz。</p>
+    <p class="ref"><a href="https://www.taipei-101.com.tw/tw/observatory/feature/damper" target="_blank" rel="noopener">台北 101｜風阻尼球結構介紹</a><br>660 公噸球體由 8 條鋼索懸吊於 92 樓，設計最大擺幅為 150 公分，球下方設有 8 支主要油壓黏滯阻尼器。</p>
+    <p class="ref"><a href="https://zxc0905151103-hash.github.io/taipei101-damper/" target="_blank" rel="noopener">原始模擬網頁</a> · 本版重新建立多模態運動模型與視覺化介面。</p>
+  `)
+}
+$('help').onclick=help;$('equations').onclick=help;
+function save(name,data,mime){
+  const url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$('download').onclick=e=>{
+  const el=$('exportMenu');el.hidden=!el.hidden;e.currentTarget.setAttribute('aria-expanded',String(!el.hidden));
+};
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#download')){$('exportMenu').hidden=true;$('download').setAttribute('aria-expanded','false')}
+});
+$('htmlfile').onclick=()=>save('taipei101-damper.html',source,'text/html;charset=utf-8');
+$('csv').onclick=()=>{
+  const {s,ground:g,run:r,bare}=record;
+  const columns=['時間_s','地表加速度_m_s2','地面位移_m','25F相對地基_m','50F相對地基_m','75F相對地基_m','92F相對地基_m','101F相對地基_m','q1_m'];
+  if(!s.vertical)columns.push('q2_m','q3_m','阻尼球對92F_m','阻尼球對地基_m','無球101F對地基_m');
+  const data=[columns.join(',')];
+  for(let i=0;i<r.n;i++){
+    const row=[i/HZ,g.ag[i*2]||0,g.xg[i*2]||0,...[25,50,75,92,101].map(j=>level(r,s,j,i)),r.q[0][i]];
+    if(!s.vertical)row.push(r.q[1][i],r.q[2][i],r.r[i],r.r[i]+r.a92[i],bare.roof[i]);
+    data.push(row.map(x=>x.toFixed(8)).join(','))
+  }
+  save('taipei101-'+(s.vertical?'vertical':'horizontal')+'-'+s.f+'Hz.csv','\uFEFF'+data.join('\r\n'),'text/csv;charset=utf-8')
+};
+$('graph').value='floors';
+syncSettings();rebuild();
+new ResizeObserver(()=>{if(record)draw()}).observe($('view'));
+window.addEventListener('resize',()=>{if(window.innerWidth>1050&&$('params').classList.contains('show'))side(false);draw()});
+
+
+</script>
+</body></html>
