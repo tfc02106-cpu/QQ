@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>台北 101｜振動模態與震後平穩時間</title>
-<meta name="description" content="比較有阻尼球、無阻尼球和完全無阻尼三種情境。調整震度與搖晃秒數，觀察不同振動模態及震後平穩時間。">
+<title>台北 101｜地震、阻尼球與煙火軌跡</title>
+<meta name="description" content="比較有阻尼球、無阻尼球和完全無阻尼三種情境。調整震度與搖晃秒數，觀察不同振動模態及震後平穩時間，並比較地震中煙火的射出方向與拋物線。">
 <style>:root{color-scheme:dark;--bg:#080f1b;--panel:#101c2c;--line:#253648;--muted:#a1b2c8;--text:#edf4ff;--cyan:#53e2da;--gold:#ffd073;--amber:#ffbe60;--blue:#80adff;--pink:#ff8f99;--ui:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:clamp(12px,1.18vw,22px);--edge:clamp(16px,2vw,36px)}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1rem/1.5 var(--ui);font-variant-numeric:tabular-nums}svg{flex:none}button,input,select{font:inherit;color:inherit;margin:0}button,select{cursor:pointer;border:1px solid #30435a;background:#18283c;border-radius:8px;font-size:.9rem;font-weight:500;min-height:36px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px;white-space:nowrap;transition:background .14s,border-color .14s}button:hover,select:hover{border-color:#57768f;background-color:#20354c}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #88f4e7;outline-offset:2px}button:active{transform:translateY(1px)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23bcd2e4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding:4px 31px 4px 11px}option{background:#132338;color:var(--text)}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(1.22rem,1.62vw,1.65rem);letter-spacing:.035em;font-weight:680}h1 span{white-space:nowrap}h2{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:650;letter-spacing:.025em;white-space:nowrap}.ic{width:19px;height:19px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.tint,a{color:var(--cyan)}.amber{color:var(--gold)}header{background:#0c1625;border-bottom:1px solid #203043}.top,main{width:100%;max-width:1780px;margin:auto;padding-inline:var(--edge)}.top,.brand,nav,.phead,.wave,.caption,.tools,.clock,.sceneFoot,.playtools,.timeOpts,.dlghead{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{height:68px}.brand{gap:13px}nav button{background:transparent;font-size:.9rem;color:#dae7f6}nav .ic{width:17px}.exports{position:relative}#exportMenu{position:absolute;right:0;top:calc(100% + 6px);padding:6px;border:1px solid #38536f;border-radius:10px;background:#13243a;z-index:12;box-shadow:0 16px 40px #02081599}#exportMenu button{width:100%;justify-content:flex-start;border:none}
@@ -76,10 +76,87 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 .modeBar{display:flex;align-items:center;gap:12px;margin-top:15px}.modeBar button{padding:6px 10px;font-size:.92rem}.modeBar input{min-width:45px;flex:1}.modeBar output{font-variant-numeric:tabular-nums;min-width:5ch;text-align:right;color:#bcefe9}.modeBar #playDemo{color:var(--cyan);background:#14323f;border-color:#2b585e}.twoHeights{margin-top:6px;border-top:1px solid #2b4157;padding-top:5px;width:90%}.twoHeights span{display:flex;justify-content:space-between;align-items:center;margin:auto;max-width:117px}.twoHeights b{font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums}
 @media(max-width:500px){.modeBar{gap:6px}.modeBar button{padding-inline:6px;font-size:.8rem}.modeBar output{font-size:.82rem}.twoHeights{width:96%}.twoHeights span,.twoHeights b{font-size:.73rem}.modeCard{min-width:0}.modeGrid{gap:4px}.timingTable td,.timingTable th{white-space:normal;font-size:.79rem}.timingTable td button{min-width:43px;font-size:.8rem}}
 @media(max-width:500px){.dlghead h2{font-size:1rem;white-space:normal;line-height:1.4;min-width:0}.dlghead{gap:4px;padding-block:8px}.timingTable th,.timingTable td{text-align:center;padding-inline:2px;line-height:1.5}.timingTable td button{padding:4px 3px}.timingTable th{font-size:.76rem;text-wrap:balance}.timingTable th:first-child,.timingTable th:nth-child(2){max-width:43px}.timingTable th:last-child{max-width:59px}.timingTable td{font-variant-numeric:tabular-nums;font-size:.76rem}}
+
+#openSky{background:#35291f;border:1px solid #70513b;color:#ffda8e;font-weight:620}
+#openSky:hover{background:#51361d}#openSky .ic{width:20px;height:20px}
+body.inSky{overflow:hidden}
+#skyLab{width:min(1150px,96vw);max-width:98vw;max-height:96dvh;background:#0b1626;scrollbar-color:#334b65 #0a1220}
+#skyLab .dlghead{background:#101e30;padding:11px 18px}#skyTitle{font-size:1.13rem}#skyTitle span{padding-inline-start:12px;border-left:1px solid #3a5069;color:#a7bfd7;font-size:.86rem;font-weight:500}
+#skyLab .skyContent{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(352px,1fr);align-items:stretch;gap:14px;padding:14px 16px 0}
+.skyShow{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:12px;border:1px solid #2b405a;background:#0d1b2d}
+.skyModes,.skyLine,.skyRange,.skyKeys,.skyBrief,.skyTags,.skyGauge,.skyPlay{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.skyModes{padding:10px 13px;border-bottom:1px solid #25384c}
+#skyModes button{padding-inline:14px}
+.skyModes label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#c6d6ec;font-size:.86rem;white-space:nowrap}.skyModes input{accent-color:var(--cyan);width:15px;height:15px}
+.skyWindow{position:relative;min-height:clamp(435px,57dvh,660px);flex:1;overflow:hidden;background:#081321}
+#skyView{position:absolute;inset:0;width:100%;height:100%}
+.skyTags,.skyGauge{position:absolute;inset:11px 13px auto;pointer-events:none;font-size:.88rem}
+.skyTags span{color:#dceafb;background:#081528bd;border-radius:5px;padding:3px 7px}
+.skyTags span:first-child{color:var(--gold);font-weight:600}
+.skyGauge{inset:auto 14px 9px;color:#b1c9e0;gap:14px;font-size:.84rem}.skyGauge span,.skyGauge b{white-space:nowrap}
+#gaugeNum{color:var(--cyan);min-width:93px;text-align:right}
+.gaugeTrack{position:relative;height:3px;background:#435469;flex:1}.gaugeTrack i{position:absolute;left:50%;width:1px;height:15px;top:-6px;background:#b5c5d6}
+.gaugeTrack b{position:absolute;display:block;top:-3px;width:9px;height:9px;border-radius:50%;transform:translateX(-50%);background:var(--cyan);box-shadow:0 0 9px #41dac2b5}
+.skyKeys{padding:5px 14px;color:#c8d9eb;justify-content:flex-start;gap:16px;font-size:.8rem;border-top:1px solid #233649}
+.trailLegend{display:flex;align-items:center;gap:6px}.trailLegend:before{display:inline-block;content:"";width:19px;border-top:2px solid #ffce8e}.trailLegend.dotted:before{border-top:2px dashed #c2ccdf}
+#skyScale{margin-left:auto;color:#9ab3ce}
+.skyPlay{padding:8px 12px 11px;border-top:1px solid #233649;gap:6px}.skyPlay .primary{font-size:.93rem;padding:6px 11px;min-width:91px}.skyPlay select{margin-left:6px}
+.trackGroup{min-width:0;flex:1}.skyScrub{position:relative}.skyScrub i{position:absolute;top:3px;height:16px;border-left:2px solid var(--gold);pointer-events:none}.skyPlay .clock{font-size:.83rem;color:#c7d9ef;gap:3px;white-space:nowrap;line-height:1.3}
+#skyElapsed{color:var(--gold)}
+.skyPanel{display:flex;flex-direction:column;gap:10px;min-width:0}
+.skyQuestion,.skyNumbers,.skySettings{border-radius:11px;background:#111f32;border:1px solid #2a3e54;padding:13px 15px}
+.skyQuestion{background:linear-gradient(118deg,#14323a,#112538);border-color:#28545d}
+.skyQuestion b{font-size:1.05rem;color:#edfbff}.skyQuestion p{color:#7eebdc;line-height:1.6;font-size:.93rem;margin-top:4px}
+.skySettings{display:flex;flex-direction:column;gap:11px}.skyLine{font-size:.9rem}.skyLine select{flex:1;min-width:75px;color:#d9efff}.skyLine label,.skyLine>span{white-space:nowrap}
+#skyDur{flex:1}.skySettings .seg button{font-size:.86rem;min-height:28px;padding-inline:5px}
+#skyTower{width:100%}#skyWhen{margin-right:auto;font-weight:650;color:var(--gold)}
+#skyInstant{padding:3px 8px;min-height:28px;color:#c5eae9;font-size:.83rem}
+#skyRelease{margin:-7px 0 0;--active:var(--gold)}#skyRelease::-webkit-slider-thumb{background:var(--gold);border-color:#fff1c1}
+.skyRange{margin-top:-10px;font-size:.78rem;color:#a5bdd6}
+.skyNumbers{flex:1;font-size:.9rem;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}.skyBrief{color:#c3d6ea}.skyBrief b{color:var(--gold)}
+.skyNumbers table{width:100%;border-collapse:collapse;text-align:right}
+.skyNumbers td,.skyNumbers th{padding:5px 0;border-bottom:1px solid #253749;white-space:nowrap}
+.skyNumbers th{font-size:.84rem;color:#a2bbd6;font-weight:500}.skyNumbers tr>:first-child{text-align:left}
+#skyLeft,#skyRight{font-weight:620;font-size:1.14rem}#skyLeft,.skyNumbers th:nth-child(2){color:#ffda86}#skyRight,.skyNumbers th:nth-child(3){color:#ffa8ba}
+#skyScan{line-height:1.65;color:#bfd3e9;font-size:.86rem}#skyScan b{font-size:.94rem;color:#d4faf5}
+#skyWarning{font-size:.82rem;color:var(--gold)}
+.skyFoot{padding:11px 19px 15px;font-size:.87rem;line-height:1.65;color:#bed1e8}.skyFoot summary{cursor:pointer;color:var(--cyan);padding-top:6px;font-weight:550}
+.skyText{font-size:.96rem;line-height:1.8;padding:0 4px 12px}.skyText h3{font-size:1.02rem;color:#f2f7ff;margin:15px 0 5px}.skyText p+p{margin-top:8px}
+@media(min-width:800px) and (max-height:840px){
+#skyLab .dlghead{padding-block:6px}#skyLab .skyContent{padding-top:10px;gap:10px}.skyWindow{min-height:385px}.skyQuestion,.skySettings,.skyNumbers{padding:9px 12px}.skyPanel{gap:7px}.skySettings{gap:8px}.skyNumbers{gap:6px}.skyNumbers td,.skyNumbers th{padding-block:3px}.skyModes{padding-block:6px}.skyFoot{padding-block:6px}.skyPlay{padding-block:6px}.skyFoot summary{padding-top:2px}}
+@media(max-width:950px){.skyPlay .clock{font-size:.75rem}.skyPlay .primary{font-size:.84rem;min-width:74px;padding-inline:8px}.skyPlay select{font-size:.82rem;padding:4px 17px 4px 6px;background-position:right 4px center}.skyModes{padding-inline:8px}.skyModes button,#skyModes button{font-size:.83rem;padding:4px 7px}.skyKeys{gap:9px;font-size:.76rem}.skyPlay{gap:3px;padding-inline:7px}}
+@media(max-width:799px){
+#skyLab{max-height:98dvh;width:98vw}#skyLab .skyContent{display:flex;flex-direction:column;gap:8px;padding:8px}#skyLab .dlghead{padding:6px 11px}#skyTitle{font-size:1rem}.skyWindow{min-height:clamp(350px,95vw,470px)}.skyShow{flex:none}.skyModes{padding-block:5px}.skyGauge,.skyTags{font-size:.77rem}
+.skyPanel{gap:7px}.skySettings,.skyNumbers,.skyQuestion{padding:10px 12px}.skyQuestion b{font-size:.96rem}.skyQuestion p{font-size:.87rem;margin-top:1px}.skyFoot{padding:1px 13px 12px;font-size:.83rem}.skyModes label{font-size:.8rem}.skyNumbers{gap:7px}.skySettings{gap:9px}.skyLine select{min-width:70px}.skyPlay .primary{min-height:35px}.skyKeys{padding:5px 8px}.skyLine{gap:6px}
+}
+@media(max-width:540px){.brand>svg{display:none}#openSky{padding:4px 6px;font-size:.8rem;gap:3px}#openSky .ic{width:16px}#openSky span{display:none}#help{font-size:0;gap:0;padding-inline:3px}#help .ic{display:inline-block}.skyModes .seg{gap:1px}#skyModes button{font-size:.78rem;padding-inline:5px;min-height:28px}.skyModes label{gap:3px;font-size:.76rem}.skyPlay{display:grid;grid-template-columns:1fr auto auto;gap:4px}.trackGroup{grid-column:1/-1;grid-row:1}.skyPlay .clock{font-size:.83rem}.skyGauge{gap:7px}.skyKeys{gap:8px}.skyPlay select{margin-left:0}.skySettings .seg button{font-size:.81rem;padding-inline:3px}.skyNumbers{font-size:.84rem}.skyLine{font-size:.84rem}.skyLine select{padding-left:6px;padding-right:20px;background-position:right 3px center}.skyLine label{font-size:.84rem}.skyScrub input{margin:0}.skyPlay{padding-block:6px}}
+@media(max-width:365px){#openSky .ic,#skyTitle span{display:none}.skyModes label{font-size:.73rem}#skyModes button{padding-inline:2px}.skySettings .seg button{font-size:.76rem}.skySettings,.skyNumbers{padding-inline:7px}.skyLine select{min-width:64px;font-size:.8rem}#skyLeft,#skyRight{font-size:1rem}.skyGauge{font-size:.72rem}.top h1{font-size:.85rem}#skyLab .skyContent{padding:4px}}
+.headPair em{font-style:normal;color:#c8d9e9;font-size:.84rem;line-height:1.48}
+#idealHead em{color:#d9c8ff}
+#diffRow{display:flex;align-items:center;gap:8px;justify-content:center;bottom:3px}
+#diffRow b{margin:0}
+#whyThree{font-size:.86rem;color:var(--cyan);min-height:26px;padding:0 4px}
+#skyTower button{display:flex;flex-direction:column;gap:0;font-size:.88rem}
+#skyTower small{font-size:.77rem;opacity:.92;font-weight:400}
+.caseTable{margin-block:10px}
+#watch60{margin-block:12px}
+.timingTable th small{font-size:.83em;font-weight:400}
+#pendTitle{font-size:clamp(.91rem,1.23vw,1.06rem)}
+@media(max-width:1250px){.headPair em{font-size:.79rem}.times .timeData small{display:inline;font-size:.77rem}#diffRow{gap:5px}.trends #legend{gap:4px 9px;padding-inline:11px;font-size:.8rem}}
+@media(min-width:776px) and (max-width:1160px){.times .timeData small{display:block}.timeData{gap:1px}.timeData span{line-height:1.25}.timeData b{font-size:.96rem}.pend .caption{gap:5px}#massTag{font-size:.85rem}.pend .caption h2{gap:5px}.three .headPair em{font-size:.78rem}}
+@media(max-width:775px){.times .timeData small{display:block}.timeData{gap:1px}.timeData span{line-height:1.3}.three .headPair em{font-size:.76rem}.headPair button{padding-inline:0}#diffRow{font-size:.79rem}#diffRow b{font-size:.86rem}#whyThree{font-size:.79rem}#skyTower small{font-size:.73rem}}
+@media(max-width:405px){#diffRow,#view.three #diffRow{font-size:.76rem}#diffRow{gap:3px}#diffRow b{font-size:.81rem}#whyThree{font-size:.76rem;padding-inline:2px}.times .timeData small{font-size:.73rem}.headPair em{font-size:.73rem}.timeData{padding-inline:2px}}
+.zTitle{display:flex;align-items:center;gap:4px;justify-content:space-between;margin-top:4px}
+.zTitle .divider{flex:1;margin:0}#zHelp{font-size:.81rem;color:var(--cyan);min-height:25px}
+#eqzeta .applies,.onlyA{font:500 .8rem/1.4 var(--ui);color:#9cddd9}
+#wrapzeta:focus-within{background:#18434c60;outline:1px solid var(--cyan);border-radius:6px;outline-offset:4px}
+#goZ{color:var(--cyan);padding-inline:0}
+#openSky .shortSky{display:none}@media(max-width:540px){#openSky .shortSky{display:inline}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sparks" viewBox="0 0 24 24"><path d="M12 1v6m0 10v6M1 12h6m10 0h6M4.2 4.2l4 4m7.6 7.6 4 4M4.2 19.8l4-4m7.6-7.6 4-4M8 3l1 2m6 14 1 2M3 16l2-1m14-6 2-1M3 8l2 1m14 6 2 1M8 21l1-2m6-14 1-2"/><circle cx="12" cy="12" r="1.5"/></symbol>
 <symbol id="tuning" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M3 4.5q4.5-2 9 1q4.5-3 9-1v15q-4.5-2-9 1q-4.5-3-9-1zM12 5.5v15"/></symbol>
 <symbol id="reseticon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
@@ -94,7 +171,7 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 </defs></svg>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" width="39" height="39"><g fill="none" stroke="#57e3e0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h6l3-9 5 19 5-27 5 22 4-13 3 8h5"/><path opacity=".45" stroke-width="1.4" d="M4 15v-5m3 4V7m27 22v4m-4-7v8"/></g></svg><h1>台北 101 <span>地震與阻尼模擬</span></h1></div>
-<nav><button id="design">耐震依據</button><button id="help"><svg class="ic"><use href="#book"/></svg>模型說明</button>
+<nav><button id="openSky" aria-label="煙火與地震" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#sparks"/></svg><span class="wideSky">煙火與地震</span><span class="shortSky">煙火</span></button><button id="design">耐震依據</button><button id="help" aria-label="模型說明"><svg class="ic"><use href="#book"/></svg>模型說明</button>
 <div class="exports"><button id="download" aria-label="下載" aria-expanded="false" aria-controls="exportMenu"><svg class="ic"><use href="#dl"/></svg><span>下載</span></button>
 <div id="exportMenu" hidden><button id="csv">模擬數據 · CSV</button><button id="htmlfile">離線網頁 · HTML</button></div></div></nav>
 </div></header>
@@ -115,7 +192,7 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 </div>
 <label class="wave" for="wave">地震波形<select id="wave"><option value="quake">合成地震波</option><option value="sine">正弦波</option><option value="level">震度示範波</option></select></label>
 <div class="formula" id="waveEq"></div><div id="earthInputs"></div>
-<div class="divider" id="sysTitle">結構與阻尼球</div>
+<div class="zTitle"><div class="divider" id="sysTitle">結構與阻尼球</div><button class="link" id="zHelp">阻尼比怎麼看？</button></div>
 <div id="systemInputs"></div><div id="vertEq" hidden><div class="formula">fᵥ = 2.00 Hz，Tᵥ = 1 / fᵥ = 0.50 s</div><div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)</div><p>樓層愈高，垂直伸縮量愈大。此模式不耦合水平阻尼球。</p></div>
 <button class="fullLink" id="equations">查看完整運動方程式</button>
 </div>
@@ -141,12 +218,12 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 </div>
 <div id="twins">
 <div class="headPair">
-<button id="withHead" title="查看各棟頂樓位移計算"><span>有阻尼球</span><b id="withNow"></b></button>
-<button id="withoutHead" title="查看各棟頂樓位移計算"><span>無阻尼球</span><b id="withoutNow"></b></button>
-<button id="idealHead" title="無阻尼球，結構阻尼比也設為零"><span>完全無阻尼</span><b id="idealNow"></b></button>
+<button id="withHead" title="查看各棟頂樓位移計算"><span>A 有阻尼球</span><em id="zA">結構阻尼 2%</em><b id="withNow"></b></button>
+<button id="withoutHead" title="查看各棟頂樓位移計算"><span>B 無阻尼球</span><em id="zB">結構阻尼 2%</em><b id="withoutNow"></b></button>
+<button id="idealHead" title="無阻尼球，結構阻尼比也設為零"><span>C 無阻尼球</span><em>結構阻尼 0%</em><b id="idealNow"></b></button>
 </div>
 <div id="between"></div>
-<div id="diffRow"><span>有球與無球的頂樓位移差</span><b id="diffNow"></b></div>
+<div id="diffRow"><span>A、B 頂樓位移差</span><b id="diffNow"></b><button id="whyThree" class="link">三棟差在哪？</button></div>
 </div>
 <div id="marks"></div>
 <button class="goldLabel" id="goldLink" title="查看 92 樓的位移計算">92F 阻尼球</button>
@@ -156,14 +233,14 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 </article>
 <section class="readouts">
 <article class="card pend">
-<div class="caption"><h2><svg class="ic amber"><use href="#ball"/></svg><span id="pendTitle">阻尼球特寫</span></h2><span id="massTag" class="amber"></span></div>
+<div class="caption"><h2><svg class="ic amber"><use href="#ball"/></svg><span id="pendTitle">A 棟阻尼球特寫</span></h2><span id="massTag" class="amber"></span></div>
 <div class="cut"><canvas id="bob" aria-label="阻尼球相對 92 樓支承的擺動示意"></canvas></div>
 <div class="pair"><div><span id="rLabel">相對 92F 位移</span><b id="rNow" class="amber"></b></div><div><span id="rPeakLabel">最大擺幅</span><b id="rPeak"></b></div></div>
 </article>
 <article class="card trends">
 <div class="caption">
 <h2><svg class="ic tint"><use href="#charticon"/></svg><span id="chartTitle">頂樓位移</span></h2>
-<div class="tools"><select id="graph" aria-label="切換曲線"><option value="three">三棟比較</option><option value="free">無阻尼對照</option><option value="compare">有無阻尼球</option><option value="floors">各樓層</option><option value="damping">三種阻尼比</option><option value="input">地震輸入</option><option value="ball">阻尼球擺動</option></select>
+<div class="tools"><select id="graph" aria-label="切換曲線"><option value="three">三棟比較</option><option value="free">結構阻尼對照</option><option value="compare">有無阻尼球</option><option value="floors">各樓層</option><option value="damping">三種阻尼比</option><option value="input">地震輸入</option><option value="ball">阻尼球擺動</option></select>
 <button id="maximize" class="mini" aria-label="放大曲線"><svg class="ic"><use href="#expand"/></svg></button></div>
 </div>
 <div id="legend"></div><div class="plotArea"><canvas id="chart" aria-label="時間歷程曲線，可拖曳選取時間"></canvas></div>
@@ -188,6 +265,66 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 </section>
 </section>
 </main>
+<dialog id="skyLab" aria-labelledby="skyTitle">
+<div class="dlghead"><h2 id="skyTitle"><svg class="ic amber"><use href="#sparks"/></svg>煙火與地震<span>台北 101</span></h2><button class="mini" id="skyClose" aria-label="關閉煙火模擬"><svg class="ic"><use href="#cross"/></svg></button></div>
+<div class="skyContent">
+<section class="skyShow">
+<div class="skyModes">
+<div class="seg" id="skyModes" role="group" aria-label="煙火情境"><button aria-pressed="true" id="bloom">空中綻放</button><button aria-pressed="false" id="fall">延伸拋物線</button></div>
+<label><input type="checkbox" id="ghost" checked> 無震對照</label>
+</div>
+<div class="skyWindow">
+<canvas id="skyView" aria-label="台北 101 兩側的拋體飛行，地面慣性座標，水平與垂直等比例"></canvas>
+<div class="skyTags"><span id="skyStatus"></span><span id="skyTimer"></span></div>
+<div class="skyGauge"><span id="gaugeName"></span><div class="gaugeTrack"><i></i><b id="gaugeDot"></b></div><b id="gaugeNum"></b></div>
+</div>
+<div class="skyKeys"><span class="trailLegend">本次軌跡</span><span id="zeroLegend" class="trailLegend dotted">無震軌跡</span><span id="skyScale">等比例</span></div>
+<div class="skyPlay">
+<button id="skyPlay" class="primary">重播施放</button><button id="skyRewind" class="mini" title="地震起點" aria-label="回到地震開始"><svg class="ic"><use href="#reseticon"/></svg></button>
+<div class="trackGroup"><div class="clock"><span id="skyClock"></span><span id="skyElapsed"></span></div>
+<div class="skyScrub"><input type="range" id="skyScrub" aria-label="煙火模擬時間" min="0" max="1000" step="1"><i id="skyMarker"></i></div></div>
+<select aria-label="煙火播放速度" id="skySpeed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+</section>
+<section class="skyPanel">
+<div class="skyQuestion"><b>地震會讓煙火直接朝下嗎？</b><p id="skyAnswer" aria-live="polite"></p></div>
+<div class="skySettings">
+<div class="skyLine"><label for="skyGrade">模擬震度</label><select id="skyGrade"><option value="auto" disabled>自訂</option></select><label for="skyLevel">樓層</label><select id="skyLevel"></select></div>
+<div class="skyLine"><span>搖晃時間</span><div class="seg" id="skyDur" role="group" aria-label="煙火情境搖晃時間"><button>5 秒</button><button>15 秒</button><button>30 秒</button></div></div>
+<div class="seg" id="skyTower" role="group" aria-label="觀察哪一棟大樓"><button>A 有球</button><button>B 無球</button><button>C 無球</button></div>
+<div class="skyLine"><label for="skyRelease">射出時刻</label><output id="skyWhen"></output><button id="skyInstant">看射出瞬間</button></div>
+<input type="range" id="skyRelease" min="0" max="1500" step="1" value="750">
+<div class="skyRange"><span>地震開始</span><span id="skyEnd"></span></div>
+</div>
+<div class="skyNumbers">
+<div class="skyBrief"><span>相對樓層 <b>45°</b></span><span id="skyBeta"></span></div>
+<table aria-label="射出時相對地平線的方向"><thead><tr><th>射出瞬間</th><th>左側 ↖</th><th>右側 ↗</th></tr></thead>
+<tbody><tr><td>對地仰角</td><td id="skyLeft"></td><td id="skyRight"></td></tr>
+<tr><td>鉛直初速</td><td id="skyLV"></td><td id="skyRV"></td></tr></tbody></table>
+<div id="skyScan"></div><div id="skyWarning" hidden></div>
+</div>
+</section>
+</div>
+<div class="skyFoot">
+<p id="skyNote"></p>
+<details id="skyInfo"><summary>看公式與假設　｜　為什麼樓層傾角和飛行仰角不同？</summary>
+<div class="skyText">
+<h3>先看射出那一瞬間</h3>
+<p>兩側各有一個光點，相對樓層向外上方 45°。樓層向右傾時，右側仰角減小，左側增加。光點離開時還會帶走樓層邊緣的速度。朝上或朝下要看它相對地面的鉛直初速。</p>
+<div class="math">β = arctan(∂u / ∂h)　　θ = 45° − dβ<br>vₓ₀ = Vₓ + d v₀ cos θ<br>vᵧ₀ = Vᵧ + v₀ sin θ<br>α = atan2(vᵧ₀, |vₓ₀|)</div>
+<p>u 是水平位移，h 是離地高度，β 向右為正。d 取右側 +1、左側 −1。β 向左時顯示負值。Vₓ、Vᵧ 包含地面平移、樓層平移和樓層轉動造成的邊緣速度。θ 是光點相對樓層射出的方向換算到地平線後的角度，α 再計入樓層速度。垂直地震只計入上下運動，β 取 0。</p>
+<p>為方便計算，假設靜止時水平與鉛直速度分量大小均為 30 m/s，因此 v₀ = 30√2 m/s。這是課堂光點的假設值，與實際煙火規格無關。若 vᵧ₀ &gt; 0，光點先上升。若等於 0，起初水平。若小於 0，起初朝下。</p>
+<h3>離開後只受重力作用</h3>
+<div class="math">x = x₀ + vₓ₀ τ<br>y = y₀ + vᵧ₀ τ − ½gτ²<br>vᵧ = vᵧ₀ − gτ　　g = 9.80665 m/s²</div>
+<p>τ 從離開樓層開始計時。建築繼續晃動，已離開的光點不再跟著大樓移動。比較虛線時，兩條軌跡使用相同的樓層與初速設定。地震影響小時兩條線會重疊。</p>
+<p>「空中綻放」在各光點到達最高點時畫出光效，火花只作視覺示意。「延伸拋物線」假想光點不綻放、只受重力，一直畫到地面。兩者都沒有模擬真實煙火的燃燒、空氣阻力、風、碎片、設備受損或碰撞。</p>
+<h3>模型適用範圍</h3>
+<p id="skyScope"></p>
+<p>樓層等間距分布於 448 m 塔身，寬度依圖形近似，樓板轉角採懸臂梁切線估算。完全無阻尼棟也採相同幾何與地震輸入。所有角度依原比例計算，主畫面的變形倍率不影響結果。</p>
+<p>75 至 101 樓、向外上方 45° 為本題設定。<a href="https://www.taipei-101.com.tw/en/corporate/story/content/2f53039e-6325-4ef0-8d69-8a2e51560697" target="_blank" rel="noopener">台北 101 官方煙火介紹</a>說明不同位置與角度依設計安排。這裡只示範運動學，不能據以推估真實落點或判斷施放安全。</p>
+</div></details>
+</div></dialog>
+
 <dialog id="dialog"><div class="dlghead"><h2 id="dtitle"></h2><button class="mini" id="xclose" aria-label="關閉"><svg class="ic"><use href="#cross"/></svg></button></div><div id="dbody"></div></dialog>
 <script>
 const source="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
@@ -495,12 +632,17 @@ function peakBounds(start){
 }
 function twinUI(){
   const dual=isDual(),v=record.s.vertical;
+  const zlabel='結構阻尼 '+Number(fix(record.s.zeta*100,1))+'%';
+  $('zA').textContent=$('zB').textContent=zlabel;
+  $('withHead').title='A 棟有阻尼球，'+zlabel+'。點選查看逐層計算';
+  $('withoutHead').title='B 棟移除阻尼球，'+zlabel+'。點選查看逐層計算';
+  $('idealHead').title='C 棟移除阻尼球，結構阻尼也設為零。點選查看逐層計算';
   $('layoutMode').hidden=v;$('gapButton').hidden=v;
   $('triple').setAttribute('aria-pressed',String(isThree()));
   $('view').classList.toggle('three',isThree());$('idealHead').hidden=!isThree();
   $('twin').setAttribute('aria-pressed',String(dual&&!three));$('solo').setAttribute('aria-pressed',String(!dual));
   $('twins').hidden=!dual;$('marks').hidden=dual;$('goldLink').hidden=dual||v;
-  $('tower').setAttribute('aria-label',isThree()?'三棟同震度、同地震波、同時間與同倍率，依序為有阻尼球、無阻尼球及完全無阻尼。':dual?'左棟有阻尼球，右棟無阻尼球。兩棟共用地震波、時間與倍率。':v?'逐層垂直伸縮':'有阻尼球的逐層水平位移');
+  $('tower').setAttribute('aria-label',isThree()?'三棟同震度、同地震波、同時間與同倍率，A 棟有球，B 棟無球。兩棟結構阻尼相同。C 棟無球且結構阻尼為零。':dual?'左棟有阻尼球，右棟無阻尼球。兩棟共用地震波、時間與倍率。':v?'逐層垂直伸縮':'有阻尼球的逐層水平位移');
   $('inputRead').firstChild.textContent=dual?'共用地震波 ':'地表加速度 ';
   $('view').classList.toggle('dual',dual);
 }
@@ -510,7 +652,7 @@ function towerDraw(){
   if(at<focusStart||!dual)focusStart=-1;
   const focused=focusStart>=0;
   const triple=isThree();
-  const unit=dual?(h-162)/1.108:h*(s.vertical?.70:.803)-25;
+  const unit=dual?(h-179)/1.108:h*(s.vertical?.70:.803)-25;
   const base=dual?h-45:h-(s.vertical?Math.round(.117*h):32);
   const width=Math.min(unit*.087,w*(triple?.052:dual?.073:.085));
   const edge=triple?Math.max(9,w*.16-1.45*width-6):dual?Math.max(17,w*.235-width-.6*width-9):Math.max(19,Math.min(unit*.173,w*.5-(w<415?84:102)-width*1.2));
@@ -597,11 +739,11 @@ function paintGlass(c,a,b,p,q,r,u,glass,rand){
         stroke(c,...pt(k,0),...pt(k,1.01),k===1?'#4ca9ac':'#76eee0',1)
       }
 }
-function renderTower(c,w,h,base,unit,width,cx,run,s,mag,g,dual,withBall,color=withBall?cyan:pink){
+function renderTower(c,w,h,base,unit,width,cx,run,s,mag,g,dual,withBall,color=withBall?cyan:pink,frameNo=at){
 
   const X=[],Y=[],L=[];
   for(let j=0;j<=101;j++){
-    const u=level(run,s,j,at)+g;
+    const u=level(run,s,j,frameNo)+g;
     L.push(u);X.push(cx+(s.vertical?0:u*mag));Y.push(base-unit*j/101-(s.vertical?u*mag:0))
   }
 
@@ -777,10 +919,10 @@ const fields=[
  ['amp','地表加速度峰值',0,4780,1,v=>galToG(v/10),a=>a*1000*G,v=>fix(v*100*G,2)+' Gal',s=>'<i>a</i><sub>max</sub> = '+fix(s.amp*100*G,2)+' / 980.665 ≈ <b>'+fix(s.amp,4)+' g</b>'],
  ['f','輸入主頻',.10,3,.01,null,null,v=>fix(v,2)+' Hz',s=>'<i>T</i> = 1 / <i>f</i> = 1 / '+fix(s.f)+' = <b>'+fix(1/s.f)+' s</b>'],
  ['dur','地震持續時間',5,40,1,null,null,v=>v+' s',s=>'<i>N</i> = <i>f D</i> = '+fix(s.f)+' × '+s.dur+' = <b>'+fix(s.f*s.dur,2)+' 週期</b>'],
- ['zeta','結構阻尼比 ζ',0,148,1,v=>v<=100?v*.001:.10+(v-100)*.05,v=>v<=.1?v*1000:100+(v-.1)*20,v=>fix(v*100,1)+'%',s=>'<i>ζ</i> = <i>c</i> / (2<i>Mω</i>) = <b>'+fix(s.zeta,3)+'</b> · '+(s.zeta===0?'無阻尼':s.zeta<1?'欠阻尼':s.zeta>1?'過阻尼':'臨界阻尼')],
+ ['zeta','結構阻尼比 ζ',0,148,1,v=>v<=100?v*.001:.10+(v-100)*.05,v=>v<=.1?v*1000:100+(v-.1)*20,v=>fix(v*100,1)+'%',s=>'<i>ζ</i> = <i>c</i> / (2<i>Mω</i>) = <b>'+fix(s.zeta,3)+' = '+Number(fix(100*s.zeta,1))+'%</b><br><span class="applies">'+(s.vertical?'垂直原設定 · 對照固定 0%':'A、B 棟共用 · C 棟固定 0%')+'</span>'],
  ['mu','阻尼球質量比 μ',.001,.05,.0005,null,null,v=>fix(v*100,2)+'%',s=>'<i>μ</i> = <i>m</i><sub>d</sub> / <i>M</i>₁ = <b>'+Math.round(s.mu*M/1000)+'</b> / 132000'],
  ['tune','調諧頻率比 r',.75,1.25,.01,null,null,v=>fix(v),s=>'<i>f</i><sub>d</sub> = <i>r f</i>₁ = '+fix(s.tune)+' × 0.15 = <b>'+fix(s.tune*.15,4)+' Hz</b>'],
- ['zd','阻尼球阻尼比 ζ<sub>d</sub>',0,.4,.005,null,null,v=>fix(v*100,1)+'%',s=>'<i>c</i><sub>d</sub> = 2<i>ζ</i><sub>d</sub> <i>m</i><sub>d</sub> <i>ω</i><sub>d</sub> = <b>'+fix(2*s.zd*s.mu*M*TAU*s.tune*.15/1000,1)+' kN·s/m</b>']
+ ['zd','阻尼球阻尼比 ζ<sub>d</sub> <small class="onlyA">僅 A 棟</small>',0,.4,.005,null,null,v=>fix(v*100,1)+'%',s=>'<i>c</i><sub>d</sub> = 2<i>ζ</i><sub>d</sub> <i>m</i><sub>d</sub> <i>ω</i><sub>d</sub> = <b>'+fix(2*s.zd*s.mu*M*TAU*s.tune*.15/1000,1)+' kN·s/m</b>']
 ];
 function paintSlider(el){
   el.style.setProperty('--pos',(100*(+el.value-Number(el.min))/(Number(el.max)-Number(el.min)))+'%');
@@ -812,6 +954,7 @@ function syncSettings(){
     slider.setAttribute('aria-valuetext',show(v));
     $('wrap'+key).hidden=s.vertical&&['mu','tune','zd'].includes(key);
   }
+  $('zA').textContent=$('zB').textContent='結構阻尼 '+Number(fix(100*s.zeta,1))+'%';
   $('wave').value=s.wave;
   $('waveEq').innerHTML=s.wave==='sine'?'x<sub>g</sub> = C e(t) sin(2πft)':'x<sub>g</sub> = C e(t) Σ bₖ sin(ωₖt + θₖ)';
   $('vertEq').hidden=!s.vertical;
@@ -819,6 +962,7 @@ function syncSettings(){
   $('ver').setAttribute('aria-pressed',String(s.vertical));
   $('cases').hidden=s.vertical;$('vcase').hidden=!s.vertical;
   $('sysTitle').textContent=s.vertical?'垂直等效系統':'結構與阻尼球';
+  $('zHelp').hidden=s.vertical;
   for(const b of $('cases').children)b.setAttribute('aria-pressed',String(scenario===b.dataset.p));
 }
 for(const button of $('durations').children)button.onclick=()=>{
@@ -837,7 +981,7 @@ function rebuild(){
   $('seek').max=record.run.n-1;
   $('goldLink').hidden=s.vertical||isDual();
   $('massTag').textContent=s.vertical?'2.00 Hz':Math.round(s.mu*M/1000).toLocaleString('en-US')+' 公噸';
-  $('pendTitle').textContent=s.vertical?'垂直伸縮':'阻尼球特寫';
+  $('pendTitle').textContent=s.vertical?'垂直伸縮':'A 棟阻尼球特寫';
   $('bob').setAttribute('aria-label',s.vertical?'不同高度的垂直變形':'阻尼球相對 92 樓支承的擺動示意');
   $('rLabel').textContent=s.vertical?'頂樓相對地基':'相對 92F 位移';
   $('rPeakLabel').textContent=s.vertical?'頂樓位移峰值':'最大擺幅';
@@ -880,16 +1024,16 @@ function buildGraph(){
   function peak(l,c,a){return metric(l,fix(a*100),c)}
   if(type==='three'){
     title='頂樓位移';
-    add('有球',r.roof,cyan);add('無球',bare.roof,pink,true);add('完全無阻尼',record.ideal.roof,violet);
-    summary=peak('有球峰值',cyan,r.roofPeak)+peak('無球峰值',pink,bare.roofPeak)+peak('無阻尼峰值',violet,record.ideal.roofPeak)
+    add('A 有球',r.roof,cyan);add('B 無球',bare.roof,pink,true);add('C 無球、零阻尼',record.ideal.roof,violet);
+    summary=peak('A 棟峰值',cyan,r.roofPeak)+peak('B 棟峰值',pink,bare.roofPeak)+peak('C 棟峰值',violet,record.ideal.roofPeak)
   }else if(type==='free'){
     title='頂樓位移';
     const standard=s.vertical?r:bare;
-    add(s.vertical?'垂直原設定':'無球原設定',standard.roof,pink);add('完全無阻尼',record.ideal.roof,violet,true);
+    add(s.vertical?'垂直原設定':'B 無球、原阻尼',standard.roof,pink);add(s.vertical?'零阻尼':'C 無球、零阻尼',record.ideal.roof,violet,true);
     summary=peak('原設定峰值',pink,standard.roofPeak)+peak('無阻尼峰值',violet,record.ideal.roofPeak)
   }else if(type==='compare'){
     title='頂樓位移';
-    add('有阻尼球',r.roof,cyan);add('無阻尼球',bare.roof,pink,true);
+    add('A 有阻尼球',r.roof,cyan);add('B 無阻尼球',bare.roof,pink,true);
     const reduction=bare.roofPeak?100*(1-r.roofPeak/bare.roofPeak):null;
     summary=peak('有球峰值',cyan,r.roofPeak)+peak('無球峰值',pink,bare.roofPeak)+metric(reduction<0?'峰值增加':'峰值降低',reduction===null?'—':fix(Math.abs(reduction),2),reduction<0?pink:cyan,'%');
   }else if(type==='floors'){
@@ -1044,7 +1188,7 @@ function side(show){
 $('mobileParams').onclick=()=>side(true);
 for(const id of ['backdrop','return','closeSide'])$(id).onclick=()=>side(false);
 window.addEventListener('keydown',e=>{
-  if($('dialog').open)return;
+  if($('dialog').open||$('skyLab').open)return;
   if(e.key==='Escape'){side(false);$('exportMenu').hidden=true;$('download').setAttribute('aria-expanded','false')}
   if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('toggle').click()}
 });
@@ -1243,11 +1387,11 @@ function timeString(r,d){
 }
 function reportRows(rec){
   const {s,run,bare,ideal}=rec;
-  const z='ζ = '+fix(s.zeta*100,1)+'%';
+  const z='結構阻尼 '+Number(fix(s.zeta*100,1))+'%';
   return [
-    {name:s.vertical?'垂直模式':'有阻尼球',desc:z,model:run,col:cyan},
-    ...s.vertical?[]:[{name:'無阻尼球',desc:z,model:bare,col:pink}],
-    {name:'完全無阻尼',desc:'無球，ζ = 0',model:ideal,col:violet}
+    {name:s.vertical?'垂直模式':'A 有球',desc:z,model:run,col:cyan},
+    ...s.vertical?[]:[{name:'B 無球',desc:z,model:bare,col:pink}],
+    {name:s.vertical?'無阻尼':'C 無球',desc:'結構阻尼 0%',model:ideal,col:violet}
   ]
 }
 function showTime(){
@@ -1284,7 +1428,7 @@ $('compareTime').onclick=()=>{
   cached[s.dur]=timeSummary(record);
   modal('搖晃多久，震後多久才平穩？',`
   <p>固定波形類型、主頻 <b>${fix(s.f)} Hz</b>、地表加速度峰值 <b>${fix(s.amp*G*100)} Gal</b> 與結構參數。下表時間從地震停止的瞬間起算，單位為秒。</p>
-  <div class="scrollTable"><table class="dataTable timingTable"><thead><tr><th>搖晃時間</th><th>估計震度</th>${rows.map(r=>'<th style="color:'+r.col+'">'+r.name+'</th>').join('')}</tr></thead><tbody id="otherTimes"></tbody></table></div>
+  <div class="scrollTable"><table class="dataTable timingTable"><thead><tr><th>搖晃時間</th><th>估計震度</th>${rows.map(r=>'<th style="color:'+r.col+'">'+r.name+'<br><small>'+r.desc+'</small></th>').join('')}</tr></thead><tbody id="otherTimes"></tbody></table></div>
   <p class="ref" id="tableNote">正在計算其他持續時間…</p>
   <h3>平穩的判定方式</h3>
   <p>每一棟都檢查相對地基的 101 個樓層。各層位移小於 3 mm，且速度小於 3 mm/s，連續滿 2 秒並在剩餘觀察時間內沒有再次超標，才列為平穩。未施加地震時直接記為 0 秒。以樓層反應為準，球體擺幅另列。</p>
@@ -1348,7 +1492,7 @@ function openFloor(f){
     if(!s.vertical)html+='<h3>為什麼有些樓層方向相反？</h3><p>第一模態沿高度往同側彎曲。第二與第三模態在不同高度會改變正負號，各樓層將三個分量相加後，就可能分別往左和往右。地基的振型值均為 0。</p>';
     if(!s.vertical){
       const bare=record.bare,other=level(bare,s,l,at),ideal=record.ideal;
-      const table='<table class="dataTable"><thead><tr><th>相對地基</th><th class="tint">有阻尼球</th><th style="color:'+pink+'">無阻尼球</th><th style="color:'+violet+'">完全無阻尼</th></tr></thead><tbody>'+
+      const table='<table class="dataTable"><thead><tr><th>相對地基</th><th class="tint">A 有球</th><th style="color:'+pink+'">B 無球</th><th style="color:'+violet+'">C 無球<br>零阻尼</th></tr></thead><tbody>'+
         parts.map((v,i)=>'<tr><td>第 '+(i+1)+' 模態</td><td>'+sign(100*v*run.q[i][at],3)+'</td><td>'+sign(100*v*bare.q[i][at],3)+'</td><td>'+sign(100*v*ideal.q[i][at],3)+'</td></tr>').join('')+
         '<tr><th>合計 (cm)</th><th>'+sign(100*u,3)+'</th><th>'+sign(100*other,3)+'</th><th>'+sign(100*level(ideal,s,l,at),3)+'</th></tr></tbody></table>';
       html=table+'<p>同時刻的位移差 |u<sub>有</sub> − u<sub>無</sub>| = <b class="tint">'+fix(100*Math.abs(u-other),3)+' cm</b></p><h3>有阻尼球的位移計算</h3>'+html;
@@ -1364,7 +1508,7 @@ function help(){
   const {s,run}=record;
   modal('模型說明與公式',`
     <h3>如何觀察大樓彎曲</h3>
-    <p>水平模式從左到右為有阻尼球、無阻尼球、完全無阻尼。前兩棟的結構阻尼比相同，第三棟移除阻尼球並將結構阻尼比設為零。各棟共用基礎結構的質量、剛度、初始條件、地震波、時鐘與變形倍率。按「從頭播放」可由 0 秒開始。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
+    <p>A 棟有金色阻尼球。B、C 兩棟都沒有球。A、B 兩棟的結構阻尼比相同，C 棟把結構阻尼比設為零。右上方的特寫只顯示 A 棟的球。各棟共用基礎結構的質量、剛度、初始條件、地震波、時鐘與變形倍率。按「從頭播放」可由 0 秒開始。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
     <p>「相對地基」扣除地面運動，虛線是未變形時的中心軸。「含地面位移」會加回地面位移。正向為右或上。比較不同地震強度時，可選同一個固定倍率。超出畫面時會改回自動倍率。放大倍率僅改變顯示，以塔身高度約 448 m 換算，樓高、外觀與阻尼球特寫採示意比例。曲線與峰值採相對地基位移，另有標示者除外。</p>
     <h3>如何比較阻尼效果</h3>
     <p>「震後差異」會切換到雙棟模式，跳至地震結束後有球與無球兩棟頂樓位移差絕對值最大的時刻。若選自動倍率，畫面會以該時刻前 3 秒起至觀察結束的兩棟最大變形決定共同倍率，最早從地震結束時算起。回到更早時刻即恢復全程倍率。固定倍率可用於比較不同強度。</p>
@@ -1428,6 +1572,329 @@ syncSettings();rebuild();
 new ResizeObserver(()=>{if(record)draw()}).observe($('view'));
 window.addEventListener('resize',()=>{if(window.innerWidth>1050&&$('params').classList.contains('show'))side(false);draw()});
 
+
+function showDampingCases(){
+  if(delay)rebuild();
+  const {s}=record,z=Number(fix(s.zeta*100,1))+'%';
+  const critical=2*M*TAU*FREQ[0]/1e6;
+  const type=s.zeta===0?'無阻尼':s.zeta<1?'欠阻尼':s.zeta>1?'過阻尼':'臨界阻尼';
+  const body=s.zeta>0?'B 棟仍會靠結構本身消耗振動能量，搖晃會逐漸減弱。':'目前結構阻尼已設為 0%，所以 B、C 兩棟的反應完全相同。';
+  modal('三棟差在哪？',`
+    <p><b class="tint">只有 A 棟有金色阻尼球。</b> B、C 都把球拿掉了。再看「結構阻尼」，它表示大樓本身消耗振動能量的能力，例如材料變形、接合處微小摩擦都可能消耗能量。</p>
+    <table class="dataTable caseTable">
+    <thead><tr><th>棟別</th><th>阻尼球</th><th>結構阻尼比</th></tr></thead>
+    <tbody><tr><th style="color:${cyan}">A 棟</th><td>有</td><td>${z}</td></tr>
+    <tr><th style="color:${pink}">B 棟</th><td>無</td><td>${z}</td></tr>
+    <tr><th style="color:${violet}">C 棟</th><td>無</td><td>0%</td></tr></tbody></table>
+    <h3>左側「結構阻尼比 ζ」調的是哪裡？</h3>
+    <p>目前滑桿設定 ${z}，A、B 棟各模態都使用這個比例。C 棟固定 0%。把 ζ 調到 0%，B 與 C 就會完全重疊。另一支「阻尼球阻尼比 ζ<sub>d</sub>」目前是 ${Number(fix(100*s.zd,1))}%，只改變 A 棟球體與樓層間的阻尼器。</p>
+    <div class="math">ζ = c / c<sub>cr</sub> = ${fix(s.zeta,3)} = ${z}<br>c<sub>cr</sub> = 2mω = 2√(mk)<br>c₁ = ${fix(s.zeta,3)} × ${fix(critical,3)} ≈ ${fix(critical*s.zeta,3)} MN·s/m</div>
+    <p class="ref">以第一模態為例，m = 132,000 公噸，ω₁ = 2π × 0.15 rad/s。按目前的 ζ，單獨觀察 B 棟的第一模態屬於${type}。</p>
+    <button class="link tint" id="goZ">調整結構阻尼比 ζ →</button>
+    <h3>比 A、B，觀察阻尼球的作用</h3>
+    <p>兩棟的結構阻尼比相同，只有 A 棟多了阻尼球及其阻尼器。球與樓層相對運動，可透過阻尼器消耗能量。右方特寫只顯示 A 棟的球。</p>
+    <h3>比 B、C，觀察大樓本身的阻尼</h3>
+    <p>${body}C 棟是理想模型，結構也不消耗能量。只要地震結束時還有振動能量，就會繼續搖晃。</p>
+    <div class="math">地震停止後，取單一模態說明<br>B 棟　mẍ + cẋ + kx = 0<br>C 棟　mẍ + kx = 0<br>ζ = c / (2√(mk))</div>
+    <p>m 代表質量，k 代表勁度，c 是阻尼係數，ζ 是阻尼比。舉例來說，ζ = 2% 表示阻尼係數是臨界阻尼係數的 2%。振幅每秒減少多少，還要看自然頻率。</p>
+    <p class="ref">${s.amp?'比較一段時間的曲線，避免把振動經過零點的瞬間誤認為已經停止。':'目前地表加速度為零，三棟都從靜止開始，沒有振動。'}</p>
+    <button class="primary" id="watch60">看震後 60 秒</button>`);
+  $('goZ').onclick=()=>{
+    $('dialog').close();
+    if(innerWidth<=1050)side(true);
+    $('zeta').focus({preventScroll:true});$('wrapzeta').scrollIntoView({block:'nearest'})
+  };
+  $('watch60').onclick=()=>{
+    if($('params').classList.contains('show'))side(false);
+    $('dialog').close();previewing=false;stop();at=(s.dur+60)*HZ;chooseLayout(3)
+  }
+}
+$('whyThree').onclick=$('zHelp').onclick=showDampingCases;
+$('zeta').setAttribute('aria-describedby','eqzeta');
+$('zd').setAttribute('aria-describedby','eqzd');
+if(location.hash==='#damping')showDampingCases();
+
+// The independent variable is height above the fixed base of the model in m.
+// This is a kinematics demonstration with a point of light, not equipment data.
+const FHEIGHT=448, FWIDE=39, FRAD=Math.PI/180, FCOMP=30;
+const modeSlope=phi.map((v,l)=>roots.map((b,j)=>{
+  const x=b*l/101,k=(Math.cosh(b)+Math.cos(b))/(Math.sinh(b)+Math.sin(b));
+  return b*(Math.sinh(x)+Math.sin(x)-k*(Math.cosh(x)-Math.cos(x)))/((j===1?-2:2)*FHEIGHT)
+}));
+function bendAngle(m,s,l,i){
+  if(s.vertical)return 0;
+  const p=modeSlope[l];
+  return Math.atan(p[0]*m.q[0][i]+p[1]*m.q[1][i]+p[2]*m.q[2][i])
+}
+function floorState(rec,m,l,i){
+  const s=rec.s,ground=rec.ground,vert=s.vertical;
+  const j0=Math.max(0,i-1),j1=Math.min(m.n-1,i+1),dt=(j1-j0)/HZ;
+  const beta=bendAngle(m,s,l,i);
+  const omega=i?(bendAngle(m,s,l,j1)-bendAngle(m,s,l,j0))/dt:0;
+  const vel=(ground.vg[i*2]||0)+(i?(level(m,s,l,j1)-level(m,s,l,j0))/dt:0);
+  const u=(ground.xg[2*i]||0)+level(m,s,l,i);
+  const r=FWIDE*halfAt(l);
+  return {beta,omega,r,x:vert?0:u,y:FHEIGHT*l/101+(vert?u:0),vx:vert?0:vel,vy:vert?vel:0}
+}
+function vectorAt(state,d){
+  const {x,y,vx,vy,beta,omega,r}=state;
+  const a=45*FRAD-d*beta,rx=d*r*Math.cos(beta),ry=-d*r*Math.sin(beta);
+  const ux=vx+omega*ry+d*FCOMP*Math.SQRT2*Math.cos(a);
+  const uy=vy-omega*rx+FCOMP*Math.SQRT2*Math.sin(a);
+  return {d,x:x+rx,y:y+ry,vx:ux,vy:uy,angle:Math.atan2(uy,Math.abs(ux))/FRAD,tilt:a/FRAD,apex:Math.max(0,uy/G)}
+}
+function lightAt(v,t){return {x:v.x+t*v.vx,y:v.y+t*(v.vy-G*t/2)}}
+function quietLight(l,d){return {x:d*FWIDE*halfAt(l),y:FHEIGHT*l/101,vx:d*FCOMP,vy:FCOMP,d,apex:FCOMP/G}}
+function sampleRange(rec,m){
+  const store=rec.scanCache??(rec.scanCache=new Map());
+  if(store.has(m))return store.get(m);
+  let lo=90,hi=-90,vy=Infinity,rot=0;
+  for(let l=75;l<=101;l++){
+    for(let i=0;i<=rec.s.dur*HZ;i++){
+      const b=floorState(rec,m,l,i);
+      rot=Math.max(rot,Math.abs(b.beta)/FRAD);
+      for(let d=-1;d<=1;d+=2){
+        const v=vectorAt(b,d);
+        lo=Math.min(lo,v.angle);hi=Math.max(hi,v.angle);vy=Math.min(vy,v.vy)
+      }
+    }
+  }
+  const range={lo,hi,vy,rot};
+  store.set(m,range);return range
+}
+// In the extended, hypothetical path the moving ground is the end of the plot.
+// Only time is used for clipping. Ground coordinates are never a displayed result.
+function clipFlight(rec,idx,v){
+  const gy=t=>rec.s.vertical?(rec.ground.xg[2*(idx+Math.round(t*HZ))]||0):0;
+  let t=0;
+  for(let i=1;i<=HZ*50;i++){
+    t=i/HZ;
+    if(lightAt(v,t).y<=gy(t))break
+  }
+  return t
+}
+
+// Parametric light trails. Everything is a function of simulated time,
+// including the glitter, so scrubbing backward reproduces the same frame.
+function blossom(c,x,y,scale,age,d){
+  if(age<0||age>=2.7)return;
+  const rng=noise(d>0?5349:1983),p=d>0?['#ff3467','#e950be','#ff959d','#ff437b']:['#ff9b2e','#ffdd60','#ff8f19','#ffca40'];
+  c.save();c.globalCompositeOperation='screen';
+  glow(c,x,y,118*scale,p[0],.30*Math.max(0,1-age/2.25));
+  const baseR=80*scale*(1-Math.exp(-age*2.35));
+  const fade=Math.min(1,age*8)*Math.max(0,1-age/1.92);
+  for(let j=0;j<54;j++){
+    const angle=TAU*(j+.18*Math.cos(j*23))/54;
+    const ca=Math.cos(angle),sa=Math.sin(angle);
+    const R=baseR*(.84+.14*Math.sin(j*71)),col=p[j%4];
+    c.globalAlpha=fade*(j%3?.82:.5);
+    const edgeX=x+R*ca,edgeY=y+R*sa+G*age*age*scale/2;
+    const trail=c.createLinearGradient(x,y,edgeX,edgeY);
+    trail.addColorStop(0,col+'15');trail.addColorStop(.56,col+'af');trail.addColorStop(1,col);
+    c.strokeStyle=trail;c.lineWidth=Math.max(.75,1.45*scale);c.beginPath();c.moveTo(x,y);
+    c.quadraticCurveTo(x+.6*R*ca,y+.6*R*sa,edgeX,edgeY);c.stroke();
+    glow(c,edgeX,edgeY,5*scale,col,fade*.8)
+  }
+  c.globalAlpha=1;glow(c,x,y,22*scale,p[1],fade);
+  glow(c,x,y,(22+age*18)*scale,'#fff5c7',Math.exp(-age*5));
+  const decay=t=>(1-Math.exp(-2.35*t))*.4255;
+  for(let i=0;i<258;i++){
+    const theta=i*2.3999632+.04*rng(),z=2*rng()-1,inner=i>172;
+    const speed=(inner?83:190)*(.87+.23*rng())*(i%4?Math.sqrt(1-z*z):1);
+    const vx=speed*Math.cos(theta),vy=speed*Math.sin(theta);
+    const t=age-.075*rng(),life=(inner?.87:1.25)+rng()*(inner?.74:1.33);
+    const col=inner?(i%2?'#b0fcff':'#6cd1ff'):p[i%4],jitter=.35+rng()*.65;
+    if(t<0||t>life)continue;
+    const point=(s)=>[x+scale*vx*decay(s),y+scale*(vy*decay(s)+G*s*s*.5)];
+    const k=Math.min(1,Math.max(0,(life-t)*2.3))*(.58+.42*Math.sin(t*31+i)**2);
+    let tip=point(t),prior=tip;
+    for(let j=1;j<=5;j++){
+      const q=point(Math.max(0,t-j*(.081+.049*jitter)));
+      c.globalAlpha=k*(6-j)*.154;
+      stroke(c,...prior,...q,col,Math.max(.52,scale*(1.35-j*.14)));
+      if(j===3&&i%5===0)circle(c,...q,.88,'#ffdd9b');
+      prior=q
+    }
+    c.globalAlpha=k;circle(c,...tip,Math.max(.56,1.39*jitter*scale),i%4?col:'#fff9db');
+    if(i%2===0)glow(c,...tip,4.5*scale,col,k*.69)
+  }
+  c.restore()
+}
+function skyDraw(st){
+  const box=canvas($('skyView'));if(!box)return;
+  const {w,h,c}=box,{rec,m,l,index,arcs,tick,full}=st,{s,ground}=rec;
+  const age=(tick-index)/HZ,now=tick/HZ,margin=w<450?10:18;
+  const tall=Math.max(573,...arcs.map(a=>lightAt(a,a.apex).y+(full?20:95)));
+  const span=Math.max(full?390:234,...arcs.map(a=>Math.abs(lightAt(a,full?a.limit:a.apex).x)+(full?10:97)));
+  const scale=Math.min((h-93)/tall,(w*.5-margin)/span),mid=w*.5;
+  const base=h-46-Math.max(0,h-93-tall*scale)*.44;
+  const xy=({x,y})=>[mid+scale*x,base-scale*y];
+  const groundNow=ground.xg[tick*2]||0;
+  city(c,w,h,base);
+  const q=renderTower(c,w,h,base,scale*FHEIGHT,scale*FWIDE,mid,m,s,scale,groundNow,true,st.hasBall,st.col,tick);
+  const cityLine=s.vertical?base-groundNow*scale:base;
+  stroke(c,0,cityLine,w,cityLine,'#8b9ebc',1);
+  label(c,mid+FWIDE*scale*1.7+5,cityLine-11,'地面','#d1d9ec',12,'left');
+  const fy=q.Y[l],fx=q.X[l],radius=FWIDE*halfAt(l)*scale;
+  const dark='#071829c9';
+  stroke(c,margin,fy,w-margin,fy,'#ffdb8c70',.9,[3,5]);
+  const fyTag=Math.min(fy+42,base-55);
+  fill(c,mid-23,fyTag-10,46,21,dark);
+  label(c,mid,fyTag,l+'F','#ffdd99',13,'center',true);
+  stroke(c,fx-radius,fy,fx+radius,fy,'#ffd480',2.3);
+  const ghost=$('ghost').checked;
+  for(let v of arcs){
+    const ref=quietLight(l,v.d),color=v.d===1?'#ff90b0':'#ffdc80';
+    function path(a,t,col,thickness,dash){
+      if(t<=0)return;
+      c.beginPath();c.strokeStyle=col;c.lineWidth=thickness;c.setLineDash(dash);
+      for(let i=0;i<=110;i++){
+        const pt=xy(lightAt(a,i*t/110));
+        if(i)c.lineTo(...pt);else c.moveTo(...pt)
+      }
+      c.stroke();c.setLineDash([])
+    }
+    const cutoff=full?v.limit:v.apex,done=age>cutoff;
+    if(ghost)path(ref,full?(ref.vy+Math.sqrt(ref.vy**2+2*G*ref.y))/G:ref.apex,'#e3eaffac',2,[4,5]);
+    if(age<0)continue;
+    path(v,cutoff,color+'5f',1.25,[2,4]);
+    path(v,Math.min(age,cutoff),color+(done?'bf':'ee'),1.7,[]);
+    const start=xy(v);
+    circle(c,...start,2.4,'#fff3bf');glow(c,...start,8,'#ffc475',.81);
+    if(age>=0&&!done){
+      const z=xy(lightAt(v,age));
+      glow(c,...z,11,color,.85);circle(c,...z,2.45,'#fffde6');
+      for(let i=1;i<19;i++){
+        const dt=age-i*.019;if(dt<0)break;
+        const trail=xy(lightAt(v,dt));c.globalAlpha=(19-i)/21;
+        circle(c,trail[0]+Math.sin(170*dt)*.84,trail[1],1.12,color)
+      }
+      c.globalAlpha=1;
+    }
+    if(!full)blossom(c,...xy(lightAt(v,v.apex)),scale,age-v.apex,v.d);
+    if(age<.9){
+      const a=Math.atan2(v.vy,v.vx),r=w<460?29:44,dx=Math.cos(a)*r,dy=-Math.sin(a)*r;
+      const x=start[0]+dx,y=start[1]+dy;
+      stroke(c,...start,x,y,color,2);
+      poly(c,[[x,y],[x-.22*dx-.086*dy,y-.22*dy+.086*dx],[x-.22*dx+.086*dy,y-.22*dy-.086*dx]],color);
+      const left=v.d<0,tx=x+v.d*7,ty=y-10;
+      fill(c,tx-(left?65:3),ty-10,68,20,dark);
+      label(c,tx,ty,fix(v.angle,2)+'°',color,13,left?'right':'left',true)
+    }
+  }
+  const rel=level(m,s,l,tick),peak=m.highest||1;
+  $('gaugeDot').style.left=(50+48*rel/peak)+'%';$('gaugeNum').textContent=cm(rel)+' cm';
+  $('skyTimer').textContent=s.amp===0?'無地震 · '+fix(now,1)+' s':now<s.dur?'地震中 · '+fix(now,1)+' s':'震後 '+fix(now-s.dur,1)+' s';
+  const rising=arcs.every(v=>age<v.apex),high=arcs.some(v=>age<v.apex);
+  const status=age<0?'等待射出':age===0?'射出瞬間':rising?'向上飛行':high?'接近最高點':full?
+    (arcs.every(v=>age>=v.limit)?'光點抵達地面':'越過最高點後下落'):
+    (arcs.every(v=>age>v.apex+2.7)?'綻放結束':'空中綻放');
+  $('skyStatus').textContent=status;
+  $('skyClock').textContent=fix(now)+' s';
+  $('skyElapsed').textContent=(age<0?'距射出 ':'射出後 ')+fix(Math.abs(age),2)+' s';
+  $('skyScrub').value=tick;paintSlider($('skyScrub'))
+}
+
+const sky=$('skyLab');
+const demoSky={l:75,ratio:.5,which:0,full:false,raf:0,playing:false,preview:true};
+for(let l=75;l<=101;l++)$('skyLevel').add(new Option(l+'F',l));
+for(let g=0;g<GRADES.length;g++)$('skyGrade').add(new Option(GRADES[g],g));
+function skyStop(){
+  const a=demoSky;
+  cancelAnimationFrame(a.raf);a.playing=false;
+  $('skyPlay').textContent=a.preview||a.tick>=a.end?'重播施放':'播放';
+}
+function skySet(preview=true){
+  const a=demoSky;
+  skyStop();
+  const rec=record,s=rec.s,vert=s.vertical,idx=Math.round(s.dur*a.ratio*HZ),l=a.l;
+  const which=vert?Math.min(1,a.which):a.which;
+  const row=reportRows(rec)[which],m=row.model,b=floorState(rec,m,l,idx);
+  const arcs=[vectorAt(b,-1),vectorAt(b,1)];
+  for(const v of arcs)v.limit=clipFlight(rec,idx,v);
+  const last=Math.max(...arcs.map(v=>a.full?v.limit:v.apex+2.8));
+  const end=idx+Math.ceil(last*HZ);
+  const peek=a.full?end:idx+Math.round((Math.max(...arcs.map(z=>z.apex))+.88)*HZ);
+  Object.assign(a,{rec,m,index:idx,col:row.col,hasBall:which===0&&!vert,arcs,end,preview,tick:preview?peek:idx});
+  const scan=sampleRange(rec,m);
+  $('skyGrade').options[0].textContent='約 '+GRADES[rec.ground.grade];
+  $('skyGrade').value=$('grade').value==='estimate'?'auto':$('grade').value;
+  $('skyLevel').value=l;
+  Array.from($('skyDur').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(s.dur===DURATIONS[j])));
+  Array.from($('skyTower').children).forEach((btn,j)=>{
+    btn.hidden=!reportRows(rec)[j];const item=reportRows(rec)[j];
+    btn.textContent=item?.name||'';
+    if(item){const note=document.createElement('small');note.textContent=item.desc;btn.append(note)}
+    btn.setAttribute('aria-pressed',String(which===j))
+  });
+  $('bloom').setAttribute('aria-pressed',String(!a.full));$('fall').setAttribute('aria-pressed',String(a.full));
+  $('skyRelease').max=s.dur*100;$('skyRelease').value=Math.round(idx/HZ*100);paintSlider($('skyRelease'));
+  $('skyWhen').textContent=fix(idx/HZ)+' 秒';$('skyEnd').textContent=s.dur+' 秒結束';
+  $('skyMarker').style.left='calc('+idx/end*100+'% + '+(7-14*idx/end)+'px)';
+  $('skyScrub').max=end;
+  $('gaugeName').textContent=l+'F 相對地基'+(vert?' ↕':' ↔');
+  $('skyBeta').textContent='樓層轉角 '+sign(b.beta/FRAD,3)+'°';
+  $('skyLeft').textContent=fix(arcs[0].angle,3)+'°';$('skyRight').textContent=fix(arcs[1].angle,3)+'°';
+  $('skyLV').textContent=sign(arcs[0].vy,2)+' m/s';$('skyRV').textContent=sign(arcs[1].vy,2)+' m/s';
+  const down=Math.min(arcs[0].vy,arcs[1].vy);
+  $('skyAnswer').textContent=down<0?'此設定出現向下的初速，已超出一般示範範圍。':down===0?'至少一側初速水平，之後受重力下落。':
+    (a.full?'兩側都先上升，越過最高點後才下落。':'兩側初速均朝上，光點在最高點綻放。');
+  $('skyScan').innerHTML='本棟 '+(vert?'垂直':'水平')+'地震全程 · 75–101F 兩側<br>對地仰角 <b>'+fix(scan.lo,2)+'° ～ '+fix(scan.hi,2)+'°</b>　'+(scan.vy>0?'皆朝上':scan.vy<0?'有朝下情形':'含水平方向');
+  const beyond=(a.hasBall&&m.stroke>1.5)||m.highest>4.48;
+  $('skyWarning').hidden=!beyond;
+  $('skyWarning').textContent=a.hasBall&&m.stroke>1.5?'球體擺幅超過 150 cm，未模擬限位碰撞，結果僅供示意。':'變形超出小變形示範範圍，結果僅供示意。';
+  $('skyNote').textContent=(a.full?'虛擬光點未綻放，受重力作用後落下。':'光點在最高點綻放。切換「延伸拋物線」可觀察之後的下落。')+'這是理想拋體示範，不能用來判斷真實煙火安全。';
+  $('skyScope').textContent='本次使用'+(vert?'垂直':'水平')+'地震，主頻 '+fix(s.f)+' Hz，輸入峰值 '+fix(s.amp*G*100)+' Gal。仰角範圍採目前棟別，從 0 秒到 '+s.dur+' 秒，每 1/240 秒檢查 75 至 101 樓兩側。選定的射出時刻取最近的計算時間點。變更震度和秒數會同步更新主畫面。';
+  skyStop();skyDraw(a)
+}
+function skyPlay(){
+  const a=demoSky;
+  if(a.playing){skyStop();return}
+  if(a.preview||a.tick>=a.end)a.tick=Math.max(0,a.index-HZ);
+  a.preview=false;a.playing=true;
+  let then=performance.now(),remainder=0;
+  $('skyPlay').textContent='暫停';
+  function step(t){
+    if(!a.playing||!sky.open)return;
+    remainder+=Math.max(0,Math.min(.15,(t-then)/1000))*HZ*Number($('skySpeed').value);then=t;
+    a.tick=Math.min(a.end,a.tick+Math.floor(remainder));remainder%=1;
+    skyDraw(a);
+    if(a.tick>=a.end){skyStop();return}
+    a.raf=requestAnimationFrame(step)
+  }
+  a.raf=requestAnimationFrame(step)
+}
+function skySeek(i){demoSky.preview=false;demoSky.tick=i;skyStop();skyDraw(demoSky)}
+$('skyPlay').onclick=skyPlay;
+$('skyRewind').onclick=()=>skySeek(0);
+$('skyInstant').onclick=()=>skySeek(demoSky.index);
+$('skyScrub').oninput=e=>skySeek(+e.target.value);
+$('skyRelease').oninput=e=>{demoSky.ratio=+e.target.value/(record.s.dur*100);skySet(false)};
+$('skyLevel').onchange=e=>{demoSky.l=+e.target.value;skySet()};
+$('skyGrade').onchange=e=>{$('grade').value=e.target.value;$('grade').onchange();skySet()};
+Array.from($('skyDur').children).forEach((btn,j)=>btn.onclick=()=>{$('durations').children[j].click();skySet()});
+Array.from($('skyTower').children).forEach((btn,j)=>btn.onclick=()=>{demoSky.which=j;skySet()});
+$('bloom').onclick=()=>{demoSky.full=false;skySet()};
+$('fall').onclick=()=>{demoSky.full=true;skySet()};
+$('ghost').onchange=()=>{$('zeroLegend').hidden=!$('ghost').checked;skyDraw(demoSky)};
+$('skyClose').onclick=()=>sky.close();
+sky.onclose=()=>{
+  skyStop();document.body.classList.remove('inSky');
+  if(location.hash==='#fireworks')try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+};
+sky.onclick=e=>{if(e.target===sky){const r=sky.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sky.close()}};
+function openSky(){
+  if(sky.open)return;
+  if(delay)rebuild();
+  stop();$('exportMenu').hidden=true;$('download').setAttribute('aria-expanded','false');
+  document.body.classList.add('inSky');sky.showModal();sky.scrollTop=0;
+  skySet();
+}
+$('openSky').onclick=openSky;
+new ResizeObserver(()=>{if(sky.open&&demoSky.rec)skyDraw(demoSky)}).observe($('skyView'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&sky.open)skyStop()});
+window.addEventListener('hashchange',()=>{if(location.hash==='#fireworks')openSky()});
+if(location.hash==='#fireworks')openSky();
 
 </script>
 </body></html>
