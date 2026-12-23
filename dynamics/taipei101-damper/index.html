@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>台北 101｜地震與阻尼模擬</title>
+<title>台北 101｜雙棟地震與阻尼模擬</title>
 <meta name="description" content="觀察台北 101 不同樓層的變形、阻尼球擺動與頂樓位移歷時，透過參數公式探索結構動力學。">
 <style>:root{color-scheme:dark;--bg:#080f1b;--panel:#101c2c;--line:#253648;--muted:#a1b2c8;--text:#edf4ff;--cyan:#53e2da;--gold:#ffd073;--amber:#ffbe60;--blue:#80adff;--pink:#ff8f99;--ui:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:clamp(12px,1.18vw,22px);--edge:clamp(16px,2vw,36px)}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1rem/1.5 var(--ui);font-variant-numeric:tabular-nums}svg{flex:none}button,input,select{font:inherit;color:inherit;margin:0}button,select{cursor:pointer;border:1px solid #30435a;background:#18283c;border-radius:8px;font-size:.9rem;font-weight:500;min-height:36px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px;white-space:nowrap;transition:background .14s,border-color .14s}button:hover,select:hover{border-color:#57768f;background-color:#20354c}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #88f4e7;outline-offset:2px}button:active{transform:translateY(1px)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23bcd2e4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding:4px 31px 4px 11px}option{background:#132338;color:var(--text)}
@@ -29,6 +29,34 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 @media (min-width:1051px) and (max-height:811px){main{min-height:690px;height:calc(100dvh - 86px)}.top{height:57px}main{margin-block:12px}.field{padding:4px 0}.settings{padding-block:8px}.wave{margin:6px 0 2px}}
 @media (max-width:1050px){.field{padding:6px 0}.settings{padding-top:10px}.phead{padding-block:7px;min-height:44px}.wave{margin:9px 0 4px}.divider{margin:4px 0}.settings input{height:20px}}
 @media(max-width:775px){.mark{pointer-events:auto}.over select:last-child{width:119px}.over select:first-child{width:106px}}
+.pickGrade,.gradeLine{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pickGrade{margin:12px 0 2px}.pickGrade label{flex:1;white-space:nowrap;font-size:.93rem}.pickGrade select,.pickGrade button{min-height:33px;padding-block:4px}.pickGrade select{color:#a1fdf2;min-width:96px;background-color:#133541;border-color:#285f66;font-weight:600}.pickGrade button{padding-inline:8px;color:var(--gold);font-size:.87rem}#ref478[aria-pressed=true]{border-color:var(--gold)}
+.gradeLine{color:#abbed0;font-size:.85rem}.gradeLine .link{color:var(--cyan);min-height:24px;padding:0 3px}.wave{margin-top:6px}
+.over{gap:6px;align-items:center}.over #layoutMode{pointer-events:auto;flex:none;background:#0a1928;padding:2px}.over .seg button{font-size:.84rem;min-height:26px;padding:2px 11px}
+.over #zoom{width:116px}.headPair{position:absolute;top:52px;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;}
+.headPair button{display:flex;flex-direction:column;gap:0;align-items:center;justify-content:center;line-height:1.4;border:0;background:transparent;padding:4px;margin:auto}
+.headPair button:hover,#between button:hover{background:#21435c}.headPair span{font-size:.96rem;font-weight:600;color:#e1efff;display:flex;align-items:center;gap:7px}
+.headPair span:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+#withHead,#withHead span:before{color:var(--cyan)}
+#withoutHead,#withoutHead span:before{color:#ff968a}
+.headPair b{font:600 clamp(1.08rem,1.65vw,1.62rem)/1.3 var(--mono);margin-top:1px}.headPair small{font:400 .84rem var(--ui)}
+#between button{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:.8rem;line-height:1.55;color:#d3e3f1;background:#102337cf;border:1px solid #52708677;border-radius:6px;min-height:0;padding:0 6px}
+#diffRow{position:absolute;bottom:6px;width:100%;text-align:center;font-size:.88rem;color:#bfd1e2;line-height:23px}
+#diffRow b{font:600 1rem var(--mono);color:white;margin-left:10px}
+#traceWrap{min-width:0;flex:1;position:relative;height:34px;max-width:360px}#trace{cursor:crosshair;touch-action:none}
+.sceneFoot{padding:8px 14px}.dual #alert{padding:3px 8px;bottom:3px;background:#261e20ed}
+#gapButton{border-color:#2a696b;color:var(--cyan);background:#16323e}#gapButton:hover{background:#214654}#gapButton:disabled{opacity:.55;cursor:default}
+.timeOpts{gap:6px}.transport{gap:13px;padding-inline:14px}.playtools{gap:6px}.timeOpts button{padding-inline:10px}
+#view:not(.dual) .over{justify-content:space-between}
+#inputRead b{display:inline-block;font-size:.91rem}
+@media(min-width:1051px){.field{padding:clamp(4px,calc((100vh - 794px)*.047),11px) 0}.field label{font-size:.91rem}.phead{padding-block:9px}.settings{padding-block:12px}.divider{margin:4px 0 1px}.fullLink{padding-block:2px}}
+@media(max-width:1200px){.timeOpts button{padding-inline:7px}.timeOpts .ic{display:none}.transport{gap:8px}.transport .primary{padding-inline:11px}.over #layoutMode button{padding:3px 7px}.over{inset:12px 9px auto}.over #zoom{width:104px}.over select:first-child{width:106px}.clock{font-size:.8rem}.sceneFoot{padding-inline:10px}.pickGrade{gap:5px}.pickGrade select{min-width:88px}}
+@media(max-width:955px) and (min-width:776px){.timeOpts button{font-size:.82rem}.clock{font-size:.8rem}#clock{font-size:.91rem}.transport .primary{font-size:.9rem}.choices{gap:2px}.over .seg button{font-size:.8rem}.over{gap:3px}}
+@media(max-width:775px){.transport{padding:9px 10px;gap:5px}.timeOpts button{font-size:.8rem}.sceneFoot{padding:5px 10px}.headPair b{font-size:1.19rem}.scene{height:clamp(565px,calc(100svh - 192px),744px)}.headPair{top:50px}#design{display:none}.headPair span{font-size:.93rem}}
+@media(max-width:470px){.over{gap:2px;inset:10px 7px auto}.over #layoutMode button{padding:2px 6px;font-size:.82rem}.over #zoom{width:99px}.over select:first-child{width:93px}.over select{font-size:.8rem;padding-inline:6px 20px;background-position:right 4px center}.headPair{top:48px}.headPair b{font-size:1.15rem}.sceneFoot{gap:5px;font-size:.81rem}.sceneFoot .link{font-size:.81rem}.sceneFoot #inputRead b{font-size:.83rem;margin-left:1px}.timeOpts button{min-height:33px;padding-inline:6px}.timeOpts{gap:4px}.transport{padding-inline:7px}.timeOpts select{min-width:55px;padding:4px 17px 4px 6px;background-position:right 4px center}.transport .primary{font-size:.88rem;gap:3px;padding-inline:7px}.transport .primary .ic{width:17px}.playtools{gap:0}.playtools .mini{width:29px}#between button{font-size:.76rem;padding-inline:4px}.dual #alert{font-size:.76rem}}
+@media(max-width:360px){.over #layoutMode button{padding-inline:3px}.over #zoom{width:89px}.over select:first-child{width:90px}.transport .primary .ic{display:none}.timeOpts button{font-size:.76rem;padding-inline:4px}.transport{padding-inline:5px}.pickGrade{gap:4px}.pickGrade button{padding-inline:4px}}
+
+@media(max-width:400px){.headPair b{font-size:1.04rem}.headPair small{font-size:.78rem}.headPair span{font-size:.87rem}}
 </style>
 </head>
 <body>
@@ -47,7 +75,7 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 </defs></svg>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" width="39" height="39"><g fill="none" stroke="#57e3e0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h6l3-9 5 19 5-27 5 22 4-13 3 8h5"/><path opacity=".45" stroke-width="1.4" d="M4 15v-5m3 4V7m27 22v4m-4-7v8"/></g></svg><h1>台北 101 <span>地震與阻尼模擬</span></h1></div>
-<nav><button id="help"><svg class="ic"><use href="#book"/></svg>模型說明</button>
+<nav><button id="design">耐震依據</button><button id="help"><svg class="ic"><use href="#book"/></svg>模型說明</button>
 <div class="exports"><button id="download" aria-label="下載" aria-expanded="false" aria-controls="exportMenu"><svg class="ic"><use href="#dl"/></svg><span>下載</span></button>
 <div id="exportMenu" hidden><button id="csv">模擬數據 · CSV</button><button id="htmlfile">離線網頁 · HTML</button></div></div></nav>
 </div></header>
@@ -57,7 +85,12 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 <div class="phead"><h2><svg class="ic tint"><use href="#tuning"/></svg>參數與公式</h2><button class="link" id="reset"><svg class="ic"><use href="#reseticon"/></svg>還原預設</button><button class="mini mobile" id="closeSide" aria-label="關閉參數"><svg class="ic"><use href="#cross"/></svg></button></div>
 <div class="settings">
 <div class="seg direction" role="group" aria-label="地震方向"><button id="hor" aria-pressed="true">水平地震</button><button id="ver" aria-pressed="false">垂直地震</button></div>
-<label class="wave" for="wave">地震波形<select id="wave"><option value="quake">合成地震波</option><option value="sine">正弦波</option></select></label>
+<div class="pickGrade">
+<label for="grade">模擬震度</label><select id="grade" aria-describedby="gradeStats"><option disabled value="estimate">自訂</option></select>
+<button id="ref478" title="保留波形、頻率與時間，只把 PGA 設為 478 Gal">478 Gal</button>
+</div>
+<div class="gradeLine"><span id="gradeStats"></span><button id="basis" class="link">分級依據</button></div>
+<label class="wave" for="wave">地震波形<select id="wave"><option value="quake">合成地震波</option><option value="sine">正弦波</option><option value="level">震度示範波</option></select></label>
 <div class="formula" id="waveEq"></div><div id="earthInputs"></div>
 <div class="divider" id="sysTitle">結構與阻尼球</div>
 <div id="systemInputs"></div><div id="vertEq" hidden><div class="formula">fᵥ = 2.00 Hz，Tᵥ = 1 / fᵥ = 0.50 s</div><div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)</div><p>樓層愈高，垂直伸縮量愈大。此模式不耦合水平阻尼球。</p></div>
@@ -76,16 +109,25 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 <div id="vcase" hidden>垂直地震 · 軸向伸縮</div>
 </div>
 <div id="view">
-<canvas id="tower" aria-label="大樓逐層變形與樓層位移"></canvas>
+<canvas id="tower" aria-label="有阻尼球與無阻尼球的樓層變形同步比較"></canvas>
 <div class="over">
 <select id="frame" aria-label="位移參考座標"><option value="rel">相對地基</option><option value="abs">含地面位移</option></select>
+<div class="seg" id="layoutMode" role="group" aria-label="大樓顯示方式"><button id="twin" aria-pressed="true">並排</button><button id="solo" aria-pressed="false">單棟</button></div>
 <select id="zoom" aria-label="變形顯示倍率"><option value="auto">自動放大</option><option value="1">原比例 ×1</option><option value="10">固定 ×10</option><option value="25">固定 ×25</option><option value="50">固定 ×50</option><option value="100">固定 ×100</option><option value="150">固定 ×150</option><option value="200">固定 ×200</option><option value="300">固定 ×300</option><option value="500">固定 ×500</option><option value="1000">固定 ×1000</option></select>
+</div>
+<div id="twins">
+<div class="headPair">
+<button id="withHead" title="查看兩棟頂樓位移計算"><span>有阻尼球</span><b id="withNow"></b></button>
+<button id="withoutHead" title="查看兩棟頂樓位移計算"><span>無阻尼球</span><b id="withoutNow"></b></button>
+</div>
+<div id="between"></div>
+<div id="diffRow"><span>頂樓位移差</span><b id="diffNow"></b></div>
 </div>
 <div id="marks"></div>
 <button class="goldLabel" id="goldLink" title="查看 92 樓的位移計算">92F 阻尼球</button>
 <div id="alert" hidden></div>
 </div>
-<div class="sceneFoot"><span id="inputRead">地表加速度 <b id="acc"></b></span><button class="link" id="floorOpen">逐層計算</button></div>
+<div class="sceneFoot"><span id="inputRead">地表加速度 <b id="acc"></b></span><div id="traceWrap"><canvas id="trace" aria-label="共用地震波，拖曳可選擇輸入時刻"></canvas></div><button class="link" id="floorOpen">逐層計算</button></div>
 </article>
 <section class="readouts">
 <article class="card pend">
@@ -111,7 +153,7 @@ dialog{width:min(720px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:
 <div class="clock"><strong id="clock"></strong><span id="phase"></span></div>
 <input type="range" aria-label="模擬時間" id="seek" min="0" max="1000" step="1">
 </div>
-<div class="timeOpts"><button id="jump" title="前往頂樓位移絕對值最大時刻"><svg class="ic"><use href="#peak"/></svg>頂樓峰值</button>
+<div class="timeOpts"><button id="gapButton" title="跳至震後兩棟頂樓位移差距最大的時刻">震後差異</button><button id="jump" title="前往有球棟頂樓相對地基位移絕對值最大時刻"><svg class="ic"><use href="#peak"/></svg>頂樓峰值</button>
 <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
 </section>
 </section>
@@ -137,14 +179,47 @@ const gamma=roots.map((b,i)=> {
 const phi=Array.from({length:102},(_,floor)=>roots.map((b,j)=>shape(j,floor/101)));
 const support=phi[92], tip=phi[101], PV=Array.from({length:102},(_,i)=>Math.sin(Math.PI*.5*i/101));
 function dot(p,y,i=0){return p[0]*y[i]+p[1]*y[i+1]+p[2]*y[i+2]}
+// Educational, one-axis approximation of the CWA workflow.
+// Two passes cancel phase delay. Pad with quiet time to include filter tails.
+const GRADES=['0 級','1 級','2 級','3 級','4 級','5 弱','5 強','6 弱','6 強','7 級'];
+const REF_GAL=478;
+const presetGal=[0,1.5,5,15,40,85,120,190,310,450];
+const galToG=gal=>gal/(100*G);
+function filteredPeak(signal,fc,high){
+  const rate=2*HZ,pad=high?rate*18:rate,seq=new Float64Array(signal.length+2*pad);
+  seq.set(signal,pad);
+  const k=Math.tan(Math.PI*fc/rate),k2=k*k,t=Math.SQRT2*k,inv=1/(1+t+k2);
+  const b0=(high?1:k2)*inv,b1=(high?-2:2)*b0,b2=b0;
+  const a1=2*(k2-1)*inv,a2=(1-t+k2)*inv;
+  function pass(start,end,d){
+    let x1=0,x2=0,y1=0,y2=0;
+    for(let i=start;i!==end;i+=d){
+      const x=seq[i],y=b0*x+b1*x1+b2*x2-a1*y1-a2*y2;
+      seq[i]=y;x2=x1;x1=x;y2=y1;y1=y
+    }
+  }
+  pass(0,seq.length,1);pass(seq.length-1,-1,-1);
+  let peak=0;
+  for(const y of seq)peak=Math.max(peak,Math.abs(y));
+  return peak*100
+}
+function gradeIndex(a,v){
+  return a<.8?0:a<2.5?1:a<8?2:a<25?3:a<80||v<15?4:v<30?5:v<50?6:v<80?7:v<=140?8:9
+}
+function estimate(ag,vg){
+  const pga=filteredPeak(ag,10,false),pgv=filteredPeak(vg,.075,true);
+  return {pga,pgv,grade:gradeIndex(pga,pgv)}
+}
+
+
 function waveform(s){
   // Specify a ground displacement, differentiate it analytically, then normalize
   // both by the sampled peak acceleration. Ends have zero motion and acceleration.
-  const parts=s.wave==='sine'?[[1,1,0]]:
+  const parts=s.wave==='sine'?[[1,1,0]]:s.wave==='level'?[[1,1,.2],[1.28,.14,1.3],[2.95,.13,-.7],[4.1,.13,2.1],[.53,.38,5.3],[.29,.012,.68]]:
     [[1,1,0],[.15/.78,.36,1.5],[.43/.78,.48,.9],[.63,.32,-1.7],[.89,.42,2.6],
      [1.24,.56,1.3],[1.76,.62,.84],[2.31,.38,-2.1],[1.06,.32,1.7],[.37,.16,-1.1]];
   const rows=parts.map(([r,a,phase])=>[TAU*s.f*r,a/(TAU*s.f*r)**2,phase]);
-  const end=s.dur*2*HZ, ag=new Float64Array(end+1), xg=new Float64Array(end+1);
+  const end=s.dur*2*HZ, ag=new Float64Array(end+1), xg=new Float64Array(end+1),vg=new Float64Array(end+1);
   const ramp=s.wave==='sine'?Math.min(.32*s.dur,1/s.f):.36*s.dur;
   let peak=0;
   for(let n=1;n<end;n++){
@@ -155,19 +230,19 @@ function waveform(s){
       de=30*k*k*(1-k)**2/ramp*(t<s.dur/2?1:-1);
       dde=60*k*(1-3*k+2*k*k)/(ramp*ramp);
     }
-    let x=0, a=0;
+    let x=0, a=0,v=0;
     for(const [w,b,phase] of rows){
       const angle=w*t+phase,sn=Math.sin(angle);
-      x+=b*e*sn;
+      x+=b*e*sn;v+=b*(de*sn+e*w*Math.cos(angle));
       a+=b*((dde-w*w*e)*sn+2*w*de*Math.cos(angle));
     }
-    ag[n]=a;xg[n]=x;peak=Math.max(peak,Math.abs(a));
+    ag[n]=a;xg[n]=x;vg[n]=v;peak=Math.max(peak,Math.abs(a));
   }
   const scale=(s.wave==='sine'?1:-1)*s.amp*G/(peak||1);
-  for(let n=0;n<=end;n++){ag[n]*=scale; xg[n]*=scale}
-  return {ag,xg};
+  for(let n=0;n<=end;n++){ag[n]*=scale; xg[n]*=scale;vg[n]*=scale}
+  return {ag,xg,vg,...estimate(ag,vg)};
 }
-function integrate(s,ground,withTMD=true){
+function integrate(s,ground,withTMD=true,checkFloors=withTMD){
   const vert=s.vertical, dim=vert?1:3, use=withTMD && !vert;
   const modes=vert?[TAU*FV]:FREQ.map(x=>x*TAU);
   const wd=TAU*FREQ[0]*s.tune, kd=wd**2, cd=2*s.zd*wd;
@@ -209,7 +284,7 @@ function integrate(s,ground,withTMD=true){
     r[i]=use?y[3]-a92[i]:0;
     if(Math.abs(roof[i])>roofPeak){roofPeak=Math.abs(roof[i]);peakAt=i}
     stroke=Math.max(stroke,Math.abs(r[i]));
-    if(withTMD){
+    if(checkFloors){
       // Determine fixed per-record display scales and verify settling at every level.
       const x=xg[2*i]||0;
       let still=Math.abs(r[i])<.003&&(!use||Math.abs(y[7]-dot(support,y,4))<.003);
@@ -235,8 +310,13 @@ function level(sim,s,floor,i){
   return p[0]*sim.q[0][i]+p[1]*sim.q[1][i]+p[2]*sim.q[2][i];
 }
 function compute(s){
-  const ground=waveform(s),run=integrate(s,ground),bare=s.vertical?null:integrate(s,ground,false);
-  return {s,ground,run,bare,end:run.settled??run.n-1};
+  const ground=waveform(s),run=integrate(s,ground),bare=s.vertical?null:integrate(s,ground,false,true);
+  let gapAt=s.dur*HZ, gap=0;
+  if(bare)for(let i=s.dur*HZ;i<run.n;i++){
+    const d=Math.abs(run.roof[i]-bare.roof[i]);
+    if(d>gap){gap=d;gapAt=i}
+  }
+  return {s,ground,run,bare,gapAt,gap,end:run.settled??run.n-1};
 }
 const presets={
   mixed:{amp:.032,f:.78,dur:24,wave:'quake'},
@@ -330,49 +410,97 @@ function halfAt(l){
   const [a,b,r,s]=tier.find(row=>l>=row[0]&&l<=row[1])||tier.at(-1);
   return r+(s-r)*(l-a)/(b-a)
 }
+let together=true,focusStart=-1,previewing=false;
+function isDual(){return together&&!record.s.vertical}
+function peakBounds(start){
+  // A single bound, across both towers and every floor. Never rescale one side alone.
+  const {s,run,bare,ground}=record;
+  let high=0,absHigh=0,modes=[0,0,0];
+  for(const model of [run,bare]){
+    if(!model)continue;
+    for(let i=start;i<model.n;i++){
+      const g=ground.xg[2*i]||0;
+      for(let j=0;j<3;j++)modes[j]=Math.max(modes[j],Math.abs(model.q[j][i]));
+      for(let j=0;j<=101;j++){
+        const u=level(model,s,j,i);
+        high=Math.max(high,Math.abs(u));absHigh=Math.max(absHigh,Math.abs(u+g))
+      }
+    }
+  }
+  return {high,absHigh,modes}
+}
+function twinUI(){
+  const dual=isDual(),v=record.s.vertical;
+  $('layoutMode').hidden=v;$('gapButton').hidden=v;
+  $('twin').setAttribute('aria-pressed',String(dual));$('solo').setAttribute('aria-pressed',String(!dual));
+  $('twins').hidden=!dual;$('marks').hidden=dual;$('goldLink').hidden=dual||v;
+  $('tower').setAttribute('aria-label',dual?'左棟有阻尼球，右棟無阻尼球。兩棟共用地震波、時間與倍率。':v?'逐層垂直伸縮':'有阻尼球的逐層水平位移');
+  $('inputRead').firstChild.textContent=dual?'共用地震波 ':'地表加速度 ';
+  $('view').classList.toggle('dual',dual);
+}
 function towerDraw(){
   const box=canvas($('tower'));if(!box)return;
-  const {c,w,h}=box, {s,run,ground}=record, absolute=$('frame').value==='abs';
-  const unit=h*(s.vertical?.70:.803)-25, base=h-(s.vertical?Math.round(.117*h):32), cx=w*.492;
-  const width=Math.min(unit*.087,w*.085), edge=Math.max(19,Math.min(unit*.173,w*.5-(w<415?84:102)-width*1.2));
-  const max=absolute?run.maxAbs:run.highest,scale=unit/448;
-  const dominant=run.broad.indexOf(Math.max(...run.broad));
+  const {c,w,h}=box, {s,run,bare,ground}=record,absolute=$('frame').value==='abs',dual=isDual();
+  if(at<focusStart||!dual)focusStart=-1;
+  const focused=focusStart>=0;
+  const unit=dual?(h-162)/1.108:h*(s.vertical?.70:.803)-25;
+  const base=dual?h-45:h-(s.vertical?Math.round(.117*h):32);
+  const width=Math.min(unit*.087,w*(dual?.073:.085));
+  const edge=dual?Math.max(17,w*.235-width-.6*width-9):Math.max(19,Math.min(unit*.173,w*.5-(w<415?84:102)-width*1.2));
+  const scale=unit/448;
+  let max=absolute?run.maxAbs:run.highest,modes=run.broad;
+  if(dual){
+    if(focused){
+      if(!record.tail)record.tail=peakBounds(focusStart);
+      max=absolute?record.tail.absHigh:record.tail.high;
+      modes=record.tail.modes;
+    }else{
+      max=Math.max(max,absolute?bare.maxAbs:bare.highest);
+      modes=run.broad.map((v,i)=>Math.max(v,bare.broad[i]));
+    }
+  }
+  const dominant=modes.indexOf(Math.max(...modes));
   const limit=(s.vertical?.077*h:Math.min(edge,unit*[.164,.108,.074][dominant]))/(max||1);
-  const auto=max?Math.max(.01,Math.floor(limit/scale*100)/100)*scale:scale;
-  const option=$('zoom').value;
+  const auto=max?Math.max(.001,Math.floor(limit/scale*1000)/1000)*scale:scale;
+  const zoom=$('zoom'),option=zoom.value;
   const mag=option==='auto'?auto:+option*scale;
-  const multiplier=mag/scale;
-  const zoom=$('zoom');
-  const formatZoom=z=>z>=10?fix(z,0):fix(z,2);
-  if(zoom.dataset.scale!==String(limit/scale)||zoom.dataset.zero!==String(!max)){
-    zoom.dataset.scale=String(limit/scale);zoom.dataset.zero=String(!max);
-    zoom.options[0].textContent='自動 ×'+formatZoom(auto/scale);
+  const formatZoom=z=>z>=1e5?z.toExponential(1):z>=10?fix(z,0):fix(z,2);
+  const key=[limit/scale,focused,!max].join('|');
+  if(zoom.dataset.scale!==key){
+    zoom.dataset.scale=key;
+    zoom.options[0].textContent=(focused?'震後':'自動')+' ×'+formatZoom(auto/scale);
     for(const opt of zoom.options)if(opt.value!=='auto')opt.disabled=!!max&&+opt.value*scale>limit;
   }
   if(option!=='auto'&&+option*scale>limit&&max){zoom.value='auto';return towerDraw()}
-  zoom.title='位移顯示倍率 ×'+formatZoom(multiplier)+'，超出畫面時改用自動倍率。';
+  zoom.title=(dual?'兩棟共用':'位移顯示')+'倍率 ×'+formatZoom(mag/scale)+'，超出畫面時改用自動倍率。';
   const g=absolute?(ground.xg[2*at]||0):0;
-  const X=[],Y=[],L=[];
-  for(let j=0;j<=101;j++){
-    const u=level(run,s,j,at)+g;
-    L.push(u);X.push(cx+(s.vertical?0:u*mag));Y.push(base-unit*j/101-(s.vertical?u*mag:0))
-  }
   city(c,w,h,base);
-  const gy=Y[0],gx=X[0];
-  if(s.vertical){
-    if(gy>base)fill(c,0,base,w,gy-base,'#101f2f');
-    fill(c,0,gy,w,h-gy,'#0e2131');
-  }
-  for(let x=gx-10*Math.ceil(w/10);x<w;x+=10)stroke(c,x,gy+9,x+9,gy+1,'#476881');
-  stroke(c,0,gy,w,gy,'#9eb4c5',1.5);
-  // The pale dashed axis is the undeformed line through the moving support.
-  stroke(c,gx,gy-1.085*unit,gx,gy,'#c2d9e3aa',1,[4,5]);
-  const rand=noise(101);
-  const glass=['#66c5bd','#245b64','#317f84','#459b9e','#2e757d','#2d777d','#2c7d83','#1c626a','#102f42','#143849','#0e3040'];
-  for(const [start,stop,r1,r2] of tier){
-    const radius=i=>width*(r1+(r2-r1)*(i-start)/(stop-start));
-    for(let j=start;j<stop;j++){
-      let a=X[j],b=X[j+1],p=Y[j],q=Y[j+1],r=radius(j),u=radius(j+1);
+  if(dual){
+    stroke(c,w/2,54,w/2,base,'#a4bfd32e',1,[4,5]);
+    for(const floor of [101,75,50,25]){
+      const y=base-unit*floor/101;
+      stroke(c,8,y,w-8,y,'#9bc8d937',.9,[3,5]);
+    }
+    const left=renderTower(c,w,h,base,unit,width,w*.25,run,s,mag,g,true,true);
+    const right=renderTower(c,w,h,base,unit,width,w*.75,bare,s,mag,g,true,false);
+    for(const j of [101,75,50,25,0]){
+      const el=$('pair'+j);
+      el.style.top=left.Y[j]+'px';
+      if(j>0){
+        for(const [sample,col] of [[left,cyan],[right,pink]]){
+          const x=sample.X[j],y=sample.Y[j];
+          circle(c,x,y,3.6,'#122839');circle(c,x,y,2.35,col)
+        }
+      }
+    }
+    $('withNow').innerHTML=sign(left.L[101]*100,3)+'<small> cm</small>';
+    $('withoutNow').innerHTML=sign(right.L[101]*100,3)+'<small> cm</small>';
+    $('diffNow').textContent=fix(100*Math.abs(run.roof[at]-bare.roof[at]),3)+' cm';
+    $('diffRow').hidden=!$('alert').hidden;
+  }else renderTower(c,w,h,base,unit,width,w*.492,run,s,mag,g,false,true)
+}
+let facade={};
+function paintGlass(c,a,b,p,q,r,u,glass,rand){
       const pt=(k,f)=>[a+(b-a)*f+(r+(u-r)*f)*k,p+(q-p)*f];
       const section=(l,t,d,e,col)=>poly(c,[pt(l,d),pt(t,d),pt(t,e),pt(l,e)],col);
       let gradient=lin(c,a-r,p,a+r,p,glass);
@@ -391,6 +519,47 @@ function towerDraw(){
       for(let k of [-1,1]){
         stroke(c,...pt(k,0),...pt(k,1.01),k===1?'#4ca9ac':'#76eee0',1)
       }
+}
+function renderTower(c,w,h,base,unit,width,cx,run,s,mag,g,dual,withBall){
+  const color=withBall?cyan:pink;
+
+  const X=[],Y=[],L=[];
+  for(let j=0;j<=101;j++){
+    const u=level(run,s,j,at)+g;
+    L.push(u);X.push(cx+(s.vertical?0:u*mag));Y.push(base-unit*j/101-(s.vertical?u*mag:0))
+  }
+
+  const gy=Y[0],gx=X[0];
+  if(!dual&&s.vertical){
+    if(gy>base)fill(c,0,base,w,gy-base,'#101f2f');
+    fill(c,0,gy,w,h-gy,'#0e2131');
+  }
+  if(!dual||withBall){
+  for(let x=gx-10*Math.ceil(w/10);x<w;x+=10)stroke(c,x,gy+9,x+9,gy+1,'#476881');
+  stroke(c,0,gy,w,gy,'#9eb4c5',1.5);
+  }
+  // The pale dashed axis is the undeformed line through the moving support.
+  stroke(c,gx,gy-1.085*unit,gx,gy,'#c2d9e3aa',1,[4,5]);
+  if(facade.width!==width||facade.unit!==unit)facade={width,unit,tiles:[]};
+  const rand=noise(101);
+  const glass=['#66c5bd','#245b64','#317f84','#459b9e','#2e757d','#2d777d','#2c7d83','#1c626a','#102f42','#143849','#0e3040'];
+  for(const [start,stop,r1,r2] of tier){
+    const radius=i=>width*(r1+(r2-r1)*(i-start)/(stop-start));
+    for(let j=start;j<stop;j++){
+      let a=X[j],b=X[j+1],p=Y[j],q=Y[j+1],r=radius(j),u=radius(j+1);
+      // Reuse the glass for this story. Its two ends follow the two
+      // independently solved floor elevations on every simulation frame.
+      const span=width*2.85+6, dy=unit/101;
+      if(!facade.tiles[j]){
+        const tile=document.createElement('canvas');
+        tile.width=Math.ceil(3*span);tile.height=Math.ceil(3*(dy+.4));
+        const tc=tile.getContext('2d');
+        tc.scale(tile.width/span,tile.height/(dy+.4));tc.translate(span/2,.2);
+        paintGlass(tc,0,0,dy,0,r,u,glass,rand);facade.tiles[j]=tile;
+      }
+      c.save();
+      c.transform(1,0,(a-b)/dy,(p-q)/dy,b,q);
+      c.drawImage(facade.tiles[j],-span/2,-.2,span,dy+.4);c.restore();
     }
     const a=X[stop],p=Y[stop],r=radius(stop);
     fill(c,a-r-1,p-1,r*2+2,3.4,'#082436');
@@ -420,14 +589,14 @@ function towerDraw(){
   fill(c,gx-width*1.52,gy-5,width*3.04,6,'#102332');fill(c,gx-width*1.46,gy-6,width*2.92,1.5,'#72afbd');
   fill(c,gx-width*1.61,gy,width*3.22,4,'#7796a4');
   for(const k of [-1,-.6,-.2,.2,.6,1])fill(c,gx+width*k-1.5,gy+4,3,9,'#4d697e');
-  if(!s.vertical&&max>.0001){
+  if(!s.vertical&&run.highest>.0001){
     stroke(c,gx,gy-unit-11,gx,gy,'#d2e8f299',1,[4,5]);
     if(Math.abs(xx-gx)>13){
-      stroke(c,gx,yy-8,xx,yy-8,'#65e7db',1.2);
-      for(const z of [gx,xx])stroke(c,z,yy-12,z,yy-4,'#65e7db',1.3);
+      stroke(c,gx,yy-8,xx,yy-8,color,1.6);
+      for(const z of [gx,xx])stroke(c,z,yy-12,z,yy-4,color,1.5);
     }
   }
-  for(const j of [101,75,50,25,0]){
+  if(!dual)for(const j of [101,75,50,25,0]){
     const point=$('mark'+j),y=Y[j],x=X[j]-width*halfAt(j)-1;
     const dy=Math.min(h-24,Math.max(70,y));
     const start=point.offsetLeft+Math.min(point.offsetWidth,w<410?78:90);
@@ -436,15 +605,19 @@ function towerDraw(){
     stroke(c,start,dy,x-5,y,'#97d3dbb0',1,[3,3]);
     circle(c,x,y,4.3,'#0d3343');circle(c,x,y,2.7,'#7ffdef');
   }
-  if(!s.vertical){
+  if(!s.vertical&&withBall){
     const ax=X[92],ay=Y[92],bx=X[89],by=Y[89],lbl=$('goldLink');
+    if(!dual){
     const tx=lbl.offsetLeft+2,ty=Math.max(75,ay+Math.min(52,unit*.095));
     lbl.style.top=ty+'px';
     const lineX=Math.max(bx+9,Math.min(tx-8,Math.max(bx+width*1.32,tx-30)));
     stroke(c,bx+6,by,lineX,by,'#fbd475');stroke(c,lineX,by,tx-3,ty,'#fbd475');
+    }
     stroke(c,ax-4,ay,bx-3,by,'#ffe59a',1.4);stroke(c,ax+4,ay,bx+3,by,'#ffe59a',1.4);
     glow(c,bx,by,19,'#ffad36',.64);circle(c,bx,by,6.2,'#513e1e');circle(c,bx,by,5,'#ffc454');circle(c,bx-1,by-1,2.4,'#fff6b4');
   }
+
+  return {X,Y,L,gx}
 }
 function pendulumDraw(){
   const box=canvas($('bob'));if(!box)return;
@@ -520,11 +693,12 @@ function verticalDiagram(c,w,h){
 
 let record,at=0,playing=false,lastTime=0,carry=0,scenario='mixed',settings={...defaults};
 let delay=null,curves=[],domain=0,yLabel='',chartEnd=0,chartStart=0,big=false;
+let lastVertical=false;
 const pm=[101,75,50,25,0], f1=s=>s.vertical?FV:FREQ[0], motion=()=>record.s.vertical?'上':'右';
 const number=(x,d=2)=>fix(x,d);
 const metric=(name,data,col='',unit='cm')=>'<div class="metric"><span>'+name+'</span><b style="color:'+col+'">'+data+'<small>'+unit+'</small></b></div>';
 const fields=[
- ['amp','尖峰地表加速度',0,145,1,v=>v<=50?v*.001:.05+(v-50)*.01,a=>a<=.05?a*1000:50+(a-.05)*100,v=>fix(v,3)+' g',s=>'<i>a</i><sub>max</sub> = '+fix(s.amp,3)+' × <i>g</i> = <b>'+fix(s.amp*G,5)+' m/s²</b>'],
+ ['amp','地表加速度峰值',0,4780,1,v=>galToG(v/10),a=>a*1000*G,v=>fix(v*100*G,2)+' Gal',s=>'<i>a</i><sub>max</sub> = '+fix(s.amp*100*G,2)+' / 980.665 ≈ <b>'+fix(s.amp,4)+' g</b>'],
  ['f','輸入主頻',.10,3,.01,null,null,v=>fix(v,2)+' Hz',s=>'<i>T</i> = 1 / <i>f</i> = 1 / '+fix(s.f)+' = <b>'+fix(1/s.f)+' s</b>'],
  ['dur','地震持續時間',5,40,1,null,null,v=>v+' s',s=>'<i>N</i> = <i>f D</i> = '+fix(s.f)+' × '+s.dur+' = <b>'+fix(s.f*s.dur,2)+' 週期</b>'],
  ['zeta','結構阻尼比 ζ',0,148,1,v=>v<=100?v*.001:.10+(v-100)*.05,v=>v<=.1?v*1000:100+(v-.1)*20,v=>fix(v*100,1)+'%',s=>'<i>ζ</i> = <i>c</i> / (2<i>Mω</i>) = <b>'+fix(s.zeta,3)+'</b> · '+(s.zeta===0?'無阻尼':s.zeta<1?'欠阻尼':s.zeta>1?'過阻尼':'臨界阻尼')],
@@ -539,7 +713,7 @@ for(const [index,[key,name,min,max,step,decode,encode,show]] of fields.entries()
   $(index<3?'earthInputs':'systemInputs').insertAdjacentHTML('beforeend','<div class="field" id="wrap'+key+'"><label for="'+key+'"><span>'+name+'</span><output id="out'+key+'"></output></label><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'"><div class="formula" id="eq'+key+'"></div></div>');
   $(key).oninput=e=>{
     const n=+e.target.value;
-    settings[key]=Number((decode?decode(n):n).toFixed(6));
+    settings[key]=key==='amp'?decode(n):Number((decode?decode(n):n).toFixed(6));
     if(index<3)scenario='';
     syncSettings();
     refreshSoon();
@@ -569,9 +743,15 @@ function refreshSoon(){stop();clearTimeout(delay);delay=setTimeout(rebuild,80)}
 function rebuild(){
   stop();clearTimeout(delay);delay=null;
   const s={...settings};record=compute(s);at=record.run.peakAt;
+  focusStart=-1;previewing=true;
+  twinUI();refreshGrade();
+  if(isDual()&&scenario==='mixed'&&record.gap>1e-6){
+    at=record.gapAt;focusStart=Math.max(s.dur*HZ,at-3*HZ);
+  }
+  stop();
   $('seek').max=record.run.n-1;
   $('seek').style.setProperty('--end',s.dur*HZ/record.end*100+'%');
-  $('goldLink').hidden=s.vertical;
+  $('goldLink').hidden=s.vertical||isDual();
   $('massTag').textContent=s.vertical?'2.00 Hz':Math.round(s.mu*M/1000).toLocaleString('en-US')+' 公噸';
   $('pendTitle').textContent=s.vertical?'垂直伸縮':'阻尼球特寫';
   $('bob').setAttribute('aria-label',s.vertical?'不同高度的垂直變形':'阻尼球相對 92 樓支承的擺動示意');
@@ -584,9 +764,11 @@ function rebuild(){
   $('alert').textContent=over?'擺幅超過 150 cm，線性模型未計入限位碰撞。':'變形較大，線性模型僅供概念示範。';
   for(const option of $('graph').options)option.disabled=s.vertical&&['compare','ball'].includes(option.value);
   if($('graph').selectedOptions[0].disabled)$('graph').value='floors';
-  buildGraph();draw();
+  if(!s.vertical&&$('graph').value==='floors'&&lastVertical)$('graph').value='compare';
+  lastVertical=s.vertical;buildGraph();draw();
 }
 function selectCase(p){
+  if(p==='mixed'&&$('zoom').value!=='auto')$('zoom').value='auto';
   scenario=p;Object.assign(settings,presets[p],{vertical:p==='vertical'});
   syncSettings();rebuild()
 }
@@ -595,7 +777,7 @@ $('hor').onclick=()=>{if(settings.vertical)selectCase('mixed')};
 $('ver').onclick=()=>{if(!settings.vertical)selectCase('vertical')};
 for(let b of $('cases').children)b.onclick=()=>selectCase(b.dataset.p);
 $('reset').onclick=()=>{
-  settings={...defaults};scenario='mixed';$('speed').value='1';$('zoom').value='auto';$('graph').value='floors';$('frame').value='rel';$('params').querySelector('.settings').scrollTop=0;syncSettings();rebuild();
+  settings={...defaults};scenario='mixed';together=true;$('speed').value='1';$('zoom').value='auto';$('graph').value='compare';$('frame').value='rel';$('params').querySelector('.settings').scrollTop=0;syncSettings();rebuild();
 };
 for(let f of pm){
   const b=document.createElement('button');b.className='mark';b.id='mark'+f;
@@ -614,7 +796,7 @@ function buildGraph(){
   function peak(l,c,a){return metric(l,fix(a*100),c)}
   if(type==='compare'){
     title='頂樓位移';
-    add('無阻尼球',bare.roof,pink,true);add('有阻尼球',r.roof,cyan);
+    add('有阻尼球',r.roof,cyan);add('無阻尼球',bare.roof,pink,true);
     const reduction=bare.roofPeak?100*(1-r.roofPeak/bare.roofPeak):null;
     summary=peak('有球峰值',cyan,r.roofPeak)+peak('無球峰值',pink,bare.roofPeak)+metric(reduction<0?'峰值增加':'峰值降低',reduction===null?'—':fix(Math.abs(reduction),2),reduction<0?pink:cyan,'%');
   }else if(type==='floors'){
@@ -653,17 +835,23 @@ function plot(el,full=false){
   const box=canvas(el);if(!box)return;
   const {w,h,c}=box,hi=yLabel==='g'?1:100;
   const {s,end,run}=record;
+  let axis=domain;
   const near=$('graph').value==='input'?s.dur+2:Math.max(24,s.dur+12);
   const right=Math.min(run.n-1,full?run.n-1:Math.max(near*HZ,at+HZ*4));
   const left=full?0:Math.max(0,right-near*HZ);
+  if(!full&&$('graph').value==='compare'&&focusStart>=0){
+    let vmax=0;for(let g of curves)for(let i=left;i<=right;i+=2)vmax=Math.max(vmax,Math.abs(g.data[i]));
+    const order=10**Math.floor(Math.log10(vmax*100||1));
+    axis=vmax?Math.ceil(vmax*100/order*2+.01)*order/2:domain;
+  }
   const pad=full?62:46,bottom=full?29:22,top=full?23:15,dx=w-pad-13,dy=h-top-bottom;
-  const X=n=>pad+(n-left)/(right-left)*dx,Y=v=>top+dy*(.5-.5*v*hi/domain);
+  const X=n=>pad+(n-left)/(right-left)*dx,Y=v=>top+dy*(.5-.5*v*hi/axis);
   el.dataset.left=left;el.dataset.right=right;el.dataset.pad=pad;el.dataset.dx=dx;
   const fontSize=full?14:12;
   for(let j of [-1,0,1]){
-    const y=Y(j*domain/hi);
+    const y=Y(j*axis/hi);
     stroke(c,pad,y,pad+dx,y,j===0?'#52677f':'#2a3f54',1,j?[3,3]:[]);
-    label(c,pad-6,y,String(+(j*domain).toPrecision(3)).replace('-','−'),'#acbfd3',fontSize,'right')
+    label(c,pad-6,y,String(+(j*axis).toPrecision(3)).replace('-','−'),'#acbfd3',fontSize,'right')
   }
   label(c,3,top+dy*.25,yLabel,muted,fontSize,'left');
   const step=full?(w<500?30:15):(near>40?10:5);
@@ -703,7 +891,7 @@ function addSeek(el){
     at=Math.round(frame.start+(frame.end-frame.start)*p);draw()
   };
   el.onpointerdown=e=>{
-    stop();el.setPointerCapture(e.pointerId);
+    previewing=false;stop();el.setPointerCapture(e.pointerId);
     frame={x:el.getBoundingClientRect().left+Number(el.dataset.pad),w:Number(el.dataset.dx),start:Number(el.dataset.left),end:Number(el.dataset.right)};
     move(e)
   };
@@ -714,26 +902,27 @@ $('graph').onchange=()=>{buildGraph();plot($('chart'))};
 function drawValues(){
   const {s,ground,run,end}=record;
   const t=at/HZ;
-  $('acc').textContent=sign((ground.ag[at*2]||0)/G,4)+' g';
+  $('acc').textContent=sign((ground.ag[at*2]||0)*100,2)+' Gal';
   $('rNow').innerHTML=cm(s.vertical?run.roof[at]:run.r[at])+'<small>cm</small>';
   $('seek').value=at;paintSlider($('seek'));
   $('clock').innerHTML=number(t)+' s <small>/ '+fix((run.n-1)/HZ,0)+' s</small>';
   let phase=at===0?'起點':at===run.peakAt&&run.roofPeak>0?'頂樓峰值':t<s.dur?'地震輸入':at>=end&&run.settled!==null?'已平穩':at>=end?'觀察結束':'震後 '+fix(t-s.dur,1)+' s';
-  $('phase').textContent=phase==='頂樓峰值'?(t<s.dur?'地震輸入':'震後 '+fix(t-s.dur,1)+' s'):phase;
+  $('phase').textContent=at===record.gapAt&&isDual()&&record.gap>1e-6?'震後差異最大':phase;
   $('seek').setAttribute('aria-valuetext',fix(t)+' 秒，'+phase);
 }
 function draw(){
-  towerDraw();pendulumDraw();plot($('chart'));drawValues();
+  towerDraw();traceDraw();pendulumDraw();plot($('chart'));drawValues();
   if(big&&$('bigPlot'))plot($('bigPlot'),true)
 }
 let animation=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
 function stop(){
   playing=false;cancelAnimationFrame(animation);
-  $('toggle').innerHTML='<svg class="ic"><use href="#play"/></svg><span>播放</span>';
+  $('toggle').innerHTML='<svg class="ic"><use href="#play"/></svg><span>'+(previewing?'從頭播放':'播放')+'</span>';
 }
 function playLoop(t){
   if(!playing)return;
-  const delta=Math.min(.12,(t-lastTime)/1000);lastTime=t;
+  const delta=Math.max(0,Math.min(1,(t-lastTime)/1000));lastTime=t;
   carry+=delta*HZ*(+$('speed').value);
   if(carry>=1){
     at+=Math.floor(carry);carry%=1;
@@ -745,14 +934,15 @@ function playLoop(t){
 $('toggle').onclick=()=>{
   if(playing){stop();return}
   if(delay)rebuild();
-  if(at===record.run.n-1)at=0;
+  if(previewing||at===record.run.n-1){at=0;focusStart=-1;draw()}
+  previewing=false;
   playing=true;lastTime=performance.now();carry=0;
   $('toggle').innerHTML='<svg class="ic"><use href="#pause"/></svg><span>暫停</span>';
   animation=requestAnimationFrame(playLoop)
 };
-$('rewind').onclick=()=>{stop();at=0;draw()};
-$('jump').onclick=()=>{stop();at=record.run.peakAt;draw()};
-$('seek').oninput=e=>{stop();at=+e.target.value;draw()};
+$('rewind').onclick=()=>{previewing=false;stop();at=0;focusStart=-1;draw()};
+$('jump').onclick=()=>{previewing=false;stop();focusStart=-1;at=record.run.peakAt;draw()};
+$('seek').oninput=e=>{previewing=false;stop();at=+e.target.value;draw()};
 function side(show){
   $('params').classList.toggle('show',show);$('backdrop').hidden=!show;document.body.style.overflow=show?'hidden':'';
   if(show)$('closeSide').focus()
@@ -764,6 +954,84 @@ window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){side(false);$('exportMenu').hidden=true;$('download').setAttribute('aria-expanded','false')}
   if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('toggle').click()}
 });
+
+for(let i=0;i<GRADES.length;i++){
+  $('grade').add(new Option(GRADES[i],String(i)))
+}
+function refreshGrade(){
+  const {s,ground:g}=record;
+  const preset=s.wave==='level'&&s.f===.55&&s.dur===20&&Math.abs(s.amp-galToG(presetGal[g.grade]))<1e-8;
+  $('grade').options[0].textContent='約 '+GRADES[g.grade];
+  $('grade').value=preset?String(g.grade):'estimate';
+  $('gradeStats').textContent='估計 PGV '+fix(g.pgv,2)+' cm/s';
+  $('gradeStats').title='單軸估算，濾波後 PGA '+fix(g.pga,3)+' Gal，PGV '+fix(g.pgv,3)+' cm/s';
+  $('ref478').setAttribute('aria-pressed',String(Math.abs(s.amp-galToG(REF_GAL))<1e-8));
+  $('gapButton').disabled=record.gap<1e-9;
+}
+$('grade').onchange=()=>{
+  const k=+$('grade').value;
+  scenario='';
+  Object.assign(settings,{wave:'level',amp:galToG(presetGal[k]),f:.55,dur:20});
+  syncSettings();rebuild()
+};
+$('grade').title='選擇震度會載入 0.55 Hz、20 秒的同形示範波。自行調整波形後顯示估計震度。';
+$('ref478').onclick=()=>{
+  scenario='';settings.amp=galToG(REF_GAL);syncSettings();rebuild()
+};
+for(const j of pm){
+  const el=document.createElement('button');
+  el.id='pair'+j;el.textContent=j?j+'F':'地基';el.title='比較兩棟的逐層位移';el.onclick=()=>openFloor(j);
+  $('between').append(el);
+}
+$('withHead').onclick=$('withoutHead').onclick=()=>openFloor(101);
+$('gapButton').onclick=()=>{
+  previewing=false;stop();together=true;twinUI();at=record.gapAt;
+  focusStart=Math.max(record.s.dur*HZ,at-3*HZ);
+  $('graph').value='compare';buildGraph();draw()
+};
+$('solo').onclick=()=>{together=false;twinUI();draw()};
+$('twin').onclick=()=>{together=true;twinUI();draw()};
+function traceDraw(){
+  const box=canvas($('trace'));if(!box)return;
+  const {c,w,h}=box,{ground,s}=record,n=s.dur*HZ;
+  const amp=s.amp*G||1;
+  const mid=h*.5;
+  stroke(c,0,mid,w,mid,'#38506a',1);
+  c.beginPath();
+  for(let i=0;i<=n;i+=Math.max(1,Math.floor(n/(w*5)))){
+    const x=i/n*w,y=mid-ground.ag[2*i]/amp*h*.42;
+    if(!i)c.moveTo(x,y);else c.lineTo(x,y)
+  }
+  c.strokeStyle='#97c3da';c.lineWidth=1;c.stroke();
+  const x=Math.min(w-1,w*at/n);
+  stroke(c,x,2,x,h-2,at<=n?gold:'#546679',1.5);
+  if(at<=n)circle(c,x,mid-ground.ag[at*2]/amp*h*.42,2.5,gold);
+  $('trace').dataset.pad=0;$('trace').dataset.dx=w;$('trace').dataset.left=0;$('trace').dataset.right=n;
+  $('trace').title='0 至 '+s.dur+' 秒的地表加速度。拖曳可選取地震輸入時刻。'
+}
+addSeek($('trace'));
+function designInfo(){
+  const {s,ground:g}=record;
+  const thresholds=['< 0.8','0.8 – 2.5','2.5 – 8','8 – 25','25 – 80，或達 80 且 PGV < 15','15 – 30','30 – 50','50 – 80','80 – 140','> 140'];
+  modal('模擬震度與台北 101 耐震設計',`
+  <h3>這次的單軸示範約為 ${GRADES[g.grade]}</h3>
+  <div class="math">輸入峰值 ${fix(s.amp*G*100,2)} Gal ≈ ${fix(s.amp,5)} g<br>濾波後 PGA ≈ ${fix(g.pga,3)} Gal<br>濾波後 PGV ≈ ${fix(g.pgv,3)} cm/s</div>
+  <p>${g.pga<80?'PGA 未達 80 Gal，依加速度分級。':'PGA 已達 80 Gal，改用 PGV 判定，最低列為 4 級。'} 1 Gal = 1 cm/s²。規模描述地震本身的大小，震度描述某一地點的搖晃程度。同一場地震在不同地方可能有不同震度。</p>
+  <h3>台北 101 能耐幾級？</h3>
+  <p>台北 101 結構設計團隊依工址地震危害度、回歸期與結構反應進行檢核。內政部公開的工程紀錄指出，約 2,500 年回歸期、PGA 為 478 Gal 的地震分析中，構架仍保持穩定。這項結果適用於報告採用的條件，無法據此保證所有 7 級震動下都安全或毫無損傷。</p>
+  <p>「478 Gal」只會更改目前波形的加速度峰值。它是本頁採用的參考上限，與震度 7 級沒有一對一關係。此處使用簡化線性模型，無法重現工程報告的非線性檢核，也無法預測倒塌。</p>
+  <h3>如何調整震度？</h3>
+  <p>選擇震度會載入主頻 0.55 Hz、持續 20 秒的六頻合成示範波，以不同振幅產生各級情境。再調整主頻、時間或波形，系統會重新估算震度。0 級預設無輸入，方便檢查兩棟的零位。</p>
+  <table class="dataTable"><thead><tr><th>震度</th><th>分級判準</th><th>本頁示範峰值</th></tr></thead><tbody>
+  ${GRADES.map((grade,i)=>'<tr '+(g.grade===i?'class="tint"':'')+'><td>'+grade+'</td><td>'+thresholds[i]+(i===4?'':i<5?' Gal':' cm/s')+'</td><td>'+presetGal[i]+' Gal</td></tr>').join('')}
+  </tbody></table>
+  <p>表內 0 至 4 級主要看 PGA（Gal），5 弱至 7 級須先達 PGA 80 Gal，再看 PGV（cm/s）。示範峰值只適用於這組波形。正式震度採三軸地動資料，本頁僅依單軸合成波近似，採 10 Hz 低通處理加速度、0.075 Hz 高通處理由位移微分得到的速度，均以二階巴特沃斯濾波器正反向各處理一次。</p>
+  <h3>資料來源</h3>
+  <p class="ref"><a href="https://ws.moi.gov.tw/001/Upload/OldFile_Abri_Gov/research/68/14479297661.pdf#page=68" target="_blank" rel="noopener">內政部建築研究所｜「臺北101大樓」結構工程規劃設計記錄，PDF 第 68 頁</a><br>第四節說明不同地震回歸期的設計檢核及 478 Gal 非線性分析結果。</p>
+  <p class="ref"><a href="https://www.egc.com.tw/masterpiece.php?post=1" target="_blank" rel="noopener">永峻工程顧問｜台北 101 大樓</a><br>說明基地危害度、結構強度與韌性的設計標準，以及調諧質量阻尼器的抗風用途。</p>
+  <p class="ref"><a href="https://opendata.cwa.gov.tw/opendatadoc/Earthquake/E-A0015-001.pdf#page=3" target="_blank" rel="noopener">中央氣象署｜震度計算流程，PDF 第 3 頁</a><br>列出三軸加速度與地動速度的處理流程及各級門檻。</p>`)
+}
+$('basis').onclick=$('design').onclick=designInfo;
 
 function modal(title,content,wide=false){
   stop();$('dialog').classList.toggle('wide',wide);$('dtitle').textContent=title;
@@ -793,6 +1061,13 @@ function openFloor(f){
       '<p>含地面位移</p><div class="math">x = x<sub>g</sub> + u = ('+sign(100*g,3)+') + ('+sign(100*u,3)+') ≈ '+sign(100*(u+g),3)+' cm</div>';
     if(l>0)html+='<p>與下方相鄰高度的位移差為 <b class="tint">'+sign(1000*(u-level(run,s,l-1,at)),3)+' mm</b>。各樓層採等間距示意，計算值取到小數第三位。</p>';
     if(!s.vertical)html+='<h3>為什麼有些樓層方向相反？</h3><p>第一模態沿高度往同側彎曲。第二與第三模態在不同高度會改變正負號，各樓層將三個分量相加後，就可能分別往左和往右。地基的振型值均為 0。</p>';
+    if(!s.vertical){
+      const bare=record.bare,other=level(bare,s,l,at);
+      const table='<table class="dataTable"><thead><tr><th>相對地基</th><th class="tint">有阻尼球</th><th style="color:'+pink+'">無阻尼球</th></tr></thead><tbody>'+
+        parts.map((v,i)=>'<tr><td>第 '+(i+1)+' 模態</td><td>'+sign(100*v*run.q[i][at],3)+'</td><td>'+sign(100*v*bare.q[i][at],3)+'</td></tr>').join('')+
+        '<tr><th>合計 (cm)</th><th>'+sign(100*u,3)+'</th><th>'+sign(100*other,3)+'</th></tr></tbody></table>';
+      html=table+'<p>同時刻的位移差 |u<sub>有</sub> − u<sub>無</sub>| = <b class="tint">'+fix(100*Math.abs(u-other),3)+' cm</b></p><h3>有阻尼球的位移計算</h3>'+html;
+    }
     $('mathBox').innerHTML=html;
   };
   $('floor').value=f;$('floor').oninput=update;update()
@@ -803,11 +1078,14 @@ function help(){
   const {s,run}=record;
   modal('模型說明與公式',`
     <h3>如何觀察大樓彎曲</h3>
-    <p>畫面先停在頂樓相對地基的位移峰值，按回轉圖示可回到 0 秒。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
+    <p>水平模式中，左棟裝有阻尼球，右棟移除球體及連接力。兩棟建築的質量、剛度、結構阻尼與初始條件完全相同，逐點讀取同一組地動加速度，並使用同一時間與變形倍率。按「從頭播放」可由 0 秒開始。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
     <p>「相對地基」扣除地面運動，虛線是未變形時的中心軸。「含地面位移」會加回地面位移。正向為右或上。比較不同地震強度時，可選同一個固定倍率。超出畫面時會改回自動倍率。放大倍率僅改變顯示，以塔身高度約 448 m 換算，樓高、外觀與阻尼球特寫採示意比例。曲線與峰值採相對地基位移，另有標示者除外。</p>
+    <h3>如何比較兩棟大樓</h3>
+    <p>「震後差異」會跳至地震結束後兩棟頂樓位移差絕對值最大的時刻。若選自動倍率，畫面會以該時刻前 3 秒起至觀察結束的兩棟最大變形決定共同倍率，最早從地震結束時算起。回到更早時刻即恢復全程倍率。固定倍率可用於比較不同強度。</p>
+    <p>曲線下方的峰值取自各自的全時段，兩棟的峰值未必同時發生。頂樓峰值降低率 = (無球峰值 − 有球峰值) / 無球峰值 × 100%。兩棟相對地基的位移差與峰值降低率是不同的量。單棟畫面和各樓層曲線顯示有球棟。垂直模式不耦合水平阻尼球，因此僅顯示一棟。</p>
     <h3>地震加速度如何輸入</h3>
-    <div class="math">x<sub>g</sub>(t) = C e(t) Σ [Aₖ / ωₖ²] sin(ωₖt + θₖ)<br>a<sub>g</sub>(t) = d²x<sub>g</sub> / dt²，ωₖ = 2π fₖ<br>max |a<sub>g</sub>| = ${fix(s.amp,3)} g = ${fix(s.amp*G,5)} m/s²</div>
-    <p>正弦波使用單一頻率，合成地震波疊加十個頻率，左側公式以 bₖ = Aₖ / ωₖ² 表示各項係數。主頻 f 控制整組頻率，N = fD 是主頻在持續時間 D 內的名目週期數。起迄用五次多項式 e = 10τ³ − 15τ⁴ + 6τ⁵ 平滑過渡，τ 為過渡段的時間比例。C 依取樣峰值縮放。地震結束時位移、速度與加速度都回到 0。g = 9.80665 m/s²。</p>
+    <div class="math">x<sub>g</sub>(t) = C e(t) Σ [Aₖ / ωₖ²] sin(ωₖt + θₖ)<br>a<sub>g</sub>(t) = d²x<sub>g</sub> / dt²，ωₖ = 2π fₖ<br>max |a<sub>g</sub>| ≈ ${fix(s.amp,5)} g ≈ ${fix(s.amp*G,5)} m/s²</div>
+    <p>正弦波使用單一頻率，合成地震波疊加十個頻率，震度示範波疊加六個頻率。左側公式以 bₖ = Aₖ / ωₖ² 表示各項係數。主頻 f 控制整組頻率，N = fD 是主頻在持續時間 D 內的名目週期數。起迄用五次多項式 e = 10τ³ − 15τ⁴ + 6τ⁵ 平滑過渡，τ 為過渡段的時間比例。C 依取樣峰值縮放。地震結束時位移、速度與加速度都回到 0。g = 9.80665 m/s²。</p>
     <h3>水平三模態與阻尼球耦合</h3>
     <div class="math">u(z,t) = Σ φⱼ(z) qⱼ(t)，z = 樓層 / 101<br>δ = y − u(92/101,t)<br>F<sub>d</sub> = k<sub>d</sub> δ + c<sub>d</sub> δ̇<br>q̈ⱼ + 2ζωⱼ q̇ⱼ + ωⱼ² qⱼ = −Γⱼ a<sub>g</sub> + φⱼ(92/101) F<sub>d</sub> / Mⱼ<br>ÿ = −a<sub>g</sub> − F<sub>d</sub> / m<sub>d</sub></div>
     <p>qⱼ 是第 j 模態的廣義位移，y 是阻尼球相對地基的位移。球與 92F 等效支承的相對運動 δ 產生作用力，並透過支承位置的振型值回饋到各模態。特寫將球的水平行程映射為擺弧，球的位置由運動方程式計算。</p>
@@ -845,16 +1123,16 @@ $('htmlfile').onclick=()=>save('taipei101-damper.html',source,'text/html;charset
 $('csv').onclick=()=>{
   const {s,ground:g,run:r,bare}=record;
   const columns=['時間_s','地表加速度_m_s2','地面位移_m','25F相對地基_m','50F相對地基_m','75F相對地基_m','92F相對地基_m','101F相對地基_m','q1_m'];
-  if(!s.vertical)columns.push('q2_m','q3_m','阻尼球對92F_m','阻尼球對地基_m','無球101F對地基_m');
+  if(!s.vertical)columns.push('q2_m','q3_m','阻尼球對92F_m','阻尼球對地基_m','無球101F對地基_m','無球25F對地基_m','無球50F對地基_m','無球75F對地基_m','無球92F對地基_m','頂樓位移絕對差_m');
   const data=[columns.join(',')];
   for(let i=0;i<r.n;i++){
     const row=[i/HZ,g.ag[i*2]||0,g.xg[i*2]||0,...[25,50,75,92,101].map(j=>level(r,s,j,i)),r.q[0][i]];
-    if(!s.vertical)row.push(r.q[1][i],r.q[2][i],r.r[i],r.r[i]+r.a92[i],bare.roof[i]);
+    if(!s.vertical)row.push(r.q[1][i],r.q[2][i],r.r[i],r.r[i]+r.a92[i],bare.roof[i],...[25,50,75,92].map(l=>level(bare,s,l,i)),Math.abs(r.roof[i]-bare.roof[i]));
     data.push(row.map(x=>x.toFixed(8)).join(','))
   }
   save('taipei101-'+(s.vertical?'vertical':'horizontal')+'-'+s.f+'Hz.csv','\uFEFF'+data.join('\r\n'),'text/csv;charset=utf-8')
 };
-$('graph').value='floors';
+$('graph').value='compare';
 syncSettings();rebuild();
 new ResizeObserver(()=>{if(record)draw()}).observe($('view'));
 window.addEventListener('resize',()=>{if(window.innerWidth>1050&&$('params').classList.contains('show'))side(false);draw()});
