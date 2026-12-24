@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>台北 101｜地震、阻尼球與煙火軌跡</title>
-<meta name="description" content="比較有阻尼球、無阻尼球和完全無阻尼三種情境。調整震度與搖晃秒數，觀察不同振動模態及震後平穩時間，搭配公式白話解說與煙火飛行軌跡。">
+<meta name="description" content="比較有阻尼球、無阻尼球，以及無球且結構阻尼為零的三棟大樓。調整震度與搖晃秒數，觀察不同振動模態及震後平穩時間，搭配公式解說與煙火飛行軌跡。">
 <style>:root{color-scheme:dark;--bg:#080f1b;--panel:#101c2c;--line:#253648;--muted:#a1b2c8;--text:#edf4ff;--cyan:#53e2da;--gold:#ffd073;--amber:#ffbe60;--blue:#80adff;--pink:#ff8f99;--ui:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:clamp(12px,1.18vw,22px);--edge:clamp(16px,2vw,36px)}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1rem/1.5 var(--ui);font-variant-numeric:tabular-nums}svg{flex:none}button,input,select{font:inherit;color:inherit;margin:0}button,select{cursor:pointer;border:1px solid #30435a;background:#18283c;border-radius:8px;font-size:.9rem;font-weight:500;min-height:36px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px;white-space:nowrap;transition:background .14s,border-color .14s}button:hover,select:hover{border-color:#57768f;background-color:#20354c}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #88f4e7;outline-offset:2px}button:active{transform:translateY(1px)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23bcd2e4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding:4px 31px 4px 11px}option{background:#132338;color:var(--text)}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(1.22rem,1.62vw,1.65rem);letter-spacing:.035em;font-weight:680}h1 span{white-space:nowrap}h2{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:650;letter-spacing:.025em;white-space:nowrap}.ic{width:19px;height:19px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.tint,a{color:var(--cyan)}.amber{color:var(--gold)}header{background:#0c1625;border-bottom:1px solid #203043}.top,main{width:100%;max-width:1780px;margin:auto;padding-inline:var(--edge)}.top,.brand,nav,.phead,.wave,.caption,.tools,.clock,.sceneFoot,.playtools,.timeOpts,.dlghead{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{height:68px}.brand{gap:13px}nav button{background:transparent;font-size:.9rem;color:#dae7f6}nav .ic{width:17px}.exports{position:relative}#exportMenu{position:absolute;right:0;top:calc(100% + 6px);padding:6px;border:1px solid #38536f;border-radius:10px;background:#13243a;z-index:12;box-shadow:0 16px 40px #02081599}#exportMenu button{width:100%;justify-content:flex-start;border:none}
@@ -238,7 +238,7 @@ body.inSky{overflow:hidden}
 </defs></svg>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" width="39" height="39"><g fill="none" stroke="#57e3e0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h6l3-9 5 19 5-27 5 22 4-13 3 8h5"/><path opacity=".45" stroke-width="1.4" d="M4 15v-5m3 4V7m27 22v4m-4-7v8"/></g></svg><h1>台北 101 <span>地震與阻尼模擬</span></h1></div>
-<nav><button id="openSky" aria-label="煙火與地震" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#sparks"/></svg><span class="wideSky">煙火與地震</span><span class="shortSky">煙火</span></button><button id="design">耐震依據</button><button id="help" aria-label="公式白話解說"><svg class="ic"><use href="#book"/></svg>公式白話解說</button>
+<nav><button id="openSky" aria-label="煙火與地震" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#sparks"/></svg><span class="wideSky">煙火與地震</span><span class="shortSky">煙火</span></button><button id="design">耐震依據</button><button id="help" aria-label="公式解說"><svg class="ic"><use href="#book"/></svg>公式解說</button>
 <div class="exports"><button id="download" aria-label="下載" aria-expanded="false" aria-controls="exportMenu"><svg class="ic"><use href="#dl"/></svg><span>下載</span></button>
 <div id="exportMenu" hidden><button id="csv">模擬數據 · CSV</button><button id="htmlfile">離線網頁 · HTML</button></div></div></nav>
 </div></header>
@@ -261,7 +261,7 @@ body.inSky{overflow:hidden}
 <div class="formula" id="waveEq"></div><div id="earthInputs"></div>
 <div class="zTitle"><div class="divider" id="sysTitle">結構與阻尼球</div><button class="link" id="zHelp">阻尼比怎麼看？</button></div>
 <div id="systemInputs"></div><div id="vertEq" hidden><div class="formula">fᵥ = 2.00 Hz，Tᵥ = 1 / fᵥ = 0.50 s</div><p class="plainField">每秒來回兩次，一次需要半秒。</p><div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)</div><p>樓層愈高，垂直伸縮量愈大。此模式不耦合水平阻尼球。</p></div>
-<button class="fullLink" id="equations">運動方程式與白話解說</button>
+<button class="fullLink" id="equations">運動方程式解說</button>
 </div>
 <button class="mobile okay" id="return">回到模擬</button>
 </aside>
@@ -1101,7 +1101,7 @@ function verticalGuide(){
 function readingGuide(start){
   if(delay)rebuild();
   const sections=[['coupling','大樓與球',equationGuide],['shapes','振型',shapeGuide],['waves','地震波',waveGuide],['parameters','參數',parameterGuide],['vertical','垂直振動',verticalGuide],['usage','操作與來源',usageGuide]];
-  modal('公式白話解說',`<div id="readNav" class="seg" role="group" aria-label="公式分類">${sections.map(x=>'<button data-part="'+x[0]+'">'+x[1]+'</button>').join('')}</div><div id="readPage"></div><div class="readerPager"><button id="prevRead"></button><button id="nextRead"></button></div>`);
+  modal('公式解說',`<div id="readNav" class="seg" role="group" aria-label="公式分類">${sections.map(x=>'<button data-part="'+x[0]+'">'+x[1]+'</button>').join('')}</div><div id="readPage"></div><div class="readerPager"><button id="prevRead"></button><button id="nextRead"></button></div>`);
   const btns=[...$('readNav').children];
   function show(key){
     const j=sections.findIndex(x=>x[0]===key);
