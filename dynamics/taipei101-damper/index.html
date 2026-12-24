@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>台北 101｜地震、阻尼球與煙火軌跡</title>
-<meta name="description" content="比較有阻尼球、無阻尼球和完全無阻尼三種情境。調整震度與搖晃秒數，觀察不同振動模態及震後平穩時間，並比較地震中煙火的射出方向與拋物線。">
+<meta name="description" content="比較有阻尼球、無阻尼球和完全無阻尼三種情境。調整震度與搖晃秒數，觀察不同振動模態及震後平穩時間，搭配公式白話解說與煙火飛行軌跡。">
 <style>:root{color-scheme:dark;--bg:#080f1b;--panel:#101c2c;--line:#253648;--muted:#a1b2c8;--text:#edf4ff;--cyan:#53e2da;--gold:#ffd073;--amber:#ffbe60;--blue:#80adff;--pink:#ff8f99;--ui:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:clamp(12px,1.18vw,22px);--edge:clamp(16px,2vw,36px)}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1rem/1.5 var(--ui);font-variant-numeric:tabular-nums}svg{flex:none}button,input,select{font:inherit;color:inherit;margin:0}button,select{cursor:pointer;border:1px solid #30435a;background:#18283c;border-radius:8px;font-size:.9rem;font-weight:500;min-height:36px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px;white-space:nowrap;transition:background .14s,border-color .14s}button:hover,select:hover{border-color:#57768f;background-color:#20354c}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #88f4e7;outline-offset:2px}button:active{transform:translateY(1px)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23bcd2e4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding:4px 31px 4px 11px}option{background:#132338;color:var(--text)}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(1.22rem,1.62vw,1.65rem);letter-spacing:.035em;font-weight:680}h1 span{white-space:nowrap}h2{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:650;letter-spacing:.025em;white-space:nowrap}.ic{width:19px;height:19px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.tint,a{color:var(--cyan)}.amber{color:var(--gold)}header{background:#0c1625;border-bottom:1px solid #203043}.top,main{width:100%;max-width:1780px;margin:auto;padding-inline:var(--edge)}.top,.brand,nav,.phead,.wave,.caption,.tools,.clock,.sceneFoot,.playtools,.timeOpts,.dlghead{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{height:68px}.brand{gap:13px}nav button{background:transparent;font-size:.9rem;color:#dae7f6}nav .ic{width:17px}.exports{position:relative}#exportMenu{position:absolute;right:0;top:calc(100% + 6px);padding:6px;border:1px solid #38536f;border-radius:10px;background:#13243a;z-index:12;box-shadow:0 16px 40px #02081599}#exportMenu button{width:100%;justify-content:flex-start;border:none}
@@ -151,6 +151,58 @@ body.inSky{overflow:hidden}
 #eqzeta .applies,.onlyA{font:500 .8rem/1.4 var(--ui);color:#9cddd9}
 #wrapzeta:focus-within{background:#18434c60;outline:1px solid var(--cyan);border-radius:6px;outline-offset:4px}
 #goZ{color:var(--cyan);padding-inline:0}
+
+.plainField{font:400 .8rem/1.42 var(--ui);color:#b7ccde;letter-spacing:.005em;padding:2px 0 1px}
+#params .plainField{border-left:2px solid #396575;margin:3px 0 0;padding:0 0 0 7px}
+#params .field{padding-block:7px}
+#params .formula{color:#bfe3e3}
+#params .formula b{color:#83eee5}
+#params .fullLink{margin:6px 0}
+#readNav{display:grid;grid-template-columns:1.25fr .85fr 1fr .85fr 1.14fr 1.3fr;gap:3px;margin-bottom:15px}
+#readNav button{padding-inline:3px}
+#readPage h3{font-size:1.13rem;line-height:1.5;margin:12px 0 7px}
+#readPage .symbols{font-size:.92rem;color:#b8cde4}
+#readPage .caseStamp{border-left:3px solid #e1b972;background:#2d2a2699;padding:8px 12px;color:#ffe2aa;font-size:.89rem;border-radius:0 6px 6px 0}
+.readCard{padding:14px 0 15px;border-bottom:1px solid #304156}
+.readCard h4{display:flex;align-items:center;gap:9px;font-weight:640;font-size:1.03rem;color:#f4f7fc;line-height:1.55;margin:0 0 9px}
+.readCard h4 b{flex:none;display:inline-grid;place-items:center;color:#83eee4;background:#163942;border-radius:7px;height:25px;width:25px;font:600 .91rem var(--ui)}
+.eqLine .math,#mathBox .math{background:#081727;color:#7ee9de;line-height:1.72;font-size:1.1rem;margin:0 0 7px;padding:8px 12px;overflow-wrap:anywhere;white-space:normal;letter-spacing:.012em}
+.eqLine sub,.eqLine sup{line-height:0}
+.eqMeaning{font:400 .97rem/1.75 var(--ui);color:#d4deed;text-wrap:pretty}
+.eqExample{color:#ffdf9e;line-height:1.68;font-size:.92rem;padding:6px 0 0 0;overflow-wrap:anywhere}
+.eqGroup{margin:12px 0 16px}
+.eqGroup .eqLine+.eqLine{margin-top:13px}
+#mathBox .eqMeaning{margin:0 0 13px}
+#mathBox p+.math{margin-top:6px}
+#readPage .shapeStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.shapeStrip>div{display:flex;flex-direction:column;align-items:center;border:1px solid #324759;background:#0a192a;border-radius:9px;padding:10px 1px}
+.shapeStrip span{color:#c5d7e9;font-size:.88rem;text-align:center}
+.readerPager{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.readerPager button{color:var(--cyan);background:#0f2c3b;border-color:#315669}
+#readPage+.readerPager{padding-bottom:5px}
+@media(max-width:625px){
+ #readNav{grid-template-columns:repeat(3,1fr)}
+ #readNav button{font-size:.83rem}
+ .eqLine .math,#mathBox .math{font-size:1rem;padding:8px 10px;line-height:1.7}
+ .eqMeaning{font-size:.94rem;line-height:1.7}
+ .eqExample{font-size:.88rem}
+ .readCard h4,#readPage h3{font-size:1rem}
+ .readCard h4{gap:6px}
+ .shapeStrip b{font-size:.87rem}
+ .shapeStrip span{font-size:.78rem}
+ #readPage .shapeStrip{gap:5px}
+ #readPage .shapeStrip .modePic{height:99px}
+ .readerPager button{font-size:.84rem;padding-inline:7px}
+}
+@media(max-width:540px){#help{width:30px;overflow:hidden;padding-inline:0}}
+
+.learnBar{display:flex;align-items:stretch;padding:0 12px 4px 0;gap:9px;border-bottom:1px solid var(--line);margin-top:3px}
+.learnBar #lesson{flex:1 1 auto;min-width:0;border:0;gap:7px;padding-block:2px;padding-right:6px;min-height:29px}
+#skyNear{border:1px solid #705139;background:#35291c;color:#ffda8e;padding:3px 9px;min-height:29px;font-size:.86rem;gap:4px}
+#skyNear:hover{background:#503920}#skyNear .ic{height:17px;width:17px}
+@media(max-width:1250px){.learnBar{padding-right:8px;gap:4px}.learnBar #lesson{padding-left:10px;font-size:.82rem}.learnBar #lesson b{font-size:.83rem}#skyNear{padding-inline:6px;font-size:.81rem}}
+@media(max-width:1105px){.learnBar{gap:3px;padding-right:6px}.learnBar #lesson{gap:3px;padding-left:7px;font-size:.79rem}.learnBar #lesson b{font-size:.79rem}#skyNear{padding-inline:5px;font-size:.79rem}}
+@media(max-width:415px){#skyNear .ic{display:none}.learnBar #lesson{font-size:.77rem}.learnBar #lesson b{font-size:.77rem;font-family:var(--ui)}}
 #openSky .shortSky{display:none}@media(max-width:540px){#openSky .shortSky{display:inline}}
 </style>
 </head>
@@ -171,7 +223,7 @@ body.inSky{overflow:hidden}
 </defs></svg>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" width="39" height="39"><g fill="none" stroke="#57e3e0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h6l3-9 5 19 5-27 5 22 4-13 3 8h5"/><path opacity=".45" stroke-width="1.4" d="M4 15v-5m3 4V7m27 22v4m-4-7v8"/></g></svg><h1>台北 101 <span>地震與阻尼模擬</span></h1></div>
-<nav><button id="openSky" aria-label="煙火與地震" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#sparks"/></svg><span class="wideSky">煙火與地震</span><span class="shortSky">煙火</span></button><button id="design">耐震依據</button><button id="help" aria-label="模型說明"><svg class="ic"><use href="#book"/></svg>模型說明</button>
+<nav><button id="openSky" aria-label="煙火與地震" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#sparks"/></svg><span class="wideSky">煙火與地震</span><span class="shortSky">煙火</span></button><button id="design">耐震依據</button><button id="help" aria-label="公式白話解說"><svg class="ic"><use href="#book"/></svg>公式白話解說</button>
 <div class="exports"><button id="download" aria-label="下載" aria-expanded="false" aria-controls="exportMenu"><svg class="ic"><use href="#dl"/></svg><span>下載</span></button>
 <div id="exportMenu" hidden><button id="csv">模擬數據 · CSV</button><button id="htmlfile">離線網頁 · HTML</button></div></div></nav>
 </div></header>
@@ -193,8 +245,8 @@ body.inSky{overflow:hidden}
 <label class="wave" for="wave">地震波形<select id="wave"><option value="quake">合成地震波</option><option value="sine">正弦波</option><option value="level">震度示範波</option></select></label>
 <div class="formula" id="waveEq"></div><div id="earthInputs"></div>
 <div class="zTitle"><div class="divider" id="sysTitle">結構與阻尼球</div><button class="link" id="zHelp">阻尼比怎麼看？</button></div>
-<div id="systemInputs"></div><div id="vertEq" hidden><div class="formula">fᵥ = 2.00 Hz，Tᵥ = 1 / fᵥ = 0.50 s</div><div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)</div><p>樓層愈高，垂直伸縮量愈大。此模式不耦合水平阻尼球。</p></div>
-<button class="fullLink" id="equations">查看完整運動方程式</button>
+<div id="systemInputs"></div><div id="vertEq" hidden><div class="formula">fᵥ = 2.00 Hz，Tᵥ = 1 / fᵥ = 0.50 s</div><p class="plainField">每秒來回兩次，一次需要半秒。</p><div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)</div><p>樓層愈高，垂直伸縮量愈大。此模式不耦合水平阻尼球。</p></div>
+<button class="fullLink" id="equations">運動方程式與白話解說</button>
 </div>
 <button class="mobile okay" id="return">回到模擬</button>
 </aside>
@@ -208,7 +260,7 @@ body.inSky{overflow:hidden}
 </div>
 <div id="vcase" hidden>垂直地震 · 軸向伸縮</div>
 </div>
-<button id="lesson" title="查看三個振型與簡易算例"><span id="lessonText"></span><span class="tint">振型圖解</span></button>
+<div class="learnBar"><button id="lesson" title="查看三個振型與簡易算例"><span id="lessonText"></span><span class="tint">振型圖解</span></button><button id="skyNear" aria-haspopup="dialog" title="在地震中觀察煙火的飛行方向"><svg class="ic"><use href="#sparks"/></svg>煙火模擬</button></div>
 <div id="view">
 <canvas id="tower" aria-label="有阻尼球與無阻尼球的樓層變形同步比較"></canvas>
 <div class="over">
@@ -311,11 +363,11 @@ body.inSky{overflow:hidden}
 <div class="skyText">
 <h3>先看射出那一瞬間</h3>
 <p>兩側各有一個光點，相對樓層向外上方 45°。樓層向右傾時，右側仰角減小，左側增加。光點離開時還會帶走樓層邊緣的速度。朝上或朝下要看它相對地面的鉛直初速。</p>
-<div class="math">β = arctan(∂u / ∂h)　　θ = 45° − dβ<br>vₓ₀ = Vₓ + d v₀ cos θ<br>vᵧ₀ = Vᵧ + v₀ sin θ<br>α = atan2(vᵧ₀, |vₓ₀|)</div>
+<div class="eqGroup"><div class="eqLine"><div class="math">β = arctan(∂u / ∂h)　　θ = 45° − dβ</div><p class="eqMeaning">看相鄰高度往旁邊偏了多少，估算這一層傾斜的角度。大樓往右傾時，右側射出方向會變低，左側會變高。</p></div><div class="eqLine"><div class="math">vₓ₀ = Vₓ + d v₀ cos θ</div><p class="eqMeaning">水平方向上，光點會帶著樓層邊緣原來的速度一起出發。兩個速度同向就相加，反向就抵消一部分。</p></div><div class="eqLine"><div class="math">vᵧ₀ = Vᵧ + v₀ sin θ</div><p class="eqMeaning">把樓層邊緣上下移動的速度也算進去。這一項的正負號，告訴我們光點出發時會先上升還是先下降。</p></div><div class="eqLine"><div class="math">α = atan2(vᵧ₀, |vₓ₀|)</div><p class="eqMeaning">把剛才的水平和鉛直速度合起來看，得到相對地平線的仰角。正角朝上、零度水平、負角朝下。</p></div></div>
 <p>u 是水平位移，h 是離地高度，β 向右為正。d 取右側 +1、左側 −1。β 向左時顯示負值。Vₓ、Vᵧ 包含地面平移、樓層平移和樓層轉動造成的邊緣速度。θ 是光點相對樓層射出的方向換算到地平線後的角度，α 再計入樓層速度。垂直地震只計入上下運動，β 取 0。</p>
 <p>為方便計算，假設靜止時水平與鉛直速度分量大小均為 30 m/s，因此 v₀ = 30√2 m/s。這是課堂光點的假設值，與實際煙火規格無關。若 vᵧ₀ &gt; 0，光點先上升。若等於 0，起初水平。若小於 0，起初朝下。</p>
 <h3>離開後只受重力作用</h3>
-<div class="math">x = x₀ + vₓ₀ τ<br>y = y₀ + vᵧ₀ τ − ½gτ²<br>vᵧ = vᵧ₀ − gτ　　g = 9.80665 m/s²</div>
+<div class="eqGroup"><div class="eqLine"><div class="math">x = x₀ + vₓ₀ τ</div><p class="eqMeaning">假設沒有風和空氣阻力，光點離開大樓後，水平方向每秒移動的距離相同。</p></div><div class="eqLine"><div class="math">y = y₀ + vᵧ₀ τ − ½gτ²</div><p class="eqMeaning">光點原本會按鉛直初速前進，重力使它的位置逐漸低於原本的直線路徑，所以軌跡彎向下方。</p></div><div class="eqLine"><div class="math">vᵧ = vᵧ₀ − gτ　　g = 9.80665 m/s²</div><p class="eqMeaning">光點往上時愈飛愈慢。到最高點時鉛直速度等於零，接著變成負值，開始下落。</p></div></div>
 <p>τ 從離開樓層開始計時。建築繼續晃動，已離開的光點不再跟著大樓移動。比較虛線時，兩條軌跡使用相同的樓層與初速設定。地震影響小時兩條線會重疊。</p>
 <p>「空中綻放」在各光點到達最高點時畫出光效，火花只作視覺示意。「延伸拋物線」假想光點不綻放、只受重力，一直畫到地面。兩者都沒有模擬真實煙火的燃燒、空氣阻力、風、碎片、設備受損或碰撞。</p>
 <h3>模型適用範圍</h3>
@@ -418,6 +470,8 @@ function integrate(s,ground,withTMD=true,checkFloors=withTMD){
   const lossless=s.zeta===0&&(!use||s.zd===0), free=s.zeta===0&&!use;
   const q=Array.from({length:3},()=>new Float64Array(n));
   const roof=new Float64Array(n),r=new Float64Array(n),a92=new Float64Array(n);
+  // Retain the solver velocities for the worked examples at the selected time.
+  const relativeVelocity=use?new Float64Array(n):null,firstVelocity=use?new Float64Array(n):null;
   const y=new Float64Array(8),tmp=y.slice(),a=y.slice(),b=y.slice(),c=y.slice(),d=y.slice();
   const p=vert?[4/Math.PI]:gamma;
   function slope(x,acc,out){
@@ -466,6 +520,7 @@ function integrate(s,ground,withTMD=true,checkFloors=withTMD){
     roof[i]=vert?y[0]:dot(tip,y);
     a92[i]=vert?PV[92]*y[0]:dot(support,y);
     r[i]=use?y[3]-a92[i]:0;
+    if(use){relativeVelocity[i]=y[7]-dot(support,y,4);firstVelocity[i]=y[4]}
     if(Math.abs(roof[i])>roofPeak){roofPeak=Math.abs(roof[i]);peakAt=i}
     stroke=Math.max(stroke,Math.abs(r[i]));
     if(checkFloors){
@@ -498,7 +553,7 @@ function integrate(s,ground,withTMD=true,checkFloors=withTMD){
     if(s.amp===0)settled=off;
     else if(lastOver+2*HZ<n)settled=lastOver+2*HZ;
   }
-  return {q,roof,r,a92,roofPeak,peakAt,stroke,highest,maxAbs,settled,n,broad,lossless,energy};
+  return {q,roof,r,a92,relativeVelocity,firstVelocity,roofPeak,peakAt,stroke,highest,maxAbs,settled,n,broad,lossless,energy};
 }
 function level(sim,s,floor,i){
   if(s.vertical)return PV[floor]*sim.q[0][i];
@@ -909,6 +964,142 @@ function verticalDiagram(c,w,h){
   }
 }
 
+// Each line keeps the equation and the explanation together, including on phones.
+function eqLine(expr,text){
+  return '<div class="eqLine"><div class="math">'+expr+'</div><p class="eqMeaning">'+text+'</p></div>'
+}
+function eqGroup(...pairs){return '<div class="eqGroup">'+pairs.map(p=>eqLine(...p)).join('')+'</div>'}
+function readCard(n,title,expr,meaning,example){
+  return `<article class="readCard"><h4><b>${n}</b>${title}</h4>${eqLine(expr,meaning)}${example?'<div class="eqExample">'+example+'</div>':''}</article>`
+}
+function equationGuide(){
+  const {s,run,ground}=record;
+  const md=M*s.mu,wd=TAU*s.tune*FREQ[0],kd=md*wd**2,cd=2*s.zd*md*wd;
+  const u=run.a92[at],r=run.r[at],y=u+r,ag=ground.ag[at*2]||0;
+  const vs=run.relativeVelocity?.[at]??0;
+  const spring=kd*r,damper=cd*vs,force=spring+damper;
+  const baseForce=-gamma[0]*ag,reaction=support[0]*force/M,w=TAU*FREQ[0];
+  const q=run.q[0][at],qd=run.firstVelocity?.[at]??0;
+  const qdd=baseForce+reaction-2*s.zeta*w*qd-w*w*q;
+  const at92=support.map((v,i)=>v*run.q[i][at]*100);
+  const local=(n,d=3)=>'('+sign(n,d)+')';
+  const now=s.vertical?'':`<p class="caseStamp">A 棟　·　第 ${fix(at/HZ,3)} 秒　·　92 樓與阻尼球<br>下方金色數字取自暫停時刻。可回到動畫拖曳時間，再開啟比較。</p>`;
+  const active=txt=>s.vertical?'':txt;
+  return `<h3>大樓和阻尼球怎麼互相影響？</h3>
+    <p>先看 92 樓往哪裡動，再看球相對它移了多少。兩者之間的力會同時改變樓層和球的運動。</p>
+    <p class="symbols">向右為正，向左為負。字母上方一點表示速度，兩點表示加速度。下標 j 指第幾個模態，d 指阻尼球，g 指地面。</p>
+    ${s.vertical?'<p class="caseStamp">目前是垂直地震，水平阻尼球沒有參與。切回水平地震可看每一式的數值。</p>':now}
+    ${readCard(1,'92 樓現在往哪裡移動？',
+      'u(z,t) = Σ φⱼ(z) qⱼ(t)，z = 樓層 / 101',
+      'z 代表樓層的相對高度。φⱼ 決定這一層在第 j 種振動中往哪邊彎、彎多少。qⱼ 是這個模態此刻在頂樓的位移。把兩者相乘，再把三個模態的結果連同正負號加起來，就是這一層相對地基的位移 u。',
+      active('92 樓的 z ≈ 0.911。三個模態的位移相加，'+at92.map(v=>local(v,5)).join(' + ')+' ≈ '+sign(100*u,3)+' cm。'))}
+    ${readCard(2,'球和 92 樓之間差了多少？',
+      'δ = y − u(92/101,t)',
+      '球的位移 y 和 92 樓的位移 u 都從地基算起。用球減掉樓層，就得到特寫裡的相對位移 δ。假如兩者都向右移 10 公分，δ 就是 0。若球只移 8 公分，它在樓層看來就偏左 2 公分。',
+      active('球 '+local(100*y,5)+' − 樓層 '+local(100*u,5)+' ≈ '+sign(100*r,3)+' cm。'))}
+    ${readCard(3,'球透過懸吊裝置和阻尼器，對大樓施多少力？',
+      'F<sub>d</sub> = k<sub>d</sub> δ + c<sub>d</sub> δ̇',
+      '第一項看相對位移。球偏得愈遠，懸吊裝置想把它拉回去的力就愈大。第二項看相對速度。球跟樓層移動的速度差愈大，阻尼器的作用力也愈大。兩項可能相加，也可能互相抵消。這裡的 F<sub>d</sub> 採大樓受力的方向。',
+      active('回復力項 '+local(spring/1000,4)+' + 阻尼力項 '+local(damper/1000,4)+' ≈ '+sign(force/1000,2)+' kN。'))}
+    ${readCard(4,'地震和球一起作用，大樓接下來怎麼動？',
+      'q̈ⱼ + 2ζωⱼ q̇ⱼ + ωⱼ² qⱼ = −Γⱼ a<sub>g</sub> + φⱼ(92/101) F<sub>d</sub> / Mⱼ',
+      '左邊依序是模態加速度、結構阻尼項和回復項。阻尼會抑制運動，回復力會把變形拉回平衡位置。右邊是地面加速度 a<sub>g</sub> 和球對大樓的力。Γⱼ 表示地震對這個模態的影響，φⱼ(92/101) 表示 92 樓的力如何傳給它。各力都已除以模態質量 Mⱼ，單位都是 m/s²。',
+      active('第一模態的地震項為 '+sign(baseForce,5)+'，球的作用項為 '+sign(reaction,5)+'。再扣除阻尼項與回復項，q̈₁ ≈ '+sign(qdd,5)+' m/s²。'))}
+    ${readCard(5,'同一個力會讓球怎麼動？',
+      'ÿ = −a<sub>g</sub> − F<sub>d</sub> / m<sub>d</sub>',
+      'ÿ 是球相對地基的加速度。地面向右加速時，從地基上看，球因慣性傾向落在左邊，所以第一項有負號。第二項也有負號，因為球和大樓互相施力，大小相等、方向相反。m<sub>d</sub> 是球的質量。',
+      active('地面項 '+local(-ag,7)+' + 球受力項 '+local(-force/md,7)+' ≈ '+sign(-ag-force/md,5)+' m/s²。'))}
+    <p class="ref">數值先用完整精度計算，再四捨五入顯示。B、C 棟都沒有球，計算大樓時拿掉右邊的球力項。C 棟還把 ζ 設為 0。</p>`
+}
+function shapeGuide(){
+  return `<h3>同一棟樓，為什麼有些樓層往反方向動？</h3>
+    <p>想像把一把有彈性的長尺直立，固定下端，讓上端自由搖晃。這是本模型用來近似大樓的懸臂梁。下圖的白點表示這個模態中不左右移動的位置。</p>
+    <div class="shapeStrip">${[0,1,2].map(j=>'<div style="color:'+palette[j]+'"><b>'+MODE_LABELS[j]+'</b>'+diagram(j)+'<span>50 樓　'+sign(phi[50][j]*10,2)+' cm</span></div>').join('')}</div>
+    <p class="ref">三張圖分別假設只有該模態在振動，頂樓都往右移 10 cm。看第二張圖，50 樓卻在虛線左邊。</p>
+    ${readCard(1,'怎麼畫出彎曲的形狀？',
+      'Bⱼ(z) = cosh(βⱼz) − cos(βⱼz) − σⱼ [sinh(βⱼz) − sin(βⱼz)]',
+      '從地基 z = 0 一路算到頂樓 z = 1，每個高度都會得到一個數。把這些點連起來，就畫出了第 j 個模態的彎曲形狀。cosh、sinh 是雙曲函數，和 cos、sin 一起描述這根梁怎麼彎。這時曲線的大小還沒有換算成公分。',
+      '把 z = 0 代入，得到 1 − 1 − σⱼ × (0 − 0) = 0。梁的底端固定在地基上，所以兩者的相對位移為零。')}
+    ${readCard(2,'σⱼ 在調整什麼？',
+      'σⱼ = (cosh βⱼ + cos βⱼ) / (sinh βⱼ + sin βⱼ)',
+      '梁底夾緊，頂端自由。σⱼ 決定上一式兩組曲線要按什麼比例組合。它和 βⱼ 一起讓自由端的彎矩和剪力為零，也就是頂端沒有另外施加彎矩或橫向力時的自然振型。',
+      '前三個模態的 σⱼ 依序約為 '+roots.map(b=>fix((Math.cosh(b)+Math.cos(b))/(Math.sinh(b)+Math.sin(b)),4)).join('、')+'。')}
+    ${readCard(3,'為什麼要除以頂樓的值？',
+      'φⱼ(z) = Bⱼ(z) / Bⱼ(1)，βⱼ ≈ 1.8751、4.6941、7.8548',
+      'βⱼ 是由梁底固定、頂端自由這兩個條件算出的無單位常數，每個模態各有一個。把整條曲線除以頂樓的值，頂樓就統一為 1。其他樓層的數字代表它相對頂樓移動的比例。負號表示方向相反。',
+      '第二模態的 50 樓振型值約為 '+fix(phi[50][1],4)+'。頂樓向右 10 cm，50 樓就向左約 '+fix(-phi[50][1]*10)+' cm。')}
+    ${readCard(4,'地面一動，怎麼算出每種模態受多大影響？',
+      'Γⱼ = ∫₀¹ φⱼ dz / ∫₀¹ φⱼ² dz',
+      '∫₀¹ 表示從地基加到頂樓。分子把各高度的振型值帶著正負號相加，有些樓層會互相抵消。分母把振型值平方再加，作為比較基準。相除就是參與係數 Γⱼ，它決定地面加速度在該模態方程式中占多大比重。',
+      '本模型的 Γ₁、Γ₂、Γ₃ 依序約為 '+gamma.map(v=>sign(v,4)).join('、')+'。負號和振型的正方向有關。實際振幅還要看地震頻率、持續時間和阻尼。')}
+    <h3>對照三個振型的數值</h3>
+    <div class="scrollTable"><table class="dataTable"><thead><tr><th>模態</th><th>f (Hz)</th><th>T (s)</th><th>參與係數 Γ</th><th>φ(92F)</th></tr></thead><tbody>${FREQ.map((f,i)=>'<tr><td>'+(i+1)+'</td><td>'+fix(f)+'</td><td>'+fix(1/f)+'</td><td>'+fix(gamma[i],4)+'</td><td>'+fix(support[i],4)+'</td></tr>').join('')}</tbody></table></div>
+    <p class="ref">模型搭配公開觀測頻率與均勻懸臂梁的近似振型。實際各層的質量與勁度分布更複雜。</p>`
+}
+
+function waveGuide(){
+  const {s,ground}=record;
+  const n=s.wave==='sine'?1:s.wave==='level'?6:10;
+  return `<h3>地面怎麼搖？</h3>
+  ${eqGroup(
+    ['x<sub>g</sub>(t) = C e(t) Σ [Aₖ / ωₖ²] sin(ωₖt + θₖ)','想像把快慢不同的左右擺動疊在一起。每一項決定一種擺動，θₖ 決定它從週期的哪個位置開始。C 控制整體大小，e(t) 控制開始和結束時怎麼逐漸變強、變弱。目前使用 '+n+' 個頻率分量。'],
+    ['ωₖ = 2π fₖ','每個來回相當於 2π 弧度。把每秒幾個來回乘上 2π，就能用弧度表示振動的快慢。'],
+    ['bₖ = Aₖ / ωₖ²','把第 k 項的加速度權重換成位移權重。在加速度權重相同時，頻率愈高，地面每次來回移動的距離愈短。'],
+    ['a<sub>g</sub>(t) = d²x<sub>g</sub> / dt²','看地面位置變化得多快，得到速度。再看速度變化得多快，就得到地面加速度。這個量會帶動大樓振動。'],
+    ['max |a<sub>g</sub>| ≈ '+fix(s.amp*G*100,2)+' Gal ≈ '+fix(s.amp,5)+' g ≈ '+fix(s.amp*G,5)+' m/s²','不分正反方向，找出地面加速度最大的瞬間。三個數值代表同一個大小，使用不同單位。1 Gal 等於 1 cm/s²，1 g 約為 980.665 Gal。'],
+    ['N = fD = '+fix(s.f)+' × '+s.dur+' = '+fix(s.f*s.dur,2),'主頻每秒重複 f 次，乘上持續時間 D，就知道這段時間裡主頻走了幾個週期。合成波還有其他頻率，所以看到的波峰數可能不同。'],
+    ['e = 10τ³ − 15τ⁴ + 6τ⁵','讓地震逐漸開始，再平順結束。開始時 τ 從 0 走到 1，結束時反向變回 0。地面輸入停止後，大樓仍會因慣性繼續搖。']
+  )}
+  <p class="ref">目前暫停在第 ${fix(at/HZ,3)} 秒，地表加速度為 ${sign((ground.ag[2*at]||0)*100,3)} Gal。這裡的 τ 是過渡進度，在震後自由振動式中則表示經過秒數。</p>`
+}
+function parameterGuide(){
+  const {s}=record,md=M*s.mu,wd=TAU*s.tune*FREQ[0];
+  return `<h3>大樓本身的參數</h3>
+    <p>把每一種彎法想成一個帶有彈簧和阻尼器的振動系統。為了方便教學，本模型讓三個水平模態各自的等效質量 Mⱼ 都取 132,000 公噸。</p>
+    ${eqGroup(
+      ['ωⱼ = 2πfⱼ','fⱼ 是每秒來回幾次，ωⱼ 是每秒走過多少弧度。第一模態每秒 0.15 次，換算約為 0.942 rad/s。'],
+      ['kⱼ = Mⱼωⱼ²','kⱼ 代表勁度，也就是大樓變形後想要回到原位的程度。質量相同時，振動頻率愈高，對應的等效彈簧就愈硬。'],
+      ['cⱼ = 2ζMⱼωⱼ','cⱼ 決定運動時的阻力有多大。調高左側結構阻尼比 ζ，A 和 B 棟的阻尼係數都會跟著增加。C 棟固定為零。']
+    )}
+    <h3>A 棟的金色阻尼球</h3>
+    ${eqGroup(
+      ['m<sub>d</sub> = μM₁ = '+Math.round(md/1000)+' 公噸','質量比 μ 表示球有多重，基準是第一模態的等效質量。預設 0.5% 就是取 132,000 公噸的兩百分之一。'],
+      ['ω<sub>d</sub> = 2π r f₁ ≈ '+fix(wd,4)+' rad/s','r 調整球自然擺動的快慢。r 等於 1 時，球與大樓第一模態的自然頻率相同。r 大於 1 時，球擺得比較快。'],
+      ['k<sub>d</sub> = m<sub>d</sub>ω<sub>d</sub>² ≈ '+fix(md*wd*wd/1000,2)+' kN/m','這是球偏離平衡位置時的等效回復勁度。相對位移相同時，數值愈大，把球拉回來的力也愈大。'],
+      ['c<sub>d</sub> = 2ζ<sub>d</sub>m<sub>d</sub>ω<sub>d</sub> ≈ '+fix(2*s.zd*md*wd/1000,2)+' kN·s/m','這是球與大樓之間的阻尼係數。兩者相對速度相同時，調高 ζ<sub>d</sub> 會讓阻尼器的作用力變大。若兩者同速同方向，這一項的力就是零。']
+    )}
+    <p class="ref">d 代表阻尼球。以上數值使用目前的滑桿設定，切換到垂直地震時球不參與計算。</p>`
+}
+function verticalGuide(){
+  return `<h3>樓層上下移動時，怎麼計算？</h3>
+    <p>把大樓想成一根底部固定、能上下伸縮的長桿。本頁只保留最基本的伸縮方式，沒有加入水平阻尼球的作用。</p>
+    ${eqGroup(
+      ['fᵥ = 2 Hz，Tᵥ = 1 / fᵥ = 0.50 s','假設大樓每秒能上下來回兩次，一次完整的來回就需要半秒。這是教學設定。'],
+      ['uᵥ(z,t) = sin(πz/2) qᵥ(t)','先看頂樓上下移了多少，再按樓層高度換算。地基的比例是 0，頂樓是 1。若頂樓升高 1 cm，半高處約升高 0.71 cm。'],
+      ['Γᵥ = 4 / π ≈ 1.273','這個數表示地面的上下加速度在此伸縮模態的運動方程式裡占多少權重。'],
+      ['Qⱼ(s) / A<sub>g</sub>(s) = −Γⱼ / (s² + 2ζωⱼs + ωⱼ²)','這是拉普拉斯轉換後的輸入與輸出關係。A 是地面加速度的轉換結果，Q 是模態位移的轉換結果。分母的三項分別來自慣性、阻尼和回復力。它說明即使輸入大小相同，搖晃的頻率不同，樓層反應也會不同。']
+    )}
+    <p class="ref">最後一式適用於初始位移、初始速度皆為零，且未與阻尼球耦合的單一模態。括號裡的 s 是轉換變數。</p>`
+}
+function readingGuide(start){
+  if(delay)rebuild();
+  const sections=[['coupling','大樓與球',equationGuide],['shapes','振型',shapeGuide],['waves','地震波',waveGuide],['parameters','參數',parameterGuide],['vertical','垂直振動',verticalGuide],['usage','操作與來源',usageGuide]];
+  modal('公式白話解說',`<div id="readNav" class="seg" role="group" aria-label="公式分類">${sections.map(x=>'<button data-part="'+x[0]+'">'+x[1]+'</button>').join('')}</div><div id="readPage"></div><div class="readerPager"><button id="prevRead"></button><button id="nextRead"></button></div>`);
+  const btns=[...$('readNav').children];
+  function show(key){
+    const j=sections.findIndex(x=>x[0]===key);
+    btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(j===i)));
+    $('readPage').innerHTML=sections[j][2]();
+    $('prevRead').style.visibility=j?'visible':'hidden';
+    $('nextRead').style.visibility=j===sections.length-1?'hidden':'visible';
+    if(j){$('prevRead').textContent='← '+sections[j-1][1];$('prevRead').onclick=()=>show(sections[j-1][0])}
+    if(j<sections.length-1){$('nextRead').textContent=sections[j+1][1]+' →';$('nextRead').onclick=()=>show(sections[j+1][0])}
+    $('dialog').scrollTop=0
+  }
+  for(const b of btns)b.onclick=()=>show(b.dataset.part);
+  show(start||'coupling')
+}
+
 let record,at=0,playing=false,lastTime=0,carry=0,scenario='mixed',settings={...defaults};
 let delay=null,curves=[],domain=0,yLabel='',chartEnd=0,chartStart=0,big=false;
 let lastVertical=false;
@@ -939,6 +1130,23 @@ for(const [index,[key,name,min,max,step,decode,encode,show]] of fields.entries()
   };
   $(key).onchange=()=>{if(delay)rebuild()};
 }
+function plainSettings(s){
+  const hints={
+    durationEq:'用每秒來回次數乘上搖晃秒數，估算主頻跑了幾個週期。',
+    waveEq:s.wave==='sine'?'單一頻率規律搖晃，開始漸強，結束漸弱。':'把快慢不同的波疊在一起，得到地面在每一刻的位置。',
+    eqamp:'地面加速度最大時，相當於幾倍重力加速度。',
+    eqf:'主頻愈高，來回一次所需的時間愈短。',
+    eqzeta:'看結構本身的阻尼占臨界阻尼的百分之幾。',
+    eqmu:'球的質量占第一模態等效質量的比例。',
+    eqtune:'比值為 1 時，球和大樓第一模態的自然頻率相同。',
+    eqzd:'相對速度相同時，數值愈大，阻尼器的作用力愈大。'
+  };
+  for(const [id,desc] of Object.entries(hints)){
+    const el=$(id);
+    if(!$(id+'Note'))el.insertAdjacentHTML('afterend','<div class="plainField" id="'+id+'Note"></div>');
+    $(id+'Note').textContent=desc;
+  }
+}
 function syncSettings(){
   const s=settings;
   for(const [key,name,min,max,step,decode,encode,show,eq] of fields){
@@ -962,7 +1170,7 @@ function syncSettings(){
   $('ver').setAttribute('aria-pressed',String(s.vertical));
   $('cases').hidden=s.vertical;$('vcase').hidden=!s.vertical;
   $('sysTitle').textContent=s.vertical?'垂直等效系統':'結構與阻尼球';
-  $('zHelp').hidden=s.vertical;
+  $('zHelp').hidden=s.vertical;plainSettings(s);
   for(const b of $('cases').children)b.setAttribute('aria-pressed',String(scenario===b.dataset.p));
 }
 for(const button of $('durations').children)button.onclick=()=>{
@@ -1258,7 +1466,11 @@ function designInfo(){
   const thresholds=['< 0.8','0.8 – 2.5','2.5 – 8','8 – 25','25 – 80，或達 80 且 PGV < 15','15 – 30','30 – 50','50 – 80','80 – 140','> 140'];
   modal('模擬震度與台北 101 耐震設計',`
   <h3>這次的單軸示範約為 ${GRADES[g.grade]}</h3>
-  <div class="math">輸入峰值 ${fix(s.amp*G*100,2)} Gal ≈ ${fix(s.amp,5)} g<br>濾波後 PGA ≈ ${fix(g.pga,3)} Gal<br>濾波後 PGV ≈ ${fix(g.pgv,3)} cm/s</div>
+  ${eqGroup(
+    ['輸入峰值 '+fix(s.amp*G*100,2)+' Gal ≈ '+fix(s.amp,5)+' g','把設定的地面加速度除以 980.665，就能看出它相當於幾倍重力加速度。'],
+    ['濾波後 PGA ≈ '+fix(g.pga,3)+' Gal','地面速度改變得最急的時候，加速度有多大？這裡先濾掉高頻成分，再找出峰值。'],
+    ['濾波後 PGV ≈ '+fix(g.pgv,3)+' cm/s','地面移動得最快的時候，每秒移動幾公分？這裡先去除過慢的變化，再取速度大小的峰值。']
+  )}
   <p>${g.pga<80?'PGA 未達 80 Gal，依加速度分級。':'PGA 已達 80 Gal，改用 PGV 判定，最低列為 4 級。'} 1 Gal = 1 cm/s²。規模描述地震本身的大小，震度描述某一地點的搖晃程度。同一場地震在不同地方可能有不同震度。</p>
   <h3>台北 101 能耐幾級？</h3>
   <p>台北 101 結構設計團隊依工址地震危害度、回歸期與結構反應進行檢核。內政部公開的工程紀錄指出，約 2,500 年回歸期、PGA 為 478 Gal 的地震分析中，構架仍保持穩定。這項結果適用於報告採用的條件，無法據此保證所有 7 級震動下都安全或毫無損傷。</p>
@@ -1316,7 +1528,7 @@ for(let i=0;i<3;i++){
 function showLesson(){
   const i=modeKeys.indexOf(scenario);
   $('lessonText').innerHTML=record.s.vertical?'垂直伸縮　<b>Tᵥ = 1 / 2 = 0.50 s</b>':i<0?
-    '第一至第三模態按自然頻率由低到高排列':
+    '模態依自然頻率由低到高排列':
     MODE_DESC[i]+'　<b>T'+['₁','₂','₃'][i]+' = 1 / '+fix(FREQ[i])+' ≈ '+fix(1/FREQ[i])+' s</b>';
   $('lesson').querySelector('.tint').textContent=record.s.vertical?'軸向說明':'振型圖解'
 }
@@ -1327,17 +1539,17 @@ $('lesson').onclick=()=>{
     <p>一棟大樓可以用不同的形狀振動，每一種形狀都有對應的自然頻率。從頻率最低的開始編號，依序稱為第一、第二、第三模態。<b class="tint">編號代表振動方式，與地震的震度無關。</b></p>
     <div class="modeBar"><button id="playDemo">播放振型</button><input type="range" aria-label="振型示範時間" min="0" max="10" step="0.01" value="0" id="demoTime"><output id="modeClock">0.00 s</output><button id="zeroDemo">歸零</button></div>
     <div class="modeGrid">${FREQ.map((f,j)=>'<button data-mode="'+modeKeys[j]+'" class="modeCard '+(idx===j?'chosen':'')+'" style="--mode:'+palette[j]+'"><b>'+MODE_LABELS[j]+'</b>'+diagram(j)+'<strong>'+MODE_DESC[j]+'</strong><span>'+modeNodes[j].length+' 個內部節點</span><span>f = '+fix(f)+' Hz</span><span>T ≈ '+fix(1/f)+' 秒</span><div class="twoHeights"><span>101F <b>+10.00</b></span><span>50F <b></b></span></div></button>').join('')}</div>
-    <div class="math">uᵢ(z,t) = φᵢ(z) × 10 cos(2π fᵢ t)　(cm)</div>
+    <div class="eqGroup"><div class="eqLine"><div class="math">uᵢ(z,t) = φᵢ(z) × 10 cos(2π fᵢ t)　(cm)</div><p class="eqMeaning">先讓頂樓從右方 10 公分開始左右擺動。每層樓再按自己的振型值 φᵢ，決定這一刻跟頂樓同向還是反向，以及移動多少。</p></div></div>
     <p>按「播放振型」或拖曳時間，觀察同一秒鐘各樓層往哪裡動。圖中分別只保留一個模態，假設沒有阻尼，頂樓從右方 10 cm 由靜止釋放。數值單位為公分，正值向右、負值向左。</p>
     <p class="ref">虛線是未變形的中心線，白點是單一振型中位移為零的內部節點，地基不計入。依本模型，第二模態的節點約在 ${fix(modeNodes[1][0]*101,1)} 樓，第三模態約在 ${modeNodes[2].map(z=>fix(z*101,1)).join('、')} 樓。點選任一圖即可試播該頻率的示範。</p>
     <h3>一個來回要多久？</h3>
-    <div class="math">Tᵢ = 1 / fᵢ<br>T₁ = 1 / 0.15 ≈ 6.67 秒<br>T₂ = 1 / 0.43 ≈ 2.33 秒<br>T₃ = 1 / 0.78 ≈ 1.28 秒</div>
-    <p>f 是每秒來回幾次，T 是一次來回所需的秒數。例如，第一模態搖得最慢。若持續輸入 ${record.s.dur} 秒、頻率為 0.15 Hz 的正弦波，輸入波包含約 ${fix(.15*record.s.dur)} 個週期。</p>
+    <div class="eqGroup"><div class="eqLine"><div class="math">Tᵢ = 1 / fᵢ</div><p class="eqMeaning">每秒來回幾次叫頻率 f，完成一次來回要幾秒叫週期 T。兩者互為倒數。</p></div><div class="eqLine"><div class="math">T₁ = 1 / 0.15 ≈ 6.67 秒</div><p class="eqMeaning">第一模態最慢，從最右邊出發，往左再回到最右邊，約需 6.67 秒。</p></div><div class="eqLine"><div class="math">T₂ = 1 / 0.43 ≈ 2.33 秒</div><p class="eqMeaning">第二模態來回一次約需 2.33 秒。這段時間內，第一模態還沒走完半個週期。</p></div><div class="eqLine"><div class="math">T₃ = 1 / 0.78 ≈ 1.28 秒</div><p class="eqMeaning">第三模態來回一次約需 1.28 秒，在三種模態中最快。</p></div></div>
+    <p>若持續輸入 ${record.s.dur} 秒、頻率為 0.15 Hz 的正弦波，輸入波包含約 ${fix(.15*record.s.dur)} 個週期。</p>
     <h3>為什麼頂樓向右，50 樓卻向左？</h3>
     <p>先只看第二模態。每一層的位移等於該層的振型值 φ 乘上此刻的模態位移 q。若頂樓向右 10 cm，右為正，左為負。</p>
-    <div class="math">uᵢ(z,t) = φᵢ(z) × qᵢ(t)<br>頂樓　1.000 × 10 = +10.00 cm<br>50 樓　(${fix(phi[50][1],4)}) × 10 ≈ ${fix(phi[50][1]*10,2)} cm</div>
-    <p>實際輸入會同時激發不同模態。本頁將三個分量相加，得到每一層的總位移。</p>
-    <div class="math">u = φ₁q₁ + φ₂q₂ + φ₃q₃</div>
+    <div class="eqGroup"><div class="eqLine"><div class="math">uᵢ(z,t) = φᵢ(z) × qᵢ(t)</div><p class="eqMeaning">把這層樓相對頂樓的振動比例，乘上這個模態此刻在頂樓的位移。</p></div><div class="eqLine"><div class="math">頂樓　1.000 × 10 = +10.00 cm</div><p class="eqMeaning">頂樓當作比較基準，振型值為 1。正號表示向右。</p></div><div class="eqLine"><div class="math">50 樓　(${fix(phi[50][1],4)}) × 10 ≈ ${fix(phi[50][1]*10,2)} cm</div><p class="eqMeaning">50 樓的振型值為負，所以這一刻它正好在中心線左側。</p></div></div>
+    <h3>三個模態同時出現時怎麼算？</h3>
+    <div class="eqGroup"><div class="eqLine"><div class="math">u = φ₁q₁ + φ₂q₂ + φ₃q₃</div><p class="eqMeaning">同一時刻，把三種彎法各自造成的位移相加。方向相反時會抵消，所以頂樓位移很小時，中間樓層仍可能在動。</p></div></div>
     <p class="ref">上方按鈕以相應的自然頻率設定正弦波，保留所選秒數，並載入適合觀察的振幅。動畫仍計算三模態疊加。要在同一震度比較 5、15、30 秒，可使用「比較三種時間」。</p>`);
   const cards=[...document.querySelectorAll('[data-mode]')];
   const demo=$('demoTime'),btn=$('playDemo');
@@ -1432,11 +1644,11 @@ $('compareTime').onclick=()=>{
   <p class="ref" id="tableNote">正在計算其他持續時間…</p>
   <h3>平穩的判定方式</h3>
   <p>每一棟都檢查相對地基的 101 個樓層。各層位移小於 3 mm，且速度小於 3 mm/s，連續滿 2 秒並在剩餘觀察時間內沒有再次超標，才列為平穩。未施加地震時直接記為 0 秒。以樓層反應為準，球體擺幅另列。</p>
-  <div class="math">max |uₖ| &lt; 0.003 m　且　max |vₖ| &lt; 0.003 m/s<br>震後平穩時間 = 判定時間 − 地震持續時間</div>
+  <div class="eqGroup"><div class="eqLine"><div class="math">max |uₖ| &lt; 0.003 m　且　max |vₖ| &lt; 0.003 m/s</div><p class="eqMeaning">每一層都要靠近平衡位置，而且移動得夠慢。大樓快速通過中心線時，位移雖小，速度可能很大。</p></div><div class="eqLine"><div class="math">震後平穩時間 = 判定時間 − 地震持續時間</div><p class="eqMeaning">若地震搖了 15 秒，在模擬第 95 秒達到門檻，震後等了 80 秒。</p></div></div>
   <p>震後共觀察 ${AFTER} 秒。若標示「&gt; ${AFTER} 秒」，表示觀察期間仍未達門檻。點選下方時間列的數值可跳至判定時刻，尚未平穩的案例則跳至震後 60 秒。</p>
   <h3>沒有阻尼球，還有阻尼嗎？</h3>
   <p>${s.vertical?'垂直模式不使用水平阻尼球。':'移除阻尼球後，仍可保留大樓本身的結構阻尼。'}目前 ζ = ${fix(s.zeta*100,1)}%，${s.zeta?'結構會消散能量。':'無球時就與完全無阻尼相同。'}完全無阻尼代表無球且 ζ = 0。以下用單一模態說明地震停止後的自由振動。</p>
-  <div class="math">有結構阻尼　mẍ + cẋ + kx = 0<br>完全無阻尼　mẍ + kx = 0<br>ω = √(k/m)，x(τ) = x₀ cos(ωτ) + (v₀/ω) sin(ωτ)</div>
+  <div class="eqGroup"><div class="eqLine"><div class="math">有結構阻尼　mẍ + cẋ + kx = 0</div><p class="eqMeaning">地震停止後，結構回復力 kx 把大樓拉向平衡位置，阻尼力則抵抗運動，讓振幅逐漸縮小。</p></div><div class="eqLine"><div class="math">完全無阻尼　mẍ + kx = 0</div><p class="eqMeaning">移除阻尼項後，只剩慣性和回復力。若振動還有能量，這個模態會一直來回搖擺。</p></div><div class="eqLine"><div class="math">ω = √(k/m)</div><p class="eqMeaning">在質量相同時，結構愈硬，來回搖得愈快。在勁度相同時，質量愈大，搖得愈慢。</p></div><div class="eqLine"><div class="math">x(τ) = x₀ cos(ωτ) + (v₀/ω) sin(ωτ)</div><p class="eqMeaning">無阻尼時，地震停止的瞬間在哪裡、移動多快，會決定後續怎麼搖。第一項來自當時的位置，第二項來自當時的速度。</p></div></div>
   <p>τ 從地震停止起算。只要仍有振動能量，理想無阻尼模型就會繼續振動。振幅很小時即使低於門檻，也以「微振未衰減」標示。多個模態相加可能瞬間抵消，並不表示振動能量已消失。</p>
   <p class="ref">搖晃時間較長不一定需要更久才平穩。地震停止時的位移和速度也會影響結果。不同秒數會改變波形的起迄包絡與 PGV，因此自訂波形的估計震度可能改變。</p>`,true);
   const host=$('otherTimes');
@@ -1467,7 +1679,10 @@ function modal(title,content,wide=false){
   $('dbody').innerHTML=content;$('dialog').showModal();$('dialog').scrollTop=0
 }
 $('xclose').onclick=()=>$('dialog').close();
-$('dialog').onclose=()=>{big=false;$('dbody').innerHTML=''};
+$('dialog').onclose=()=>{
+  big=false;$('dbody').innerHTML='';
+  if(['#formulas','#shapes','#damping'].includes(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+};
 $('dialog').onclick=e=>{if(e.target===$('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 $('maximize').onclick=()=>{
   big=true;
@@ -1495,39 +1710,33 @@ function openFloor(f){
       const table='<table class="dataTable"><thead><tr><th>相對地基</th><th class="tint">A 有球</th><th style="color:'+pink+'">B 無球</th><th style="color:'+violet+'">C 無球<br>零阻尼</th></tr></thead><tbody>'+
         parts.map((v,i)=>'<tr><td>第 '+(i+1)+' 模態</td><td>'+sign(100*v*run.q[i][at],3)+'</td><td>'+sign(100*v*bare.q[i][at],3)+'</td><td>'+sign(100*v*ideal.q[i][at],3)+'</td></tr>').join('')+
         '<tr><th>合計 (cm)</th><th>'+sign(100*u,3)+'</th><th>'+sign(100*other,3)+'</th><th>'+sign(100*level(ideal,s,l,at),3)+'</th></tr></tbody></table>';
-      html=table+'<p>同時刻的位移差 |u<sub>有</sub> − u<sub>無</sub>| = <b class="tint">'+fix(100*Math.abs(u-other),3)+' cm</b></p><h3>有阻尼球的位移計算</h3>'+html;
+      html=table+'<p>A、B 棟同時刻的位移差 |u<sub>A</sub> − u<sub>B</sub>| = <b class="tint">'+fix(100*Math.abs(u-other),3)+' cm</b></p><p class="eqMeaning">兩個位移相減再取絕對值，只看這一刻相差多少。若一棟向右 3 cm，另一棟向左 2 cm，差距就是 5 cm。</p><h3>有阻尼球的位移計算</h3>'+html;
     }
     if(s.vertical)html+='<p>同時刻完全無阻尼的垂直位移為 '+sign(100*level(record.ideal,s,l,at),3)+' cm。</p>';
     $('mathBox').innerHTML=html;
+    const hints=[
+      s.vertical?'先用樓層除以 101，再按高度比例換算這一層的上下位移。':'先用樓層除以 101 找出相對高度 z。把每種模態在這一層的比例 φ 乘上它在頂樓的位移 q，就得到表格最後一欄。',
+      s.vertical?'只看這一層相對地基上下移動了多少。':'沿著地基一起移動的人，會看到這個位移。三項同號時會加大，異號時會抵消一部分。',
+      '從外部固定位置看，要把地面本身的位移也加回來。地面和樓層往相反方向移動時，兩項會互相抵消。'
+    ];
+    $('mathBox').querySelectorAll('.math').forEach((el,j)=>el.insertAdjacentHTML('afterend','<p class="eqMeaning">'+hints[j]+'</p>'));
   };
   $('floor').value=f;$('floor').oninput=update;update()
 }
 $('floorOpen').onclick=()=>openFloor(50);
 $('goldLink').onclick=()=>openFloor(92);
-function help(){
+function help(){readingGuide(record.s.vertical?'vertical':'coupling')}
+function usageGuide(){
   const {s,run}=record;
-  modal('模型說明與公式',`
+  return `
     <h3>如何觀察大樓彎曲</h3>
     <p>A 棟有金色阻尼球。B、C 兩棟都沒有球。A、B 兩棟的結構阻尼比相同，C 棟把結構阻尼比設為零。右上方的特寫只顯示 A 棟的球。各棟共用基礎結構的質量、剛度、初始條件、地震波、時鐘與變形倍率。按「從頭播放」可由 0 秒開始。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
     <p>「相對地基」扣除地面運動，虛線是未變形時的中心軸。「含地面位移」會加回地面位移。正向為右或上。比較不同地震強度時，可選同一個固定倍率。超出畫面時會改回自動倍率。放大倍率僅改變顯示，以塔身高度約 448 m 換算，樓高、外觀與阻尼球特寫採示意比例。曲線與峰值採相對地基位移，另有標示者除外。</p>
     <h3>如何比較阻尼效果</h3>
     <p>「震後差異」會切換到雙棟模式，跳至地震結束後有球與無球兩棟頂樓位移差絕對值最大的時刻。若選自動倍率，畫面會以該時刻前 3 秒起至觀察結束的兩棟最大變形決定共同倍率，最早從地震結束時算起。回到更早時刻即恢復全程倍率。固定倍率可用於比較不同強度。</p>
-    <p>曲線下方的峰值取自各自的全時段，兩棟的峰值未必同時發生。頂樓峰值降低率 = (無球峰值 − 有球峰值) / 無球峰值 × 100%。兩棟相對地基的位移差與峰值降低率是不同的量。單棟畫面和各樓層曲線顯示有球棟。垂直模式不耦合水平阻尼球，因此僅顯示一棟。</p>
-    <h3>地震加速度如何輸入</h3>
-    <div class="math">x<sub>g</sub>(t) = C e(t) Σ [Aₖ / ωₖ²] sin(ωₖt + θₖ)<br>a<sub>g</sub>(t) = d²x<sub>g</sub> / dt²，ωₖ = 2π fₖ<br>max |a<sub>g</sub>| ≈ ${fix(s.amp,5)} g ≈ ${fix(s.amp*G,5)} m/s²</div>
-    <p>正弦波使用單一頻率，合成地震波疊加十個頻率，震度示範波疊加六個頻率。左側公式以 bₖ = Aₖ / ωₖ² 表示各項係數。主頻 f 控制整組頻率，N = fD 是主頻在持續時間 D 內的名目週期數。起迄用五次多項式 e = 10τ³ − 15τ⁴ + 6τ⁵ 平滑過渡，τ 為過渡段的時間比例。C 依取樣峰值縮放。地震結束時位移、速度與加速度都回到 0。g = 9.80665 m/s²。</p>
-    <h3>水平三模態與阻尼球耦合</h3>
-    <div class="math">u(z,t) = Σ φⱼ(z) qⱼ(t)，z = 樓層 / 101<br>δ = y − u(92/101,t)<br>F<sub>d</sub> = k<sub>d</sub> δ + c<sub>d</sub> δ̇<br>q̈ⱼ + 2ζωⱼ q̇ⱼ + ωⱼ² qⱼ = −Γⱼ a<sub>g</sub> + φⱼ(92/101) F<sub>d</sub> / Mⱼ<br>ÿ = −a<sub>g</sub> − F<sub>d</sub> / m<sub>d</sub></div>
-    <p>qⱼ 是第 j 模態的廣義位移，y 是阻尼球相對地基的位移。球與 92F 等效支承的相對運動 δ 產生作用力，並透過支承位置的振型值回饋到各模態。特寫將球的水平行程映射為擺弧，球的位置由運動方程式計算。</p>
-    <table class="dataTable"><thead><tr><th>模態</th><th>f (Hz)</th><th>T (s)</th><th>參與係數 Γ</th><th>φ(92F)</th></tr></thead><tbody>${FREQ.map((f,i)=>'<tr><td>'+(i+1)+'</td><td>'+fix(f)+'</td><td>'+fix(1/f)+'</td><td>'+fix(gamma[i],4)+'</td><td>'+fix(support[i],4)+'</td></tr>').join('')}</tbody></table>
-    <p>採均勻懸臂梁前三個彎曲振型，將頂樓振型值正規化為 1，搭配公開觀測頻率。這些振型是教學近似，實際建築的剛度與質量分布更複雜。</p>
-    <div class="math">Bⱼ(z) = cosh(βⱼz) − cos(βⱼz) − σⱼ [sinh(βⱼz) − sin(βⱼz)]<br>σⱼ = (cosh βⱼ + cos βⱼ) / (sinh βⱼ + sin βⱼ)<br>φⱼ(z) = Bⱼ(z) / Bⱼ(1)，βⱼ ≈ 1.8751、4.6941、7.8548<br>Γⱼ = ∫₀¹ φⱼ dz / ∫₀¹ φⱼ² dz</div>
-    <h3>參數與力學關係</h3>
-    <p>本模型假設各水平模態的廣義質量 Mⱼ 均為 132,000 公噸。預設 μ = 0.5%，對應 660 公噸。改變質量比即改變模擬球重。實際鋼索長度與等效擺長不同，調諧頻率由 r 設定。</p>
-    <div class="math">ωⱼ = 2πfⱼ，kⱼ = Mⱼωⱼ²，cⱼ = 2ζMⱼωⱼ<br>m<sub>d</sub> = μM₁ = ${Math.round(s.mu*M/1000)} 公噸<br>ω<sub>d</sub> = 2π r f₁ = ${fix(TAU*.15*s.tune,4)} rad/s<br>k<sub>d</sub> = m<sub>d</sub>ω<sub>d</sub>² = ${fix(M*s.mu*(TAU*.15*s.tune)**2/1000,2)} kN/m<br>c<sub>d</sub> = 2ζ<sub>d</sub>m<sub>d</sub>ω<sub>d</sub> = ${fix(2*s.zd*M*s.mu*TAU*.15*s.tune/1000,2)} kN·s/m</div>
-    <h3>垂直模式與拉普拉斯變換</h3>
-    <p>垂直模式採均勻桿的軸向第一模態，假設 fᵥ = 2 Hz、Γᵥ = 4/π，不耦合水平阻尼球。零初始條件下，單一未耦合模態的拉普拉斯轉換為</p>
-    <div class="math">uᵥ(z,t) = sin(πz/2) qᵥ(t)<br>Qⱼ(s) / A<sub>g</sub>(s) = −Γⱼ / (s² + 2ζωⱼs + ωⱼ²)</div>
+    <p>曲線下方的峰值取自各自的全時段，兩棟的峰值未必同時發生。</p>
+    ${eqLine('頂樓峰值降低率 = (B 棟峰值 − A 棟峰值) / B 棟峰值 × 100%','以 B 棟為基準，看 A 棟的最大位移減少了幾成。例如 B 棟最大移動 10 cm，A 棟最大移動 8 cm，就減少 20%。結果為負表示 A 棟峰值反而更大。B 棟峰值為零時不計算。')}
+    <p>單棟畫面和各樓層曲線顯示有球棟。垂直模式不耦合水平阻尼球，因此僅顯示一棟。</p>
     <h3>曲線比較與適用範圍</h3>
     <p>使用四階 Runge–Kutta 法，時間步長 1/240 秒。比較曲線採同一地表加速度，皆從靜止開始。地震結束後，完全無阻尼的獨立模態使用正弦與餘弦的解析解，避免數值積分造成假性衰減。三種阻尼比比較移除阻尼球，以單獨觀察結構阻尼。峰值取完整時段內的絕對值最大值。阻尼球可能減少或放大特定輸入的反應。</p>
     <p>地震輸入停止後再計算 600 秒。各樓層相對地基的位移與速度須連續 2 秒小於 3 mm 和 3 mm/s，且後續觀察期間不再超過門檻。球體相對支承的位移另列，不影響樓層平穩時間的比較。依目前設定，主模型${run.settled===null?'震後 600 秒內未達門檻。':'震後 '+fix(run.settled/HZ-s.dur)+' 秒達門檻。'}</p>
@@ -1536,7 +1745,7 @@ function help(){
     <p class="ref"><a href="https://pr.ntnu.edu.tw/ntnunews/index.php?id=21710&amp;mode=data" target="_blank" rel="noopener">國立臺灣師範大學｜101 大樓振動觀測</a><br>2014 年連續振動紀錄分析得到前三個平移主頻 0.15、0.43 及 0.78 Hz。</p>
     <p class="ref"><a href="https://www.taipei-101.com.tw/tw/observatory/feature/damper" target="_blank" rel="noopener">台北 101｜風阻尼球結構介紹</a><br>660 公噸球體由 8 條鋼索懸吊於 92 樓，設計最大擺幅為 150 公分，球下方設有 8 支主要油壓黏滯阻尼器。</p>
     <p class="ref"><a href="https://zxc0905151103-hash.github.io/taipei101-damper/" target="_blank" rel="noopener">原始模擬網頁</a> · 本版重新建立多模態運動模型與視覺化介面。</p>
-  `)
+  `
 }
 $('help').onclick=help;$('equations').onclick=help;
 function save(name,data,mime){
@@ -1588,14 +1797,14 @@ function showDampingCases(){
     <tr><th style="color:${violet}">C 棟</th><td>無</td><td>0%</td></tr></tbody></table>
     <h3>左側「結構阻尼比 ζ」調的是哪裡？</h3>
     <p>目前滑桿設定 ${z}，A、B 棟各模態都使用這個比例。C 棟固定 0%。把 ζ 調到 0%，B 與 C 就會完全重疊。另一支「阻尼球阻尼比 ζ<sub>d</sub>」目前是 ${Number(fix(100*s.zd,1))}%，只改變 A 棟球體與樓層間的阻尼器。</p>
-    <div class="math">ζ = c / c<sub>cr</sub> = ${fix(s.zeta,3)} = ${z}<br>c<sub>cr</sub> = 2mω = 2√(mk)<br>c₁ = ${fix(s.zeta,3)} × ${fix(critical,3)} ≈ ${fix(critical*s.zeta,3)} MN·s/m</div>
+    <div class="eqGroup"><div class="eqLine"><div class="math">ζ = c / c<sub>cr</sub> = ${fix(s.zeta,3)} = ${z}</div><p class="eqMeaning">把目前的阻尼係數 c 除以臨界阻尼係數，就是滑桿上顯示的比例。</p></div><div class="eqLine"><div class="math">c<sub>cr</sub> = 2mω = 2√(mk)</div><p class="eqMeaning">臨界阻尼是來回振盪和不再來回振盪的分界。對這個單一模態來說，質量和勁度決定這條分界在哪裡。</p></div><div class="eqLine"><div class="math">c₁ = ${fix(s.zeta,3)} × ${fix(critical,3)} ≈ ${fix(critical*s.zeta,3)} MN·s/m</div><p class="eqMeaning">以第一模態為例，將現在的比例乘上它的臨界阻尼係數，就得到模擬採用的結構阻尼係數。</p></div></div>
     <p class="ref">以第一模態為例，m = 132,000 公噸，ω₁ = 2π × 0.15 rad/s。按目前的 ζ，單獨觀察 B 棟的第一模態屬於${type}。</p>
     <button class="link tint" id="goZ">調整結構阻尼比 ζ →</button>
     <h3>比 A、B，觀察阻尼球的作用</h3>
     <p>兩棟的結構阻尼比相同，只有 A 棟多了阻尼球及其阻尼器。球與樓層相對運動，可透過阻尼器消耗能量。右方特寫只顯示 A 棟的球。</p>
     <h3>比 B、C，觀察大樓本身的阻尼</h3>
     <p>${body}C 棟是理想模型，結構也不消耗能量。只要地震結束時還有振動能量，就會繼續搖晃。</p>
-    <div class="math">地震停止後，取單一模態說明<br>B 棟　mẍ + cẋ + kx = 0<br>C 棟　mẍ + kx = 0<br>ζ = c / (2√(mk))</div>
+    <div class="eqGroup"><div class="eqLine"><p class="eqMeaning">先把其他模態放一旁，比較沒有阻尼球的 B、C 兩棟。</p></div><div class="eqLine"><div class="math">B 棟　mẍ + cẋ + kx = 0</div><p class="eqMeaning">B 棟多了 cẋ 這個阻尼項。只要 c 大於零，阻尼力就會在樓層移動時消耗振動能量。</p></div><div class="eqLine"><div class="math">C 棟　mẍ + kx = 0</div><p class="eqMeaning">C 棟的 c 等於零。即使地面停了，只要還有能量，樓層就會繼續來回搖。</p></div><div class="eqLine"><div class="math">ζ = c / (2√(mk))</div><p class="eqMeaning">同一個阻尼係數放在不同質量、不同勁度的結構上，阻尼比可能不同。</p></div></div>
     <p>m 代表質量，k 代表勁度，c 是阻尼係數，ζ 是阻尼比。舉例來說，ζ = 2% 表示阻尼係數是臨界阻尼係數的 2%。振幅每秒減少多少，還要看自然頻率。</p>
     <p class="ref">${s.amp?'比較一段時間的曲線，避免把振動經過零點的瞬間誤認為已經停止。':'目前地表加速度為零，三棟都從靜止開始，沒有振動。'}</p>
     <button class="primary" id="watch60">看震後 60 秒</button>`);
@@ -1613,6 +1822,7 @@ $('whyThree').onclick=$('zHelp').onclick=showDampingCases;
 $('zeta').setAttribute('aria-describedby','eqzeta');
 $('zd').setAttribute('aria-describedby','eqzd');
 if(location.hash==='#damping')showDampingCases();
+if(location.hash==='#formulas'||location.hash==='#shapes')readingGuide(location.hash==='#shapes'?'shapes':'coupling');
 
 // The independent variable is height above the fixed base of the model in m.
 // This is a kinematics demonstration with a point of light, not equipment data.
@@ -1890,7 +2100,7 @@ function openSky(){
   document.body.classList.add('inSky');sky.showModal();sky.scrollTop=0;
   skySet();
 }
-$('openSky').onclick=openSky;
+$('skyNear').onclick=$('openSky').onclick=openSky;
 new ResizeObserver(()=>{if(sky.open&&demoSky.rec)skyDraw(demoSky)}).observe($('skyView'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&sky.open)skyStop()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#fireworks')openSky()});
