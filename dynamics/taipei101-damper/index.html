@@ -218,6 +218,90 @@ body.inSky{overflow:hidden}
 @media(max-width:345px){.learnBar #lessonText{display:none}.learnBar #lesson{justify-content:flex-start}.learnBar .tint{margin-left:0}.learnBar #shotProgress:not([hidden])+.tint{display:none}}
 
 #view .headPair,#view .over{z-index:2}
+
+/* Put the light comparison in the original close-up slot, leaving the towers in place. */
+.learnBar{container:bar / inline-size}
+#shotMode{border:1px solid #62533f;background-color:#231f21;color:#ffe2ac;font-size:.84rem;min-height:31px;height:31px;width:108px;background-position:right 6px center;padding:1px 18px 1px 7px}
+#shotMode,#inlineFloor{cursor:pointer}
+#shotProgress{white-space:nowrap}
+@container bar (max-width:645px){
+ .learnBar #lessonText{font-size:.74rem;line-height:1.33;text-wrap:balance}
+ .learnBar #lesson b{display:none}
+ .learnBar #lesson{padding-left:8px;gap:3px;font-size:.81rem}
+ .learnBar #shotMode{width:96px;font-size:.79rem;padding:1px 14px 1px 5px;background-position:right 3px center}
+ .launchPair #inlineFloor{width:63px;padding-left:5px;padding-right:12px;font-size:.8rem;background-position:right 3px center}
+ .launchPair #skyNear{padding-inline:7px;font-size:.81rem}
+ .learnBar .launchPair{gap:3px}
+ .learnBar #shotProgress{font-size:.75rem}
+}
+@container bar (max-width:522px){
+ .learnBar #lessonText{display:none}
+ .learnBar #lesson{justify-content:flex-start}
+ .learnBar .tint{margin-left:0}
+ .learnBar #shotProgress:not([hidden])+.tint{display:none}
+ .learnBar #shotProgress{white-space:normal;line-height:1.18}
+}
+@container bar (max-width:375px){
+ .learnBar #skyNear .ic{display:none}
+ .learnBar #shotMode{width:90px;padding-left:4px;font-size:.75rem}
+ .launchPair #inlineFloor{width:56px;padding-left:3px;font-size:.74rem}
+ .learnBar #skyNear{font-size:.75rem;padding-inline:4px}
+ .learnBar #lesson{padding-inline:4px}
+}
+#bloomReport{display:flex;flex-direction:column;min-height:0;padding:9px 12px 8px;container:report / size;gap:6px;background:linear-gradient(150deg,#152538,#0b1827)}
+.bloomHead,.bloomTools,.pulseKey{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.bloomHead h2{font-size:1rem;letter-spacing:.015em}
+.bloomHead .link,#returnBloom{font-size:.8rem;min-height:25px;padding:1px 3px;white-space:nowrap}
+#pulseMore{color:var(--gold)}
+.bloomTools .seg{padding:2px;gap:2px}
+.bloomTools .seg button{min-height:23px;line-height:1.25;padding:1px 7px;font-size:.8rem;border-radius:5px;white-space:nowrap}
+.bloomTools button:disabled{opacity:.35}
+#pulseTime{font-size:.81rem;white-space:nowrap;color:#c9d6e2}
+#pulsePlot{display:grid;grid-template-rows:auto repeat(var(--lanes),minmax(0,1fr));flex:1;min-height:0;--label:24px;--idx:22px;--num:76px}
+.pLabels,.pulseKey{color:#b0c3d5;font-size:.75rem}
+.pLabels{display:grid;grid-template-columns:1fr auto 1fr var(--num);margin-left:calc(var(--label) + var(--idx));padding-bottom:2px;line-height:1.2}
+.pLabels span:nth-child(n+3){text-align:right}
+.pulseTower{display:grid;grid-template-columns:var(--label) 1fr;align-items:center;border-top:1px solid #304056aa;min-height:0}
+.pulseTower strong{font:600 1.04rem var(--mono);color:var(--tower)}
+.pulseLines{height:100%;display:flex;flex-direction:column;justify-content:space-evenly;padding-block:2px}
+.pulseLine{flex:1;display:grid;align-items:center;grid-template-columns:var(--idx) 1fr var(--num);font-size:clamp(.74rem,5.1cqh,.95rem);line-height:1;min-height:0}
+.pulseLine b{font-weight:500;color:var(--color);font-family:var(--ui);font-size:.98em}
+.pulseLine span{font-family:var(--mono);font-weight:500;letter-spacing:-.02em;text-align:right;color:#eef6ff}
+.pScale{display:flex;align-items:center;position:relative;height:100%;background:linear-gradient(90deg,transparent calc(50% - .6px),#a5b8ce 50%,transparent calc(50% + .6px))}
+.pScale:before{content:'';position:absolute;height:1px;inset-inline:0;background:#8eb5db33}
+.pScale i,.pScale .pBar{position:absolute;background:var(--color)}
+.pScale .pBar{height:3px;opacity:.65}
+.pScale i{width:8px;height:8px;transform:translateX(-50%);border-radius:50%;box-shadow:0 0 6px #cde2ff4d}
+#pulsePlot.few .pulseLine{font-size:.95rem}
+.pulseKey{padding-top:5px;border-top:1px solid #304056aa;justify-content:flex-start;gap:10px;line-height:1.3}
+.pulseKey span:last-child{margin-left:auto}
+@container report (max-height:265px){
+ .pulseKey{padding-top:2px;font-size:.72rem}
+ .pLabels{font-size:.73rem}
+ .pulseLines{padding-block:1px}
+ .bloomHead h2{font-size:.92rem}
+ .bloomTools .seg button{min-height:20px}
+ .pulseLine{font-size:.75rem}
+}
+@container report (max-width:312px){
+ .bloomHead h2{font-size:.9rem}
+ .bloomHead .link{padding-inline:0;font-size:.77rem}
+ .bloomTools .seg button{font-size:.75rem;padding-inline:5px}
+ #pulseTime{font-size:.75rem}
+ #pulsePlot{--label:19px;--idx:20px;--num:64px}
+ .pulseKey{gap:6px;font-size:.7rem}
+}
+@media(min-width:776px) and (max-height:850px){#bloomReport{padding-block:5px;gap:3px}}
+@media(max-width:775px){.readouts:has(#bloomReport:not([hidden])){order:2;grid-template-rows:310px}.work:has(#bloomReport:not([hidden])) .timing{order:3}}
+@media(max-width:675px){#bloomReport{height:310px;flex:none}}
+.pulseScroll{overflow-x:auto}
+.pulseTable{font-size:.92rem;text-align:right;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pulseTable th,.pulseTable td{padding:5px 7px;white-space:nowrap;border-bottom:1px solid #2b3c52}
+.pulseTable th:first-child{text-align:left}
+.pulseTable thead{background:#0a1727;color:#b2cbde}
+.pulseTable tbody tr:nth-child(odd){background:#17283a}
+@media(max-width:530px){.pulseTable{font-size:.75rem}.pulseTable th,.pulseTable td{padding-inline:3px}}
+
 #openSky .shortSky{display:none}@media(max-width:540px){#openSky .shortSky{display:inline}}
 </style>
 </head>
@@ -275,7 +359,7 @@ body.inSky{overflow:hidden}
 </div>
 <div id="vcase" hidden>垂直地震 · 軸向伸縮</div>
 </div>
-<div class="learnBar"><button id="lesson" title="查看三個振型與簡易算例"><span id="lessonText"></span><span id="shotProgress" hidden></span><span class="tint">振型圖解</span></button><div class="launchPair"><select id="inlineFloor" aria-label="施放樓層" title="選擇施放樓層"></select><button id="skyNear" type="button" aria-describedby="inlineHint" title="按一次，每棟同步放一發。暫停時只播放煙火。"><svg class="ic"><use href="#sparks"/></svg>施放煙火</button></div><span class="onlyAudio" id="shotAnnounce" role="status"></span><span class="onlyAudio" id="inlineHint">一次按鍵各棟同步放一發，暫停時只播放煙火。</span></div>
+<div class="learnBar"><button id="lesson" title="查看三個振型與簡易算例"><span id="lessonText"></span><span id="shotProgress" hidden></span><span class="tint">振型圖解</span></button><div class="launchPair"><select id="shotMode" aria-label="煙火施放方式" title="連發時每隔 0.1 秒左右各放一發，共三次"><option value="both">左右各 3 發</option><option value="left">左側單發</option><option value="right">右側單發</option></select><select id="inlineFloor" aria-label="施放樓層" title="選擇施放樓層"></select><button id="skyNear" type="button" aria-describedby="inlineHint" title="按一次施放一組。左右各 3 發時，每隔 0.1 秒施放一對。"><svg class="ic"><use href="#sparks"/></svg>施放煙火</button></div><span class="onlyAudio" id="shotAnnounce" role="status"></span><span class="onlyAudio" id="inlineHint">按一次施放一組。連發時每棟在 0、0.1、0.2 秒左右同步施放。暫停時主時間不變。</span></div>
 <div id="view">
 <canvas id="tower" aria-label="有阻尼球與無阻尼球的樓層變形同步比較"></canvas>
 <canvas id="inlineSky" hidden aria-hidden="true"></canvas>
@@ -300,8 +384,18 @@ body.inSky{overflow:hidden}
 <div class="sceneFoot"><span id="inputRead">地表加速度 <b id="acc"></b></span><div id="traceWrap"><canvas id="trace" aria-label="共用地震波，拖曳可選擇輸入時刻"></canvas></div><button class="link" id="floorOpen">逐層計算</button></div>
 </article>
 <section class="readouts">
-<article class="card pend">
-<div class="caption"><h2><svg class="ic amber"><use href="#ball"/></svg><span id="pendTitle">A 棟阻尼球特寫</span></h2><span id="massTag" class="amber"></span></div>
+<article class="card" id="bloomReport" aria-labelledby="bloomTitle" hidden>
+<div class="bloomHead"><h2 id="bloomTitle">綻放偏移放大圖</h2><button id="pulseMore" class="link">數據與公式</button><button id="returnBob" class="link">看阻尼球</button></div>
+<div class="bloomTools">
+ <div class="seg" id="pulseSide" role="group" aria-label="選擇煙火側別"><button aria-pressed="true">左側</button><button aria-pressed="false">右側</button></div>
+ <span id="pulseTime"></span>
+ <div class="seg" id="pulseAxis" role="group" aria-label="偏移方向"><button aria-pressed="true">水平</button><button aria-pressed="false">高度</button></div>
+</div>
+<div id="pulsePlot" role="group" aria-label="每發綻放中心相對無震位置的偏移量"></div>
+<div class="pulseKey" id="pulseKey"></div>
+</article>
+<article class="card pend" id="bobPanel">
+<div class="caption"><h2><svg class="ic amber"><use href="#ball"/></svg><span id="pendTitle">A 棟阻尼球特寫</span></h2><span id="massTag" class="amber"></span><button class="link" id="returnBloom" hidden>看煙火偏移</button></div>
 <div class="cut"><canvas id="bob" aria-label="阻尼球相對 92 樓支承的擺動示意"></canvas></div>
 <div class="pair"><div><span id="rLabel">相對 92F 位移</span><b id="rNow" class="amber"></b></div><div><span id="rPeakLabel">最大擺幅</span><b id="rPeak"></b></div></div>
 </article>
@@ -484,7 +578,9 @@ function integrate(s,ground,withTMD=true,checkFloors=withTMD){
   const W2=modes.map(w=>w*w), C=modes.map(w=>2*w*s.zeta);
   const n=(s.dur+AFTER)*HZ+1,off=s.dur*HZ;
   const lossless=s.zeta===0&&(!use||s.zd===0), free=s.zeta===0&&!use;
-  const q=Array.from({length:3},()=>new Float64Array(n));
+  // Keep the final 0.20 s of release samples plus one central-difference sample.
+  // Dynamics reports and playback still end at n - 1.
+  const q=Array.from({length:3},()=>new Float64Array(n+HZ/5+1));
   const roof=new Float64Array(n),r=new Float64Array(n),a92=new Float64Array(n);
   // Retain the solver velocities for the worked examples at the selected time.
   const relativeVelocity=use?new Float64Array(n):null,firstVelocity=use?new Float64Array(n):null;
@@ -510,7 +606,7 @@ function integrate(s,ground,withTMD=true,checkFloors=withTMD){
   const cs=modes.map(w=>Math.cos(w*DT)),sn=modes.map(w=>Math.sin(w*DT));
   const cap=vert?[1]:[0,1,2].map(j=>Math.max(...phi.map(p=>Math.abs(p[j]))));
   const maxBound=(i)=>vert?Math.abs(y[i]):cap[0]*Math.abs(y[i])+cap[1]*Math.abs(y[i+1])+cap[2]*Math.abs(y[i+2]);
-  for(let i=1;i<n;i++){
+  for(let i=1;i<q[0].length;i++){
     // Exact free vibration for each uncoupled lossless mode after forcing ends.
     if(free&&i>off){
       for(let j=0;j<dim;j++){
@@ -525,6 +621,10 @@ function integrate(s,ground,withTMD=true,checkFloors=withTMD){
     slope(tmp,half,c);plus(c,DT);
     slope(tmp,ag[2*i]||0,d);
     for(let j=0;j<8;j++) y[j]+=DT*(a[j]+2*b[j]+2*c[j]+d[j])/6;
+    }
+    if(i>=n){
+      for(let j=0;j<dim;j++)q[j][i]=y[j];
+      continue
     }
     if(i===off){
       for(let j=0;j<dim;j++)energy+=.5*(W2[j]*y[j]**2+y[j+4]**2);
@@ -1449,11 +1549,12 @@ for(const j of pm){
 }
 $('idealHead').onclick=$('withHead').onclick=$('withoutHead').onclick=()=>openFloor(101);
 $('gapButton').onclick=()=>{
-  previewing=false;stop();together=true;three=false;twinUI();at=record.gapAt;
+  endInline();previewing=false;stop();together=true;three=false;twinUI();at=record.gapAt;
   focusStart=Math.max(record.s.dur*HZ,at-3*HZ);
   $('graph').value='compare';buildGraph();draw()
 };
 function chooseLayout(which){
+  if(record.viewRect.cells.length!==which)endInline();
   together=which!==1;three=which===3;focusStart=-1;twinUI();
   $('graph').value=three?'three':together?'compare':'floors';buildGraph();draw();
 }
@@ -1748,7 +1849,9 @@ function usageGuide(){
   const {s,run}=record;
   return `
     <h3>在三棟大樓上施放煙火</h3>
-    <p>在「振型圖解」旁邊選擇 75 至 101 樓，再按「施放煙火」。按一次，各棟就在同一時刻各放一發。可在地震中連按，也可暫停大樓，單獨觀看煙火。光點從樓層向外斜上方 45° 飛出。按下時，樓層的速度和傾斜角度會影響光點離開大樓的方向。離開後，光點只受重力影響。</p>
+    <p>在大樓上方選擇 75 至 101 樓。選「左右各 3 發」，按一次「施放煙火」，每棟會在 0、0.1、0.2 秒各放一對。也可以選左側或右側單發。想看慢動作，請將播放速度調成 0.25×。</p>
+    <p>每一發都取當時樓層的位置、速度與轉角。即使暫停，第二、三發仍取模型往後 0.1 和 0.2 秒的狀態，主時間維持在第一發。光點相對樓層斜上 45° 飛出，離開後只受重力影響。</p>
+    <p>大樓上的火花可能重疊。看「綻放偏移放大圖」，先比同一棟的 ①②③，再比不同棟的同一發。零點是同樓層、同側在無震時的綻放中心。切換「水平」或「高度」，查看差了幾公分。</p>
     <p>主畫面為了讓煙火留在畫面內，會調整飛行軌跡的顯示比例。主動畫高速播放時會放慢光效，方便看清綻放過程。要比較左右兩側的對地仰角與無震軌跡，請按頁首「煙火與地震」。</p>
     <h3>如何觀察大樓彎曲</h3>
     <p>A 棟有金色阻尼球。B、C 兩棟都沒有球。A、B 兩棟的結構阻尼比相同，C 棟把結構阻尼比設為零。右上方的特寫只顯示 A 棟的球。各棟共用基礎結構的質量、剛度、初始條件、地震波、時鐘與變形倍率。按「從頭播放」可由 0 秒開始。選「第二模態」，比較 50F 與 101F 的正負號。點選樓層可檢查各模態的貢獻。情境按鈕會更換地震輸入，保留結構參數。</p>
@@ -1859,7 +1962,7 @@ function bendAngle(m,s,l,i){
 }
 function floorState(rec,m,l,i){
   const s=rec.s,ground=rec.ground,vert=s.vertical;
-  const j0=Math.max(0,i-1),j1=Math.min(m.n-1,i+1),dt=(j1-j0)/HZ;
+  const j0=Math.max(0,i-1),j1=Math.min(m.q[0].length-1,i+1),dt=(j1-j0)/HZ;
   const beta=bendAngle(m,s,l,i);
   const omega=i?(bendAngle(m,s,l,j1)-bendAngle(m,s,l,j0))/dt:0;
   const vel=(ground.vg[i*2]||0)+(i?(level(m,s,l,j1)-level(m,s,l,j0))/dt:0);
@@ -1905,49 +2008,70 @@ function clipFlight(rec,idx,v){
   return t
 }
 
+// Use one shared clock and take a new kinematic sample at each release.
+// The origin of a difference is the quiet apex on the same floor and side.
+const PULSE_STEP=HZ/10;
+function lightSeries(rec,t,l,lanes,mode){
+  const models=[rec.run,rec.bare,rec.ideal].slice(0,lanes);
+  const dirs=mode==='both'?[-1,1]:[mode==='left'?-1:1];
+  const count=mode==='both'?3:1,rays=[];
+  for(let j=0;j<count;j++){
+    const tick=t+PULSE_STEP*j;
+    for(const [i,m] of models.entries()){
+      const state=floorState(rec,m,l,tick);
+      for(const d of dirs){
+        const v=vectorAt(state,d),quiet=quietLight(l,d);
+        const top=lightAt(v,v.apex),base=lightAt(quiet,quiet.apex);
+        rays.push({m,i,j,d,v,state,tick,delay:j*PULSE_STEP/HZ,dx:100*(top.x-base.x),dy:100*(top.y-base.y)})
+      }
+    }
+  }
+  return {rec,t,l,lanes,dirs,count,rays,life:Math.max(...rays.map(r=>r.delay+r.v.apex))+2.7}
+}
+
 // Parametric light trails. Everything is a function of simulated time,
 // including the glitter, so scrubbing backward reproduces the same frame.
-function blossom(c,x,y,scale,age,d,compact=false){
+function blossom(c,x,y,scale,age,d,compact=false,tone=-1){
   if(age<0||age>=2.7)return;
-  const rng=noise(d>0?5349:1983),p=d>0?['#ff3467','#e950be','#ff959d','#ff437b']:['#ff9b2e','#ffdd60','#ff8f19','#ffca40'];
+  const rng=noise((d>0?5349:1983)+41*(tone+1)),p=tone===1?['#12cef8','#39ffdf','#43a4ff','#0ee7ff']:tone===2?['#ff1765','#e846c0','#ff81a8','#ff225e']:tone===0?['#ffab3d','#ffe58b','#ff932c','#ffd367']:d>0?['#ff3467','#e950be','#ff959d','#ff437b']:['#ff9b2e','#ffdd60','#ff8f19','#ffca40'];
   c.save();c.globalCompositeOperation='screen';
-  glow(c,x,y,118*scale,p[0],.30*Math.max(0,1-age/2.25));
+  glow(c,x,y,118*scale,p[0],(compact?.115:.30)*Math.max(0,1-age/2.25));
   const baseR=80*scale*(1-Math.exp(-age*2.35));
   const fade=Math.min(1,age*8)*Math.max(0,1-age/1.92);
   for(let j=0;j<54;j++){
     const angle=TAU*(j+.18*Math.cos(j*23))/54;
     const ca=Math.cos(angle),sa=Math.sin(angle);
-    const R=baseR*(.84+.14*Math.sin(j*71)),col=p[j%4];
+    const R=baseR*(compact?.92+.08*Math.sin(j*71):.84+.14*Math.sin(j*71)),col=p[j%4];
     c.globalAlpha=fade*(j%3?.82:.5);
     const edgeX=x+R*ca,edgeY=y+R*sa+G*age*age*scale/2;
     const trail=c.createLinearGradient(x,y,edgeX,edgeY);
-    trail.addColorStop(0,col+'15');trail.addColorStop(.56,col+'af');trail.addColorStop(1,col);
+    trail.addColorStop(0,col+(compact?'00':'15'));trail.addColorStop(.56,col+(compact?'14':'af'));trail.addColorStop(1,col);
     c.strokeStyle=trail;c.lineWidth=Math.max(.75,1.45*scale);c.beginPath();c.moveTo(x,y);
     c.quadraticCurveTo(x+.6*R*ca,y+.6*R*sa,edgeX,edgeY);c.stroke();
     glow(c,edgeX,edgeY,5*scale,col,fade*.8)
   }
-  c.globalAlpha=1;glow(c,x,y,22*scale,p[1],fade);
+  c.globalAlpha=1;glow(c,x,y,22*scale,p[1],fade*(compact?.28:1));
   glow(c,x,y,(22+age*18)*scale,'#fff5c7',Math.exp(-age*5));
   const decay=t=>(1-Math.exp(-2.35*t))*.4255;
   for(let i=0;i<258;i+=compact?3:1){
     const theta=i*2.3999632+.04*rng(),z=2*rng()-1,inner=i>172;
-    const speed=(inner?83:190)*(.87+.23*rng())*(i%4?Math.sqrt(1-z*z):1);
+    const speed=compact?190*(.87+.22*rng()):(inner?83:190)*(.87+.23*rng())*(i%4?Math.sqrt(1-z*z):1);
     const vx=speed*Math.cos(theta),vy=speed*Math.sin(theta);
     const t=age-.075*rng(),life=(inner?.87:1.25)+rng()*(inner?.74:1.33);
-    const col=inner?(i%2?'#b0fcff':'#6cd1ff'):p[i%4],jitter=.35+rng()*.65;
+    const col=inner&&!compact?(i%2?'#b0fcff':'#6cd1ff'):p[i%4],jitter=.35+rng()*.65;
     if(t<0||t>life)continue;
     const point=(s)=>[x+scale*vx*decay(s),y+scale*(vy*decay(s)+G*s*s*.5)];
     const k=Math.min(1,Math.max(0,(life-t)*2.3))*(.58+.42*Math.sin(t*31+i)**2);
     let tip=point(t),prior=tip;
     for(let j=1;j<=5;j++){
-      const q=point(Math.max(0,t-j*(.081+.049*jitter)));
+      const q=point(Math.max(0,t-j*(compact?.064:.081+.049*jitter)));
       c.globalAlpha=k*(6-j)*.154;
       stroke(c,...prior,...q,col,Math.max(.52,scale*(1.35-j*.14)));
-      if(j===3&&i%5===0)circle(c,...q,.88,'#ffdd9b');
+      if(!compact&&j===3&&i%5===0)circle(c,...q,.88,'#ffdd9b');
       prior=q
     }
-    c.globalAlpha=k;circle(c,...tip,Math.max(.56,1.39*jitter*scale),i%4?col:'#fff9db');
-    if(i%2===0)glow(c,...tip,4.5*scale,col,k*.69)
+    c.globalAlpha=k;circle(c,...tip,Math.max(.56,1.39*jitter*scale),i%4||compact?col:'#fff9db');
+    if(i%2===0)glow(c,...tip,(compact?6:4.5)*scale,col,k*.69)
   }
   c.restore()
 }
@@ -2127,130 +2251,219 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&sky.open)s
 window.addEventListener('hashchange',()=>{if(location.hash==='#fireworks')openSky()});
 if(location.hash==='#fireworks')openSky();
 
-// One click creates one synchronized round. The tower motion is never rescaled
-// by the fireworks. Freeze the release position, velocity and inclination once.
+const pulseColors=['#ffd372','#6eeaf8','#ff88ad'],pulseIds=['①','②','③'];
+const reading={shot:null,side:-1,axis:'dx'};
+function viewPulse(show){
+  $('bloomReport').hidden=!show;
+  $('bobPanel').hidden=show;
+  $('returnBloom').hidden=show||!reading.shot;
+  $('massTag').hidden=!$('returnBloom').hidden;
+  if(!show&&record)pendulumDraw()
+}
+function setPulseReport(shot){
+  reading.shot=shot;
+  if(!shot){viewPulse(false);return}
+  if(!shot.dirs.includes(reading.side))reading.side=shot.dirs[0];
+  $('returnBob').textContent=shot.rec.s.vertical?'看伸縮':'看阻尼球';
+  $('pulseTime').textContent=shot.l+'F · '+fix(shot.t/HZ,2)+' s';
+  $('pulseTime').title='第 '+shot.id+' 組，首發時間 '+fix(shot.t/HZ,3)+' 秒';
+  $('pulseKey').innerHTML=Array.from({length:shot.count},(_,j)=>`<span style="color:${pulseColors[j]}">${pulseIds[j]} ${j?fix(.1*j,1):0} s</span>`).join('')+'<span>0 代表無震位置</span>';
+  renderPulse();viewPulse(true)
+}
+function renderPulse(){
+  const {shot,side,axis}=reading;
+  if(!shot)return;
+  const {rays,lanes,dirs,count}=shot;
+  Array.from($('pulseSide').children).forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String((i?1:-1)===side));b.disabled=!dirs.includes(i?1:-1)
+  });
+  Array.from($('pulseAxis').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(axis===(i?'dy':'dx'))));
+  // The same zero and bounds apply to both sides and every tower. No jitter.
+  const max=Math.max(.01,...rays.map(r=>Math.abs(r[axis])));
+  const unit=10**Math.floor(Math.log10(max));
+  const high=Math.ceil(max/unit*2)*unit/2,edge=String(+high.toPrecision(4));
+  const dirsText=axis==='dx'?['左','右']:['低','高'];
+  const rows=Array.from({length:lanes},(_,i)=>{
+    const lines=rays.filter(r=>r.i===i&&r.d===side).map(r=>{
+      const v=r[axis],pct=Math.abs(v/high)*49;
+      const val=sign(v,Math.abs(v)>=1000?1:2);
+      return `<div class="pulseLine" style="--color:${pulseColors[r.j]}" aria-label="${'ABC'[i]} 棟第 ${r.j+1} 發，${val} 公分">
+        <b>${pulseIds[r.j]}</b><div class="pScale"><div class="pBar" style="width:${pct}%;${v<0?'right':'left'}:50%"></div><i style="left:${50+49*v/high}%"></i></div><span>${val}</span></div>`
+    }).join('');
+    return `<div class="pulseTower" style="--tower:${[cyan,pink,violet][i]}"><strong>${'ABC'[i]}</strong><div class="pulseLines">${lines}</div></div>`
+  }).join('');
+  $('pulsePlot').innerHTML=`<div class="pLabels"><span>${dirsText[0]} −${edge}</span><span>0</span><span>+${edge} ${dirsText[1]}</span><span>cm</span></div>${rows}`;
+  $('pulsePlot').style.setProperty('--lanes',lanes);
+  $('pulsePlot').classList.toggle('few',lanes*count<5)
+}
+function pulseDetails(){
+  const shot=reading.shot;if(!shot)return;
+  const {rays,l,t,count,dirs}=shot;
+  const tables=dirs.map(d=>{
+    const data=rays.filter(r=>r.d===d).sort((a,b)=>a.i-b.i||a.j-b.j);
+    const rows=data.map(r=>`<tr><th scope="row" style="color:${[cyan,pink,violet][r.i]}">${'ABC'[r.i]} ${pulseIds[r.j]}</th><td>${fix(r.tick/HZ,3)}</td><td>${sign(100*(shot.rec.s.vertical?r.state.vy:r.state.vx),2)}</td><td>${sign(r.dx,3)}</td><td>${sign(r.dy,3)}</td></tr>`).join('');
+    return `<h3>${d<0?'左':'右'}側</h3><div class="pulseScroll"><table class="pulseTable"><thead><tr><th>棟別<br>發次</th><th>施放時刻<br>s</th><th>樓層速度<br>cm/s</th><th>水平偏移<br>cm</th><th>高度偏移<br>cm</th></tr></thead><tbody>${rows}</tbody></table></div>`
+  }).join('');
+  const first=rays.find(r=>r.d===reading.side&&r.i===0&&r.j===0),last=rays.find(r=>r.d===reading.side&&r.i===0&&r.j===count-1);
+  const sample=count>1?`<p class="caseStamp">A 棟${reading.side<0?'左':'右'}側 ① 到 ③ 只隔 0.2 秒。兩次的綻放中心相差 <b>${fix(Math.abs(last.dx-first.dx),3)} cm</b>（水平）與 <b>${fix(Math.abs(last.dy-first.dy),3)} cm</b>（高度）。</p>`:'';
+  modal('綻放位置比較',`<div id="readPage"><h3>${l}F · 第 ${fix(t/HZ,3)} 秒施放 · 共 ${rays.length} 發</h3>
+    <p>每一發都在最高點綻放。零點是同樓層、同側在無震時的綻放中心。水平向右為正，高度向上為正。兩側都用同一套方向。樓層速度是地基速度加上該樓層相對地基的速度，取${shot.rec.s.vertical?'垂直':'水平'}分量。</p>
+    ${sample}${tables}
+    <h3>為什麼三棟的煙火看起來很接近？</h3>
+    <p>三棟使用相同的地震波、樓層和相對仰角。短時間內樓層的速度與角度可能很接近。大樓圖中的火花會蓋住細微差別，放大圖用同一把尺比較每一發的中心。圖上的顏色和花朵大小用來區分發次。</p>
+    ${eqGroup(
+      ...(count===3?[['tⱼ = t₀ + (j − 1) × 0.1 s，j = 1, 2, 3','按一次，兩側在同一時刻各放一發。接下來隔 0.1 秒、0.2 秒再各放一發，每次都重新讀取樓層的位置、速度與角度。暫停時主時鐘停在首發時刻。']]:[]),
+      ['τ = max(0, vᵧ / g)','τ 是從光點離開樓層到最高點的時間。向上速度 vᵧ 愈大，抵達最高點愈晚。'],
+      ['X = x₀ + vₓ τ，Y = y₀ + vᵧ τ − gτ² / 2','光點離開樓層後，繼續以當時的水平速度飛行。重力逐漸減慢上升速度，這裡把最高點當作綻放中心。'],
+      ['Δx = X − X₍無震₎，Δy = Y − Y₍無震₎','把每一發的綻放中心和無震時同側的綻放中心相減。放大圖用公分顯示差距，數值沒有套用大樓動畫的變形倍率。']
+    )}
+    <p>這是忽略風與空氣阻力的光點示範，無法用來評估實際煙火的安全性。</p></div>`)
+}
+for(const [i,b] of Array.from($('pulseSide').children).entries())b.onclick=()=>{reading.side=i?1:-1;renderPulse()};
+for(const [i,b] of Array.from($('pulseAxis').children).entries())b.onclick=()=>{reading.axis=i?'dy':'dx';renderPulse()};
+$('pulseMore').onclick=pulseDetails;
+$('returnBob').onclick=()=>viewPulse(false);
+$('returnBloom').onclick=()=>viewPulse(true);
+
+
+// A click creates exactly one finite series. Rendering may drop frames,
+// but every release uses its own original model sample and launch time.
 const oneShot={queue:[],count:0,frame:0,last:0,when:0};
 const skyLayer=$('inlineSky');
 for(let j=75;j<=101;j++)$('inlineFloor').add(new Option(j+'F',j));
 $('inlineFloor').onchange=()=>{demoSky.l=+$('inlineFloor').value};
-function endInline(){
+function endInline(reset=true){
   cancelAnimationFrame(oneShot.frame);
-  oneShot.frame=0;oneShot.queue.length=0;oneShot.count=0;
+  oneShot.frame=0;oneShot.queue.length=0;
+  if(reset){oneShot.count=0;setPulseReport(null);$('shotAnnounce').textContent=''}
   skyLayer.hidden=true;
   $('shotProgress').textContent='';$('shotProgress').hidden=true;
   $('lessonText').hidden=false;
   $('skyNear').classList.remove('launched')
 }
-function releasePose(i,model,l,t,geo){
+function releasePose(ray,geo,l){
   const {w,cells,base,width,mag,unit,abs}=geo;
-  const s=record.s,vertical=s.vertical,ground=abs?(record.ground.xg[t*2]||0):0;
-  const shown=(ground+level(model,s,l,t))*mag;
-  return {
-    x:cells[i]*w+(vertical?0:shown),y:base-unit*l/101-(vertical?shown:0),
-    radius:width*halfAt(l)
-  }
+  const {i,m,d,tick}=ray;
+  const s=record.s,ground=abs?(record.ground.xg[tick*2]||0):0;
+  const shown=(ground+level(m,s,l,tick))*mag;
+  return {x:cells[i]*w+(s.vertical?0:shown)+d*width*halfAt(l),
+    y:base-unit*l/101-(s.vertical?shown:0)}
 }
 function launchInline(){
   if(delay)rebuild();
   const rec=record,geo=rec.viewRect;if(!geo)return;
-  const a=oneShot,l=+$('inlineFloor').value,models=[rec.run,rec.bare,rec.ideal].slice(0,geo.cells.length);
-  const poses=models.map((m,i)=>releasePose(i,m,l,at,geo));
-  const left=poses[0].x-poses[0].radius,right=geo.w-poses.at(-1).x-poses.at(-1).radius;
-  const id=++a.count;
-  // Keep the same side for every tower in one comparison.
-  const d=Math.min(left,right)<.22*geo.w/poses.length?(left>right?-1:1):(id%2?1:-1);
-  const rays=models.map((m,i)=>{
-    const state=floorState(rec,m,l,at),v=vectorAt(state,d);
-    return {m,v,i}
-  });
-  const now=performance.now();
+  const a=oneShot,l=+$('inlineFloor').value;
+  const shot=lightSeries(rec,at,l,geo.cells.length,$('shotMode').value);
+  const id=++a.count,now=performance.now();
   if(!a.queue.length){a.last=now;a.when=at}
-  a.queue.push({id,rec,l,t:at,rays,d,age:0,born:now,life:Math.max(...rays.map(r=>r.v.apex))+2.7});
+  Object.assign(shot,{id,age:0,born:now});
+  a.queue.push(shot);
   skyLayer.hidden=false;
   $('lessonText').hidden=true;$('shotProgress').hidden=false;
-  $('shotProgress').textContent='第 '+id+' 次 · '+l+'F 射出';
   $('skyNear').classList.add('launched');
-  $('shotAnnounce').textContent='第 '+id+' 次，'+fix(at/HZ)+' 秒，'+l+' 樓，畫面中'+models.length+'棟各施放一次。';
+  $('shotAnnounce').textContent='第 '+id+' 組，'+fix(at/HZ,3)+' 秒，'+l+' 樓，'+shot.lanes+' 棟'+(shot.count===3?'各 6 發，每 0.1 秒左右同步。':'各 1 發。')+'共 '+shot.rays.length+' 發。';
+  setPulseReport(shot);
+  updatePulseStatus(shot);
   if(!a.frame)inlineFrame(now)
+}
+function updatePulseStatus(shot){
+  const {id,l,age,rays,count}=shot;
+  const stage=age>=rays[0].v.apex?'綻放':age<.3?'射出':'上升';
+  const text=(count===3?'每 0.1 秒一對':'第 '+id+' 組')+' · '+stage;
+  if($('shotProgress').textContent!==text)$('shotProgress').textContent=text
+}
+// Reuse a small set of transparent light sprites across all three towers.
+// The drawing is shared, never the bloom center or the time of flight.
+const pulseSprites=new Map();
+function pulseBloom(c,x,y,r,elapsed,j,multi){
+  if(elapsed>=2.7)return;
+  const frame=Math.floor(elapsed*32),key=j*100+frame;
+  let sprite=pulseSprites.get(key);
+  if(!sprite){
+    sprite=document.createElement('canvas');sprite.width=sprite.height=240;
+    blossom(sprite.getContext('2d'),120,120,1,(frame+.5)/32,-1,true,j);
+    if(pulseSprites.size>=21)pulseSprites.delete(pulseSprites.keys().next().value);
+    pulseSprites.set(key,sprite)
+  }
+  const size=120*r*(multi?[1,.74,.49][j]:1);
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha=multi?.9:1;
+  c.drawImage(sprite,x-size,y-size,2*size,2*size);c.restore()
 }
 function inlineFrame(now){
   const a=oneShot;
   a.frame=0;
   if(!a.queue.length||a.queue[0].rec!==record||!record.viewRect){endInline();return}
   const geo=record.viewRect,box=canvas(skyLayer);
-  if(!box||a.queue[0].rays.length!==geo.cells.length){endInline();return}
+  if(!box||a.queue[0].lanes!==geo.cells.length){endInline();return}
   const {c,w}=box,dt=Math.max(0,(now-a.last)/1000),simDt=(at-a.when)/HZ;
   a.when=at;a.last=now;
-  // During replay use the animation clock. A still frame has its own one-shot
-  // clock, so a click also works before playback, on pause and after 600 s.
+  const speed=Number($('speed').value);
   for(const shot of a.queue){
-    const delta=playing&&simDt>=0?simDt:dt;
-    const rate=playing?Number($('speed').value):1;
-    if(shot.born<now)shot.age+=Math.min(delta,(now-shot.born)*rate/1000,rate>2?dt*2:1,1);
+    const rate=playing?speed:Math.min(speed,1);
+    const delta=playing&&simDt>=0?simDt:dt*rate;
+    if(shot.born<now)shot.age+=Math.min(delta,(now-shot.born)*rate/1000,rate>2?dt*2:1,1)
   }
   a.queue=a.queue.filter(shot=>shot.age<shot.life);
-  if(!a.queue.length){
-    skyLayer.hidden=true;$('shotProgress').hidden=true;$('lessonText').hidden=false;
-    $('skyNear').classList.remove('launched');return
-  }
+  if(!a.queue.length){endInline(false);return}
   const labels=document.querySelector('.headPair');
   const labelEnd=geo.cells.length===1?45:labels.offsetTop+labels.offsetHeight;
   for(const shot of a.queue){
-    const {age,l,d,rays,id}=shot;
-    const lanes=geo.cells.length,span=w/lanes;
-    const poses=rays.map(ray=>releasePose(ray.i,ray.m,l,shot.t,geo));
-    const room=Math.max(9,d>0?w-poses.at(-1).x-poses.at(-1).radius:poses[0].x-poses[0].radius);
+    const {l,rays,lanes,count}=shot,span=w/lanes;
+    const poses=rays.map(ray=>releasePose(ray,geo,l));
+    // The only screen exaggeration is the one already used for floor motion.
+    // All paths use one common, uniform scale across every side and release.
+    const room=Math.max(9,Math.min(...poses.map((p,k)=>rays[k].d>0?w-p.x:p.x)));
     const travel=Math.max(...rays.map(({v})=>Math.abs(v.vx*v.apex)),1);
     const rise=Math.max(...rays.map(({v})=>.5*G*v.apex**2),1);
-    // Uniform scale for each round, independent of the exaggerated tower bending.
     const clearance=Math.min(...poses.map(p=>p.y))-labelEnd;
-    const scale=Math.max(.01,Math.min(geo.unit/448,room/(travel+82),span*.39/travel,Math.max(10,clearance)/(rise+70)));
-    const palette=['#ffd577','#80f6f3','#ff86bb','#be9fff'];
-    const color=palette[(id-1)%palette.length];
-    for(const ray of rays){
-      const p=poses[ray.i],v=ray.v;
-      const startX=p.x+d*p.radius,startY=p.y;
+    const scale=Math.max(.01,Math.min(geo.unit/448,room/(travel+78),span*.39/travel,Math.max(10,clearance)/(rise+70)));
+    for(const [k,ray] of rays.entries()){
+      const age=shot.age-ray.delay;
+      if(age<0)continue;
+      const {v,j}=ray,{x:startX,y:startY}=poses[k],color=pulseColors[j];
       const point=t=>[startX+scale*v.vx*t,startY-scale*t*(v.vy-.5*G*t)];
       const fly=Math.min(v.apex,age),elapsed=age-v.apex,head=point(fly);
+      if(elapsed>=0){
+        const rad=Math.min(1.18,span*(count===3?.205:.28)/80,Math.max(.24,(head[1]-labelEnd)/87),Math.max(.22,Math.min(head[0],w-head[0])/86),Math.max(.3,scale*1.2));
+        pulseBloom(c,...head,rad,elapsed,j,count===3);
+        continue
+      }
       c.save();c.globalCompositeOperation='screen';
-      if(age<.56){
-        glow(c,startX,startY,17+age*16,color,Math.max(0,1-age*1.8));
+      if(age<.26){
+        glow(c,startX,startY,13+age*16,color,1-age*3.8);
         for(let k=0;k<8;k++){
           const ang=TAU*k/8,r=4+age*22;
-          c.globalAlpha=Math.max(0,1-age*2);
+          c.globalAlpha=Math.max(0,1-age*4);
           stroke(c,startX,startY,startX+r*Math.cos(ang),startY+r*Math.sin(ang),color,1.2)
         }
       }
-      if(elapsed<.85){
-        let last=head;
-        for(let k=1;k<=38;k++){
-          const t=Math.max(0,fly-k*fly/38),pnt=point(t);
-          c.globalAlpha=Math.max(0,1-Math.max(0,elapsed)/.85)*(.92-.81*k/38);
-          stroke(c,...last,...pnt,color,2.1-k/35);
-          if(k%2===0)circle(c,pnt[0]+Math.sin(k*45+age*4)*2.7,pnt[1]+Math.cos(k+age*9)*2.5,.92,color);
-          last=pnt
-        }
+      let last=head;
+      for(let k=1;k<=25;k++){
+        const t=fly*(1-k/25),pnt=point(t);
+        c.globalAlpha=(count===3?.69:.98)*(1-.91*k/25);
+        stroke(c,...last,...pnt,color,1.8-k/22);
+        if(k%3===0)circle(c,pnt[0]+Math.sin(k*45+age*4)*2.4,pnt[1]+Math.cos(k+age*9)*2.4,.85,color);
+        last=pnt
       }
-      if(elapsed<=0){
-        glow(c,...head,12,color,.93);glow(c,...head,5,'#fff8c6',.95);
-        c.globalAlpha=1;circle(c,...head,2.15,'#fff9e8')
-      }
-      c.restore();
-      if(elapsed>=0){
-        const rad=Math.min(1.18,span*.28/80,Math.max(.24,(head[1]-labelEnd)/87),Math.max(.22,Math.min(head[0],w-head[0])/86),Math.max(.31,scale*1.32));
-        blossom(c,...head,rad,elapsed,id%2? -1:1,true)
-      }
+      glow(c,...head,count===3?6:10,color,.86);
+      c.globalAlpha=1;circle(c,...head,count===3?1.65:2.3,color);
+      circle(c,...head,.8,'#fff9e8');c.restore()
     }
   }
-  const last=a.queue.at(-1),time=last.age;
-  const status='第 '+last.id+' 次 · '+last.l+'F '+(time<.35?'射出':time<last.rays[0].v.apex?'上升':'綻放');
-  if($('shotProgress').textContent!==status)$('shotProgress').textContent=status;
+  updatePulseStatus(a.queue.at(-1));
   a.frame=requestAnimationFrame(inlineFrame)
 }
 $('skyNear').onclick=launchInline;
-$('reset').addEventListener('click',()=>{$('inlineFloor').value='75';demoSky.l=75;endInline()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)endInline()});
+$('reset').addEventListener('click',()=>{$('inlineFloor').value='75';$('shotMode').value='both';demoSky.l=75;endInline()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endInline(false)});
 
+// Lesson links can cue a specific instant, without firing or starting playback.
+{
+  const params=new URLSearchParams(location.search),cue=Number(params.get('t'));
+  if(params.has('t')&&Number.isFinite(cue)&&cue>=0&&cue<=(record.run.n-1)/HZ){
+    at=Math.round(cue*HZ);previewing=false;focusStart=-1;stop();draw()
+  }
+}
 
 </script>
 </body></html>
