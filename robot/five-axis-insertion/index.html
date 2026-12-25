@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="同步比較三條 NSGA-II 五軸路徑的取件、對準孔口、插入 20 mm、放件及返回。">
   <meta name="theme-color" content="#f3f5f9">
-  <title>NSGA-II 五軸路徑比較</title>
+  <title>五軸路徑比較｜最短路徑與最短時間</title>
   <link rel="stylesheet" href="./styles.css?v=20261210-insert20">
-  <script src="./app.js?v=20261210-insert20-r2" type="module"></script>
+  <style>
+.race .route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.race .stages{grid-template-columns:1fr 1fr}
+.race .stage-detail{font-size:1rem;font-weight:650;color:#244582;padding:12px 0}
+.race .scene-frame{height:clamp(235px,23vw,340px)}
+.timing{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#dbe2eb}
+.timing button{border:0;background:#fff;color:#455571;font-size:13px;padding:10px 1px}
+.timing .current{color:var(--route);background:var(--tint)}
+.race .objective span{font-size:15px}
+.race .switches{flex-wrap:wrap}
+.mode-link{font-weight:650;color:#394ca0;display:inline-block;padding:8px 0}
+@media(max-width:760px){.race .route-grid{grid-template-columns:1fr}.race .scene-frame{height:220px}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -27,7 +39,7 @@
       <div class="demo-note"><strong>示範模擬</strong><span>採用示範參數，尚無實測資料</span></div>
     </section>
 
-    <section id="motion" aria-labelledby="motion-title">
+    <a class="mode-link" id="modes" href="?mode=loads">切換至原始三路負載比較 →</a><section id="motion" aria-labelledby="motion-title">
       <div class="section-heading">
         <div><h2 id="motion-title">三維軌跡</h2><p>拖曳視圖以旋轉視角。亮起的軸代表當下正在移動。</p></div>
         <div class="switches">
@@ -115,5 +127,244 @@
       <div class="route-footer"><span>動軸</span><div class="axis-lamps"></div></div>
     </article>
   </template>
-</body>
+<script type="module">
+import {AXES, STAGES, makeRoute, stateAt, stageAt, signedLoad, summarize, workpieceAt} from './model.js?v=20261210-insert20';
+import {SELECTION} from './candidates.js?v=20261210-insert20';
+import {makeCamera,prepareScene,drawScene,canvasContext} from './graphics.js?v=20261210-insert20';
+const $=id=>document.getElementById(id);
+const classic = new URLSearchParams(location.search).get('mode')==='loads';
+if(classic){
+  $('modes').href='./';$('modes').textContent='返回最短路徑與最短時間比較 →';
+  await import('./app.js?v=20261210-insert20-r2');
+}else{
+  document.body.classList.add('race');
+  $('title').textContent='最短路徑與最短時間';
+  document.querySelector('.intro p').textContent='同時取件、插入 20 mm、放件並返回。調整負載上限，觀察哪條路徑先完成。';
+  $('motion-title').textContent='兩路同步播放';
+  $('route-switch').hidden=true;
+  document.querySelector('.switches').insertAdjacentHTML('afterbegin','<label class="speed">負載上限 <select id="cap"><option value=".8">80%</option><option value=".9" selected>90%</option><option value="1">100%</option></select></label>');
+  $('loads-title').textContent='三條候選路徑的時間與逐軸峰值';
+  document.querySelector('#loads .section-heading p').textContent='各路徑採用相同限制。點選峰值可定位到發生時刻。';
+  document.querySelector('.table-card h3').textContent='各路徑最快可行時間';
+  document.querySelector('.table-card header p').textContent='時間包含取件至返回的完整循環。各軸列出負載絕對峰值。';
+  document.querySelector('.table-card thead tr').innerHTML=['路徑','路長 mm','週期 s','最大負載比','X (N)','Y (N)','Z (N)','A (N·m)','B (N·m)'].map(x=>'<th>'+x+'</th>').join('');
+  $('model-info').innerHTML='<h3>如何比較</h3><p>沿用原有三條 NSGA-II 候選軌跡，分別找出其可行的最短週期。左欄按 XYZ 累積弧長選取，右欄按週期選取。兩者可能選到同一條路徑。</p><p>取件 1.30 s、末段對準 0.70 s、插入 0.90 s、放件 0.40 s 固定。搬運前段與空夾回程分別以 0.02 s 為間隔搜尋，最長各為 2.70、3.60 s。搬運使用五次時間函數平滑銜接，空夾回程等比例調時。每 5 ms 檢查軸速、加速度與負載。</p><h3>示範限制</h3><p>X、Y、Z 速度上限為 320、240、240 mm/s，加速度上限為 1200、1000、1200 mm/s²。A、B 各為 65°/s 與 300°/s²。負載參考值為 19、15、160 N 及 1.2、0.9 N·m。預設使用各軸參考值的 90%。</p><p>直線軸採 F = ma + cv，Z 軸另計重力；旋轉軸採 τ = Jα + cω。此處為指定候選與時間網格內的示範結果，未計入接觸力或實機限制。</p>';
+  let limit,all,pair,end,t=0,frame=0,last=null,running=false,axis=0,camera=makeCamera();
+  const colors=['#bc473d','#08796e','#6b4ab5'];
+  function stop(){
+    running=false;cancelAnimationFrame(frame);last=null;
+    $('play-label').textContent=t>=end?'重播':'播放';
+    $('play').classList.remove('playing');
+  }
+  function jump(to){stop();t=Math.min(end,Math.max(0,to));draw();stop()}
+  function card(item,i){
+    const el=$('route-template').content.firstElementChild.cloneNode(true);
+    const find=q=>el.querySelector(q);
+    el.style.setProperty('--route',colors[i]);
+    el.style.setProperty('--tint',i?'#def6ef':'#ffede8');
+    el.style.setProperty('--beam',i?'#49dfbc':'#ff907c');
+    find('.route-badge').textContent=item.id;
+    find('h3').textContent=i?'最短時間':'最短路徑';
+    find('.route-heading p').textContent='最大負載比 '+(100*item.ratio).toFixed(2)+'%';
+    find('.objective strong').textContent=(i?item.plan.total.toFixed(2)+' s':item.length.toFixed(2)+' mm');
+    find('.objective span').textContent=i?item.length.toFixed(2)+' mm':item.plan.total.toFixed(2)+' s';
+    const canvas=find('canvas');canvas.setAttribute('aria-label',item.id+' 三維軌跡');
+    find('.depth-meter').max=20;
+    find('.axis-lamps').innerHTML=AXES.map(a=>'<span class="axis-lamp">'+a.name+'</span>').join('');
+    find('.route-footer').insertAdjacentHTML('afterend','<div class="timing"></div>');
+    const split=[1.3,item.plan.move+.7,.9,.4,item.plan.back];
+    let at=0;
+    split.forEach((duration,k)=>{
+      const start=at;
+      const b=document.createElement('button');
+      b.innerHTML=STAGES[k].name+'<br><b>'+duration.toFixed(2)+' s</b>';
+      b.onclick=()=>jump(start);
+      find('.timing').append(b);
+      at+=duration;
+    });
+    let drag;
+    canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,camera.yaw,camera.elevation];canvas.setPointerCapture(e.pointerId)};
+    canvas.onpointermove=e=>{if(!drag)return;camera.yaw=drag[2]+(e.clientX-drag[0])*.009;camera.elevation=Math.max(.12,Math.min(1.42,drag[3]+(e.clientY-drag[1])*.008));draw()};
+    canvas.onlostpointercapture=()=>drag=null;
+    $('route-cards').append(el);
+    return {...item,el,find,canvas,scene:prepareScene(item.route),beam:i?'#49dfbc':'#ff907c'};
+  }
+  function calculate(){
+    stop();t=0;limit=Number($('cap').value);
+    all=SELECTION.genes.map(evaluate).filter(Boolean);
+    const shortest=all.reduce((a,b)=>a.length<=b.length?a:b);
+    const fastestItem=all.reduce((a,b)=>a.plan.total<=b.plan.total?a:b);
+    end=Math.max(...all.map(a=>a.plan.total));
+    $('seek').max=end;
+    document.querySelector('.total').textContent=' / '+end.toFixed(2)+' s';
+    $('route-cards').replaceChildren();
+    pair=[shortest,fastestItem].map(card);
+    const difference=shortest.plan.total-fastestItem.plan.total;
+    $('stage-detail').textContent=shortest===fastestItem?shortest.id+' 同時達成最短路徑與最短時間。':fastestItem.id+' 多走 '+(fastestItem.length-shortest.length).toFixed(2)+' mm，提早 '+difference.toFixed(2)+' s 返回。搬運用時增加 '+(fastestItem.plan.move-shortest.plan.move).toFixed(2)+' s，回程節省 '+(shortest.plan.back-fastestItem.plan.back).toFixed(2)+' s。';
+    $('stages').innerHTML='<button id="finish">比較抵達時間</button><button id="return">觀察空夾回程</button>';
+    $('finish').onclick=()=>jump(fastestItem.plan.total);
+    $('return').onclick=()=>jump(Math.max(...pair.map(a=>a.plan.backStart)));
+    $('peak-table').replaceChildren();
+    all.forEach((item,i)=>{
+      const row=document.createElement('tr');
+      row.innerHTML='<th style="color:'+colors[i]+'">'+item.id+'</th><td>'+item.length.toFixed(2)+'</td><td>'+item.plan.total.toFixed(2)+'</td><td>'+(100*item.ratio).toFixed(2)+'%</td>';
+      if(item===shortest)row.children[1].className='best';
+      if(item===fastestItem)row.children[2].className='best';
+      item.peaks.forEach((p,k)=>{
+        const button=document.createElement('button');
+        button.textContent=p.value.toFixed(k<3?2:3);
+        button.title=item.id+' '+AXES[k].name+' 軸 '+p.t.toFixed(3)+' s';
+        button.onclick=()=>{axis=k;jump(p.t)};
+        row.insertCell().append(button);
+      });
+      $('peak-table').append(row);
+    });
+    $('calc-status').textContent='已計算 '+all.length+' 條候選路徑';
+    jump(0);
+  }
+const speedCaps = [320,240,240,65,65];
+const accelCaps = [1200,1000,1200,300,300];
+const dt = 0.005;
+function timedState(route, plan, time) {
+  const t = Math.min(plan.total, time);
+  let base = t, rate = 1, rateChange = 0;
+  if (t > 1.3 && t < 1.3 + plan.move) {
+    const u = (t - 1.3) / plan.move;
+    const saved = 2.7 - plan.move;
+    base += saved * u ** 3 * (10 - 15*u + 6*u*u);
+    rate += saved / plan.move * 30*u*u*(1-u)**2;
+    rateChange = saved / plan.move**2 * 60*u*(1-u)*(1-2*u);
+  } else if (t >= 1.3 + plan.move) {
+    base = t + 2.7 - plan.move;
+    if (t >= plan.backStart) {
+      rate = 3.6 / plan.back;
+      base = 6 + (t - plan.backStart) * rate;
+    }
+  }
+  if(time >= plan.total) base = 9.6;
+  const original = stateAt(route, base);
+  const velocity = original.velocity.map(v => v*rate);
+  const acceleration = original.acceleration.map((a,i) => a*rate*rate + original.velocity[i]*rateChange);
+  const load = velocity.map((v,i) => signedLoad(i,v,acceleration[i]));
+  return {q:original.q,velocity,acceleration,load,base};
+}
+function schedule(move,back) {
+  const backStart = 3.3 + move;
+  return {move,back,backStart,total: +(backStart+back).toFixed(3)};
+}
+function permitted(state) {
+  return AXES.every((axis,i) => Math.abs(state.velocity[i]) <= speedCaps[i] &&
+    Math.abs(state.acceleration[i]) <= accelCaps[i] && Math.abs(state.load[i]) <= limit * axis.reference);
+}
+function fastest(route) {
+  function fits(plan,from,to) {
+    for(let i=0;i<=Math.round((to-from)/dt);i++) {
+      if(!permitted(timedState(route,plan,from+i*dt))) return false;
+    }
+    return true;
+  }
+  let move,back;
+  for(let i=1;i<=135;i++) {
+    const plan=schedule(i/50,3.6);
+    if(fits(plan,1.3,1.3+plan.move)){move=plan.move;break}
+  }
+  for(let i=1;i<=180;i++) {
+    const plan=schedule(2.7,i/50);
+    if(fits(plan,6,plan.total)){back=plan.back;break}
+  }
+  if(!move || !back) return null;
+  const plan=schedule(move,back);
+  if(!fits(plan,0,plan.total))return null;
+  return plan;
+}
+function evaluate(genes,index) {
+  const route=makeRoute(genes);
+  const plan=fastest(route);
+  if(!plan)return null;
+  const length=summarize(route,dt).length;
+  const peaks=AXES.map(()=>({value:0,t:0}));
+  const series=[];
+  for(let i=0;i<=Math.round(plan.total/dt);i++){
+    const t=i*dt;
+    const {load}=timedState(route,plan,t);
+    series.push({t,load});
+    load.forEach((v,k)=>{if(Math.abs(v)>peaks[k].value)peaks[k]={value:Math.abs(v),t}});
+  }
+  const ratio=Math.max(...peaks.map((p,k)=>p.value/AXES[k].reference));
+  return {route,plan,length,peaks,series,ratio,id:'P'+(index+1)};
+}
+
+  function chart(){
+    const view=canvasContext($('chart'));if(!view)return;
+    const {ctx,width,height}=view;
+    const x=v=>46+(width-62)*v/end;
+    const peak=Math.max(...all.map(item=>item.peaks[axis].value));
+    const y=v=>height/2-v/peak*(height/2-28);
+    ctx.clearRect(0,0,width,height);
+    ctx.font='12px sans-serif';ctx.fillStyle='#536178';ctx.lineWidth=1;
+    for(const v of [-peak,0,peak]){
+      ctx.strokeStyle='#d7deeb';ctx.beginPath();ctx.moveTo(46,y(v));ctx.lineTo(width-16,y(v));ctx.stroke();ctx.fillText(v.toFixed(2),2,y(v)+4);
+    }
+    for(let i=0;i<end;i+=2)ctx.fillText(i+' s',x(i),height-6);
+    $('chart-title').textContent=AXES[axis].name+' 軸負載';
+    $('chart').setAttribute('aria-label',$('chart-title').textContent+' 三路曲線');
+    $('chart-unit').textContent=AXES[axis].unit;
+    $('chart-legend').replaceChildren();
+    all.forEach((item,i)=>{
+      ctx.strokeStyle=colors[i];ctx.lineWidth=2;ctx.beginPath();
+      item.series.forEach((r,k)=>k?ctx.lineTo(x(r.t),y(r.load[axis])):ctx.moveTo(x(r.t),y(r.load[axis])));
+      ctx.stroke();
+      const label=document.createElement('strong');label.style.color=colors[i];
+      label.textContent=item.id+'　'+(t>=item.plan.total?'已完成':timedState(item.route,item.plan,t).load[axis].toFixed(3)+' '+AXES[axis].unit);
+      $('chart-legend').append(label);
+    });
+    ctx.strokeStyle='#26344a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x(t),4);ctx.lineTo(x(t),height-20);ctx.stroke();
+  }
+  function draw(){
+    $('clock').value=t.toFixed(2);$('seek').value=t;
+    pair.forEach(item=>{
+      const state=timedState(item.route,item.plan,t);
+      const part=workpieceAt(state.base,state.q);
+      const index=stageAt(state.base+1e-9);
+      const done=t>=item.plan.total-1e-9;
+      item.find('.scene-tag span').textContent=done?'已返回 · '+item.plan.total.toFixed(2)+' s':STAGES[index].name;
+      item.find('.part-label').textContent=done?'循環完成':part.status;
+      item.find('.depth-value').value=part.depth.toFixed(1)+' mm';
+      item.find('.depth-meter').value=part.depth;
+      const section=item.find('.scene-section');
+      section.hidden=index!==2&&index!==3;
+      section.style.setProperty('--section-depth',part.depth*1.05+'px');
+      item.el.querySelectorAll('.axis-lamp').forEach((lamp,k)=>lamp.classList.toggle('active',!done&&Math.abs(state.velocity[k])>=AXES[k].threshold));
+      item.el.querySelectorAll('.timing button').forEach((b,k)=>b.classList.toggle('current',!done&&k===index));
+      drawScene(item.canvas,item,camera,state.base,state,part);
+    });
+    $('axis-switch').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(axis===k)));
+    chart();
+  }
+  function tick(now){
+    if(last!==null)t=Math.min(end,t+(now-last)*Number($('speed').value)/1000);
+    last=now;draw();
+    if(t>=end)stop();else frame=requestAnimationFrame(tick);
+  }
+  $('play').onclick=()=>{
+    if(running)return stop();
+    if(t>=end)t=0;
+    running=true;last=null;$('play-label').textContent='暫停';$('play').classList.add('playing');frame=requestAnimationFrame(tick);
+  };
+  $('rewind').onclick=()=>jump(0);
+  $('seek').oninput=()=>jump(Number($('seek').value));
+  $('camera-reset').onclick=()=>{camera=makeCamera();draw()};
+  $('model-open').onclick=()=>$('model-dialog').showModal();
+  $('cap').onchange=calculate;
+  $('recalculate').onclick=calculate;
+  AXES.forEach((a,k)=>{
+    const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>{axis=k;draw()};$('axis-switch').append(b);
+  });
+  $('chart').onclick=e=>jump(end*(e.offsetX-46)/($('chart').clientWidth-62));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('model-dialog').open&&!e.target.closest('input,select,button,a')){e.preventDefault();$('play').click()}});
+  calculate();
+  new ResizeObserver(draw).observe($('route-cards'));
+}
+</script></body>
 </html>
