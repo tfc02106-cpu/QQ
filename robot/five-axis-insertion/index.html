@@ -19,7 +19,7 @@
 .race .switches{flex-wrap:wrap}
 .mode-link{font-weight:650;color:#394ca0;display:inline-block;padding:8px 0}
 @media(max-width:760px){.race .route-grid{grid-template-columns:1fr}.race .scene-frame{height:220px}}
-</style>
+.derivation{padding:18px;background:white;border:1px solid #d9e3ef;border-radius:12px;margin-top:14px}.derivation summary{cursor:pointer;font-weight:700;color:#304c99}.derivation h3{margin:20px 0 8px}.derivation p,.readout{line-height:1.8;color:#43546c}.readout{padding:14px}.eq{font:17px/1.8 "Cambria Math",serif;background:#f3f6fd;padding:12px;margin:12px 0;overflow-wrap:anywhere}.race #integrals td{font-variant-numeric:tabular-nums}.race .switches{gap:10px}.race #integrals th{white-space:nowrap}</style>
 </head>
 <body>
   <header class="topbar">
@@ -71,7 +71,31 @@
       <div id="route-cards" class="route-grid"></div>
     </section>
 
-    <section id="loads" class="analysis" aria-labelledby="loads-title">
+    <section id="integrals" class="analysis" hidden>
+<div class="section-heading"><div><h2>每軸累積負載</h2><p>由取件起算，將各軸負載取絕對值後對時間積分。各路徑返回後停止累計。</p></div><button class="quiet" id="toEnd">看完整循環</button></div>
+<article class="table-card">
+<header><h3 id="compareTitle"></h3><output id="accTime"></output></header>
+<div class="table-scroll"><table><thead><tr><th>軸向與單位</th><th>最短路徑<br>累計至今</th><th>最短時間<br>累計至今</th><th>最短路徑<br>全程</th><th>最短時間<br>全程</th><th>全程變化率</th></tr></thead><tbody id="accRows"></tbody></table></div>
+<p class="readout">變化率以最短路徑為基準。負值代表最短時間方案在該軸的累積量較低。Z 軸含重力支撐，停留時也會累積。各軸分開判讀，累積量不直接代表耗電或疲勞壽命。</p>
+</article>
+<details class="derivation" id="derivation"><summary>多體動力學推導與累積負載計算</summary>
+<h3>1　由工具尖端求滑台位置</h3>
+<p>令 q = (x, y, z, A, B)ᵀ，前三項為腕部中心 p 的直線軸位置。計算時長度用 m、轉角用 rad。動畫給定尖端位置 r，工具朝向由 Rᵧ(B) Rₓ(A) 決定。</p>
+<div class="eq">n = (sin B cos A, −sin A, cos B cos A)ᵀ<br>p = r + 0.069 n，　rⱼ = p + dⱼ n</div>
+<p>以兩個集中質量描述夾爪與工件。夾爪 0.60 kg、d = −0.022 m，工件 0.35 kg、d = −0.052 m。夾爪常駐，工件由取件完成至放件開始納入。距離從腕部中心沿 n 計算。</p>
+<h3>2　求各質心速度與加速度</h3>
+<div class="eq">Jⱼ = [ I₃　dⱼ n<sub>A</sub>　dⱼ n<sub>B</sub> ]，　n<sub>A</sub> = ∂n/∂A，　n<sub>B</sub> = ∂n/∂B<br>ṙⱼ = Jⱼ q̇，　r̈ⱼ = Jⱼ q̈ + J̇ⱼ q̇<br>n̈ = n<sub>A</sub> Ä + n<sub>B</sub> B̈ + n<sub>AA</sub> Ȧ² + 2n<sub>AB</sub> ȦḂ + n<sub>BB</sub> Ḃ²</div>
+<p>A、B 轉動時，質心相對腕部加速，即使尖端位置固定，直線軸也可能出力。</p>
+<h3>3　由能量求五軸驅動負載</h3>
+<p>以 D 表示滑台等效質量及轉軸等效慣量，以 C 表示黏滯阻尼。質量、慣量與阻尼依 X、Y、Z、A、B 排列，採 SI 單位。D = diag(11, 9, 6, 0.14, 0.10)，C = diag(35, 28, 20, 0.28, 0.23)。令 e = (0, 0, 1)ᵀ，g = 9.81 m/s²。</p>
+<div class="eq">T = ½ q̇ᵀ D q̇ + ½ Σⱼ mⱼ ‖Jⱼ q̇‖²<br>V = 6gz + Σⱼ mⱼ g eᵀrⱼ<br>Q = d/dt (∂T/∂q̇) − ∂T/∂q + ∂V/∂q + C q̇<br>Q = D q̈ + C q̇ + (0, 0, 6g, 0, 0)ᵀ + Σⱼ mⱼ Jⱼᵀ (r̈ⱼ + ge)</div>
+<p>代入質心加速度後，質量矩陣為 M = D + Σⱼ mⱼ JⱼᵀJⱼ。速度耦合項為 Σⱼ mⱼ JⱼᵀJ̇ⱼ q̇。各質點的力 fⱼ = mⱼ(r̈ⱼ + ge) 直接加到 XYZ，並透過 dⱼ n<sub>A</sub>ᵀfⱼ、dⱼ n<sub>B</sub>ᵀfⱼ 形成 A、B 軸扭矩。</p>
+<p>本示範忽略夾持瞬間衝擊、軸孔接觸、夾爪本體分布慣量及摩擦非線性。切換至原簡化模型時，採尖端 XYZ 作為滑軸位置，僅計等效慣性、阻尼與 Z 軸基礎重力。</p>
+<h3>4　逐軸累積</h3>
+<div class="eq">Λᵢ(t) = ∫₀ᵗ |Qᵢ(u)| du ≈ Σₖ ½ (|Qᵢ,ₖ| + |Qᵢ,ₖ₊₁|) Δt</div>
+<p>每 0.005 s 用梯形法累加，夾持與放件的交界分別採用前、後段質量。XYZ 使用 N·s，AB 使用 N·m·s。力或扭矩反向時仍計入該軸的負載。</p>
+</details></section>
+<section id="loads" class="analysis" aria-labelledby="loads-title">
       <div class="section-heading">
         <div><h2 id="loads-title">各軸負載與峰值</h2><p>曲線顯示帶正負號的預估負載，峰值取全行程絕對值。</p></div>
         <button id="recalculate" type="button" class="quiet model-button"><span aria-hidden="true">↻</span> 重新計算峰值</button>
@@ -142,14 +166,14 @@ if(classic){
   document.querySelector('.intro p').textContent='同時取件、插入 20 mm、放件並返回。調整負載上限，觀察哪條路徑先完成。';
   $('motion-title').textContent='兩路同步播放';
   $('route-switch').hidden=true;
-  document.querySelector('.switches').insertAdjacentHTML('afterbegin','<label class="speed">負載上限 <select id="cap"><option value=".8">80%</option><option value=".9" selected>90%</option><option value="1">100%</option></select></label>');
+  document.querySelector('.switches').insertAdjacentHTML('afterbegin','<label class="speed">模型 <select id="physics"><option value="coupled">多體耦合</option><option value="simple">原簡化模型</option></select></label><label class="speed">負載上限 <select id="cap"><option value=".8">80%</option><option value=".9" selected>90%</option><option value="1">100%</option></select></label>');
   $('loads-title').textContent='三條候選路徑的時間與逐軸峰值';
   document.querySelector('#loads .section-heading p').textContent='各路徑採用相同限制。點選峰值可定位到發生時刻。';
   document.querySelector('.table-card h3').textContent='各路徑最快可行時間';
   document.querySelector('.table-card header p').textContent='時間包含取件至返回的完整循環。各軸列出負載絕對峰值。';
   document.querySelector('.table-card thead tr').innerHTML=['路徑','路長 mm','週期 s','最大負載比','X (N)','Y (N)','Z (N)','A (N·m)','B (N·m)'].map(x=>'<th>'+x+'</th>').join('');
-  $('model-info').innerHTML='<h3>如何比較</h3><p>沿用原有三條 NSGA-II 候選軌跡，分別找出其可行的最短週期。左欄按 XYZ 累積弧長選取，右欄按週期選取。兩者可能選到同一條路徑。</p><p>取件 1.30 s、末段對準 0.70 s、插入 0.90 s、放件 0.40 s 固定。搬運前段與空夾回程分別以 0.02 s 為間隔搜尋，最長各為 2.70、3.60 s。搬運使用五次時間函數平滑銜接，空夾回程等比例調時。每 5 ms 檢查軸速、加速度與負載。</p><h3>示範限制</h3><p>X、Y、Z 速度上限為 320、240、240 mm/s，加速度上限為 1200、1000、1200 mm/s²。A、B 各為 65°/s 與 300°/s²。負載參考值為 19、15、160 N 及 1.2、0.9 N·m。預設使用各軸參考值的 90%。</p><p>直線軸採 F = ma + cv，Z 軸另計重力；旋轉軸採 τ = Jα + cω。此處為指定候選與時間網格內的示範結果，未計入接觸力或實機限制。</p>';
-  let limit,all,pair,end,t=0,frame=0,last=null,running=false,axis=0,camera=makeCamera();
+  $('model-info').innerHTML='<h3>如何比較</h3><p>沿用原有三條 NSGA-II 候選軌跡，分別找出其可行的最短週期。左欄按 XYZ 累積弧長選取，右欄按週期選取。兩者可能選到同一條路徑。</p><p>取件 1.30 s、末段對準 0.70 s、插入 0.90 s、放件 0.40 s 固定。搬運前段與空夾回程分別以 0.02 s 為間隔搜尋，最長各為 2.70、3.60 s。搬運使用五次時間函數平滑銜接，空夾回程等比例調時。每 5 ms 檢查軸速、加速度與負載。</p><h3>示範限制</h3><p>X、Y、Z 速度上限為 320、240、240 mm/s，加速度上限為 1200、1000、1200 mm/s²。A、B 各為 65°/s 與 300°/s²。負載參考值為 19、15、160 N 及 1.2、0.9 N·m。預設使用各軸參考值的 90%。</p><p>多體耦合模式另含腕部偏移、夾爪及工件的慣性與重力。推導見「每軸累積負載」下方。此處為指定候選與時間網格內的示範結果，未計入接觸力或實機限制。</p>';
+  let useCoupling=true,limit,all,pair,end,t=0,frame=0,last=null,running=false,axis=0,camera=makeCamera();
   const colors=['#bc473d','#08796e','#6b4ab5'];
   function stop(){
     running=false;cancelAnimationFrame(frame);last=null;
@@ -189,7 +213,27 @@ if(classic){
     $('route-cards').append(el);
     return {...item,el,find,canvas,scene:prepareScene(item.route),beam:i?'#49dfbc':'#ff907c'};
   }
+  const runningCells=[];
+  function buildAccumulation(){
+    $('integrals').hidden=false;
+    $('compareTitle').textContent=pair[0].id+' 最短路徑（'+pair[0].plan.total.toFixed(2)+' s）與 '+pair[1].id+' 最短時間（'+pair[1].plan.total.toFixed(2)+' s）';
+    runningCells.length=0;
+    $('accRows').replaceChildren();
+    AXES.forEach((a,k)=>{
+      const row=$('accRows').insertRow();
+      row.insertCell().textContent=a.name+'（'+a.unit+'·s）';
+      runningCells.push([row.insertCell(),row.insertCell()]);
+      const totals=pair.map(item=>item.series.at(-1).cumulative[k]);
+      totals.forEach(v=>row.insertCell().textContent=v.toFixed(k<3?3:4));
+      const change=row.insertCell();
+      if(!totals[0]){change.textContent='—';return}
+      const delta=100*(totals[1]/totals[0]-1);
+      change.textContent=(delta>0?'+':'')+delta.toFixed(2)+'%';
+      if(delta<0)change.className='best';
+    });
+  }
   function calculate(){
+    useCoupling=$('physics').value==='coupled';
     stop();t=0;limit=Number($('cap').value);
     all=SELECTION.genes.map(evaluate).filter(Boolean);
     const shortest=all.reduce((a,b)=>a.length<=b.length?a:b);
@@ -199,6 +243,7 @@ if(classic){
     document.querySelector('.total').textContent=' / '+end.toFixed(2)+' s';
     $('route-cards').replaceChildren();
     pair=[shortest,fastestItem].map(card);
+    buildAccumulation();
     const difference=shortest.plan.total-fastestItem.plan.total;
     $('stage-detail').textContent=shortest===fastestItem?shortest.id+' 同時達成最短路徑與最短時間。':fastestItem.id+' 多走 '+(fastestItem.length-shortest.length).toFixed(2)+' mm，提早 '+difference.toFixed(2)+' s 返回。搬運用時增加 '+(fastestItem.plan.move-shortest.plan.move).toFixed(2)+' s，回程節省 '+(shortest.plan.back-fastestItem.plan.back).toFixed(2)+' s。';
     $('stages').innerHTML='<button id="finish">比較抵達時間</button><button id="return">觀察空夾回程</button>';
@@ -225,7 +270,33 @@ if(classic){
 const speedCaps = [320,240,240,65,65];
 const accelCaps = [1200,1000,1200,300,300];
 const dt = 0.005;
-function timedState(route, plan, time) {
+function coupled(q,velocity,acceleration,held) {
+  const rad=Math.PI/180;
+  const [a,b]=q.slice(3).map(v=>v*rad);
+  const [va,vb]=velocity.slice(3).map(v=>v*rad);
+  const [aa,ab]=acceleration.slice(3).map(v=>v*rad);
+  const sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);
+  const n=[sb*ca,-sa,cb*ca];
+  const na=[-sb*sa,-ca,-cb*sa], nb=[cb*ca,0,-sb*ca];
+  const nab=[-cb*sa,0,sb*sa], nbb=[-sb*ca,0,-cb*ca];
+  const dn=n.map((_,i)=>na[i]*va+nb[i]*vb);
+  const ddn=n.map((v,i)=>na[i]*aa+nb[i]*ab-v*va*va+2*nab[i]*va*vb+nbb[i]*vb*vb);
+  // The animation specifies the tool tip. Recover the translation of the wrist.
+  const v=velocity.map((u,i)=>i<3?u+69*dn[i]:u);
+  const acc=acceleration.map((u,i)=>i<3?u+69*ddn[i]:u);
+  const load=v.map((u,i)=>signedLoad(i,u,acc[i]));
+  const bodies=held?[[0.60,-0.022],[0.35,-0.052]]:[[0.60,-0.022]];
+  for(const [mass,offset] of bodies){
+    for(let i=0;i<3;i++){
+      const force=mass*(acc[i]/1000+offset*ddn[i]+(i===2?9.81:0));
+      load[i]+=force;
+      load[3]+=offset*na[i]*force;
+      load[4]+=offset*nb[i]*force;
+    }
+  }
+  return {velocity:v,acceleration:acc,load};
+}
+function timedState(route, plan, time, heldOverride) {
   const t = Math.min(plan.total, time);
   let base = t, rate = 1, rateChange = 0;
   if (t > 1.3 && t < 1.3 + plan.move) {
@@ -245,6 +316,10 @@ function timedState(route, plan, time) {
   const original = stateAt(route, base);
   const velocity = original.velocity.map(v => v*rate);
   const acceleration = original.acceleration.map((a,i) => a*rate*rate + original.velocity[i]*rateChange);
+  if(useCoupling){
+    const held=heldOverride ?? (t>=1.3 && t<plan.backStart-0.4-1e-10);
+    return {q:original.q,base,...coupled(original.q,velocity,acceleration,held)};
+  }
   const load = velocity.map((v,i) => signedLoad(i,v,acceleration[i]));
   return {q:original.q,velocity,acceleration,load,base};
 }
@@ -287,7 +362,12 @@ function evaluate(genes,index) {
   for(let i=0;i<=Math.round(plan.total/dt);i++){
     const t=i*dt;
     const {load}=timedState(route,plan,t);
-    series.push({t,load});
+    const prev=series.at(-1);
+    const boundary = i===Math.round(1.3/dt) || i===Math.round((plan.backStart-0.4)/dt);
+    const left=boundary && useCoupling ? timedState(route,plan,t,i!==Math.round(1.3/dt)).load : load;
+    const cumulative=load.map((_,k)=>prev ?
+      prev.cumulative[k]+dt*(Math.abs(prev.load[k])+Math.abs(left[k]))/2 : 0);
+    series.push({t,load,cumulative});
     load.forEach((v,k)=>{if(Math.abs(v)>peaks[k].value)peaks[k]={value:Math.abs(v),t}});
   }
   const ratio=Math.max(...peaks.map((p,k)=>p.value/AXES[k].reference));
@@ -322,7 +402,15 @@ function evaluate(genes,index) {
   }
   function draw(){
     $('clock').value=t.toFixed(2);$('seek').value=t;
-    pair.forEach(item=>{
+    $('accTime').textContent='目前 '+t.toFixed(3)+' s';
+    pair.forEach((item,column)=>{
+      const cursor=Math.min(t,item.plan.total)/dt;
+      const i=Math.min(Math.floor(cursor),item.series.length-1);
+      const first=item.series[i].cumulative;
+      const next=(item.series[i+1]||item.series[i]).cumulative;
+      runningCells.forEach((cells,k)=>{
+        cells[column].textContent=(first[k]+(next[k]-first[k])*(cursor-i)).toFixed(k<3?3:4);
+      });
       const state=timedState(item.route,item.plan,t);
       const part=workpieceAt(state.base,state.q);
       const index=stageAt(state.base+1e-9);
@@ -356,6 +444,9 @@ function evaluate(genes,index) {
   $('camera-reset').onclick=()=>{camera=makeCamera();draw()};
   $('model-open').onclick=()=>$('model-dialog').showModal();
   $('cap').onchange=calculate;
+  $('physics').onchange=calculate;
+  $('toEnd').onclick=()=>jump(end);
+  document.querySelector('.topbar nav').insertAdjacentHTML('beforeend','<a href="#integrals">累積負載</a>');
   $('recalculate').onclick=calculate;
   AXES.forEach((a,k)=>{
     const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>{axis=k;draw()};$('axis-switch').append(b);
