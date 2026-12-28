@@ -1,17 +1,17 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>大怒神｜失重與飄起的頭髮</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>大怒神｜上升、失重與髮束受力</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:20px;background:#f4f5ef;color:#123e40;font:16px/1.6 system-ui,sans-serif}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:clamp(23px,4vw,34px);margin:0}small{font-weight:bold;letter-spacing:2px}#phase{background:#ffcc60;color:#193639;border-radius:20px;padding:5px 18px;font-weight:bold}main,details{background:white;border:1px solid #ccdcd4;border-radius:18px;overflow:hidden;margin:14px 0}canvas,img{display:block;width:100%}.pad,details{padding:16px 20px}input{accent-color:#007d72;vertical-align:middle;max-width:100%}#seek{width:100%;margin:12px 0}button,select{border:1px solid #bdd3ce;padding:8px 13px;border-radius:9px;background:white;color:inherit;font:inherit;cursor:pointer}button:hover{background:#ecf9f3}#play{background:#006d61;color:white;min-width:110px}section{display:grid;grid-template-columns:repeat(4,1fr);padding:15px 0;background:#103e40;color:#cae5de;text-align:center;font-size:14px}b{display:block;color:white;font-size:clamp(19px,2.4vw,26px);font-variant-numeric:tabular-nums}#force{color:#ffda7e}article{background:#e1eee7;padding:16px 20px;border-radius:14px}#eq{font-size:21px;font-weight:bold}summary{cursor:pointer;font-weight:bold}p{margin:7px 0} @media(max-width:650px){body{padding:9px}section{grid-template-columns:1fr 1fr;gap:8px}.pad{padding:12px}button,select{padding:6px 9px;font-size:14px}}
 </style>
 <style>
 body{max-width:1600px;padding:clamp(8px,1.2vw,20px);font-variant-numeric:tabular-nums}
 header small{display:none}h1{font-size:clamp(19px,2.1vw,30px)}
-main{margin:10px 0;display:grid;grid-template-columns:65% 35%;grid-template-rows:auto auto auto}
+main{margin:10px 0;display:grid;grid-template-columns:54% 46%;grid-template-rows:auto auto auto}
 .view{display:flex;align-items:center;background:linear-gradient(#92d9ed 46%,#4b9384 55%);min-width:0}.view canvas{min-width:0;max-height:55svh;object-fit:contain}
 aside{display:flex;flex-direction:column;justify-content:center;border-left:1px solid #c9dcd9;color:#292f4e;min-width:0}
 aside .cap,aside .laws{display:flex;justify-content:space-evenly;align-items:center;font-size:clamp(13px,1.22vw,20px);font-weight:700;gap:4px}
 .cap{background:#eff8f7;color:#126765;padding:6px 0}
 .laws{font-family:Georgia,serif;padding:5px 0}
-#fbd svg{height:min(22vw,46svh);width:100%;display:block}
+#fbd svg{height:min(25vw,46svh);width:100%;display:block}
 section,.pad{grid-column:1/-1}
 section{padding:7px 0;line-height:1.35}
 .pad{padding:9px 16px}
@@ -36,22 +36,29 @@ section{padding:3px;font-size:12px}b{font-size:17px}.pad{padding:4px 10px}
 }
 @media(max-width:680px) and (orientation:portrait){
 main{grid-template-columns:100%}aside{border-left:none}
-#fbd svg{height:min(56vw,32svh)}aside .cap,aside .laws{padding:1px}
+#fbd svg{height:min(55vw,30svh)}aside .cap,aside .laws{padding:1px}
 section{grid-template-columns:repeat(4,1fr);font-size:10px;gap:0;padding:5px 0}b{font-size:13px}
 header{gap:4px}h1{font-size:16px}#phase{font-size:12px;padding:2px 5px}
 .pad button,.pad select,.pad label,#clock{font-size:12px;padding:4px}#play{min-width:0}#mass{width:55px}#kg{min-width:38px}
 }
 </style>
-<header><div><small>動力學實驗室　/　牛頓第二定律</small><h1>大怒神｜頭髮為什麼會往上飛？</h1></div><span id="phase"></span></header>
+<style>
+.steps{display:flex;gap:4px;flex:1}.steps button{flex:auto;padding:5px 3px;white-space:nowrap;font-size:clamp(12px,1.08vw,17px)}
+.steps button.active{background:#144c52;color:white}
+#force{font-size:clamp(15px,1.6vw,25px)}
+#mass{width:clamp(52px,8vw,120px)}
+@media(max-width:1100px){.pad{display:block}.pad .row:first-child{flex-direction:row}.steps{min-width:400px}}
+@media(max-width:680px){.steps{min-width:100%}#force{font-size:12px}section{grid-template-columns:1fr 1fr 1.3fr 1.5fr}.cap{font-size:11px!important}}
+</style><header><div><small>動力學實驗室　/　牛頓第二定律</small><h1>大怒神｜上升時的視重與下墜時的髮束</h1></div><span id="phase"></span></header>
 <main><div class="view"><canvas id="scene" width="1800" height="720" aria-label="左側為落塔，右側同步比較有氣流與無氣流的乘客"></canvas></div>
 <aside aria-label="即時自由體圖">
-<div class="cap"><span>自由體圖　↑ +y</span><span class="pink">↑ 作用力 F、支持力 R</span><span style="color:#292f4e">↓ 重力</span></div>
-<div id="fbd"></div><div class="laws"><span>F − Mg = Maᵧ</span><span>R − mg = maᵧ</span></div>
+<div class="cap"><span>自由體圖　↑ +y</span><span class="pink">↑ 作用力 F、支持力 R</span><span>↓ 重力</span><span style="color:#007399">空氣阻力 D</span></div>
+<div id="fbd"></div><div class="laws"><span>F − Mg = Maᵧ</span><span>R − mg = maᵧ</span><span style="color:#007399">|D| ∝ v²</span></div>
 </aside>
-<section><div>離地高度<b id="heightV"></b></div><div>向下速率<b id="speedV"></b></div><div>加速度 aᵧ（向上為正）<b id="accV"></b></div><div>視重 R ／ 實重 mg<b id="force"></b></div></section>
-<div class="pad"><div class="row"><div><button id="play">▶ 開始下墜</button> <button id="reset">重設</button> <select id="rate" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5" selected>0.5 倍速</option><option value="1">正常速度</option></select></div><strong id="clock"></strong></div>
+<section><div>離地高度<b id="heightV"></b></div><div>速度（向上為正）<b id="speedV"></b></div><div>加速度 aᵧ（向上為正）<b id="accV"></b></div><div>視重 R（實重倍數）<b id="force"></b></div></section>
+<div class="pad"><div class="row"><div><button id="play">▶ 開始搭乘</button> <button id="reset">重設</button> <select id="rate" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5">0.5 倍速</option><option value="1" selected>正常速度</option></select></div><strong id="clock"></strong></div>
 <input type="range" id="seek" min="0" step="any" value="0" aria-label="模擬時間">
-<div class="row"><div><button data-t="1">剛釋放</button> <button data-t="2.4">下墜途中</button> <button id="brake">煞車中</button></div><label>乘客質量 <input id="mass" type="range" min="30" max="100" value="80"> <output id="kg"></output></label></div></div></main>
+<div class="row"><div class="steps"><button data-t="2.75">上升加速</button><button data-t="5.75">等速</button><button data-t="8.75">減速</button><button data-t="11">頂端</button><button data-t="12.25">剛釋放</button><button data-t="13.65">髮束上揚</button><button data-t="15.75">煞車</button></div><label>乘客質量 <input id="mass" type="range" min="30" max="100" value="80"> <output id="kg"></output></label></div></div></main>
 <style>
 .lesson{background:white;border-top:6px solid #f5c598;border-radius:12px;padding:16px;color:#2a304e}
 h2,h3{margin:0;color:#16889a}h2{font-size:23px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
@@ -61,32 +68,51 @@ svg{width:100%;display:block} .formula{font:22px/1.55 Georgia,serif;margin-botto
 </style>
 <p id="note" style="padding:8px 14px"></p><details><summary>自由體圖詳解與受力計算</summary><div class="lesson"><div class="row"><h2>大怒神的自由體圖</h2><strong style="color:#16889a" id="motion"></strong></div>
 <p>取向上為 +y。桃紅色箭頭表示向上的外力，深藍色箭頭表示重力。加速度另列於圖外。</p>
-<p>每張圖以自身重力為箭長基準。力為零時，該箭頭消失。</p><div class="grid"><div><h3>（a）隔離座艙與乘客整體</h3>
+<p>整體與乘客各以自身重力為箭長基準。髮束圖以毫牛頓（mN）為單位，三支箭頭共用另一比例尺。力為零時，該箭頭消失。</p><div class="grid"><div><h3>（a）隔離座艙與乘客整體</h3>
 <p>F 為裝置對整體的向上作用力。座椅與人的接觸力屬於內力，成對抵消。</p>
 <div class="formula">ΣFᵧ = F − Mg = Maᵧ<div id="whole"></div></div>
 </div><div><h3>（b）單獨隔離乘客</h3><p>座椅對乘客的支持力 R 就是乘客的視重。</p>
 <div class="formula">ΣFᵧ = R − mg = maᵧ<div id="eq"></div></div></div></div>
-<h3>為何已經失重，頭髮卻還沒飛起來？</h3>
-<p>剛釋放時，aᵧ = −g，支持力 R 立即降為零。此時頭髮與人一起落下，相對風速仍很小。隨著下墜速率增加，氣流對髮束向上的阻力約隨速率平方增加，髮束才逐漸上揚。</p>
-<p>若單獨隔離一束頭髮，須考慮向下的重力、氣流阻力和髮根的牽引力。右側對照組沒有氣流作用，理想自由落下時髮束維持原姿態。</p></div></details>
+<h3>（c）單獨隔離有氣流的髮束</h3>
+<p>取向上為正，1 mN = 0.001 N。Dᵧ 是空氣阻力的垂直分量，Tᵧ 是髮根作用力的垂直分量。髮束可以相對頭部移動，所以髮束加速度 aₕ 與乘客加速度 aᵧ 可能不同。</p>
+<div class="formula">Dᵧ + Tᵧ − mₕg = mₕaₕ<div id="hairEq"></div></div>
+<p>自由落下時 aᵧ = −g，代入可得 mₕ(aₕ − aᵧ) = Dᵧ + Tᵧ。人和頭髮一起受重力加速，所以頭髮相對人向上飄，並不需要阻力先大於髮束重量。</p>
+<p>剛釋放時速度為零，髮束還垂著。下墜速率增加後，向上阻力逐漸變大，髮束相對頭部的位移也需要時間累積。此時髮束相對地面仍可能向下移動。比較「剛釋放」和「髮束上揚」，兩者的座椅支持力都為零。</p>
+<h3>上升途中，為何會先變重再變輕？</h3>
+<p>R = m(g + aᵧ)。向上加速時 R &gt; mg，等速上升時 R = mg，上升減速時加速度向下，R &lt; mg。整趟乘客的質量和重力都不變。</p></div></details>
 <details><summary>計算條件與模型限制</summary>
-<p>空座艙假設為 720 kg，整體質量 M = 720 kg + m。預設乘客為 80 kg，因此整體為 800 kg。兩幅乘客動畫是同一人的兩種情境。運動取向上為正，aᵧ 由各階段指定，據此反算 F 和 R。靜止時 F 為支撐力，煞車時 F 為向上的制動力。</p><p>教學設定為離地 65 m，靜止 1 秒後自由落下 40 m，再以向上 2g 的等加速度煞車 20 m，停在離地 5 m。g = 9.81 m/s²。忽略人體與座艙風阻，假設乘客與座椅同步運動，未模擬束帶受力。加速度採分段常數，並非特定遊樂設施的實測資料。</p>
-<p>兩位乘客只有髮束所受氣流不同。髮束在座艙參考系中的有效重力加速度向下分量為 g + aᵧ，向上氣流作用以 0.08v² 近似（v 以 m/s 計，係數單位 m⁻¹）。用帶阻尼的角度響應呈現髮束轉向，無氣流且失重時維持原姿態。髮型、髮束剛性及局部風場皆會影響實際飄起時間，動畫僅示意。</p></details>
+<p>空座艙假設為 720 kg，整體質量 M = 720 kg + m。預設乘客為 80 kg，因此整體為 800 kg。兩幅乘客動畫是同一人的兩種情境。運動取向上為正，aᵧ 由各階段指定，據此反算 F 和 R。靜止時 F 為支撐力，煞車時 F 為向上的制動力。</p><p>教學設定為從離地 5 m 處出發，先靜止 0.75 秒，以 2.50 m/s² 加速上升 4 秒，等速 10 m/s 上升 2 秒，再以同樣的加速度大小減速 4 秒，在 65 m 處停留 1.5 秒後自由落下 40 m，再以向上 2g 的等加速度煞車 20 m，停在離地 5 m。g = 9.81 m/s²。忽略人體與座艙風阻，假設乘客與座椅同步運動，未模擬束帶受力。加速度採分段常數，並非特定遊樂設施的實測資料。</p>
+<p>髮束取 1 g（0.001 kg），環境空氣靜止，用座艙速度 vᵧ 近似髮束對空氣的速度。Dᵧ = −mₕ × 0.08 × vᵧ|vᵧ|，係數單位 m⁻¹。上升時阻力向下，下墜時向上。無氣流對照組令 Dᵧ = 0。髮束對人與座艙的微小回饋忽略不計。</p>
+<p>以髮束質心相對頭部的垂直位移 z 近似飄動，範圍 ±0.12 m。髮根作用以阻尼 −10 mₕ ż（阻尼率 10 s⁻¹）及端點約束近似，抵達端點時消除向外的相對速度，未畫出瞬時衝量。以 z 示意髮束角度，僅分析垂直分量，未模擬髮絲彎曲及局部渦流。髮束質量、阻力係數與飄起時間均為教學假設。</p></details>
 <script>
-const $=id=>document.getElementById(id),c=$('scene').getContext('2d'),g=9.81,F=Math.sqrt(80/g),B=1+F,S=B+F/2,E=S+1.6,seek=$('seek'),mass=$('mass')
+const $=id=>document.getElementById(id),c=$('scene').getContext('2d'),g=9.81,F=Math.sqrt(80/g),drop=12.25,B=drop+F,S=B+F/2,E=S+1.6,seek=$('seek'),mass=$('mass')
 let t=0,run=false,last=0
 seek.max=E
+// v and a are positive down internally. Display uses positive y up.
 function state(t){
-if(t<1)return [65,0,0,0]
-if(t<B)return [65-g*(t-1)**2/2,g*(t-1),g,1]
+let u=t-.75
+if(u<0)return [5,0,0,4]
+if(u<4)return [5+1.25*u*u,-2.5*u,-2.5,5]
+if(u<6)return [25+10*(u-4),-10,0,6]
+if(u<10)return [65-1.25*(10-u)**2,-2.5*(10-u),2.5,7]
+if(t<drop)return [65,0,0,0]
+if(t<B)return [65-g*(t-drop)**2/2,g*(t-drop),g,1]
 if(t<S)return [5+g*(S-t)**2,2*g*(S-t),-2*g,2]
 return [5,0,0,3]}
-const angles=[0]
-let theta=0,w=0
-for(let i=1;i<=Math.ceil(E*240);i++){
-let [h,v,a]=state(i/240),d=.08*v*v-(g-a)
-w+=(Math.min(1,Math.abs(d)/4)*95*((d>0?2.94:0)-theta)-17*w)/240
-theta+=w/240;angles.push(theta)}
+const phases=['頂端停留','自由落下 · 失重','煞車 · 超重','停止','準備搭乘','上升加速 · 變重','等速上升 · 正常','上升減速 · 變輕']
+const drag=v=>.08*v*Math.abs(v),Lh=.12,hz=480,hair=[]
+function forces(z,w,v,a){
+let D=drag(v),T=-10*w,rel=D+T-g+a
+if((z<=-Lh&&rel<0)||(z>=Lh&&rel>0)){T-=rel;rel=0}
+return {D,T,rel}}
+let z=-Lh,w=0
+for(let i=0;i<=Math.ceil(E*hz);i++){
+hair.push({z,w})
+let [,v,a]=state(i/hz)
+w+=forces(z,w,v,a).rel/hz
+z+=w/hz
+if(Math.abs(z)>=Lh){z=Math.sign(z)*Lh;w=0}}
+function hairAt(t){return hair[Math.floor(t*hz)]}
 function box(x,y,W,H,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,W,H,r);c.fill()}
 function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
 function line(x,y,X,Y,col,n=2){c.strokeStyle=col;c.lineWidth=n;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
@@ -100,7 +126,7 @@ dot(0,22,15,skin)
 dot(0,-9,40,hair)
 for(let side of [-1,1]){
 for(let j=0;j<13;j++){
-let u=j/12,A=air?angles[Math.round(t*240)]:0
+let u=j/12,A=air?2.94*((hairAt(t).z+Lh)/(2*Lh)):0
 let angle=.09+.28*u+A*(.96-.09*u)+A*.028*Math.sin(t*11+j*.34)
 let X=side*(34+Math.sin(angle)*(77+14*u)),Y=-19+Math.cos(angle)*(79+20*u)
 c.beginPath();c.moveTo(side*27,-26);c.bezierCurveTo(side*(51+u*13),-17, X+side*(12+6*Math.sin(t*9)*A),Y-30*Math.cos(angle),X,Y)
@@ -116,7 +142,7 @@ if(p===1||p===2)dot(0,13,6,ink);else {c.beginPath();c.arc(0,7,8,.2,2.94);c.strok
 box(-81,98,162,28,ink,10);box(-20,98,40,28,'#a7c2cd',6)
 c.restore()}
 function render(){
-let [h,v,a,p]=state(t),m=+mass.value,k=[1,0,3,1][p]
+let [h,v,a,p]=state(t),m=+mass.value,k=(g-a)/g
 let sky=c.createLinearGradient(0,0,0,360);sky.addColorStop(0,'#92d9ed');sky.addColorStop(1,'#fff3d2');box(0,0,900,360,sky)
 for(let i=0;i<9;i++){let x=(i*173)%900,y=52+(i*79)%210;dot(x,y,18,'#ffffff77');box(x-37,y,80,14,'#ffffff77',8)}
 for(let i=0;i<31;i++)dot(i*31,375,42+i*23%45,'#8abbad')
@@ -131,15 +157,15 @@ for(let i=0;i<4;i++){dot(83+i*19,y-18,6,'#303041');box(78+i*19,y-12,10,10,'#ffd1
 line(189,15,189,345,'#ffffff99');line(545,15,545,345,'#ffffff99')
 for(let x of [367,723]){
 let air=x===367
-box(x-106,15,212,34,'#ffffffdc',17);label(air?'有氣流｜迎風下墜':'無氣流｜理想對照',x,38,18)
-if(air&&v>0){c.globalAlpha=Math.min(1,v/10)
+box(x-106,15,212,34,'#ffffffdc',17);label(air?(v<0?'氣流向下 ↓':v>0?'氣流向上 ↑':'有空氣｜靜止'):'無氣流｜理想對照',x,38,18)
+if(air&&v!==0){let sign=Math.sign(v);c.globalAlpha=Math.min(1,Math.abs(v)/10)
 for(let i=0;i<8;i++){let X=x+(i%2?1:-1)*(124+i%4*9),Y=310-((65-h)*16+i*73)%213
-line(X,Y,X,Y+v*1.7,'#fff',3);line(X,Y,X-5,Y+8,'white');line(X,Y,X+5,Y+8,'white')}c.globalAlpha=1}
+line(X,Y,X,Y+v*1.7,'#fff',3);line(X,Y,X-5,Y+8*sign,'white');line(X,Y,X+5,Y+8*sign,'white')}c.globalAlpha=1}
 rider(x,air,v,p)}
-$('phase').textContent=['高處靜止','自由落下 · 失重','向下減速 · 超重','停止'][p]
-$('heightV').textContent=h.toFixed(2)+' m';$('speedV').textContent=v.toFixed(2)+' m/s';$('accV').textContent=(-a).toFixed(2)+' m/s²';$('force').textContent=k.toFixed(1)+' 倍'
+$('phase').textContent=phases[p]
+$('heightV').textContent=h.toFixed(2)+' m';$('speedV').textContent=(-v).toFixed(2)+' m/s';$('accV').textContent=(-a).toFixed(2)+' m/s²';$('force').textContent=(m*g*k).toFixed(1)+' N · '+k.toFixed(2)+' 倍'
 let M=720+m,ay=-a
-$('motion').textContent=['靜止','向下加速 ↓','向下減速，aᵧ 朝上 ↑','靜止'][p]+'　aᵧ = '+ay.toFixed(2)+' m/s²'
+$('motion').textContent=phases[p]+'　aᵧ = '+ay.toFixed(2)+' m/s²'
 function diagram(x,mass,symbol,name,weight){
 let L=38*k
 return `<g transform="translate(${x} 0)" text-anchor="middle" font-size="20" fill="#292f4e">
@@ -149,17 +175,31 @@ return `<g transform="translate(${x} 0)" text-anchor="middle" font-size="20" fil
 <g fill="#c50665">${k?`<path d="M0 172 V${182-L}" stroke="#c50665" stroke-width="4"/><path d="M0 ${172-L} l-7 13 h14 Z"/>`:''}
 <text y="${160-L}" font-weight="bold">${symbol} = ${(mass*g*k).toFixed(1)} N</text></g>
 <path d="M0 238 V266" stroke="#292f4e" stroke-width="4"/><path d="M0 276 l-7 -13 h14 Z"/>
-<text y="299">${weight} = ${(mass*g).toFixed(1)} N</text></g>`}
-$('fbd').innerHTML='<svg viewBox="0 0 460 312" role="img" aria-label="整體和乘客的自由體圖">'+diagram(115,M,'F','(a) 整體','Mg')+diagram(345,m,'R','(b) 乘客','mg')+'</svg>'
+<text y="305">${weight} = ${(mass*g).toFixed(1)} N</text></g>`}
+let q=hairAt(t),{D,T,rel}=forces(q.z,q.w,v,a)
+function arrow(x,f,color,label){
+let dir=Math.sign(f),y=dir>0?144:184,len=1.60*Math.abs(f),tip=y-dir*len,b=Math.min(9,len*.55)
+return '<g fill="'+color+'">'+(len>0?'<path stroke="'+color+'" stroke-width="4" d="M'+x+' '+y+' V'+(tip+dir*b)+'"/><path d="M'+x+' '+tip+' l-6 '+(dir*b)+' h12 Z"/>':'')+'<text x="'+x+'" y="171" font-weight="bold">'+label+'</text></g>'}
+function signed(f){return (Math.abs(f)<.005?'0.00':(f>0?'+':'')+f.toFixed(2))}
+let bundle=`<g transform="translate(550 0)" text-anchor="middle" font-size="20" fill="#292f4e">
+<text y="23" font-weight="bold" fill="#16889a">(c) 髮束 1 g</text>
+<rect x="-95" y="144" width="190" height="40" rx="8" fill="#fff5dd" stroke="#ab7923" stroke-width="2"/>
+${arrow(-63,D,'#007399','Dᵧ')}${arrow(0,-g,'#292f4e','重力')}${arrow(63,T,'#a14a0b','Tᵧ')}
+<text y="305" fill="#007399" font-weight="bold">阻力 ${signed(D)} mN</text>
+<text y="330">重力 −9.81 mN</text>
+<text y="355" fill="#a14a0b">髮根 ${signed(T)} mN</text></g>`
+$('fbd').innerHTML='<svg viewBox="0 0 660 366" role="img" aria-label="座艙整體、乘客和髮束的垂直受力"><path d="M220 10V360 M440 10V360" stroke="#d4e1e4"/>'+diagram(110,M,'F','(a) 整體','Mg')+diagram(330,m,'R','(b) 乘客','mg')+bundle+'</svg>'
+$('hairEq').textContent='('+signed(D)+') + ('+signed(T)+') − 9.81 = '+(rel+ay).toFixed(2)+' mN'
+document.querySelectorAll('[data-t]').forEach((btn,i)=>btn.classList.toggle('active',i===({5:0,6:1,7:2,0:3,1:q.z<0?4:5,2:6})[p]))
 function calc(sym,mass){
 return sym+' − '+(mass*g).toFixed(1)+' = '+mass+' × ('+ay.toFixed(2)+')<div class="pink">'+sym+' = '+mass+' × '+(g+ay).toFixed(2)+' = '+(mass*g*k).toFixed(1)+' N</div>'}
 $('whole').innerHTML=calc('F',M)
 $('eq').innerHTML=calc('R',m)
-$('note').textContent=['座椅向上支撐乘客，視重等於實重。按下開始，觀察失重和髮尾上揚是否同時發生。',v<5?'座椅支持力已降為零，重力仍在。此時下墜速率還小，頭髮尚未明顯揚起。':'兩人都失重。左邊的頭髮受到向上的相對氣流作用，右邊的頭髮與人一起落下，維持原來的姿態。','乘客仍往下移動，加速度已朝上。座椅支持力增至實重的三倍，氣流逐漸減弱，髮束隨後垂下。','座椅已停住，視重恢復為實重。拖曳時間軸，回看剛釋放與煞車時的差別。'][p]
-$('kg').textContent=m+' kg';$('clock').textContent=t.toFixed(2)+' / '+E.toFixed(2)+' 秒';seek.value=t;$('play').textContent=run?'Ⅱ 暫停':t===E?'▶ 重播':t?'▶ 繼續':'▶ 開始下墜'}
+$('note').textContent=['座艙停在頂端，支持力恢復為實重。接著觀察釋放瞬間的 R 與藍色阻力箭頭。',q.z<0?'已經失重。人和髮束一起受重力加速，起初向上阻力很小，髮束相對頭部的位移需要時間累積。':'下墜速率變為兩倍，向上阻力變為四倍。髮束相對頭部上揚，無氣流的對照組仍維持原姿態。','仍向下移動，但加速度朝上。視重達實重的三倍，向上阻力漸小，髮束隨後落回。','回到乘車處，視重恢復正常。點選上升各階段，對照速度和支持力的變化。','按「開始搭乘」，觀察向上加速、等速、減速時的視重。桃紅色代表支持力，藍色代表空氣阻力，棕色代表髮根作用力。','向上加速，座椅必須用更大的力推人。R = m(g + 2.50)，視重增加約 25.5%。髮束的空氣阻力向下。','仍以 10 m/s 向上移動，但加速度為零。支持力等於重力，視重恢復正常，向下的空氣阻力維持不變。','仍在上升，加速度卻向下。R = m(g − 2.50)，視重減少約 25.5%。上升越慢，向下的空氣阻力越小。'][p]
+$('kg').textContent=m+' kg';$('clock').textContent=t.toFixed(2)+' / '+E.toFixed(2)+' 秒';seek.value=t;$('play').textContent=run?'Ⅱ 暫停':t===E?'▶ 重播':t?'▶ 繼續':'▶ 開始搭乘'}
 function jump(x){run=false;t=x;render()}
 $('reset').onclick=()=>jump(0);seek.oninput=()=>jump(+seek.value);mass.oninput=render
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t));$('brake').onclick=()=>jump(B+.65)
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t))
 $('play').onclick=()=>{if(t===E)t=0;run=!run;last=performance.now();render()}
 function tick(now){if(run){t=Math.min(E,t+Math.max(0,now-last)*$('rate').value/1000);if(t===E)run=false;render()}last=now;requestAnimationFrame(tick)}
 c.scale(2,2);c.lineCap='round';render();requestAnimationFrame(tick)
