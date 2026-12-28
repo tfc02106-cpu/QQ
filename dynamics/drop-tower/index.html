@@ -2,8 +2,52 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:20px;background:#f4f5ef;color:#123e40;font:16px/1.6 system-ui,sans-serif}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:clamp(23px,4vw,34px);margin:0}small{font-weight:bold;letter-spacing:2px}#phase{background:#ffcc60;color:#193639;border-radius:20px;padding:5px 18px;font-weight:bold}main,details{background:white;border:1px solid #ccdcd4;border-radius:18px;overflow:hidden;margin:14px 0}canvas,img{display:block;width:100%}.pad,details{padding:16px 20px}input{accent-color:#007d72;vertical-align:middle;max-width:100%}#seek{width:100%;margin:12px 0}button,select{border:1px solid #bdd3ce;padding:8px 13px;border-radius:9px;background:white;color:inherit;font:inherit;cursor:pointer}button:hover{background:#ecf9f3}#play{background:#006d61;color:white;min-width:110px}section{display:grid;grid-template-columns:repeat(4,1fr);padding:15px 0;background:#103e40;color:#cae5de;text-align:center;font-size:14px}b{display:block;color:white;font-size:clamp(19px,2.4vw,26px);font-variant-numeric:tabular-nums}#force{color:#ffda7e}article{background:#e1eee7;padding:16px 20px;border-radius:14px}#eq{font-size:21px;font-weight:bold}summary{cursor:pointer;font-weight:bold}p{margin:7px 0} @media(max-width:650px){body{padding:9px}section{grid-template-columns:1fr 1fr;gap:8px}.pad{padding:12px}button,select{padding:6px 9px;font-size:14px}}
 </style>
+<style>
+body{max-width:1600px;padding:clamp(8px,1.2vw,20px);font-variant-numeric:tabular-nums}
+header small{display:none}h1{font-size:clamp(19px,2.1vw,30px)}
+main{margin:10px 0;display:grid;grid-template-columns:65% 35%;grid-template-rows:auto auto auto}
+.view{display:flex;align-items:center;background:linear-gradient(#92d9ed 46%,#4b9384 55%);min-width:0}.view canvas{min-width:0;max-height:55svh;object-fit:contain}
+aside{display:flex;flex-direction:column;justify-content:center;border-left:1px solid #c9dcd9;color:#292f4e;min-width:0}
+aside .cap,aside .laws{display:flex;justify-content:space-evenly;align-items:center;font-size:clamp(13px,1.22vw,20px);font-weight:700;gap:4px}
+.cap{background:#eff8f7;color:#126765;padding:6px 0}
+.laws{font-family:Georgia,serif;padding:5px 0}
+#fbd svg{height:min(22vw,46svh);width:100%;display:block}
+section,.pad{grid-column:1/-1}
+section{padding:7px 0;line-height:1.35}
+.pad{padding:9px 16px}
+#seek{margin:8px 0}button,select{padding:5px 11px}
+#note{margin:8px 0;padding:8px 14px}
+#clock{white-space:nowrap}
+#kg{display:inline-block;min-width:58px}
+@media(min-width:901px){
+.pad{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 22px}
+.pad .row:first-child{grid-row:1/3;flex-direction:column;gap:3px}
+.pad .row:last-child{grid-column:2}
+}
+@media(max-height:680px) and (orientation:landscape){
+body{padding:5px}main{margin:4px 0}h1{font-size:19px}#phase{padding:2px 10px}
+.view canvas{max-height:49svh;object-fit:contain}
+#fbd svg{height:44svh}aside .cap,aside .laws{padding:1px;font-size:clamp(11px,1.18vw,17px)}
+section{padding:3px;font-size:12px}b{font-size:17px}.pad{padding:4px 10px}
+#seek{margin:2px 0}button,select,label,#clock{font-size:13px;padding:3px 6px}
+}
+@media(max-width:900px){
+.pad .row{gap:4px}.pad{padding:6px}#mass{width:90px}
+}
+@media(max-width:680px) and (orientation:portrait){
+main{grid-template-columns:100%}aside{border-left:none}
+#fbd svg{height:min(56vw,32svh)}aside .cap,aside .laws{padding:1px}
+section{grid-template-columns:repeat(4,1fr);font-size:10px;gap:0;padding:5px 0}b{font-size:13px}
+header{gap:4px}h1{font-size:16px}#phase{font-size:12px;padding:2px 5px}
+.pad button,.pad select,.pad label,#clock{font-size:12px;padding:4px}#play{min-width:0}#mass{width:55px}#kg{min-width:38px}
+}
+</style>
 <header><div><small>動力學實驗室　/　牛頓第二定律</small><h1>大怒神｜頭髮為什麼會往上飛？</h1></div><span id="phase"></span></header>
-<main><canvas id="scene" width="1800" height="720" aria-label="左側為落塔，右側同步比較有氣流與無氣流的乘客"></canvas>
+<main><div class="view"><canvas id="scene" width="1800" height="720" aria-label="左側為落塔，右側同步比較有氣流與無氣流的乘客"></canvas></div>
+<aside aria-label="即時自由體圖">
+<div class="cap"><span>自由體圖　↑ +y</span><span class="pink">↑ 作用力 F、支持力 R</span><span style="color:#292f4e">↓ 重力</span></div>
+<div id="fbd"></div><div class="laws"><span>F − Mg = Maᵧ</span><span>R − mg = maᵧ</span></div>
+</aside>
 <section><div>離地高度<b id="heightV"></b></div><div>向下速率<b id="speedV"></b></div><div>加速度 aᵧ（向上為正）<b id="accV"></b></div><div>視重 R ／ 實重 mg<b id="force"></b></div></section>
 <div class="pad"><div class="row"><div><button id="play">▶ 開始下墜</button> <button id="reset">重設</button> <select id="rate" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5" selected>0.5 倍速</option><option value="1">正常速度</option></select></div><strong id="clock"></strong></div>
 <input type="range" id="seek" min="0" step="any" value="0" aria-label="模擬時間">
@@ -15,18 +59,16 @@ svg{width:100%;display:block} .formula{font:22px/1.55 Georgia,serif;margin-botto
 #note{background:#fff6df;border:1px solid #d9ab40;border-radius:9px;padding:12px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.formula{font-size:19px}}
 </style>
-<div class="lesson"><div class="row"><h2>大怒神的自由體圖</h2><strong style="color:#16889a" id="motion"></strong></div>
+<p id="note" style="padding:8px 14px"></p><details><summary>自由體圖詳解與受力計算</summary><div class="lesson"><div class="row"><h2>大怒神的自由體圖</h2><strong style="color:#16889a" id="motion"></strong></div>
 <p>取向上為 +y。桃紅色箭頭表示向上的外力，深藍色箭頭表示重力。加速度另列於圖外。</p>
-<div class="grid"><div><div id="fbd"></div><p>每張圖以自身重力為箭長基準。力為零時，該箭頭消失。</p></div>
-<div><h3>（a）隔離座艙與乘客整體</h3>
+<p>每張圖以自身重力為箭長基準。力為零時，該箭頭消失。</p><div class="grid"><div><h3>（a）隔離座艙與乘客整體</h3>
 <p>F 為裝置對整體的向上作用力。座椅與人的接觸力屬於內力，成對抵消。</p>
 <div class="formula">ΣFᵧ = F − Mg = Maᵧ<div id="whole"></div></div>
-<h3>（b）單獨隔離乘客</h3><p>座椅對乘客的支持力 R 就是乘客的視重。</p>
+</div><div><h3>（b）單獨隔離乘客</h3><p>座椅對乘客的支持力 R 就是乘客的視重。</p>
 <div class="formula">ΣFᵧ = R − mg = maᵧ<div id="eq"></div></div></div></div>
-<p id="note"></p>
 <h3>為何已經失重，頭髮卻還沒飛起來？</h3>
 <p>剛釋放時，aᵧ = −g，支持力 R 立即降為零。此時頭髮與人一起落下，相對風速仍很小。隨著下墜速率增加，氣流對髮束向上的阻力約隨速率平方增加，髮束才逐漸上揚。</p>
-<p>若單獨隔離一束頭髮，須考慮向下的重力、氣流阻力和髮根的牽引力。右側對照組沒有氣流作用，理想自由落下時髮束維持原姿態。</p></div>
+<p>若單獨隔離一束頭髮，須考慮向下的重力、氣流阻力和髮根的牽引力。右側對照組沒有氣流作用，理想自由落下時髮束維持原姿態。</p></div></details>
 <details><summary>計算條件與模型限制</summary>
 <p>空座艙假設為 720 kg，整體質量 M = 720 kg + m。預設乘客為 80 kg，因此整體為 800 kg。兩幅乘客動畫是同一人的兩種情境。運動取向上為正，aᵧ 由各階段指定，據此反算 F 和 R。靜止時 F 為支撐力，煞車時 F 為向上的制動力。</p><p>教學設定為離地 65 m，靜止 1 秒後自由落下 40 m，再以向上 2g 的等加速度煞車 20 m，停在離地 5 m。g = 9.81 m/s²。忽略人體與座艙風阻，假設乘客與座椅同步運動，未模擬束帶受力。加速度採分段常數，並非特定遊樂設施的實測資料。</p>
 <p>兩位乘客只有髮束所受氣流不同。髮束在座艙參考系中的有效重力加速度向下分量為 g + aᵧ，向上氣流作用以 0.08v² 近似（v 以 m/s 計，係數單位 m⁻¹）。用帶阻尼的角度響應呈現髮束轉向，無氣流且失重時維持原姿態。髮型、髮束剛性及局部風場皆會影響實際飄起時間，動畫僅示意。</p></details>
@@ -100,7 +142,7 @@ let M=720+m,ay=-a
 $('motion').textContent=['靜止','向下加速 ↓','向下減速，aᵧ 朝上 ↑','靜止'][p]+'　aᵧ = '+ay.toFixed(2)+' m/s²'
 function diagram(x,mass,symbol,name,weight){
 let L=38*k
-return `<g transform="translate(${x} 0)" text-anchor="middle" font-size="17" fill="#292f4e">
+return `<g transform="translate(${x} 0)" text-anchor="middle" font-size="20" fill="#292f4e">
 <text y="23" font-weight="bold" fill="#16889a">${name}</text>
 <rect x="-63" y="172" width="126" height="66" fill="#eff2fa" stroke="#292f4e" stroke-width="2.5"/>
 <text y="198">${symbol==='R'?'乘客':'座艙＋乘客'}</text><text y="222">${mass} kg</text>
