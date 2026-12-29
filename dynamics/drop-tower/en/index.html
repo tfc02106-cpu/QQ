@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drop Tower | Apparent Weight and Air Drag</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:20px;background:#f4f5ef;color:#123e40;font:16px/1.6 system-ui,sans-serif}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:clamp(23px,4vw,34px);margin:0}small{font-weight:bold;letter-spacing:2px}#phase{background:#ffcc60;color:#193639;border-radius:20px;padding:5px 18px;font-weight:bold}main,details{background:white;border:1px solid #ccdcd4;border-radius:18px;overflow:hidden;margin:14px 0}canvas,img{display:block;width:100%}.pad,details{padding:16px 20px}input{accent-color:#007d72;vertical-align:middle;max-width:100%}#seek{width:100%;margin:12px 0}button,select{border:1px solid #bdd3ce;padding:8px 13px;border-radius:9px;background:white;color:inherit;font:inherit;cursor:pointer}button:hover{background:#ecf9f3}#play{background:#006d61;color:white;min-width:110px}section{display:grid;grid-template-columns:repeat(4,1fr);padding:15px 0;background:#103e40;color:#cae5de;text-align:center;font-size:14px}b{display:block;color:white;font-size:clamp(19px,2.4vw,26px);font-variant-numeric:tabular-nums}#force{color:#ffda7e}article{background:#e1eee7;padding:16px 20px;border-radius:14px}#eq{font-size:21px;font-weight:bold}summary{cursor:pointer;font-weight:bold}p{margin:7px 0} @media(max-width:650px){body{padding:9px}section{grid-template-columns:1fr 1fr;gap:8px}.pad{padding:12px}button,select{padding:6px 9px;font-size:14px}}
+</style>
+<style>
+body{max-width:1600px;padding:clamp(8px,1.2vw,20px);font-variant-numeric:tabular-nums}
+header small{display:none}h1{font-size:clamp(19px,2.1vw,30px)}
+main{margin:10px 0;display:grid;grid-template-columns:54% 46%;grid-template-rows:auto auto auto}
+.view{display:flex;align-items:center;background:linear-gradient(#92d9ed 46%,#4b9384 55%);min-width:0}.view canvas{min-width:0;max-height:55svh;object-fit:contain}
+aside{display:flex;flex-direction:column;justify-content:center;border-left:1px solid #c9dcd9;color:#292f4e;min-width:0}
+aside .cap,aside .laws{display:flex;justify-content:space-evenly;align-items:center;font-size:clamp(13px,1.22vw,20px);font-weight:700;gap:4px}
+.cap{background:#eff8f7;color:#126765;padding:6px 0}
+.laws{font-family:Georgia,serif;padding:5px 0}
+#fbd svg{height:min(25vw,46svh);width:100%;display:block}
+section,.pad{grid-column:1/-1}
+section{padding:7px 0;line-height:1.35}
+.pad{padding:9px 16px}
+#seek{margin:8px 0}button,select{padding:5px 11px}
+#note{margin:8px 0;padding:8px 14px}
+#clock{white-space:nowrap}
+#kg{display:inline-block;min-width:58px}
+@media(min-width:901px){
+.pad{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 22px}
+.pad .row:first-child{grid-row:1/3;flex-direction:column;gap:3px}
+.pad .row:nth-child(3){grid-column:2}
+}
+@media(max-height:680px) and (orientation:landscape){
+body{padding:5px}main{margin:4px 0}h1{font-size:19px}#phase{padding:2px 10px}
+.view canvas{max-height:49svh;object-fit:contain}
+#fbd svg{height:44svh}aside .cap,aside .laws{padding:1px;font-size:clamp(11px,1.18vw,17px)}
+section{padding:3px;font-size:12px}b{font-size:17px}.pad{padding:4px 10px}
+#seek{margin:2px 0}button,select,label,#clock{font-size:13px;padding:3px 6px}
+}
+@media(max-width:900px){
+.pad .row{gap:4px}.pad{padding:6px}#mass{width:90px}
+}
+@media(max-width:680px) and (orientation:portrait){
+main{grid-template-columns:100%}aside{border-left:none}
+#fbd svg{height:min(55vw,30svh)}aside .cap,aside .laws{padding:1px}
+section{grid-template-columns:repeat(4,1fr);font-size:10px;gap:0;padding:5px 0}b{font-size:13px}
+header{gap:4px}h1{font-size:16px}#phase{font-size:12px;padding:2px 5px}
+.pad button,.pad select,.pad label,#clock{font-size:12px;padding:4px}#play{min-width:0}#mass{width:55px}#kg{min-width:38px}
+}
+</style>
+<style>
+.steps{display:flex;gap:4px;flex:1}.steps button{flex:auto;padding:5px 3px;white-space:nowrap;font-size:clamp(12px,1.08vw,17px)}
+.steps button.active{background:#144c52;color:white}
+#force{font-size:clamp(15px,1.6vw,25px)}
+#mass{width:clamp(52px,8vw,120px)}
+@media(max-width:1100px){.pad{display:block}.pad .row:first-child{flex-direction:row}.steps{min-width:400px}}
+@media(max-width:680px){.steps{min-width:100%}#force{font-size:12px}section{grid-template-columns:1fr 1fr 1.3fr 1.5fr}.cap{font-size:11px!important}}
+</style><style>
+.pad{display:grid;grid-template-columns:auto 1fr;gap:6px 15px}
+.pad .row:first-child{grid-row:1;grid-column:1;flex-direction:row;gap:12px}
+.pad .row:nth-child(3){grid-row:2;grid-column:1/-1}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-width:0}
+.steps button{padding:0;overflow:hidden;font-size:clamp(14px,1.22vw,19px);line-height:1.3}
+.steps span,.steps strong{display:block;padding:5px 0}
+.steps strong{background:#eaf3f0;color:#19564a;border-top:1px solid #d1dedb}
+.steps .heavy strong{background:#fff1df;color:#944009}
+.steps .light strong{background:#e8f3ff;color:#154e91}
+.steps .zero strong{background:#f1ebff;color:#5d3494}
+.steps em{font:600 1.06em Georgia,serif;margin-left:.42em}
+.steps .active{outline:2px solid #08796e;outline-offset:-2px}
+.steps .active strong{background:#ffda7e;color:#173739}
+#seek{margin:0;width:100%}
+.scaleKey{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.3}
+@media(max-width:1050px){.steps em{display:block;margin:0}.pad .row:first-child{gap:6px}}
+@media(max-width:850px){.pad{display:block}#seek{margin:4px 0}.steps{gap:2px}.steps button{font-size:clamp(10px,2vw,14px)}.scaleKey{font-size:12px;margin-top:4px}}
+@media(max-width:680px){.pad .steps button{padding:0;font-size:clamp(9px,2.55vw,13px)}.steps strong,.steps span{padding:4px 0}.steps em{font-size:1em}.pad .row:first-child{flex-wrap:wrap}}
+@media(max-height:680px){.steps span,.steps strong{padding:2px 0}.scaleKey{font-size:12px}}
+</style><style>
+.steps .dirs{display:flex;justify-content:space-evenly;align-items:center;background:#f7fafb;border-top:1px solid #d6e2e4;padding:3px 0}
+.dirs i{font:italic 700 1.12em Georgia,serif;color:#075f9e;display:flex;align-items:center;gap:4px}
+.dirs i+i{color:#ab3808}
+.dirs u{font:700 1.16em/1.15 system-ui,sans-serif;text-decoration:none}
+.steps .active .dirs{background:#fff2c9}
+#speedV{color:#bdeaff}#accV{color:#ffcfab}
+@media(max-height:800px) and (orientation:landscape){#fbd svg{height:min(24vw,41svh)}.steps span,.steps strong{padding:3px 0}.pad{gap:4px 12px;padding:5px 10px}}
+@media(max-width:680px){.dirs i{gap:1px;font-size:1em}.dirs u{font-size:1.08em}.steps button:nth-child(5) u{font-size:1em}}
+</style><style>
+.steps button{font-size:clamp(12px,1.06vw,17px);white-space:normal}
+.steps span:first-child,.steps strong{display:flex;align-items:center;justify-content:center;min-height:2.6em;flex-wrap:wrap}
+.steps em{white-space:nowrap}
+aside .cap{font-size:clamp(11px,1.05vw,17px);flex-wrap:wrap}
+@media(max-width:1050px){.steps strong{flex-direction:column}.steps span:first-child{min-height:3.2em}.steps strong{min-height:3.2em}}
+@media(max-width:680px){.pad .steps button{font-size:clamp(9px,2.55vw,13px);overflow-wrap:anywhere}.steps span:first-child{min-height:4.8em}.steps strong{min-height:4.8em}.steps em{font-size:.9em}.steps .dirs{flex-wrap:wrap}.steps .dirs i{gap:1px}.steps .dirs u{white-space:nowrap}section{grid-template-columns:1fr 1fr}}
+</style><header><div><small>Dynamics Lab / Newton’s Second Law</small><h1>Drop Tower | Apparent Weight and Air Drag</h1></div><span id="phase"></span></header>
+<main><div class="view"><canvas id="scene" width="1800" height="720" aria-label="Drop tower and two synchronized views of the rider with and without air drag on the hair"></canvas></div>
+<aside aria-label="Live free-body diagrams">
+<div class="cap"><span>Forces · ↑ +y</span><span class="pink">↑ Lift or brake F, seat R</span><span>↓ Weight</span><span style="color:#007399">Drag D</span></div>
+<div id="fbd"></div><div class="laws"><span>F − Mg = Maᵧ</span><span>R − mg = maᵧ</span><span style="color:#007399">|D| ∝ v²</span></div>
+</aside>
+<section><div>Height above ground<b id="heightV"></b></div><div>Velocity v (+ up)<b id="speedV"></b></div><div>Acceleration aᵧ (+ up)<b id="accV"></b></div><div>Apparent weight R<b id="force"></b></div></section>
+<div class="pad"><div class="row"><div><button id="play">▶ Start ride</button> <button id="reset">Reset</button> <select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1× speed</option></select></div><strong id="clock"></strong><label>Rider mass <input id="mass" type="range" min="30" max="100" value="80"> <output id="kg"></output></label></div>
+<input type="range" id="seek" min="0" step="any" value="0" aria-label="Ride time">
+<div class="row"><div class="steps"><button data-t="2.75" aria-label="Speeding up ↑" class="heavy"><span>Speeding up ↑</span><strong>Heavier<em>m(g+a)</em></strong><span class="dirs"><i>v <u>↑</u></i><i>a <u>↑</u></i></span></button><button data-t="5.75" aria-label="Steady rise" class="normal"><span>Steady rise</span><strong>Normal<em>mg</em></strong><span class="dirs"><i>v <u>↑</u></i><i>a <u>0</u></i></span></button><button data-t="8.75" aria-label="Slowing down ↑" class="light"><span>Slowing down ↑</span><strong>Lighter<em>m(g−a)</em></strong><span class="dirs"><i>v <u>↑</u></i><i>a <u>↓</u></i></span></button><button data-t="11" aria-label="At the top" class="normal"><span>At the top</span><strong>Normal<em>mg</em></strong><span class="dirs"><i>v <u>0</u></i><i>a <u>0</u></i></span></button><button data-t="12.25" aria-label="Release" class="zero"><span>Release</span><strong>Weightless<em>0 (a=g)</em></strong><span class="dirs"><i>v <u>0→↓</u></i><i>a <u>↓</u></i></span></button><button data-t="13.65" aria-label="Hair lifts" class="zero"><span>Hair lifts</span><strong>Weightless<em>0 (a=g)</em></strong><span class="dirs"><i>v <u>↓</u></i><i>a <u>↓</u></i></span></button><button data-t="15.75" aria-label="Braking ↓" class="heavy"><span>Braking ↓</span><strong>Heavier<em>m(g+a)</em></strong><span class="dirs"><i>v <u>↓</u></i><i>a <u>↑</u></i></span></button></div></div><div class="scaleKey"><span style="color:#075f9e">Velocity v</span> <span style="color:#ab3808">Acceleration a</span> · ↑ Up  ↓ Down  0 Zero · Apparent weight R = m(g + aᵧ). In the formulas above, a = |aᵧ|.</div></div></main>
+<style>
+.lesson{background:white;border-top:6px solid #f5c598;border-radius:12px;padding:16px;color:#2a304e}
+h2,h3{margin:0;color:#16889a}h2{font-size:23px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
+svg{width:100%;display:block} .formula{font:22px/1.55 Georgia,serif;margin-bottom:10px}.pink{color:#c50665;font-weight:bold}
+#note{background:#fff6df;border:1px solid #d9ab40;border-radius:9px;padding:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.formula{font-size:19px}}
+</style>
+<p id="note" style="padding:8px 14px"></p><details><summary>Free-body diagrams and calculations</summary><div class="lesson"><div class="row"><h2>Forces on a drop tower ride</h2><strong style="color:#16889a" id="motion"></strong></div>
+<p>Take upward as positive. Pink arrows show the upward forces on the car and rider. Dark blue arrows show weight. Acceleration is displayed separately because it is not a force.</p>
+<p>The system and rider diagrams each use their own weight as the reference arrow length. The hair diagram uses a separate scale in millinewtons (mN) for all three forces. An arrow disappears when the force is zero.</p><div class="grid"><div><h3>(a) Car and rider together</h3>
+<p>F is the upward force exerted by the ride mechanism. The seat and rider exert equal and opposite forces on each other. These forces cancel within the combined system.</p>
+<div class="formula">ΣFᵧ = F − Mg = Maᵧ<div id="whole"></div></div>
+</div><div><h3>(b) Rider alone</h3><p>The upward force R exerted by the seat is the apparent weight of the rider.</p>
+<div class="formula">ΣFᵧ = R − mg = maᵧ<div id="eq"></div></div></div></div>
+<h3>(c) A lock of hair in moving air</h3>
+<p>Dᵧ is the vertical component of air drag and Tᵧ is the vertical force at the roots. The hair can move relative to the head, so its acceleration aₕ can differ from the acceleration aᵧ of the rider. One millinewton (mN) equals 0.001 N.</p>
+<div class="formula">Dᵧ + Tᵧ − mₕg = mₕaₕ<div id="hairEq"></div></div>
+<p>In free fall, aᵧ = −g, so mₕ(aₕ − aᵧ) = Dᵧ + Tᵧ. Gravity accelerates the hair and rider together. Even when upward drag is smaller than the weight of the hair, the hair can rise relative to the rider.</p>
+<p>Compare “Release” with “Hair lifts”. The seat force is zero in both cases. At release, the car is momentarily at rest. As it falls faster, upward drag increases and the hair takes time to rise relative to the head. It may still be moving downward relative to the ground.</p>
+<h3>Why does the rider feel heavier and then lighter on the way up?</h3>
+<p>R = m(g + aᵧ). As the car speeds up on the way up, R &gt; mg. At constant velocity, R = mg. As the car slows near the top, acceleration points down and R &lt; mg. The mass and gravitational weight of the rider stay constant throughout.</p></div></details>
+<details><summary>Model assumptions and limits</summary>
+<p>The empty car has an assumed mass of 720 kg. With a rider of mass m, the combined mass is M = 720 kg + m. The default 80 kg rider brings the total to 800 kg. The two views show the same rider under different airflow conditions. The prescribed acceleration determines F and R. F represents support at rest, lift during ascent and braking force during deceleration on the way down.</p><p>The ride starts 5 m above ground. After 0.75 s at rest, the car accelerates upward at 2.50 m/s² for 4 s, rises at 10 m/s for 2 s and slows at 2.50 m/s² for 4 s. It stops at 65 m for 1.5 s, falls freely for 40 m and brakes with an upward acceleration of 2g over 20 m, stopping at 5 m. Here g = 9.81 m/s². The rider moves with the car. The model neglects drag on the body and car and omits restraint forces. These piecewise constant accelerations are teaching examples, not measurements from a particular ride.</p>
+<p>The lock of hair has a mass of 1 g (0.001 kg). The surrounding air is still. The model approximates hair velocity relative to the air by car velocity vᵧ and uses Dᵧ = −mₕ × 0.08 × vᵧ|vᵧ|, with a coefficient of 0.08 m⁻¹. Drag acts downward on ascent and upward on descent. The comparison view sets Dᵧ = 0. The small effect of hair forces on the rider and car is neglected.</p>
+<p>The vertical displacement z of the center of mass of the hair relative to the head is limited to ±0.12 m. The model represents the force at the roots by damping −10 mₕ ż (rate 10 s⁻¹) and constraints at the limits. Outward relative velocity is removed at each limit. The instantaneous impulse is omitted from the diagram. The animation maps z to a hair angle. It models only vertical forces and omits bending and local air vortices. Hair mass, drag coefficient and response time are illustrative.</p></details>
+<script>
+const $=id=>document.getElementById(id),c=$('scene').getContext('2d'),g=9.81,F=Math.sqrt(80/g),drop=12.25,B=drop+F,S=B+F/2,E=S+1.6,seek=$('seek'),mass=$('mass')
+let t=0,run=false,last=0
+seek.max=E
+// v and a are positive down internally. Display uses positive y up.
+function state(t){
+let u=t-.75
+if(u<0)return [5,0,0,4]
+if(u<4)return [5+1.25*u*u,-2.5*u,-2.5,5]
+if(u<6)return [25+10*(u-4),-10,0,6]
+if(u<10)return [65-1.25*(10-u)**2,-2.5*(10-u),2.5,7]
+if(t<drop)return [65,0,0,0]
+if(t<B)return [65-g*(t-drop)**2/2,g*(t-drop),g,1]
+if(t<S)return [5+g*(S-t)**2,2*g*(S-t),-2*g,2]
+return [5,0,0,3]}
+const phases=['At the top','Free fall · Weightless','Braking · Heavier','Stopped','Ready','Rising faster · Heavier','Steady rise · Normal','Rising slower · Lighter']
+const drag=v=>.08*v*Math.abs(v),Lh=.12,hz=480,hair=[]
+function forces(z,w,v,a){
+let D=drag(v),T=-10*w,rel=D+T-g+a
+if((z<=-Lh&&rel<0)||(z>=Lh&&rel>0)){T-=rel;rel=0}
+return {D,T,rel}}
+let z=-Lh,w=0
+for(let i=0;i<=Math.ceil(E*hz);i++){
+hair.push({z,w})
+let [,v,a]=state(i/hz)
+w+=forces(z,w,v,a).rel/hz
+z+=w/hz
+if(Math.abs(z)>=Lh){z=Math.sign(z)*Lh;w=0}}
+function hairAt(t){return hair[Math.floor(t*hz)]}
+function box(x,y,W,H,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,W,H,r);c.fill()}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function line(x,y,X,Y,col,n=2){c.strokeStyle=col;c.lineWidth=n;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function label(s,x,y,n=16,col='#143f45'){c.fillStyle=col;c.font='bold '+n+'px system-ui,sans-serif';c.textAlign='center';c.fillText(s,x,y)}
+function rider(x,air,v,p){
+c.save();c.translate(x,211)
+const ink='#26283c',skin='#ffc49a',hair='#42273a'
+box(-71,-43,142,170,'#294761',26);box(-60,-32,120,148,'#54758b',21)
+box(-48,29,96,92,air?'#027e78':'#5365aa',28)
+dot(0,22,15,skin)
+dot(0,-9,40,hair)
+for(let side of [-1,1]){
+for(let j=0;j<13;j++){
+let u=j/12,A=air?2.94*((hairAt(t).z+Lh)/(2*Lh)):0
+let angle=.09+.28*u+A*(.96-.09*u)+A*.028*Math.sin(t*11+j*.34)
+let X=side*(34+Math.sin(angle)*(77+14*u)),Y=-19+Math.cos(angle)*(79+20*u)
+c.beginPath();c.moveTo(side*27,-26);c.bezierCurveTo(side*(51+u*13),-17, X+side*(12+6*Math.sin(t*9)*A),Y-30*Math.cos(angle),X,Y)
+c.strokeStyle=['#402438','#613449','#814055','#502635'][j%4];c.lineWidth=5;c.stroke()}
+dot(side*35,-19,7,'#ffba48');dot(side*31,-1,7,skin)
+line(side*49,99,side*36,61,skin,17)
+line(side*55,26,side*27,103,ink,21);line(side*55,26,side*27,103,'#ffb631',13)
+dot(side*42,62,10,skin)}
+dot(0,-4,32,skin)
+c.fillStyle=hair;c.beginPath();c.moveTo(-33,-5);c.quadraticCurveTo(-5,-13,4,-28);c.quadraticCurveTo(18,-8,33,-9);c.bezierCurveTo(36,-56,-41,-53,-33,-5);c.fill()
+for(let s of [-1,1]){dot(s*12,-1,3,ink);box(s*15-5,6,10,4,'#fa917d',2)}
+if(p===1||p===2)dot(0,13,6,ink);else {c.beginPath();c.arc(0,7,8,.2,2.94);c.strokeStyle=ink;c.lineWidth=2;c.stroke()}
+box(-81,98,162,28,ink,10);box(-20,98,40,28,'#a7c2cd',6)
+c.restore()}
+function render(){
+let [h,v,a,p]=state(t),m=+mass.value,k=(g-a)/g
+let sky=c.createLinearGradient(0,0,0,360);sky.addColorStop(0,'#92d9ed');sky.addColorStop(1,'#fff3d2');box(0,0,900,360,sky)
+for(let i=0;i<9;i++){let x=(i*173)%900,y=52+(i*79)%210;dot(x,y,18,'#ffffff77');box(x-37,y,80,14,'#ffffff77',8)}
+for(let i=0;i<31;i++)dot(i*31,375,42+i*23%45,'#8abbad')
+box(0,338,900,22,'#4b9384')
+for(let i=0;i<13;i++){let y=337-23*i;line(91,y,132,y-23,'#56849a',4);line(132,y,91,y-23,'#56849a',4)}
+for(let x of [88,130])box(x,30,8,309,'#234b65')
+box(76,22,70,15,'#234b65',5)
+for(let i=0;i<=60;i+=10){let y=337-i*4.5;label(i+' m',32,y+5,14);line(57,y,79,y,'#366674')}
+let y=337-h*4.5
+box(69,y-12,85,18,'#f26a39',4);box(65,y,93,7,'#213e52',3)
+for(let i=0;i<4;i++){dot(83+i*19,y-18,6,'#303041');box(78+i*19,y-12,10,10,'#ffd16c',3)}
+line(189,15,189,345,'#ffffff99');line(545,15,545,345,'#ffffff99')
+for(let x of [367,723]){
+let air=x===367
+box(x-106,15,212,34,'#ffffffdc',17);label(air?(v<0?'Airflow ↓':v>0?'Airflow ↑':'Still air'):'No drag on hair',x,38,18)
+if(air&&v!==0){let sign=Math.sign(v);c.globalAlpha=Math.min(1,Math.abs(v)/10)
+for(let i=0;i<8;i++){let X=x+(i%2?1:-1)*(124+i%4*9),Y=310-((65-h)*16+i*73)%213
+line(X,Y,X,Y+v*1.7,'#fff',3);line(X,Y,X-5,Y+8*sign,'white');line(X,Y,X+5,Y+8*sign,'white')}c.globalAlpha=1}
+rider(x,air,v,p)}
+$('phase').textContent=phases[p]
+$('heightV').textContent=h.toFixed(2)+' m';$('speedV').textContent=(v<0?'↑ ':v>0?'↓ ':'')+(-v).toFixed(2)+' m/s';$('accV').textContent=(a<0?'↑ ':a>0?'↓ ':'')+(-a).toFixed(2)+' m/s²';$('force').textContent=(m*g*k).toFixed(1)+' N · '+k.toFixed(2)+'×'
+let M=720+m,ay=-a
+$('motion').textContent=phases[p]+' aᵧ = '+ay.toFixed(2)+' m/s²'
+function diagram(x,mass,symbol,name,weight){
+let L=38*k
+return `<g transform="translate(${x} 0)" text-anchor="middle" font-size="20" fill="#292f4e">
+<text y="23" font-weight="bold" fill="#16889a">${name}</text>
+<rect x="-63" y="172" width="126" height="66" fill="#eff2fa" stroke="#292f4e" stroke-width="2.5"/>
+<text y="198">${symbol==='R'?'Rider':'Car + rider'}</text><text y="222">${mass} kg</text>
+<g fill="#c50665">${k?`<path d="M0 172 V${182-L}" stroke="#c50665" stroke-width="4"/><path d="M0 ${172-L} l-7 13 h14 Z"/>`:''}
+<text y="${160-L}" font-weight="bold">${symbol} = ${(mass*g*k).toFixed(1)} N</text></g>
+<path d="M0 238 V266" stroke="#292f4e" stroke-width="4"/><path d="M0 276 l-7 -13 h14 Z"/>
+<text y="305">${weight} = ${(mass*g).toFixed(1)} N</text></g>`}
+let q=hairAt(t),{D,T,rel}=forces(q.z,q.w,v,a)
+function arrow(x,f,color,label){
+let dir=Math.sign(f),y=dir>0?144:184,len=1.60*Math.abs(f),tip=y-dir*len,b=Math.min(9,len*.55)
+return '<g fill="'+color+'">'+(len>0?'<path stroke="'+color+'" stroke-width="4" d="M'+x+' '+y+' V'+(tip+dir*b)+'"/><path d="M'+x+' '+tip+' l-6 '+(dir*b)+' h12 Z"/>':'')+'<text x="'+x+'" y="171" font-weight="bold">'+label+'</text></g>'}
+function signed(f){return (Math.abs(f)<.005?'0.00':(f>0?'+':'')+f.toFixed(2))}
+let bundle=`<g transform="translate(550 0)" text-anchor="middle" font-size="20" fill="#292f4e">
+<text y="23" font-weight="bold" fill="#16889a">(c) Hair · 1 g</text>
+<rect x="-95" y="144" width="190" height="40" rx="8" fill="#fff5dd" stroke="#ab7923" stroke-width="2"/>
+${arrow(-63,D,'#007399','Dᵧ')}${arrow(0,-g,'#292f4e','mₕg')}${arrow(63,T,'#a14a0b','Tᵧ')}
+<text y="305" fill="#007399" font-weight="bold">Drag ${signed(D)} mN</text>
+<text y="330">Weight −9.81 mN</text>
+<text y="355" fill="#a14a0b">Roots ${signed(T)} mN</text></g>`
+$('fbd').innerHTML='<svg viewBox="0 0 660 366" role="img" aria-label="Vertical forces on the car and rider together, rider alone, and hair"><path d="M220 10V360 M440 10V360" stroke="#d4e1e4"/>'+diagram(110,M,'F','(a) System','Mg')+diagram(330,m,'R','(b) Rider','mg')+bundle+'</svg>'
+$('hairEq').textContent='('+signed(D)+') + ('+signed(T)+') − 9.81 = '+(rel+ay).toFixed(2)+' mN'
+document.querySelectorAll('[data-t]').forEach((btn,i)=>btn.classList.toggle('active',i===({5:0,6:1,7:2,0:3,1:q.z<0?4:5,2:6})[p]))
+function calc(sym,mass){
+return sym+' − '+(mass*g).toFixed(1)+' = '+mass+' × ('+ay.toFixed(2)+')<div class="pink">'+sym+' = '+mass+' × '+(g+ay).toFixed(2)+' = '+(mass*g*k).toFixed(1)+' N</div>'}
+$('whole').innerHTML=calc('F',M)
+$('eq').innerHTML=calc('R',m)
+$('note').textContent=['At the top, the seat force returns to the weight of the rider. Watch R and the blue drag arrow at release.',q.z<0?'At release, velocity is zero but acceleration already points down. As downward speed builds, upward drag on the hair increases.':'Doubling the falling speed quadruples the drag. The hair rises relative to the head. In the view without drag, it keeps its original position.','The car is moving down but accelerating up. To slow the rider, the seat must push up harder than gravity pulls down. Here R = 3mg.','Back at the platform, apparent weight returns to normal. Select each stage of the ascent to compare velocity with seat force.','Select “Start ride” and watch the seat force as the car speeds up, cruises and slows. Pink shows support, blue shows drag and brown shows the force at the hair roots.','The car accelerates upward. The seat pushes harder, so R = m(g + 2.50) and apparent weight increases by about 25.5%. Drag on the hair points down.','The car rises at 10 m/s with zero acceleration. The seat force balances gravity. Apparent weight returns to normal and downward drag stays constant.','The car is still moving up but accelerating down. Gravity exceeds the seat force, so the rider feels lighter. Here R = m(g − 2.50).'][p]
+$('kg').textContent=m+' kg';$('clock').textContent=t.toFixed(2)+' / '+E.toFixed(2)+' s';seek.value=t;$('play').textContent=run?'Ⅱ Pause':t===E?'▶ Replay':t?'▶ Resume':'▶ Start ride'}
+function jump(x){run=false;t=x;render()}
+$('reset').onclick=()=>jump(0);seek.oninput=()=>jump(+seek.value);mass.oninput=render
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t))
+$('play').onclick=()=>{if(t===E)t=0;run=!run;last=performance.now();render()}
+function tick(now){if(run){t=Math.min(E,t+Math.max(0,now-last)*$('rate').value/1000);if(t===E)run=false;render()}last=now;requestAnimationFrame(tick)}
+c.scale(2,2);c.lineCap='round';render();requestAnimationFrame(tick)
+</script></html>
