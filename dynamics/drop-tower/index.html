@@ -69,16 +69,25 @@ header{gap:4px}h1{font-size:16px}#phase{font-size:12px;padding:2px 5px}
 @media(max-width:850px){.pad{display:block}#seek{margin:4px 0}.steps{gap:2px}.steps button{font-size:clamp(10px,2vw,14px)}.scaleKey{font-size:12px;margin-top:4px}}
 @media(max-width:680px){.pad .steps button{padding:0;font-size:clamp(9px,2.55vw,13px)}.steps strong,.steps span{padding:4px 0}.steps em{font-size:1em}.pad .row:first-child{flex-wrap:wrap}}
 @media(max-height:680px){.steps span,.steps strong{padding:2px 0}.scaleKey{font-size:12px}}
+</style><style>
+.steps .dirs{display:flex;justify-content:space-evenly;align-items:center;background:#f7fafb;border-top:1px solid #d6e2e4;padding:3px 0}
+.dirs i{font:italic 700 1.12em Georgia,serif;color:#075f9e;display:flex;align-items:center;gap:4px}
+.dirs i+i{color:#ab3808}
+.dirs u{font:700 1.16em/1.15 system-ui,sans-serif;text-decoration:none}
+.steps .active .dirs{background:#fff2c9}
+#speedV{color:#bdeaff}#accV{color:#ffcfab}
+@media(max-height:800px) and (orientation:landscape){#fbd svg{height:min(24vw,41svh)}.steps span,.steps strong{padding:3px 0}.pad{gap:4px 12px;padding:5px 10px}}
+@media(max-width:680px){.dirs i{gap:1px;font-size:1em}.dirs u{font-size:1.08em}.steps button:nth-child(5) u{font-size:1em}}
 </style><header><div><small>動力學實驗室　/　牛頓第二定律</small><h1>大怒神｜上升時的視重與下墜時的髮束</h1></div><span id="phase"></span></header>
 <main><div class="view"><canvas id="scene" width="1800" height="720" aria-label="左側為落塔，右側同步比較有氣流與無氣流的乘客"></canvas></div>
 <aside aria-label="即時自由體圖">
 <div class="cap"><span>自由體圖　↑ +y</span><span class="pink">↑ 作用力 F、支持力 R</span><span>↓ 重力</span><span style="color:#007399">空氣阻力 D</span></div>
 <div id="fbd"></div><div class="laws"><span>F − Mg = Maᵧ</span><span>R − mg = maᵧ</span><span style="color:#007399">|D| ∝ v²</span></div>
 </aside>
-<section><div>離地高度<b id="heightV"></b></div><div>速度（向上為正）<b id="speedV"></b></div><div>加速度 aᵧ（向上為正）<b id="accV"></b></div><div>視重 R（實重倍數）<b id="force"></b></div></section>
+<section><div>離地高度<b id="heightV"></b></div><div>速度 v（向上為正）<b id="speedV"></b></div><div>加速度 aᵧ（向上為正）<b id="accV"></b></div><div>視重 R（實重倍數）<b id="force"></b></div></section>
 <div class="pad"><div class="row"><div><button id="play">▶ 開始搭乘</button> <button id="reset">重設</button> <select id="rate" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5">0.5 倍速</option><option value="1" selected>正常速度</option></select></div><strong id="clock"></strong><label>乘客質量 <input id="mass" type="range" min="30" max="100" value="80"> <output id="kg"></output></label></div>
 <input type="range" id="seek" min="0" step="any" value="0" aria-label="模擬時間">
-<div class="row"><div class="steps"><button data-t="2.75" aria-label="上升加速" class="heavy"><span>上升加速</span><strong>變重<em>m(g+a)</em></strong></button><button data-t="5.75" aria-label="等速" class="normal"><span>等速</span><strong>正常<em>mg</em></strong></button><button data-t="8.75" aria-label="減速" class="light"><span>減速</span><strong>變輕<em>m(g−a)</em></strong></button><button data-t="11" aria-label="頂端" class="normal"><span>頂端</span><strong>正常<em>mg</em></strong></button><button data-t="12.25" aria-label="剛釋放" class="zero"><span>剛釋放</span><strong>失重<em>0 (a=g)</em></strong></button><button data-t="13.65" aria-label="髮束上揚" class="zero"><span>髮束上揚</span><strong>失重<em>0 (a=g)</em></strong></button><button data-t="15.75" aria-label="煞車" class="heavy"><span>煞車</span><strong>變重<em>m(g+a)</em></strong></button></div></div><div class="scaleKey">視重 R ＝ 座椅支持力　｜　a 為加速度大小（a = |aᵧ|），g = 9.81 m/s²</div></div></main>
+<div class="row"><div class="steps"><button data-t="2.75" aria-label="上升加速" class="heavy"><span>上升加速</span><strong>變重<em>m(g+a)</em></strong><span class="dirs"><i>v <u>↑</u></i><i>a <u>↑</u></i></span></button><button data-t="5.75" aria-label="等速上升" class="normal"><span>等速上升</span><strong>正常<em>mg</em></strong><span class="dirs"><i>v <u>↑</u></i><i>a <u>0</u></i></span></button><button data-t="8.75" aria-label="上升減速" class="light"><span>上升減速</span><strong>變輕<em>m(g−a)</em></strong><span class="dirs"><i>v <u>↑</u></i><i>a <u>↓</u></i></span></button><button data-t="11" aria-label="頂端停留" class="normal"><span>頂端停留</span><strong>正常<em>mg</em></strong><span class="dirs"><i>v <u>0</u></i><i>a <u>0</u></i></span></button><button data-t="12.25" aria-label="剛釋放" class="zero"><span>剛釋放</span><strong>失重<em>0 (a=g)</em></strong><span class="dirs"><i>v <u>0→↓</u></i><i>a <u>↓</u></i></span></button><button data-t="13.65" aria-label="髮束上揚" class="zero"><span>髮束上揚</span><strong>失重<em>0 (a=g)</em></strong><span class="dirs"><i>v <u>↓</u></i><i>a <u>↓</u></i></span></button><button data-t="15.75" aria-label="下降煞車" class="heavy"><span>下降煞車</span><strong>變重<em>m(g+a)</em></strong><span class="dirs"><i>v <u>↓</u></i><i>a <u>↑</u></i></span></button></div></div><div class="scaleKey"><span style="color:#075f9e">速度 v</span>　<span style="color:#ab3808">加速度 a</span>　｜　↑ 向上　↓ 向下　0 為零　｜　視重 R = m(g + aᵧ)，上排公式中的 a = |aᵧ|</div></div></main>
 <style>
 .lesson{background:white;border-top:6px solid #f5c598;border-radius:12px;padding:16px;color:#2a304e}
 h2,h3{margin:0;color:#16889a}h2{font-size:23px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
@@ -183,7 +192,7 @@ for(let i=0;i<8;i++){let X=x+(i%2?1:-1)*(124+i%4*9),Y=310-((65-h)*16+i*73)%213
 line(X,Y,X,Y+v*1.7,'#fff',3);line(X,Y,X-5,Y+8*sign,'white');line(X,Y,X+5,Y+8*sign,'white')}c.globalAlpha=1}
 rider(x,air,v,p)}
 $('phase').textContent=phases[p]
-$('heightV').textContent=h.toFixed(2)+' m';$('speedV').textContent=(-v).toFixed(2)+' m/s';$('accV').textContent=(-a).toFixed(2)+' m/s²';$('force').textContent=(m*g*k).toFixed(1)+' N · '+k.toFixed(2)+' 倍'
+$('heightV').textContent=h.toFixed(2)+' m';$('speedV').textContent=(v<0?'↑ ':v>0?'↓ ':'')+(-v).toFixed(2)+' m/s';$('accV').textContent=(a<0?'↑ ':a>0?'↓ ':'')+(-a).toFixed(2)+' m/s²';$('force').textContent=(m*g*k).toFixed(1)+' N · '+k.toFixed(2)+' 倍'
 let M=720+m,ay=-a
 $('motion').textContent=phases[p]+'　aᵧ = '+ay.toFixed(2)+' m/s²'
 function diagram(x,mass,symbol,name,weight){
@@ -215,7 +224,7 @@ function calc(sym,mass){
 return sym+' − '+(mass*g).toFixed(1)+' = '+mass+' × ('+ay.toFixed(2)+')<div class="pink">'+sym+' = '+mass+' × '+(g+ay).toFixed(2)+' = '+(mass*g*k).toFixed(1)+' N</div>'}
 $('whole').innerHTML=calc('F',M)
 $('eq').innerHTML=calc('R',m)
-$('note').textContent=['座艙停在頂端，支持力恢復為實重。接著觀察釋放瞬間的 R 與藍色阻力箭頭。',q.z<0?'已經失重。人和髮束一起受重力加速，起初向上阻力很小，髮束相對頭部的位移需要時間累積。':'下墜速率變為兩倍，向上阻力變為四倍。髮束相對頭部上揚，無氣流的對照組仍維持原姿態。','仍向下移動，但加速度朝上。視重達實重的三倍，向上阻力漸小，髮束隨後落回。','回到乘車處，視重恢復正常。點選上升各階段，對照速度和支持力的變化。','按「開始搭乘」，觀察向上加速、等速、減速時的視重。桃紅色代表支持力，藍色代表空氣阻力，棕色代表髮根作用力。','向上加速，座椅必須用更大的力推人。R = m(g + 2.50)，視重增加約 25.5%。髮束的空氣阻力向下。','仍以 10 m/s 向上移動，但加速度為零。支持力等於重力，視重恢復正常，向下的空氣阻力維持不變。','仍在上升，加速度卻向下。R = m(g − 2.50)，視重減少約 25.5%。上升越慢，向下的空氣阻力越小。'][p]
+$('note').textContent=['座艙停在頂端，支持力恢復為實重。接著觀察釋放瞬間的 R 與藍色阻力箭頭。',q.z<0?'剛釋放的瞬間速度為零，加速度已向下。接著速度由零轉為向下（0→↓），髮束受到的向上阻力逐漸增加。':'下墜速率變為兩倍，向上阻力變為四倍。髮束相對頭部上揚，無氣流的對照組仍維持原姿態。','下降煞車時，速度向下、加速度向上。座椅支持力必須大於重力，才能讓乘客減速，因此感覺變重。此時 R = 3mg。','回到乘車處，視重恢復正常。點選上升各階段，對照速度和支持力的變化。','按「開始搭乘」，觀察向上加速、等速、減速時的視重。桃紅色代表支持力，藍色代表空氣阻力，棕色代表髮根作用力。','向上加速，座椅必須用更大的力推人。R = m(g + 2.50)，視重增加約 25.5%。髮束的空氣阻力向下。','仍以 10 m/s 向上移動，但加速度為零。支持力等於重力，視重恢復正常，向下的空氣阻力維持不變。','上升減速時，速度向上、加速度向下。重力大於座椅支持力，合力向下，因此感覺變輕。此時 R = m(g − 2.50)。'][p]
 $('kg').textContent=m+' kg';$('clock').textContent=t.toFixed(2)+' / '+E.toFixed(2)+' 秒';seek.value=t;$('play').textContent=run?'Ⅱ 暫停':t===E?'▶ 重播':t?'▶ 繼續':'▶ 開始搭乘'}
 function jump(x){run=false;t=x;render()}
 $('reset').onclick=()=>jump(0);seek.oninput=()=>jump(+seek.value);mass.oninput=render
