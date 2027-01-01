@@ -81,17 +81,94 @@
 @media(max-width:780px){.compareHead{gap:6px}.compareHead .grow{display:none}#compareAt{margin-right:auto}.compareHead label{font-size:12px}.compareHead h2{font-size:16px}.caseTitle>span{font-size:13px}.caseTitle strong{font-size:18px}.caseNote{font-size:12px}.caseGrid{gap:6px}.caseValue b{font-size:13px}}
 @media(max-width:650px){.caseGrid{grid-template-columns:1fr}.case{padding:7px 10px}.caseTitle{gap:9px}.caseValue b{font-size:14px}.caseValue small{font-size:11px}.caseValue{padding-top:3px}.compareHead label{margin-right:0}.compareHead button,.compareHead select{font-size:12px;padding:2px 7px;min-height:29px}.compareHead #compareAt{flex-basis:calc(100% - 101px);font-size:12px;text-align:right}.compareHead button{margin-left:auto}}
 @media(max-width:360px){.caseValue b{font-size:12px}.caseValue small{font-size:10px}.caseTitle{gap:5px}.caseTitle strong{font-size:17px}}
-.sidePlots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 8px}
-.plotBox{border:1px solid #d6e1e4;border-radius:9px;overflow:hidden;background:#f8fbfc}
-.plotBox h3{margin:10px 14px 0}.plotBox h3 span{color:#506877;font-size:13px;font-weight:400}
+.sagBar,.mileBar,.plotLabels,.sagHead,.readPair{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.sagBar button,.sagBar select,.mileBar button{font-size:14px;min-height:32px;padding:5px 11px}
+.sagBar .backToRun{color:#075a56;margin-left:auto}
+.mileBar{margin:14px 0 10px;gap:6px 12px}
+#plotPosition{font-size:18px;color:#12384c;min-width:116px}
+#plotSection{color:#385665;font-size:14px}
+#plotSlider{flex:1 1 150px;min-width:0;cursor:ew-resize}
+.mileBar button{min-height:28px;font-size:13px;padding:3px 9px}
+.mileBar [aria-pressed=true]{background:#e4f2ef;color:#005f58;border-color:#82b5ae}
+.sidePlots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plotBox{border:1px solid #d6e1e4;border-radius:10px;overflow:hidden;min-width:0;background:#f8fbfc}
 .plotBox svg{width:100%;display:block;max-height:300px}
 .plotBox text{font:15px "Segoe UI","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
-#sagChart{cursor:crosshair;touch-action:pan-y}
-.plotNote{font-size:14px;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-weight:600}
-.plotNote span:first-child{color:#016e68}.plotNote span:nth-child(2){color:#ae570e}
-.plotNote small{margin-left:auto}
-@media(max-width:920px){.sidePlots{grid-template-columns:1fr}.plotBox h3{font-size:15px}.plotBox h3 span{font-size:12px}.plotNote{font-size:13px;gap:6px 12px}.plotNote small{margin-left:0}.plotBox text{font-size:17px}}
-@media(max-width:360px){.plotBox h3{font-size:14px}.plotBox h3 span{font-size:11px}.caseTitle>span{font-size:12px}}
+.sagHead{padding:13px 16px 2px;gap:4px 12px;justify-content:space-between}
+.sagHead h3{font-size:18px;margin:0}
+.sagHead span{font-size:14px;color:#425f6e}
+.sidePlots svg{cursor:crosshair;touch-action:pan-y;user-select:none}
+.sidePlots text{pointer-events:none}
+.sidePlots .middleTick{font-weight:700;fill:#244759}
+.readPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #dce6ea;background:white;padding:10px 0}
+.readPair>div{display:flex;align-items:baseline;justify-content:center;gap:0 10px;flex-wrap:wrap;line-height:1.45}
+.readPair>div+div{border-left:1px solid #dce6ea}
+.readPair span,.plotLabels span{font-size:13px;font-weight:600;white-space:nowrap}
+.readPair b{font-size:17px;white-space:nowrap;letter-spacing:-.01em}
+.readPair span:before,.plotLabels span:before{content:"";display:inline-block;width:15px;height:3px;vertical-align:middle;border-radius:2px;background:currentColor;margin-right:6px}
+.r6250{color:#016e68}.r300{color:#a6530b}
+.plotHint{color:#456372;margin:9px 0 14px;font-size:13px}
+.planSet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid #dce6eb;padding-top:14px}
+.planSet h3{font-size:16px;margin:0}
+.planSet .plotBox{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;background:white}
+.planSet .plotBox text{font-size:20px}
+.planSet .plotBox svg{flex:1;min-width:0;max-height:182px}
+.plotLabels{align-items:flex-start;flex-direction:column;gap:5px}
+.plotLabels small{font-size:12px}
+.planSet .row{gap:6px 12px;margin:8px 0}
+.planSet button{font-size:13px;min-height:31px;padding:4px 9px}
+.planSet #comparisonSetup{margin-bottom:0}
+.planSet #conditions{display:block;line-height:1.6;font-size:13px;margin-bottom:4px}
+@media(max-width:1130px){
+ .readPair>div{flex-direction:column;align-items:center}
+ .planSet .plotBox{flex-direction:column;gap:4px}
+ .planSet .plotBox svg{flex:auto}
+ .plotLabels{width:100%;flex-direction:row;align-items:center;gap:5px 12px}
+ .sidePlots text{font-size:18px}
+}
+@media(max-width:940px){
+ .sidePlots{gap:9px}.sagHead{padding:10px 10px 2px;gap:3px}
+ .sagHead h3{font-size:16px}.sagHead span{font-size:13px}
+ .sagBar,.mileBar{gap:6px 8px}.readPair b{font-size:15px}
+ .mileBar .switch{margin-left:auto}.mileBar #plotSlider{min-width:110px}
+ .sagBar button,.sagBar select{font-size:13px;padding:4px 8px}
+ .sidePlots text{font-size:20px}.planSet .row{gap:6px}
+}
+@media(max-width:780px){
+ .planSet{grid-template-columns:1fr;gap:10px}
+ .sagHead{display:block}.sagHead span{display:block;margin-top:3px}
+ .sidePlots text{font-size:22px}.plotLabels small{display:none}
+ .sagBar .backToRun{font-size:12px}
+ .mileBar #plotSlider{order:3;flex-basis:100%;margin:4px 0}
+ .mileBar button{padding:3px 6px;font-size:12px}
+ .readPair span{font-size:12px}
+ .readPair b{font-size:14px}
+}
+@media(max-width:620px){
+ .sidePlots{gap:6px}.sidePlots svg{max-height:none}
+ .sidePlots text{font-size:15px}
+ .sagHead{padding:9px 4px 0;text-align:center}.sagHead h3{font-size:15px}.sagHead span{font-size:12px}
+ .readPair{grid-template-columns:1fr;padding:0 6px}
+ .readPair>div{padding:5px 0}
+ .readPair>div+div{border-left:0;border-top:1px solid #e1e9eb}
+ .readPair b{font-size:15px}
+ .sagBar,.mileBar{gap:5px}.sagBar label{font-size:0}
+ .sagBar button,.sagBar select{font-size:12px;padding:4px 6px}
+ .sagBar select{max-width:100px}
+ #plotPosition{font-size:16px;min-width:94px}
+ #plotSection{font-size:12px}
+ .mileBar .switch{width:100%;order:4}.mileBar button{flex:1}
+ .plotHint{font-size:12px}.plotLabels h3{font-size:14px}
+ .planSet .plotBox{padding:8px}.planSet .plotBox text{font-size:21px}
+ .planSet button{font-size:12px}.planSet .row{justify-content:space-between}
+ .sagBar .backToRun{padding:4px}
+}
+@media(max-width:380px){
+ .sagHead h3{font-size:14px}.sagHead span{font-size:11px}
+ .sagBar button,.sagBar select{padding:4px}
+ .sagBar .backToRun{font-size:11px}
+ .readPair b{font-size:14px}
+}
 .selectorRow{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .selectorRow button{font-size:15px;padding:7px 16px}.selectorRow .overviewLink{color:#075a56;font-size:14px;border-color:#91b6b0}
 .railbuttons [data-rail="-1"].sel{background:#924812;border-color:#924812}
@@ -147,7 +224,7 @@
  </div>
  <b id="railStatus"></b>
  <span class="grow"></span>
- <button class="overviewLink" data-open="caseResults">兩種半徑 × 內外軌　↓</button>
+ <button class="overviewLink" data-open="caseResults">正矢雙圖與內外軌比較 ↓</button>
 </div>
 <p class="manualNote">依手冊，曲線段將本體置於內軌並向前推。直線與曲線分段試算，過反曲點須重新架設。外軌及後退僅供研究對照。</p>
 <div id="scenarios">
@@ -232,20 +309,54 @@
 <div class="cols" id="models"></div>
 <div class="caption" id="caption"></div>
 <details class="card" id="caseResults" open>
- <summary>兩種半徑的內、外軌比較<span>臺灣與日本機型 · 分段試算</span></summary>
+ <summary>軌道幾何正矢與儀器量測正矢<span>2 m 弦　·　兩種半徑同步比較</span></summary>
  <div class="inside">
-  <div class="row"><div id="caseDir" class="switch"><button data-case-dir="1">前進</button><button data-case-dir="-1">後退試算</button></div><b id="conditions"></b><span class="grow"></span><button id="bothCsv">↓ 雙半徑 CSV</button></div>
-  <div id="comparisonSetup"></div><p class="small bad" id="csvExplain"></p><div class="sidePlots">
- <div class="plotBox"><h3>兩條試算路線　<span>平面等比例 · 起點及起始方向相同</span></h3>
-  <svg id="truePlan" viewBox="0 0 620 292" role="img" aria-label="高鐵正線與臺北隧道段兩種半徑示例，使用相同長度比例並標示目前里程"></svg>
- </div>
- <div class="plotBox"><h3><span id="plotRail" style="font:inherit;color:inherit"></span>正矢　<span>2 m 弦 · 同一里程比較</span></h3>
-  <svg id="sagChart" viewBox="0 0 620 292" role="img" aria-label="比較兩種半徑分段的本體軌正矢，以公尺標示里程、毫米標示正矢"></svg>
- </div>
-</div>
-<div class="plotNote"><span>●　6,250 m</span><span>●　300 m</span><b id="plotPosition"></b><small>點選正矢圖可移動里程</small></div>
+  <div class="sagBar">
+   <div class="switch" role="group" aria-label="正矢圖的本體架設位置">
+    <button data-rail="1">內軌量測</button><button data-rail="-1">外軌對照</button>
+   </div>
+   <label>彎道順序 <select id="plotOrder" aria-label="正矢圖的彎道順序"><option value="1">先右後左</option><option value="-1">先左後右</option></select></label>
+   <button id="backToRun" class="backToRun">↑ 3D 動畫</button>
+  </div>
+  <div class="mileBar">
+   <b id="plotPosition"></b><span id="plotSection"></span>
+   <input id="plotSlider" type="range" min="0" max="1100" step=".025" value="300" aria-label="兩圖共用里程（公尺）">
+   <div class="switch" id="plotJumps" role="group" aria-label="切換比較里程">
+    <button data-to="300">前半 S</button><button data-to="550">反曲點</button><button data-to="800">後半 S</button>
+   </div>
+  </div>
+  <div class="sidePlots">
+   <section class="plotBox" aria-labelledby="geoTitle">
+    <div class="sagHead"><h3 id="geoTitle">軌道幾何正矢</h3><span>右彎為正，左彎為負</span></div>
+    <svg id="geoChart" role="img" aria-label="依里程增加方向判定彎向的帶號正矢，橫軸為里程（公尺），縱軸為正矢（毫米）"></svg>
+    <div class="readPair">
+     <div class="r6250"><span>R = 6,250 m</span><b id="geoValue6250"></b></div>
+     <div class="r300"><span>R = 300 m</span><b id="geoValue300"></b></div>
+    </div>
+   </section>
+   <section class="plotBox" aria-labelledby="sagTitle">
+    <div class="sagHead"><h3 id="sagTitle">儀器量測正矢</h3><span>外軌為正，內軌為負</span></div>
+    <svg id="sagChart" role="img" aria-label="依本體量測方向表示的帶號正矢，橫軸為里程（公尺），縱軸為正矢（毫米）"></svg>
+    <div class="readPair">
+     <div class="r6250"><span>R = 6,250 m</span><b id="sagValue6250"></b></div>
+     <div class="r300"><span>R = 300 m</span><b id="sagValue300"></b></div>
+    </div>
+   </section>
+  </div>
+  <p class="plotHint">點選任一圖可同步移動里程。兩圖皆以本體軌的 2 m 弦計算，左圖依里程增加方向判斷彎向，右圖顯示儀器理想貼軌時的正矢。<span id="plotRail"></span></p>
+  <div class="planSet">
+   <div class="plotBox">
+    <div class="plotLabels"><h3>路線平面圖</h3><small>兩路線等比例</small><span class="r6250">R = 6,250 m</span><span class="r300">R = 300 m</span></div>
+    <svg id="truePlan" viewBox="0 0 620 292" role="img" aria-label="兩路線採相同比例、起點及起始方向，圓點標示目前里程"></svg>
+   </div>
+   <div>
+    <h3>臺灣與日本機型的內、外軌比較</h3>
+    <div class="row"><div id="caseDir" class="switch"><button data-case-dir="1">前進</button><button data-case-dir="-1">後退試算</button></div><button id="bothCsv">↓ 雙半徑 CSV</button></div>
+    <b id="conditions"></b><div id="comparisonSetup"></div><p class="small bad" id="csvExplain"></p>
+   </div>
+  </div>
 <div id="caseTable" class="scroll"></div>
-  <p class="small">點選軌別與半徑查看該組，紅字可跳到間隙最大處。外軌與後退為研究對照。雙半徑 CSV 含兩方向共 16 組，每 0.125 m 一筆，表中峰值採 0.025 m 步距。</p>
+  <p class="small">點選軌別與半徑查看該組，紅字可跳到間隙最大處。外軌與後退為研究對照。雙半徑 CSV 含兩方向共 16 組，每 0.125 m 一筆，表中峰值採 0.025 m 步距。雙半徑 CSV 的「本體軌正矢」對應右圖，末欄「軌道幾何正矢」對應左圖。</p>
  </div>
 </details>
 <section class="card sheet" id="analysis">
@@ -341,7 +452,7 @@ fᴴ、fᴼ、fᴮ 為 h、ρo、q 在 B 的跨軌分量，單位 mm/N。</p>
 <p>B 代表中央三個側向圓柱的合力位置。Qₚ 是彈簧在零位的預壓力，kᴮ 是解鎖後的等效彈簧剛度，tᴮ 伸出取正、壓縮取負。伸出及壓縮上限分別記為 L₊ 與 L₋。本頁以線性彈簧搭配剛性止擋試算。</p>
 <p class="mono">tᴮ(Q) = max(−L₋, min(L₊, (Qₚ − Q) / kᴮ))<br>彈簧力 Fₛ = max(0, Qₚ − kᴮ tᴮ)　　止擋承力 = |Fₛ − Q|</p>
 <p>Q 是鋼軌對 B 輪的反力。伸出時，彈簧在 Qₚ / kᴮ 處卸載，若先碰到伸出止擋，則剩餘彈簧力由止擋與鋼軌分擔。壓縮到底後，止擋可傳遞額外反力，改變端輪的受力。</p>
-<p>令 V 為帶號正矢，g₀ 為裝配偏差，u 為兩端間隙平均值，dᴮ 為 B 輪與鋼軌的間隙。幾何相容與單側接觸條件為</p>
+<p>令 V 為儀器量測方向的帶號正矢，g₀ 為裝配偏差，u 為兩端間隙平均值，dᴮ 為 B 輪與鋼軌的間隙。幾何相容與單側接觸條件為</p>
 <p class="mono">δ + tᴮ + dᴮ = g₀ + V + u<br>Q ≥ 0，dᴮ ≥ 0，Q dᴮ = 0</p>
 <p>定義 b = (fᴴ − fᴼ)F − g₀，X = b + fᴼ T − V − u。為方便下文，以 N(X, f) 表示反力解。當 X ≤ −min(L₊, Qₚ / kᴮ)，取 Q = 0。其餘情況解 f Q − tᴮ(Q) = X，靜態時取 f = fᴮ。依伸縮位置，三段的反力解分別為</p>
 <p class="mono">伸出止擋　Q = (X + L₊) / f<br>彈簧隨動　Q = (X + Qₚ / kᴮ) / (f + 1 / kᴮ)<br>壓縮止擋　Q = (X − L₋) / f</p>
@@ -355,6 +466,7 @@ fᴴ、fᴼ、fᴮ 為 h、ρo、q 在 B 的跨軌分量，單位 mm/N。</p>
 <p>參考線曲率 κ 以右彎為正。本體在右軌時，方向係數 λ = +1，在左軌時 λ = −1。選內軌時 λ 與彎向同號，選外軌時反號。直線延用相鄰曲線的配置。</p>
 <p>預設採軌道中心線半徑，取 eᵣ = 0.7175 m，忽略超高所致的投影變化。若直接輸入本體量測軌的半徑，取 eᵣ = 0。圓曲線上本體軌的帶號曲率與 2 m 弦正矢為</p>
 <p class="mono">κᵣ = κ / (1 − λ eᵣ κ)<br>V = −1000 aₘ² λ κᵣ / (1 + √(1 − aₘ² κᵣ²))　mm</p>
+<p>同一支鋼軌的 2 m 弦正矢可用兩種方向表示。軌道幾何正矢 Vₛ = −λV，沿里程增加方向看，右彎為正、左彎為負。儀器量測正矢 V 以本體架設方向為準，供 B 輪伸縮與反力計算使用。兩圖皆以理想貼軌位置為基準，間隙及底梁撓度造成的讀值偏差另見第 08 節。</p>
 <p>內軌半徑為 R − eᵣ，V 為負，外軌半徑為 R + eᵣ，V 為正。緩和曲線沿當地切線向前、後各取 1 m 的投影，求兩端在本體軌的位置，再取中央量測點至弦的帶號垂距。以下受力與加速度式的曲率均轉到本體座標，使用 λκ。</p>
 <h2 id="重力推把與滾動阻力">重力、推把與滾動阻力</h2>
 <p>以 σ = +1 表示前進，−1 表示後退。本體軌相對另一軌高差 C 取
@@ -416,7 +528,7 @@ mm。</p>
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。本體為 P1、B、P2 所在側。選內軌時，右彎放在右軌，左彎放在左軌。選外軌時位置相反。各段獨立起算，播放在 50、550、1,050 m 暫停。反曲點以分段換軌呈現，接頭與桿件特寫保留本體局部視角。外軌及後退只作研究對照。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 23<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 24<span id="balance"></span></footer>
 </main>
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
@@ -1384,7 +1496,7 @@ function compareNow(i){
   if(!item||item.error){el.textContent=item?.error||'請調整設定';continue}
   const {track,ms}=item;
   const value=(label,v,red=false)=>'<span><small>'+label+'</small><b'+(red?' class="bad"':'')+'>'+v+'</b></span>';
-  el.innerHTML=value('本體軌正矢 mm',fmt(track.V[i],6))+ms.map((m,id)=>{
+  el.innerHTML=value('儀器量測正矢 mm',fmt(track.V[i],6))+ms.map((m,id)=>{
    const d=activeRun(m).data,vals=gapKeys.map(k=>d[k][i]),max=Math.max(...vals),j=vals.indexOf(max);
    let title=(id?'日本':'臺灣')+'最大間隙 mm';
    return value(title,max?wheels[j]+' '+(max<.000005?'&lt;0.00001':fmt(max,5)):'0 · 貼軌',max>0)
@@ -1394,10 +1506,62 @@ function compareNow(i){
 function planPoint(t,i){
  return [46+.465*t.X[i],(p.orient===1?29:263)+.465*t.Y[i]]
 }
-const sagX=s=>55+530*s/NT,sagY=v=>133-v*54;
+// Both curves use the same rail and chord. In the instrument frame V is
+// positive toward the body rail. In the route frame a right bend is positive.
+// Do not change track.V, which drives the contact and deflection calculations.
+function geometricSag(t,i){return -t.body[i]*t.V[i] || 0}
+function signedSag(v){
+ const s=fmt(Math.abs(v),6);
+ return (+s===0?'':v>0?'+':'−')+s
+}
+const sagViews=[
+ {id:'geo',value:geometricSag},
+ {id:'sag',value:(t,i)=>t.V[i]}
+];
+const plotMedia=window.matchMedia('(max-width:620px)');
+const lineColor=R=>R===6250?'#016e68':'#ae570e';
+function sagLayout(){
+ const compact=plotMedia.matches;
+ const [w,h,x0,x1,top,dY]=compact?[230,237,31,199,33,41]:[620,308,55,565,41,54];
+ return {compact,w,h,x0,x1,top,x:s=>x0+(x1-x0)*s/NT,y:v=>top+(2-v)*dY}
+}
+function drawSagCharts(){
+ const {compact,w,h,x0,x1,top,x,y}=sagLayout();
+ const ticks=compact?[0,550,1100]:[0,200,400,550,700,900,1100];
+ let grid='<g fill="#455d6e"><text x="'+(x0-(compact?4:10))+'" text-anchor="end" y="'+(compact?16:20)+'">mm</text>';
+ for(const s of ticks){
+  const mid=s===550;
+  grid+='<path d="M'+x(s)+' '+top+'V'+y(-2)+'" stroke="'+(mid?'#96acb6':'#c9d8de')+'" stroke-dasharray="4 4"/>';
+  grid+='<text x="'+x(s)+'" y="'+(h-(compact?17:22))+'" text-anchor="middle"'+(mid?' class="middleTick"':'')+'>'+(s===1100?'1,100 m':s)+'</text>'
+ }
+ for(const v of [-2,-1,0,1,2]){
+  grid+='<path d="M'+x0+' '+y(v)+'H'+x1+'" stroke="'+(v===0?'#8199a8':'#d6e4e9')+'" stroke-width="'+(v===0?1.5:1)+'"/>';
+  grid+='<text x="'+(x0-(compact?5:10))+'" y="'+(y(v)+5)+'" text-anchor="end">'+(v>0?'+':v<0?'−':'')+Math.abs(v)+'</text>'
+ }
+ grid+='</g>';
+ for(const {id,value} of sagViews){
+  const svg=$(id+'Chart');
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  let paths='',dots='';
+  for(const R of testRadii){
+   const t=cases.get(railMode*R).track,col=lineColor(R);
+   let path='';
+   for(let i=0;i<t.n;i+=80){
+    path+=(i?'L':'M')+fmt(x(i*t.step),2)+' '+fmt(y(value(t,i)),3)
+   }
+   paths+='<path data-radius="'+R+'" d="'+path+'" fill="none" stroke="'+col+'" stroke-width="'+(compact?2.5:3.3)+'" stroke-linejoin="round"/>';
+   dots+='<circle id="'+id+'Dot'+R+'" r="'+(compact?4.7:6.8)+'" fill="'+col+'" stroke="white" stroke-width="2"/>'
+  }
+  svg.innerHTML=grid+paths+'<path id="'+id+'Cursor" d="M0 '+(top-4)+'V'+(y(-2)+4)+'" stroke="#263e4d" stroke-width="1.7"/>'+dots
+ }
+}
 function drawComparison(){
- $('plotRail').textContent=railName(railMode)+' · 本體軌';
- let a='',b='';
+ $('plotOrder').value=String(p.orient);
+ const before=placement(p,300,railMode)>0?'右軌':'左軌';
+ const after=placement(p,800,railMode)>0?'右軌':'左軌';
+ $('plotRail').textContent='在 550 m 反曲點分段換軌，本體由'+before+'改放到'+after+'。';
+ drawSagCharts();
+ let a='';
  for(let i=0;i<=1100;i+=100){
   let x=46+.465*i;
   a+='<path d="M'+x+' 29v234" stroke="#dfebef"/>';
@@ -1407,53 +1571,54 @@ function drawComparison(){
   a+='<path d="M46 '+y+'h511.5" stroke="#dfebef"/>';
  }
  let mark=p.orient===1?245:48;
- a+='<g fill="#425d70"><path d="M46 '+mark+'v7h93v-7" stroke="#466777" fill="none" stroke-width="2"/><text x="92" y="'+(mark-5)+'" text-anchor="middle">200 m</text></g>';
- for(let v of [-2,-1,0,1,2]){
-  let y=sagY(v);
-  b+='<path d="M55 '+y+'h530" stroke="'+(v===0?'#8199a8':'#d6e4e9')+'"/><text x="42" y="'+(y+5)+'" fill="#455d6e" text-anchor="end">'+v+'</text>'
- }
- b+='<text x="13" y="15" fill="#455d6e">mm</text>';
- for(let s of [0,200,400,550,700,900,1100]){
-  let x=sagX(s);
-  b+='<path d="M'+x+' 25v216" stroke="#c9d8de" stroke-dasharray="4 4"/><text x="'+x+'" y="270" text-anchor="middle" fill="#455d6e">'+(s===1100?'1,100 m':s)+'</text>'
- }
+ a+='<g fill="#425d70"><path d="M46 '+mark+'h93" stroke="#466777" stroke-width="3"/><text x="92" y="'+(mark-8)+'" text-anchor="middle">200 m</text></g>';
  for(let R of testRadii){
-  const t=cases.get(railMode*R).track,color=R===6250?'#016e68':'#ae570e';
-  let pa='',pb='';
+  const t=cases.get(railMode*R).track,color=lineColor(R);
+  let pa='';
   for(let i=0;i<t.n;i+=80){
-   let cmd=i?'L':'M',xy=planPoint(t,i);
-   pa+=cmd+fmt(xy[0],2)+' '+fmt(xy[1],2);
-   pb+=cmd+fmt(sagX(i*t.step),2)+' '+fmt(sagY(t.V[i]),2)
+   let xy=planPoint(t,i);
+   pa+=(i?'L':'M')+fmt(xy[0],2)+' '+fmt(xy[1],2)
   }
   const [x,y]=planPoint(t,t.n-1);
-  a+='<path d="'+pa+'" stroke="'+color+'" stroke-width="3.6" fill="none"/><text fill="'+color+'" x="'+(x-8)+'" y="'+(y+(R===6250?32:-24)*p.orient)+'" text-anchor="end">'+radiusFmt(R)+' m</text>';
-  b+='<path d="'+pb+'" stroke="'+color+'" stroke-width="3" fill="none"/>';
+  a+='<path d="'+pa+'" stroke="'+color+'" stroke-width="4" fill="none"/><text fill="'+color+'" x="'+(x-8)+'" y="'+(y+(R===6250?34:-24)*p.orient)+'" text-anchor="end">'+radiusFmt(R)+' m</text>';
  }
  a+='<circle cx="46" cy="'+(p.orient===1?29:263)+'" r="5" fill="#243b49"/><text x="46" y="'+(p.orient===1?64:237)+'" fill="#455d6e">起點</text>';
- b+='<path id="verticalR" d="M0 21V245" stroke="#273847" stroke-width="1.6"/>';
- for(let R of testRadii){
-  let dot=id=>'<circle id="'+id+R+'" r="6.6" stroke="#fff" stroke-width="2.3" fill="'+(R===6250?'#016e68':'#ae570e')+'"/>';
-  a+=dot('planDot');b+=dot('sagDot')
- }
- $('truePlan').innerHTML=a;$('sagChart').innerHTML=b
+ for(const R of testRadii)a+='<circle id="planDot'+R+'" r="8" fill="'+lineColor(R)+'" stroke="white" stroke-width="2.3"/>';
+ $('truePlan').innerHTML=a
 }
 function tickComparison(i){
- const x=sagX(i*g.step);
- $('verticalR').setAttribute('transform','translate('+x+' 0)');
- let vals=[];
- for(let R of testRadii){
+ const {x,y}=sagLayout(),s=i*g.step,cx=x(s);
+ for(const {id} of sagViews)$(id+'Cursor').setAttribute('transform','translate('+cx+' 0)');
+ for(const R of testRadii){
   const t=cases.get(railMode*R).track,u=planPoint(t,i);
   $('planDot'+R).setAttribute('cx',u[0]);$('planDot'+R).setAttribute('cy',u[1]);
-  $('sagDot'+R).setAttribute('cx',x);$('sagDot'+R).setAttribute('cy',sagY(t.V[i]));
-  vals.push(fmt(t.V[i],6))
+  for(const {id,value} of sagViews){
+   const v=value(t,i),dot=$(id+'Dot'+R);
+   dot.setAttribute('cx',cx);dot.setAttribute('cy',y(v));
+   $(id+'Value'+R).textContent=signedSag(v)+' mm'
+  }
  }
- $('plotPosition').textContent=sgn(dir)+' '+fmt(pos,3)+' m　正矢 '+vals.join(' / ')+' mm'
+ $('plotSlider').value=s;
+ $('plotPosition').textContent=fmt(s,3)+' m';
+ $('plotSection').textContent=stage(s)+' · '+stationRail(g,i);
+ for(const b of $('plotJumps').children)b.setAttribute('aria-pressed',String(s===+b.dataset.to))
 }
-$('sagChart').onclick=e=>{
- const x=new DOMPoint(e.clientX,e.clientY).matrixTransform($('sagChart').getScreenCTM().inverse()).x;
- setpos(NT*clamp((x-55)/530,0,1))
-};
-
+for(const {id} of sagViews){
+ const svg=$(id+'Chart');
+ svg.onclick=e=>{
+  const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
+  const {x0,x1}=sagLayout();
+  const s=NT*clamp((x-x0)/(x1-x0),0,1);
+  const mark=[0,200,300,400,550,700,800,900,1100].find(m=>Math.abs(m-s)*(x1-x0)/NT<=3);
+  setpos(mark??s)
+ }
+}
+plotMedia.addEventListener('change',()=>{
+ if(valid){drawSagCharts();tickComparison(Math.round(pos/g.step))}
+});
+$('plotSlider').oninput=e=>setpos(+e.target.value);
+$('plotOrder').onchange=e=>{p.orient=+e.target.value;hydrate();rebuild()};
+$('backToRun').onclick=()=>document.querySelector('.transit').scrollIntoView({block:'start'});
 function allCases(){
  caseStamp='';
  drawComparison();
@@ -1486,7 +1651,7 @@ function pairedDownload(){
  if(!valid||$('bothCsv').disabled)return;
  stay();
  const settings=Object.keys(p).filter(key=>key!=='R'&&key!=='reference'&&!bFields.some(([k])=>key===k+'0'||key===k+'1'));
- const parts=['\ufeff路段,設定半徑_m,半徑基準,機型,行走,里程_m,參考線曲率_1每m,本體軌曲率_1每m,本體軌相對高差_mm,本體軌正矢_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,間隙偏差_mm,含撓度偏差_mm,含撓度讀值_mm,握點力矩_Nm,總偏擺力矩_Nm,附加力偶_Nm,'+bHeaders+','+settings.map(k=>'設定_'+k).join(',')+'\r\n'];
+ const parts=['\ufeff路段,設定半徑_m,半徑基準,機型,行走,里程_m,參考線曲率_1每m,本體軌曲率_1每m,本體軌相對高差_mm,本體軌正矢_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,間隙偏差_mm,含撓度偏差_mm,含撓度讀值_mm,握點力矩_Nm,總偏擺力矩_Nm,附加力偶_Nm,'+bHeaders+','+settings.map(k=>'設定_'+k).join(',')+',軌道幾何正矢_mm\r\n'];
  for(let mode of [1,-1])for(let R of testRadii){
   const {ms,track,spec}=cases.get(mode*R),suffix=settings.map(k=>spec[k]).join(',');
   ms.forEach((m,j)=>{
@@ -1494,14 +1659,14 @@ function pairedDownload(){
     const a=run.data,rows=[];
     for(let t=0;t<track.n;t+=5){
      const i=run.s===1?t:track.n-1-t,M=track.loads[j].moment(run.s,a.tot[i],true);
-     rows.push([caseNames[R],R,refName(),names[j],sgn(run.s),fmt(i*track.step),track.curv[i].toExponential(10),track.railK[i].toExponential(10),...[-p.C*R*track.curv[i]*track.body[i],track.V[i],a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],a.err[i],a.raw[i],track.V[i]+a.raw[i],M.grip,M.total,M.couple].map(x=>fmt(x,9)),bRecord(track,run,i,m.f.Bspec),suffix].join(','))
+     rows.push([caseNames[R],R,refName(),names[j],sgn(run.s),fmt(i*track.step),track.curv[i].toExponential(10),track.railK[i].toExponential(10),...[-p.C*R*track.curv[i]*track.body[i],track.V[i],a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],a.err[i],a.raw[i],track.V[i]+a.raw[i],M.grip,M.total,M.couple].map(x=>fmt(x,9)),bRecord(track,run,i,m.f.Bspec),suffix,fmt(geometricSag(track,i),9)].join(','))
     }
     parts.push(new Blob([rows.join('\r\n')+'\r\n']))
    }
   })
  }
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob(parts,{type:'text/csv;charset=utf-8'}));
- link.href=url;link.download='TrackMaster_v23_R6250_R300_inner_outer.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
+ link.href=url;link.download='TrackMaster_v24_R6250_R300_inner_outer.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
 }
 $('bothCsv').onclick=pairedDownload;
 for(const R of testRadii)$('case'+R).onclick=$('near'+R).onclick=()=>pickRadius(R);
@@ -1584,7 +1749,7 @@ function paint(){
   $('status'+j).className='status'+(off.length?' bad':'');
   $('status'+j).textContent=off.length?off.join('、')+' 有間隙':Math.min(...R)<1e-7?'接觸臨界':'三點貼軌';
   $('forces'+j).innerHTML=wheels.map((name,k)=>`<div class="${gaps[k]?'bad':''}"><em>${name} 反力</em><b>${fmt(R[k],4)} N</b><small class="${gaps[k]?'bad':''}">間隙 ${fmt(gaps[k],6)} mm</small></div>`).join('');
-  $('meas'+j).innerHTML=`<div><small>軌道正矢 mm</small><b>${fmt(V,6)}</b></div><div><small>離軌偏差 mm</small><b class="${d.err?'bad':''}">${fmt(d.err,6)}</b></div><div><small>含撓度偏差 mm</small><b>${fmt(d.raw,6)}</b></div>`;
+  $('meas'+j).innerHTML=`<div><small>儀器量測正矢 mm</small><b>${fmt(V,6)}</b></div><div><small>離軌偏差 mm</small><b class="${d.err?'bad':''}">${fmt(d.err,6)}</b></div><div><small>含撓度偏差 mm</small><b>${fmt(d.raw,6)}</b></div>`;
   if($('rods').open){
    $('rod'+j).innerHTML=rec.rods.length?'<table><tr><th>桿號</th><th>長 mm</th><th>軸力 N</th><th>應力 MPa</th><th>伸縮 μm</th></tr>'+rec.rods.map(z=>`<tr><td>${z.e.side>0?'P1':'P2'} · ${z.e.num}</td><td>${fmt(z.e.L,1)}</td><td class="${z.N<0?'compression':'tension'}">${fmt(z.N,4)}</td><td>${fmt(z.stress,5)}</td><td>${fmt(z.d*1000,5)}</td></tr>`).join('')+'</table>':'此機未配置橫桿';
    const peak=type=>Math.max(...rec.data.filter(z=>z.e.type===type).map(z=>Math.max(Math.abs(z.Mi),Math.abs(z.Mj))));
@@ -1621,7 +1786,7 @@ function paint(){
     單側接觸解　總反力 T = ${fmt(d.tot,6)} N<br>
     δ = fᴴF + fᴼ(T − F) − fᴮQ = ${fmt(rec.delta,7)} mm<br>
     B 伸縮量 = 限制 (${f.Bspec.q} − ${fmt(d.q,6)}) / ${f.Bspec.k} 於 [−${f.Bspec.back}, +${f.Bspec.out}] = ${fmt(t,7)} mm<br>
-    本體軌正矢 V = ${fmt(V,7)} mm　B 可頂壓伸出量 min(伸出上限, Qₚ / kᴮ) = ${fmt(f.Bspec.reach,7)} mm<br>
+    儀器量測正矢 V = ${fmt(V,7)} mm　B 可頂壓伸出量 min(伸出上限, Qₚ / kᴮ) = ${fmt(f.Bspec.reach,7)} mm<br>
     <b>B</b>　Q = ${fmt(d.q,6)} N，δ + tᴮ = ${fmt(chi,7)} mm<br>
     ${d.db>0?'<b class="bad">B 失去接觸</b>　所需位移 '+fmt(p.gg+V+(d.d1+d.d2)/2,7)+' mm − 可達位移 '+fmt(chi,7)+' mm = '+fmt(d.db,7)+' mm<br>':''}
     <b>P1</b>　(${fmt(dq,6)} + (${fmt(dd,6)})) / 2 = ${fmt(d.r1,6)} N<br>
@@ -1637,7 +1802,7 @@ function paint(){
  tickMap();gapDiagram(i);compareNow(i);
  let a=models[0].d,delta=models[0].d.err-models[1].d.err;
  const dm=g.loads[1].moment(dir,models[1].d.tot)-g.loads[0].moment(dir,a.tot);
- $('common').innerHTML=`<p>${sgn(dir)} ${fmt(pos)} m　·　${stage(pos)}　·　${stationRail(g,i)}（${railName(railMode)}配置）相對高差 ${fmt(-p.C*p.R*g.curv[i]*g.body[i],3)} mm　·　${refName()} R = ${radiusFmt(p.R)} m　·　本體軌曲率 ${g.railK[i].toExponential(6)} m⁻¹　·　正矢 ${fmt(V,6)} mm</p><p>S = ${p.F} + (${dir*p.hy}) + (${fmt(g.G[i],5)}) − ${fmt(p.m*g.acc[i],5)} = <b>${fmt(a.S,6)} N</b>。日本機減臺灣機的總偏擺力矩差為 <b>${fmt(dm,6)} N·m</b>。兩機各自依輪組反力更新滾阻。下圖從垂直軌面的方向看，橘線為質心到手力作用線的垂直距離。箭頭表示方向，力臂從 mm 換算為 m。</p>`;
+ $('common').innerHTML=`<p>${sgn(dir)} ${fmt(pos)} m　·　${stage(pos)}　·　${stationRail(g,i)}（${railName(railMode)}配置）相對高差 ${fmt(-p.C*p.R*g.curv[i]*g.body[i],3)} mm　·　${refName()} R = ${radiusFmt(p.R)} m　·　本體軌曲率 ${g.railK[i].toExponential(6)} m⁻¹　·　軌道幾何正矢 ${signedSag(geometricSag(g,i))} mm　·　儀器量測正矢 ${signedSag(V)} mm</p><p>S = ${p.F} + (${dir*p.hy}) + (${fmt(g.G[i],5)}) − ${fmt(p.m*g.acc[i],5)} = <b>${fmt(a.S,6)} N</b>。日本機減臺灣機的總偏擺力矩差為 <b>${fmt(dm,6)} N·m</b>。兩機各自依輪組反力更新滾阻。下圖從垂直軌面的方向看，橘線為質心到手力作用線的垂直距離。箭頭表示方向，力臂從 mm 換算為 m。</p>`;
  $('caption').innerHTML=`紅色標示軌側量測輪與鋼軌間的間隙，未模擬軌頂行走輪脫軌，3D 標籤以 μm 顯示間隙。若有間隙，讀值僅用於誤差分析。此刻臺灣機與日本機的離軌偏差相差 <b>${fmt(Math.abs(delta)*1000,4)} μm</b>。`;
  drawScenes()
 }
@@ -1714,7 +1879,7 @@ function exportLoad(id,run,i){
 }
 function download(){
  if(!valid)return;stay();
- let rows=['\ufeff機型,行走,里程_m,參考線曲率_1每m,本體軌曲率_1每m,半徑基準,本體軌相對高差_mm,角度_deg,卸載角_deg,每側桿數,橫桿直徑_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,正矢_mm,離軌偏差_mm,含撓度偏差_mm,含撓度讀值_mm,底梁撓度_mm,接觸狀態,力矩_Nm,較小端試算力_N,'+bHeaders+','+loadHeaders+','+Object.keys(p).map(k=>'設定_'+k).join(',')];
+ let rows=['\ufeff機型,行走,里程_m,參考線曲率_1每m,本體軌曲率_1每m,半徑基準,本體軌相對高差_mm,角度_deg,卸載角_deg,每側桿數,橫桿直徑_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,正矢_mm,離軌偏差_mm,含撓度偏差_mm,含撓度讀值_mm,底梁撓度_mm,接觸狀態,力矩_Nm,較小端試算力_N,'+bHeaders+','+loadHeaders+','+Object.keys(p).map(k=>'設定_'+k).join(',')+',軌道幾何正矢_mm'];
  let settings=Object.values(p).join(',');
  for(let id of each){
   let m=models[id],crit=curves[id]?.roots.map(x=>fmt(x,5)).join(' / ')||'無交點';
@@ -1722,11 +1887,11 @@ function download(){
    let a=run.data;
    for(let t=0;t<g.n;t+=5){
     let i=run.s>0?t:g.n-1-t;
-    rows.push([names[id],sgn(run.s),fmt(i*g.step),g.curv[i].toExponential(7),g.railK[i].toExponential(7),refName(),fmt(-p.C*g.curv[i]*p.R*g.body[i],6),p.theta,crit,m.f.n,m.f.dia,...[a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],g.V[i],a.err[i],a.raw[i],g.V[i]+a.raw[i],a.delta[i]].map(x=>fmt(x,9)),a.d1[i]+a.d2[i]+a.db[i]>0?'離軌':'貼軌',fmt(g.loads[id].moment(run.s,a.tot[i]),9),fmt(a.trial[i],9),bRecord(g,run,i,m.f.Bspec),exportLoad(id,run,i),settings].join(','))
+    rows.push([names[id],sgn(run.s),fmt(i*g.step),g.curv[i].toExponential(7),g.railK[i].toExponential(7),refName(),fmt(-p.C*g.curv[i]*p.R*g.body[i],6),p.theta,crit,m.f.n,m.f.dia,...[a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],g.V[i],a.err[i],a.raw[i],g.V[i]+a.raw[i],a.delta[i]].map(x=>fmt(x,9)),a.d1[i]+a.d2[i]+a.db[i]>0?'離軌':'貼軌',fmt(g.loads[id].moment(run.s,a.tot[i]),9),fmt(a.trial[i],9),bRecord(g,run,i,m.f.Bspec),exportLoad(id,run,i),settings,fmt(geometricSag(g,i),9)].join(','))
    }
   }
  }
- let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v23_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v24_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('param').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('param').textContent='桿件與施力　'+($('advanced').hidden?'＋':'−')};
 for(let k in p)$(k).onchange=()=>{
@@ -2006,7 +2171,7 @@ $('rodCsv').onclick=()=>{
   }
  }
  let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
- link.href=url;link.download='TW_JP_rods_v23_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='TW_JP_rods_v24_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
 </script></body></html>
