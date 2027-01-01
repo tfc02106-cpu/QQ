@@ -92,17 +92,70 @@
 .plotNote small{margin-left:auto}
 @media(max-width:920px){.sidePlots{grid-template-columns:1fr}.plotBox h3{font-size:15px}.plotBox h3 span{font-size:12px}.plotNote{font-size:13px;gap:6px 12px}.plotNote small{margin-left:0}.plotBox text{font-size:17px}}
 @media(max-width:360px){.plotBox h3{font-size:14px}.plotBox h3 span{font-size:11px}.caseTitle>span{font-size:12px}}
+.selectorRow{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.selectorRow button{font-size:15px;padding:7px 16px}.selectorRow .overviewLink{color:#075a56;font-size:14px;border-color:#91b6b0}
+.railbuttons [data-rail="-1"].sel{background:#924812;border-color:#924812}
+#railStatus{font-size:15px;color:#00685f}.research{color:#924812!important}.manualNote{font-size:13.5px;margin:7px 0 12px}
+#springSet{border-top:1px solid #dbe5e8;border-bottom:1px solid #dbe5e8;margin:0 0 12px;padding:10px 0}
+#springSet h2{font-size:17px}
+#springSet button,.bPreset{font-size:13px;padding:4px 9px;min-height:30px}
+#twoSprings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.springBox{padding:9px 13px 10px;background:#f1f6fa;border:1px solid #d8e3ec;border-radius:9px;min-width:0}
+.springBox+.springBox{background:#fdf7eb;border-color:#efe2c7}
+.springBox>.row{gap:4px 12px;margin-bottom:6px}.springBox b{color:#225274}.springBox+.springBox b{color:#834d17}
+.springFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.springFields input{margin-top:3px;display:block;width:100%}.springFields label{font-size:13px}
+.springBox small{font-size:12px}.springBox output{font-size:13px;color:#3b5768}
+#springSet p{margin:0}
+#scenarios .case:nth-child(2)[aria-pressed=true]{box-shadow:inset 0 0 0 1px #087067}
+#segmentNotice{font-size:13px;color:#68440e;font-weight:650}
+#segmentNotice:not(:empty){background:#fff5de;padding:6px 10px;margin:8px 0 0;border-radius:6px}
+.springRead{padding:10px 15px;border-bottom:1px solid #dbe4e8}
+.springRead .row{gap:6px 10px;font-size:14px}
+.springRead .row strong{color:#036c5e}.springRead svg{width:100%;display:block;max-height:102px}
+.springStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:16px}
+.springStats small{display:block;font-size:12px}
+.springStats div{border-left:2px solid #dbe7e8;padding-left:8px}
+.springRead p{margin:6px 0 0;font-size:12px}
+#caseTable .mark{box-shadow:inset 3px 0 #087067}
+#caseTable .casePick{color:#005a53;background:white;border-color:#b0c8cb}
+#caseTable th{font-weight:650;padding:8px 7px}
+#caseTable td{padding:7px 6px}
+#caseTable .outRow td:first-child{color:#974915}
+#caseTable tr.divider{border-top:2px solid #b7cdd1}
+#caseTable td:last-child{text-align:left;padding-left:14px}
+#caseTable [data-event]{font-size:12px;color:#985317;font-weight:650}
+#comparisonSetup{color:#536977;font-size:13px;margin-bottom:6px;line-height:1.8}
+#caseTable caption{text-align:left;font-weight:bold;color:#18445c;padding:6px 0}
+#caseResults .inside>.row{margin-bottom:5px}
+#caseDir .sel{background:#1d5369;color:white}
+#caseResults .inside .small{margin:7px 0}
+#caseResults .inside .small:empty{display:none}
+#models .modeltop .small{font-size:12px}
+@media(max-width:1100px){.springFields{gap:6px}.springBox{padding:8px}.springFields label,.springBox small{font-size:12px}#caseTable td{font-size:13px}}
+@media(max-width:940px){#twoSprings{grid-template-columns:1fr;gap:6px}.springFields label{font-size:13px}.selectorRow .grow{display:none}.springRead{padding:10px}.springStats{font-size:14px}}
+@media(max-width:700px){.selectorRow{gap:7px}.selectorRow button{font-size:13px;padding:6px 9px}.selectorRow .overviewLink{font-size:12px;padding:5px 6px;margin-left:auto}#railStatus{order:3;width:100%;font-size:14px}.manualNote{font-size:12px}.springBox output{font-size:12px}.springFields label{font-size:12px}.springBox small{font-size:11px}.springFields input{font-size:14px;padding:4px}.springRead .row{font-size:13px}#springSet .row{gap:5px 6px}#springSet .row>.grow{flex-basis:100%;height:0}#springSet button{font-size:12px;padding:3px 5px}.springStats small{font-size:11.5px}.springStats{font-size:14px}.springStats div{padding-left:5px}.springRead svg{min-height:60px}#twoSprings .springFields small{display:block}#twoSprings .row{justify-content:space-between}#caseResults .inside{padding:10px}.caseValue b{font-size:13px}#caseTable{max-height:460px;overflow:auto}#caseTable th{position:sticky;top:0;z-index:1}.selectorRow .overviewLink{white-space:normal}#models .modeltop .small{display:none}#caseTable td:first-child{position:sticky;left:0;background:#fff}#caseTable th:first-child{position:sticky;left:0;z-index:2}}
+@media(max-width:375px){#springSet button{font-size:11px}#twoSprings .springFields label{font-size:11px}.springBox output{font-size:11px}.springRead{padding:8px}.springStats{font-size:12px}.selectorRow .overviewLink{margin-left:0}#twoSprings .springFields input{padding:3px}}
 </style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
-<div class="intro"><div><h1>臺灣銀色機與日本乳白色機｜S 彎側輪接觸分析</h1><p>臺灣機採中央直桿，日本機採偏置斜桿。紫色箭頭表示握點施力方向，綠色箭頭表示行進方向。</p></div><div class="row examples"><button id="mid">比較 68°</button><button id="twin">相同桿數</button><button id="reset">重設算例</button></div></div>
+<div class="intro"><div><h1>臺灣與日本量測台車｜內、外軌接觸分析</h1><p>臺灣機採中央直桿，日本機採偏置斜桿。紫色箭頭表示握點施力方向，綠色箭頭表示行進方向。</p></div><div class="row examples"><button id="mid">比較 68°</button><button id="twin">相同桿數</button><button id="reset">重設算例</button></div></div>
 <section class="controls card">
+<div class="selectorRow">
+ <div class="switch railbuttons" role="group" aria-label="本體架設位置">
+  <button data-rail="1">內軌量測</button><button data-rail="-1">外軌對照</button>
+ </div>
+ <b id="railStatus"></b>
+ <span class="grow"></span>
+ <button class="overviewLink" data-open="caseResults">兩種半徑 × 內外軌　↓</button>
+</div>
+<p class="manualNote">依手冊，曲線段將本體置於內軌並向前推。直線與曲線分段試算，過反曲點須重新架設。外軌及後退僅供研究對照。</p>
 <div id="scenarios">
  <div class="row compareHead">
   <h2>雙半徑比較</h2><span id="compareAt"></span><span class="grow"></span>
   <label for="reference">半徑基準</label>
-  <select id="reference"><option value="1">軌道中心線</option><option value="0">右軌量測線</option></select>
-  <button data-open="caseResults">全程比較 ↓</button>
+  <select id="reference"><option value="1">軌道中心線</option><option value="0">本體軌量測線</option></select>
+  <button data-open="modelsInfo">手冊依據</button>
  </div>
  <div class="caseGrid">
   <button type="button" class="case" id="case6250" data-radius="6250" aria-label="顯示高鐵正線半徑 6250 公尺">
@@ -117,11 +170,18 @@
  <div class="caseNote"><span id="activeRadius"></span>兩案共用 1,100 m S 彎的分段長度、超高與推力設定，僅改變半徑。上方顯示目前里程各機最大的側輪間隙。</div>
 </div>
 
+<section id="springSet" aria-label="B 輪獨立設定">
+ <div class="row"><h2>B 輪彈簧與行程</h2><span class="small">兩機可分別調整</span><span class="grow"></span>
+ <button id="link01">臺灣值套用至日本</button><button id="link10">日本值套用至臺灣</button>
+ <button id="springReset">還原 B 輪</button></div>
+ <div id="twoSprings"></div>
+ <p class="small">B 輪預壓力以伸縮量為零時為準，與對軌 P3 預壓分開設定。14 N、30 N/mm 及雙向各 3 mm 均為試算假設。手冊的 ±10 mm 是方向感測器量程，機械行程另設。</p>
+</section>
 <div class="inputs">
 <div class="angle"><div class="row"><label for="theta">連桿角 θ</label><input type="number" min="40" max="85" step=".001" id="theta"> ° <span class="small">從跨軌方向量起</span></div><input aria-label="角度" type="range" id="slider" min="40" max="85" step=".01"></div>
 <label>曲線半徑 R <small>m</small><input type="number" id="R" min="300" max="20000" step="1"></label>
 <label>超高峰值 <small>mm</small><input type="number" id="C" min="0" max="180" step="1"></label>
-<label>預壓 F <small>N</small><input type="number" id="F" min="40" max="250" step=".1"></label>
+<label>P3 預壓 F <small>N</small><input type="number" id="F" min="40" max="250" step=".1"></label>
 <label>彎道順序<select id="orient"><option value="1">先右後左</option><option value="-1">先左後右</option></select></label>
 <button id="param">桿件與施力　＋</button></div>
 <div class="gripSettings">
@@ -134,23 +194,24 @@
  </div>
  <div class="row presets"><button id="mounted">預設握點</button><button id="centered">兩機置中</button><button id="pure">取消力偶</button><button id="originalM">−1 N·m</button></div>
 </div>
-<p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝梯形架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。原算例的附加力偶 −1 N·m 為比較用假設，可按「取消力偶」歸零。</p>
+<p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝梯形架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。附加力偶預設為 0，−1 N·m 為舊版力偶試算值。</p>
 <div id="advanced" hidden></div>
 <div class="transit">
-<div class="row"><button id="play" class="dark">▶　播放</button><div class="switch"><button id="fw" class="sel">前進 →</button><button id="rv">← 後退</button></div><button id="start" title="回到行走起點">↺ 起點</button>
+<div class="row"><button id="play" class="dark">▶　播放</button><div class="switch"><button id="fw" class="sel">前進 →</button><button id="rv">← 後退試算</button></div><button id="start" title="回到行走起點">↺ 起點</button>
 <select aria-label="播放倍率" id="rate"><option value="1" selected>1×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option></select>
-<div class="position"><input type="number" id="s" value="800" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">前半 S</button><button data-to="800" id="s2">後半 S</button><div class="row bendControls">
+<div class="position"><input type="number" id="s" value="300" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">前半 S</button><button data-to="800" id="s2">後半 S</button><div class="row bendControls">
  <label for="bendLevel">S 彎顯示</label>
  <select id="bendLevel" aria-label="S 彎顯示"><option value="0">原比例</option><option value="1" selected>放大</option><option value="2">特大</option></select>
- <button id="replayGap">慢看離軌</button>
+ <button id="replayGap">慢看間隙</button>
 </div>
 </div>
+<div id="segmentNotice" role="status"></div>
 <div class="bendPanel" id="bendPanel">
  <div class="lane">
   <div class="trackbg"><span>直</span><span id="l1"></span><span id="l2"></span><span>直</span></div>
   <div class="trajectory" id="trajectory">
    <svg id="map" aria-label="S 彎全程圖，紅色為側輪脫離區間" role="img"></svg>
-   <input id="station" type="range" min="0" max="1100" step=".025" value="800" aria-label="沿線里程">
+   <input id="station" type="range" min="0" max="1100" step=".025" value="300" aria-label="沿線里程">
   </div>
   <div class="legend20"><span><i></i>側輪離軌</span><span>上線為臺灣機，下線為日本機</span><span id="scaleText"></span></div>
  </div>
@@ -165,30 +226,30 @@
 <span class="viewNote" id="motionNote"></span>
 <span class="grow"></span><div class="row keys"><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力方向</label><label class="row moveflag"><input id="motionMark" type="checkbox" checked>行進方向</label></div>
 </div>
-<div class="row"><div class="switch" role="group" aria-label="3D 曲線半徑"><button id="near6250" title="高鐵正線">R 6,250 m</button><button id="near300" title="臺北隧道段">R 300 m</button></div></div>
+<div class="row"><div class="switch" role="group" aria-label="3D 曲線半徑"><button id="near6250" title="高鐵正線">R 6,250 m</button><button id="near300" title="臺北隧道段">R 300 m</button></div><div class="switch" role="group" aria-label="3D 本體位置"><button data-rail="1">內軌</button><button data-rail="-1">外軌對照</button></div></div>
 <div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="joint" title="放大比較推桿底座">接頭</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
 <div id="warn" hidden></div>
 <div class="cols" id="models"></div>
 <div class="caption" id="caption"></div>
 <details class="card" id="caseResults" open>
- <summary>兩種半徑的全程比較<span>臺灣與日本機型 · 前進與後退</span></summary>
+ <summary>兩種半徑的內、外軌比較<span>臺灣與日本機型 · 分段試算</span></summary>
  <div class="inside">
-  <div class="row"><b id="conditions"></b><span class="grow"></span><button id="bothCsv">↓ 雙半徑 CSV</button></div>
-  <div class="sidePlots">
+  <div class="row"><div id="caseDir" class="switch"><button data-case-dir="1">前進</button><button data-case-dir="-1">後退試算</button></div><b id="conditions"></b><span class="grow"></span><button id="bothCsv">↓ 雙半徑 CSV</button></div>
+  <div id="comparisonSetup"></div><p class="small bad" id="csvExplain"></p><div class="sidePlots">
  <div class="plotBox"><h3>兩條試算路線　<span>平面等比例 · 起點及起始方向相同</span></h3>
   <svg id="truePlan" viewBox="0 0 620 292" role="img" aria-label="高鐵正線與臺北隧道段兩種半徑示例，使用相同長度比例並標示目前里程"></svg>
  </div>
- <div class="plotBox"><h3>右軌正矢　<span>2 m 弦 · 同一里程比較</span></h3>
-  <svg id="sagChart" viewBox="0 0 620 292" role="img" aria-label="比較兩種半徑全程的右軌正矢，以公尺標示里程、毫米標示正矢"></svg>
+ <div class="plotBox"><h3><span id="plotRail" style="font:inherit;color:inherit"></span>正矢　<span>2 m 弦 · 同一里程比較</span></h3>
+  <svg id="sagChart" viewBox="0 0 620 292" role="img" aria-label="比較兩種半徑分段的本體軌正矢，以公尺標示里程、毫米標示正矢"></svg>
  </div>
 </div>
 <div class="plotNote"><span>●　6,250 m</span><span>●　300 m</span><b id="plotPosition"></b><small>點選正矢圖可移動里程</small></div>
 <div id="caseTable" class="scroll"></div>
-  <p class="small">間隙取各輪全程最大值。點選數值可切換半徑並跳到該輪間隙最大的里程。側輪失去接觸時，正矢讀值用於估算偏差。CSV 每 0.125 m 輸出一筆，表中峰值採 0.025 m 步距。</p>
+  <p class="small">點選軌別與半徑查看該組，紅字可跳到間隙最大處。外軌與後退為研究對照。雙半徑 CSV 含兩方向共 16 組，每 0.125 m 一筆，表中峰值採 0.025 m 步距。</p>
  </div>
 </details>
 <section class="card sheet" id="analysis">
-<div class="row"><h2>全程變化</h2><span class="grow"></span><select id="metric"><option value="gap">側輪間隙　mm</option><option value="force">側輪反力　N</option><option value="moment">握點與總偏擺力矩　N·m</option><option value="err">方向偏差　mm</option><option value="crit">臨界角與最小試算反力　N</option></select></div>
+<div class="row"><h2>全程變化</h2><span class="grow"></span><select id="metric"><option value="travelB">B 輪伸縮與止擋　mm</option><option value="gap" selected>側輪間隙　mm</option><option value="force">側輪反力　N</option><option value="moment">握點與總偏擺力矩　N·m</option><option value="err">方向偏差　mm</option><option value="crit">臨界角與最小試算反力　N</option></select></div>
 <div id="legend"></div>
 <div class="cols"><div><b>臺灣銀色機</b><div id="chart0" class="chart"></div></div><div><b>日本乳白色機</b><div id="chart1" class="chart"></div></div></div>
 <div class="small" id="chartnote"></div><div class="cols" id="contact"><div id="g0"></div><div id="g1"></div></div><div class="small">紅線放大標示輪緣至軌側的間隙，箭頭表示鋼軌反力方向。兩圖同時刻共用間隙比例，極小間隙保留最小顯示寬度。</div>
@@ -204,7 +265,7 @@
 3 支與 6
 支，模型將其鏡像配置到另一半。這一組算例求的是<strong>端側輪開始卸載的角度</strong>，角度由跨軌方向量起。側輪出現正間隙時，軌頂輪仍可承載。</p>
 <h2 id="幾何基準">幾何基準</h2>
-<p>取 x 沿鋼軌朝 P1，y 沿軌面朝右軌，B 在兩端中央。前進時 P1
+<p>取 x 沿鋼軌朝 P1，y 沿軌面指向本體所在鋼軌，B 在兩端中央。前進時 P1
 在前，反向時 P2 在前，代號固定。以毫米表示幾何量，半弦 a = 1,000 mm，w
 為上邊長，H 為承載板上緣中點。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_1=(a,0),\quad P_2=(-a,0),\quad B=(0,0)</annotation></semantics></math></p>
@@ -276,16 +337,14 @@ O1、O2，其餘平分到端節點。端節點在變形座標的位移為零，�
 <p>兩半架互為鏡像，力偶在 B 的跨軌位移為零，但兩側的桿力會不同。取
 fᴴ、fᴼ、fᴮ 為 h、ρo、q 在 B 的跨軌分量，單位 mm/N。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msub><mi>f</mi><mi>H</mi></msub><mi>F</mi><mo>+</mo><msub><mi>f</mi><mi>O</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>f</mi><mi>B</mi></msub><mi>Q</mi></mrow><annotation encoding="application/x-tex">\delta=f_HF+f_O(T-F)-f_BQ</annotation></semantics></math></p>
-<h2 id="中央量測輪組">中央量測輪組</h2>
-<p>B 以中央三個側向圓柱的合力代表一處量測輪位。令 Qₚ 為 B 的初始預壓，kᴮ
-為解鎖後的等效隨動剛度，tᴮ 為輪組的伸出量。設 V 為軌道正矢，g₀
-為裝配偏差，u
-為兩端間隙平均值。鋼軌可推不能拉，間隙與反力不可同時大於零。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>B</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Q</mi><mi>p</mi></msub><mo>−</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>k</mi><mi>B</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>δ</mi><mo>+</mo><msub><mi>t</mi><mi>B</mi></msub><mo>+</mo><msub><mi>d</mi><mi>B</mi></msub><mo>=</mo><msub><mi>g</mi><mn>0</mn></msub><mo>+</mo><mi>V</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">t_B=(Q_p-Q)/k_B,\qquad \delta+t_B+d_B=g_0+V+u</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mi>B</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><msub><mi>d</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q\ge0,\qquad d_B\ge0,\qquad Qd_B=0</annotation></semantics></math></p>
-<p>定義 [x]₊ = max(0,x)。將撓度和伸出量代回，消去 B 點未知位移。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>f</mi><mi>B</mi></msub><mo>+</mo><mn>1</mn><mi>/</mi><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>H</mi></msub><mo>−</mo><msub><mi>f</mi><mi>O</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>F</mi><mo>+</mo><msub><mi>Q</mi><mi>p</mi></msub><mi>/</mi><msub><mi>k</mi><mi>B</mi></msub><mo>−</mo><msub><mi>g</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">K=\frac1{f_B+1/k_B},\qquad A_0=(f_H-f_O)F+Q_p/k_B-g_0</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><msub><mi>f</mi><mi>O</mi></msub><mi>T</mi><mo>−</mo><mi>V</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>d</mi><mi>B</mi></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>g</mi><mn>0</mn></msub><mo>+</mo><mi>V</mi><mo>+</mo><mi>u</mi><mo>−</mo><mi>δ</mi><mo>−</mo><msub><mi>t</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">Q=[K(A_0+f_OT-V-u)]_+,\quad d_B=[g_0+V+u-\delta-t_B]_+</annotation></semantics></math></p>
+<h2 id="中央量測輪組">B 輪彈簧與機械止擋</h2>
+<p>B 代表中央三個側向圓柱的合力位置。Qₚ 是彈簧在零位的預壓力，kᴮ 是解鎖後的等效彈簧剛度，tᴮ 伸出取正、壓縮取負。伸出及壓縮上限分別記為 L₊ 與 L₋。本頁以線性彈簧搭配剛性止擋試算。</p>
+<p class="mono">tᴮ(Q) = max(−L₋, min(L₊, (Qₚ − Q) / kᴮ))<br>彈簧力 Fₛ = max(0, Qₚ − kᴮ tᴮ)　　止擋承力 = |Fₛ − Q|</p>
+<p>Q 是鋼軌對 B 輪的反力。伸出時，彈簧在 Qₚ / kᴮ 處卸載，若先碰到伸出止擋，則剩餘彈簧力由止擋與鋼軌分擔。壓縮到底後，止擋可傳遞額外反力，改變端輪的受力。</p>
+<p>令 V 為帶號正矢，g₀ 為裝配偏差，u 為兩端間隙平均值，dᴮ 為 B 輪與鋼軌的間隙。幾何相容與單側接觸條件為</p>
+<p class="mono">δ + tᴮ + dᴮ = g₀ + V + u<br>Q ≥ 0，dᴮ ≥ 0，Q dᴮ = 0</p>
+<p>定義 b = (fᴴ − fᴼ)F − g₀，X = b + fᴼ T − V − u。為方便下文，以 N(X, f) 表示反力解。當 X ≤ −min(L₊, Qₚ / kᴮ)，取 Q = 0。其餘情況解 f Q − tᴮ(Q) = X，靜態時取 f = fᴮ。依伸縮位置，三段的反力解分別為</p>
+<p class="mono">伸出止擋　Q = (X + L₊) / f<br>彈簧隨動　Q = (X + Qₚ / kᴮ) / (f + 1 / kᴮ)<br>壓縮止擋　Q = (X − L₋) / f</p>
 <h1 id="s-彎軌道超高與施力力矩">05　S 彎、軌道超高與施力力矩</h1>
 <h2 id="線形與正矢">線形與正矢</h2>
 <p>里程 x 及半弦 aₘ = 1 使用公尺。前半 S 與後半 S 依固定里程編號。r(t) 在 t ≤ 0 時為零，在 t ≥ 150 m 時為
@@ -293,15 +352,15 @@ fᴴ、fᴼ、fᴮ 為 h、ρo、q 在 B 的跨軌分量，單位 mm/N。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mi>/</mi><mn>150</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">r(t)=\frac{1-\cos(\pi t/150)}2,\qquad 0&lt;t&lt;150</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>η</mi><mi>R</mi></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>50</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>400</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>550</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>900</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\kappa(x)=\frac{\eta}{R}[r(x-50)-r(x-400)-r(x-550)+r(x-900)]</annotation></semantics></math></p>
 <p>以參考線里程 s 積分曲率得到切線方向 φ，再依 cos φ 與 sin φ 計算平面座標。兩案的緩和曲線長度相同，第一個彎道結束時轉角大小為 350/R 弧度，R = 300 m 時約 66.85°。路線圖將起點至終點的連線轉為水平，顯示倍率只影響圖形。</p>
-<p>預設 R 為軌道中心線半徑，右軌量測線在平面內偏右 eᵣ = 0.7175 m，忽略超高所致的投影變化。選「右軌量測線」時，R 直接代入右軌，eᵣ = 0。正曲率為右彎，右軌此時在內側。</p>
-<p><math display="block"><msub><mi>κ</mi><mi>r</mi></msub><mo>=</mo><mfrac><mi>κ</mi><mrow><mn>1</mn><mo>−</mo><msub><mi>e</mi><mi>r</mi></msub><mi>κ</mi></mrow></mfrac><mspace width="2em"/><mi>V</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1000</mn><msubsup><mi>a</mi><mi>m</mi><mn>2</mn></msubsup><msub><mi>κ</mi><mi>r</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msubsup><mi>a</mi><mi>m</mi><mn>2</mn></msubsup><msubsup><mi>κ</mi><mi>r</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></math></p>
-<p>上式為等曲率段的帶號正矢，單位 mm。緩和曲線依當地切線向前、後各取 1 m 的投影，在右軌求得兩端位置，再取中央量測點至弦的帶號垂距。超高及慣性力依參考線曲率計算。</p>
-<p>在 2 m 弦上，直接採用 6,250 m 和 300 m 圓曲線的正矢絕對值分別為 0.080000 與 1.666671 mm。以中心線為基準時，右彎右軌半徑為 R − 0.7175 m，左彎為 R + 0.7175 m。兩案共用同一條 S 彎及超高設定，供比較半徑的影響。</p>
+<p>參考線曲率 κ 以右彎為正。本體在右軌時，方向係數 λ = +1，在左軌時 λ = −1。選內軌時 λ 與彎向同號，選外軌時反號。直線延用相鄰曲線的配置。</p>
+<p>預設採軌道中心線半徑，取 eᵣ = 0.7175 m，忽略超高所致的投影變化。若直接輸入本體量測軌的半徑，取 eᵣ = 0。圓曲線上本體軌的帶號曲率與 2 m 弦正矢為</p>
+<p class="mono">κᵣ = κ / (1 − λ eᵣ κ)<br>V = −1000 aₘ² λ κᵣ / (1 + √(1 − aₘ² κᵣ²))　mm</p>
+<p>內軌半徑為 R − eᵣ，V 為負，外軌半徑為 R + eᵣ，V 為正。緩和曲線沿當地切線向前、後各取 1 m 的投影，求兩端在本體軌的位置，再取中央量測點至弦的帶號垂距。以下受力與加速度式的曲率均轉到本體座標，使用 λκ。</p>
 <h2 id="重力推把與滾動阻力">重力、推把與滾動阻力</h2>
-<p>以 σ = +1 表示前進，−1 表示後退。右軌相對左軌高差 C 取
-mm，右軌升高使重力分量指向左側。Y₀ 是前進時推把橫向分力。計算平面內的偏擺力矩時，假設質心在兩軌中央及弦長中點。握點 (xₕ, yₕ) 從此處起算，與架體節點以 B 為原點的局部座標分開。</p>
+<p>以 σ = +1 表示前進，−1 表示後退。本體軌相對另一軌高差 C 取
+mm，本體軌升高使重力分量指向另一軌。Y₀ 是前進時推把橫向分力。計算平面內的偏擺力矩時，假設質心在兩軌中央及弦長中點。握點 (xₕ, yₕ) 從此處起算，與架體節點以 B 為原點的局部座標分開。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>−</mi><msub><mi>C</mi><mo>max</mo></msub><mi>R</mi><mi>κ</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mo>=</mo><mi>F</mi><mo>+</mo><mi>σ</mi><msub><mi>Y</mi><mn>0</mn></msub><mo>−</mo><mi>m</mi><mi>g</mi><mfrac><mi>C</mi><msqrt><mrow><msup><mn>1435</mn><mn>2</mn></msup><mo>+</mo><msup><mi>C</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">C=-C_{\max} R\kappa,\quad P=F+\sigma Y_0-mg\frac{C}{\sqrt{1435^2+C^2}}</annotation></semantics></math></p>
-<p>右側三輪等效滾阻係數相同。對軌滾阻為 T₃，軌頂阻力 T₀ 通過中線，X
+<p>本體側三輪等效滾阻係數相同。對軌滾阻為 T₃，軌頂阻力 T₀ 通過中線，X
 為維持等速所需的推力。以下力臂用 m，正力矩由 x 轉向 y。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>R</mi></msub><mo>=</mo><mi>μ</mi><mi>T</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>T</mi><mn>3</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>3</mn></msub><mi>F</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>X</mi><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>0</mn></msub><mo>+</mo><msub><mi>T</mi><mi>R</mi></msub><mo>+</mo><msub><mi>T</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_R=\mu T,\quad T_3=\mu_3F,\quad X=\sigma(T_0+T_R+T_3)</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>e</mi><mi>F</mi><mo>+</mo><msub><mi>x</mi><mi>h</mi></msub><mi>σ</mi><msub><mi>Y</mi><mn>0</mn></msub><mo>−</mo><msub><mi>y</mi><mi>h</mi></msub><mi>X</mi><mo>+</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.7175</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>R</mi></msub><mo>−</mo><msub><mi>T</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>M</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">M=eF+x_h\sigma Y_0-y_hX+\sigma[0.7175(T_R-T_3)+M_0]</annotation></semantics></math></p>
@@ -326,36 +385,13 @@ D。若端點出現間隙，則改用下列動態解。</p>
 H_c=\frac{j/\Delta t^2+c_h/\Delta t}{1000}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>A</mi><mi>u</mi><mo>+</mo><mfrac><mrow><mi>m</mi><mover><mi>u</mi><mo accent="true">̇</mo></mover></mrow><mrow><mn>1000</mn><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>−</mo><mi>S</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo>=</mo><msub><mi>H</mi><mi>c</mi></msub><mi>h</mi><mo>+</mo><mfrac><mrow><mi>j</mi><mover><mi>h</mi><mo accent="true">̇</mo></mover></mrow><mrow><mn>1000</mn><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">U=Au+\frac{m\dot u}{1000\Delta t}-S,\qquad W=H_ch+\frac{j\dot h}{1000\Delta t}-D</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><msup><mi>u</mi><mo>+</mo></msup><mo>−</mo><mi>U</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Z</mi><mo>=</mo><msub><mi>H</mi><mi>c</mi></msub><msup><mi>h</mi><mo>+</mo></msup><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">T=Au^+-U,\qquad Z=H_ch^+-W</annotation></semantics></math></p>
-<p>代回 B 輪方程，將力與變形聯立。C₀ 是這一步的截距，k′ 是消去 T
-後的係數。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>f</mi><mi>O</mi></msub><mi>U</mi><mo>−</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>k</mi><mi>′</mi><mo>=</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mi>O</mi></msub><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_0=K(A_0-f_OU-V),\qquad k&#39;=K(1-f_OA)</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><mi>k</mi><mi>′</mi><msup><mi>u</mi><mo>+</mo></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>Ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>z</mi><mi>l</mi></mfrac><mo>,</mo><mfrac><mrow><mi>z</mi><mo>+</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><mi>l</mi><mo>+</mo><mi>k</mi><mi>′</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=[C_0-k&#39;u^+]_+,\qquad \Psi(z,l)=\max\left(\frac{z}{l},\frac{z+C_0}{l+k&#39;}\right)</annotation></semantics></math></p>
+<p>令 c = 1 − fᴼ A，X₀ = b − V − fᴼ U。先假設兩端都不受鋼軌約束，取 L = U，K = A，代入下式解 u⁺，另取 h⁺ = W / Hc。</p>
+<p class="mono">u⁺ = [L + N(X₀ − c L / K, fᴮ + c / K)] / K</p>
+<p>若 u⁺ &lt; |h⁺|，有端輪需受鋼軌約束。改用 L = U + |W|、K = A + Hc，以同式重算 u⁺，負值取零，再令 h⁺ = sign(W) u⁺。由 T、Z 回算三輪反力，依 T 更新滾阻與偏擺力矩至收斂。</p>
 <h1 id="接觸切換與臨界角">07　接觸切換與臨界角</h1>
-<h2 id="三種接觸狀態">三種接觸狀態</h2>
-<p>先試兩端均無反力，這時 T = Q、Z = 0。若求出的 u 小於
-|h|，表示至少一端需受軌面約束，令 u = |h|，將兩式相加求解。u = 0
-時兩端都貼軌。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>f</mi></msub><mo>=</mo><mi>Ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mi>W</mi><mi>/</mi><msub><mi>H</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">u_f=\Psi(U,A),\qquad h_f=W/H_c</annotation></semantics></math></p>
-<p>若自由解的平均間隙不小於半差的絕對值，取自由解。否則取</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>+</mo></msup><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>Ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>W</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mi>A</mi><mo>+</mo><msub><mi>H</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>h</mi><mo>+</mo></msup><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>u</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">u^+=\max[0,\Psi(U+|W|,A+H_c)],\quad h^+=\operatorname{sgn}(W)u^+</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>Q</mi><mo>+</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>Q</mi><mo>−</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R_1=(T-Q+Z)/2,\qquad R_2=(T-Q-Z)/2</annotation></semantics></math></p>
-<p>每步以新的 T 更新滾阻、力矩和 D，直到反力差變化小於 10⁻¹⁰
-N。起點為直線靜平衡，先令 T = S、Z = D，若較小端為負則令其為零，以 Q = S
-− |D| 回算 u。兩趟分別自 0 與 1,100 m 起算。</p>
-<h2 id="端輪何時卸載">端輪何時卸載</h2>
-<p>兩端尚未離開時，代入 T = S 計算力矩，記為 D₀。計算中央輪所需反力
-Q₀，再求兩端中較小的試算值 r。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>0</mn></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><msub><mi>f</mi><mi>O</mi></msub><mi>S</mi><mo>−</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>r</mi><mo>=</mo><mfrac><mrow><mi>S</mi><mo>−</mo><msub><mi>Q</mi><mn>0</mn></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">Q_0=[K(A_0+f_OS-V)]_+,\qquad r=\frac{S-Q_0-|D_0|}{2}</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>θ</mi></msub><mo>=</mo><munder><mo>min</mo><mrow><mi>x</mi><mo>,</mo><mi>σ</mi></mrow></munder><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><msub><mi>θ</mi><mi>c</mi></msub></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_\theta=\min_{x,\sigma}r(x,\sigma,\theta),\qquad m_{\theta_c}=0</annotation></semantics></math></p>
-<p>若 D₀ &lt; 0，P1 先卸載，若 D₀ &gt; 0，P2 先卸載。D₀ = 0
-時兩端同時到達零反力。r &lt; 0
-時不能以負反力維持貼軌，須回到接觸方程求正間隙。B 卸載則另看 Q 和
-dᴮ。</p>
-<p>令 Q* = S − |D₀|。在 Q* &gt; 0
-的端輪臨界位置，也可用變形相容式檢查交點。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub><mi>F</mi><mo>+</mo><msub><mi>f</mi><mi>O</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>−</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>f</mi><mi>B</mi></msub><msub><mi>Q</mi><mo>*</mo></msub><mo>+</mo><mfrac><mrow><msub><mi>Q</mi><mi>p</mi></msub><mo>−</mo><msub><mi>Q</mi><mo>*</mo></msub></mrow><msub><mi>k</mi><mi>B</mi></msub></mfrac><mo>=</mo><msub><mi>g</mi><mn>0</mn></msub><mo>+</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">f_HF+f_O(S-F)-f_BQ_*+\frac{Q_p-Q_*}{k_B}=g_0+V</annotation></semantics></math></p>
-<p>以 0.25° 掃描 40° 到 85°，對每個變號區間二分 23
-次。全程直接取兩個方向、全部里程的較小值。這是接觸門檻，與材料降伏或桿件挫屈分開判讀。</p>
+<p class="mono">Q = N(b + fᴼ T − V − u⁺, fᴮ)<br>R₁ = (T − Q + Z) / 2，R₂ = (T − Q − Z) / 2<br>d₁ = u⁺ + h⁺，d₂ = u⁺ − h⁺<br>dᴮ = max(0, g₀ + V + u⁺ − δ − tᴮ)</p>
+<p>試算端輪皆貼軌時，取 T = S、Z = D、u = 0。此時 Q₀ = N(b + fᴼ S − V, fᴮ)，較小端輪反力為 (S − Q₀ − |D|) / 2。從 40° 到 85° 搜尋此量過零的角度，即端輪開始卸載的臨界角。B 輪另依伸縮位置與 dᴮ 判讀，反力為零且間隙為零代表接觸臨界。</p>
+<p>起點及各分段交界重新求靜平衡，初速取零。記 Q* = S − |D|，則 u = max(0, b + fᴼ S − V − fᴮ Q* + tᴮ(Q*))，h = −sign(D) u。前進及後退分開計算，分段換軌不沿用上一段的相對速度。</p>
 <h1 id="方向不整讀值與誤差">08　方向不整讀值與誤差</h1>
 <h2 id="兩種量測基準">兩種量測基準</h2>
 <p>以軌側為準，失去接觸時的輪位為軌側位置減去間隙。中央輪位減去兩端輪位平均，得到輪位正矢。以下全為
@@ -367,53 +403,25 @@ mm。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>B</mi></msub><mo>=</mo><msub><mi>g</mi><mn>0</mn></msub><mo>+</mo><mi>V</mi><mo>+</mo><mi>u</mi><mo>−</mo><msub><mi>d</mi><mi>B</mi></msub><mo>−</mo><mi>δ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>t</mi><mrow><mi>B</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>g</mi><mn>0</mn></msub><mo>−</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t_B=g_0+V+u-d_B-\delta,\qquad t_{B0}=g_0-\delta_0</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>V</mi><mo accent="true">̂</mo></mover><mi>f</mi></msub><mo>=</mo><msub><mi>t</mi><mi>B</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>B</mi><mn>0</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ε</mi><mi>f</mi></msub><mo>=</mo><mi>u</mi><mo>−</mo><msub><mi>d</mi><mi>B</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat V_f=t_B-t_{B0},\qquad \varepsilon_f=u-d_B-(\delta-\delta_0)</annotation></semantics></math></p>
 <p>當三點貼軌，離軌偏差為零，但底梁撓度改變仍會影響相對位移式感測器。離軌時的讀值僅用於分析偏差。以上未套用儀器內部的超高補正及倍長處理。</p>
-<h2 id="右軌量測線算例的共同條件">右軌量測線算例的共同條件</h2>
-<p>θ 取 72°，a = 1,000 mm，w = 434 mm。架體彈性模數 70,000 MPa，橫桿
-200,000 MPa、直徑 8 mm。依序列出面積與平面內截面二次矩，單位為 mm² 及
-mm⁴。上下梁取 400、250,000，斜梁取 100、3,500，承載板取
-200、25,000。</p>
-<p>質量 71 kg，偏擺慣量 24 kg·m²，ρ = 0.5。預壓 100 N，中央輪初始力 14
-N，剛度 30 N/mm，裝配偏差為零。右軌為本體軌，先右後左，半徑 6,250
-m，超高峰值 180 mm，速率 1 m/s，每步 0.025 m。</p>
-<p>臺灣機握點在中線，日本機握點以 yₕ = −628 mm 試算，兩機沿軌偏距均為零。前進手施力偶 −1
-N·m，後退改為 +1 N·m。橫向推力與對軌預壓偏距均為零。滾阻係數均為
-0.003，軌頂總阻力 0.2 N，兩個阻尼為 30 與 8 N·s/m。</p>
-<h1 id="預設算例與數值核對">09　右軌半徑 6,250 m 的數值核對</h1>
-<h2 id="m-處的反力與間隙">800 m 處的反力與間隙</h2>
-<p>半徑基準選「右軌量測線」，以 6,250 m 為右軌半徑。前進到後半 S 左彎，右軌升高 180
-mm，重力沿軌面分量抵銷部分預壓。動態解在等曲率段內回到平衡。</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>100</mn><mo>−</mo><mfrac><mrow><mn>71</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>9.80665</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>180</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msqrt><mrow><msup><mn>1435</mn><mn>2</mn></msup><mo>+</mo><msup><mn>180</mn><mn>2</mn></msup></mrow></msqrt></mfrac><mo>+</mo><mfrac><mn>71</mn><mn>6250</mn></mfrac><mo>=</mo><mn>13.353169</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">S=100-\frac{71(9.80665)(180)}{\sqrt{1435^2+180^2}}+\frac{71}{6250}=13.353169\ \mathrm{N}</annotation></semantics></math></p>
-<p>兩機在此處的縱向推力 X = 0.2 + 0.003 × 13.353169 + 0.3 = 0.540060 N。臺灣機握點在中線，縱向推力不產生偏擺力矩。日本機的握點力矩為 0.628 × 0.540060 ≈ 0.339157 N·m。兩機各有 −0.186507 N·m 的滾阻力矩及 −1 N·m 的附加力偶。</p>
-<div class="scroll"><table><thead><tr><th>右軌算例（72°、前進、800 m）</th><th>臺灣銀色機</th><th>日本乳白色機</th></tr></thead>
-<tbody>
-<tr><td>總偏擺力矩 N·m</td><td>−1.186507</td><td>−0.847350</td></tr>
-<tr><td>兩端貼軌試算 Q₀（N）</td><td>12.803148</td><td>12.792231</td></tr>
-<tr><td>P1 反力 N</td><td>0</td><td>0</td></tr>
-<tr><td>P2 反力 N</td><td>1.186507</td><td>0.847350</td></tr>
-<tr><td>B 反力 N</td><td>12.166662</td><td>12.505819</td></tr>
-<tr><td>底梁撓度 mm</td><td>0.0406467</td><td>0.0399839</td></tr>
-<tr><td>P1 間隙 mm</td><td>0.0435160</td><td>0.0195798</td></tr>
-<tr><td>離軌偏差 mm</td><td>0.0217580</td><td>0.0097899</td></tr>
-<tr><td>含撓度偏差 mm</td><td>0.0509184</td><td>0.0394351</td></tr></tbody></table></div>
-<p>此段曲率固定，D 與 M / aₘ 相等。P1 卸載後，P2 反力為 |D|，B 反力為 S − |D|。把各機的 Q 與 δ 代入 d₁ = 2[δ + (14 − Q)/30 − 0.080] 可核對間隙。反向通過這段時兩端反力互換。</p>
-<p>取 P1 側最靠近承載板的橫桿，臺灣機第 3 桿長 190.809 mm，伸長 0.06432 μm，軸力 3.3888 N。日本機第 6 桿長 218.068 mm，伸長 0.17387 μm，軸力 8.0156 N。</p>
-<h2 id="全程比較">全程比較</h2>
-<p>此組右軌算例中，臺灣機的端輪卸載臨界角為 56.974°，日本機為 68.170°。連桿角 68° 時，臺灣機最大間隙為 0.023610 mm，日本機兩端均貼軌。連桿角 72° 時，兩機的峰值間隙分別為 0.043521 mm 與 0.019585 mm。超高峰值改成 179 mm 後，兩機臨界角分別為 69.972° 與 73.684°。</p>
-<p>這組差異同時受到握點與橫桿配置影響。按「兩機置中」再按「相同桿數」，兩組數值應一致。若只取消附加力偶，請在「目前里程的計算過程」檢查各項力矩的正負號。</p>
+<h1 id="預設算例與數值核對">09　驗算 300 m 外軌的 B 輪間隙</h1>
+<p>使用預設值，取前進、里程 300 m、中心線半徑 300 m、超高 180 mm、連桿角 72°、P3 預壓 100 N、附加力偶 0 N·m。兩機各用 Qₚ = 14 N、kᴮ = 30 N/mm，伸出與壓縮上限各 3 mm。這些彈簧與行程數值為試算設定，手冊所列 ±10 mm 是方向感測器量程。</p>
+<p>外軌半徑為 300.7175 m，正矢 V = 1.662695 mm。兩端貼軌，u = g₀ = 0。B 輪先在 14 / 30 = 0.466667 mm 卸載。臺灣機在 Q = 0 時，架體向外撓曲約 0.051088 mm，故</p>
+<p class="mono">dᴮ ≈ 1.662695 − 0.051088 − 0.466667 = 1.144940 mm</p>
+<p>同一里程改選內軌，V 約為 −1.670667 mm，B 輪改為壓縮。臺灣機約壓縮 1.7305 mm，日本機約壓縮 1.7306 mm，均未碰到壓縮止擋。改用 6,250 m 時，這組設定下內、外軌的 B 輪皆貼軌。以上為固定算例，調整參數後可在上方的逐步計算檢視當下數值。</p>
 </article></details>
 <details id="modelsInfo" class="card"><summary>機型與手冊對照<span>實機外形與模型假設</span></summary><div class="inside">
 <div class="cols"><div><h3>臺灣銀色機</h3><p>推桿底座固定在兩軌中央的銀色方梁上，頂端的黑色握把與方梁平行。從「沿軌看」可對照握把與儀器箱上方顯示器的位置。依現場照片可辨識的細桿，預設每側配置 3 支橫桿。</p></div>
 <div><h3>日本乳白色機</h3><p>乳白色架體的雙圓管跨越兩軌。兩管由橫板連接，推桿由橫板中央的接頭支撐。選「接頭」可放大察看底座，變更握點時，推桿繞接頭轉動。接頭位置、桿長與操作角度為示意，−628 mm 為可調算例。依現場照片可辨識的細桿，預設每側配置 6 支橫桿。</p></div></div>
 <p>前後半架以鏡像配置，等距分桿。兩機的握點與滾阻各自計算。選「相同桿數」可比較不同握點的影響，「兩機置中」則可比較不同桿數與直徑的影響。</p>
-<p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。此處固定右軌跨過兩段反向曲線，前後行走是獨立的力學試算。</p>
+<p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。本體為 P1、B、P2 所在側。選內軌時，右彎放在右軌，左彎放在左軌。選外軌時位置相反。各段獨立起算，播放在 50、550、1,050 m 暫停。反曲點以分段換軌呈現，接頭與桿件特寫保留本體局部視角。外軌及後退只作研究對照。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 22<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 23<span id="balance"></span></footer>
 </main>
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
 const def={theta:72,w:434,E:70000,Er:200000,A:100,I:3500,Ab:400,Ib:250000,Ap:200,Ip:25000,n0:3,n1:6,d0:8,d1:8,
-rho:.5,m:71,J:24,v:1,R:6250,reference:1,C:180,F:100,k:30,q:14,gg:0,mu:.003,mu3:.003,T:.2,twY:0,jpX:0,jpY:-628,hy:0,e:0,M:-1,cu:30,ch:8,orient:1};
+rho:.5,m:71,J:24,v:1,R:300,reference:1,C:180,F:100,k0:30,q0:14,out0:3,back0:3,k1:30,q1:14,out1:3,back1:3,gg:0,mu:.003,mu3:.003,T:.2,twY:0,jpX:0,jpY:-628,hy:0,e:0,M:0,cu:30,ch:8,orient:1};
 // Geometry in mm in the track frame. Convert to scene coordinates only for drawing.
 function handleGeometry(p,id){
  const x=id?p.jpX:0,y=id?p.jpY:p.twY;
@@ -479,7 +487,7 @@ function frame(p,id,t=p.theta){
   return u
  }
  const h=solve([[3*H+1,1]]),o=solve(os.map(i=>[i*3+1,.5])),q=solve([[3*B+1,1]]),r=solve([[3*H+2,1000]]);
- const fH=h[1],fO=o[1]*p.rho,fB=q[1],kb=1/(fB+1/p.k),offset=(fH-fO)*p.F+p.q/p.k-p.gg;
+ const fH=h[1],fO=o[1]*p.rho,fB=q[1],spring=springSpec(p,id),kb=1/(fB+spring.ik),bias=(fH-fO)*p.F-p.gg;
  function deflect(S,Q,D){
   let u=h.map((v,i)=>p.F*v+(S-p.F)*p.rho*o[i]-Q*q[i]+D*r[i]);
   const data=bars.map(e=>{
@@ -489,9 +497,9 @@ function frame(p,id,t=p.theta){
   });
   return {u,delta:u[1],data,rods:data.filter(z=>!z.e.I)}
  }
- return {id,t,a,l,w,b,n,dia,Ar,pts,ends,os,bars,rods,H,B,fH,fB,fO,kb,offset,deflect,skew:r[1]}
+ return {id,t,a,l,w,b,n,dia,Ar,pts,ends,os,bars,rods,H,B,fH,fB,fO,kb,bias,Bspec:spring,deflect,skew:r[1]}
 }
-function route(p,step=.025){
+function route(p,step=.025,mode=1){
  let n=Math.round(NT/step)+1;
  let Y=new Float64Array(n),V=Y.slice(),S=Y.slice(),D=Y.slice(),G=Y.slice(),curv=Y.slice(),acc=Y.slice();
  let ω=Math.PI/150;
@@ -499,7 +507,7 @@ function route(p,step=.025){
  function k(x){return p.orient*(w(x-50)-w(x-400)-w(x-550)+w(x-900))/p.R}
  // Station is measured along the reference line in metres. Integrate the
  // actual heading; on the 300 m test curve it reaches 66.85 degrees.
- const off=p.reference===1 ? .7175 : 0, X=new Float64Array(n), A=X.slice(),railK=X.slice();
+ const body=new Int8Array(n),X=new Float64Array(n), A=X.slice(),railK=X.slice();
  function ramp(t){return t<=0?0:t>=150?t-75:(t-Math.sin(ω*t)/ω)/2}
  function heading(t){return p.orient*(ramp(t-50)-ramp(t-400)-ramp(t-550)+ramp(t-900))/p.R}
  for(let i=1;i<n;i++){
@@ -516,7 +524,7 @@ function route(p,step=.025){
  }
  // Half chord = 1 m. Use the rationalised sagitta on a circle. In a
  // transition solve for both points on the parallel rail with a 2 m chord.
- function versine(i,K){
+ function versine(i,K,off){
   const t=i*step,kr=K/(1-off*K);
   if((t<48||t>1052)||(t>201.01&&t<398.99)||(t>701.01&&t<898.99))
    return -1000*kr/(1+Math.sqrt(1-kr*kr));
@@ -539,11 +547,14 @@ function route(p,step=.025){
   return Math.abs(v)<1e-9?0:v
  }
  for(let i=0;i<n;i++){
-  let x=i*step,K=k(x),C=-p.C*K*p.R;
-  railK[i]=K/(1-off*K);V[i]=versine(i,K);
+  const x=i*step,K=k(x),side=body[i]=placement(p,x,mode),off=p.reference===1 ? .7175*side:0;
+  // Quantities entering contact are in the local frame pointing toward
+  // the body rail. Track and camera always use the global signed K.
+  const C=-p.C*K*p.R*side;
+  railK[i]=K/(1-off*K);V[i]=side*versine(i,K,off);
   curv[i]=K;G[i]=-p.m*gc*C/Math.hypot(1435,C);
-  acc[i]=p.v**2*(k(x+1)+k(x-1))/2;
-  S[i]=p.F+G[i]-p.m*acc[i];D[i]=-p.J*p.v**2*(k(x+1)-k(x-1))/2
+  acc[i]=side*p.v**2*(k(x+1)+k(x-1))/2;
+  S[i]=p.F+G[i]-p.m*acc[i];D[i]=-side*p.J*p.v**2*(k(x+1)-k(x-1))/2
  }
  // D[i] is the yaw inertia term only. The half-chord is 1 m.
  const loads=[0,1].map(id=>{
@@ -560,14 +571,14 @@ function route(p,step=.025){
   });
   return {hand,moment,sides,min}
  });
- return {step,n,X,Y,V,S,D,curv,railK,acc,G,loads,k,point}
+ return {step,n,mode,body,X,Y,V,S,D,curv,railK,acc,G,loads,k,point}
 }
 function margin(f,g,p){
  let val=Infinity,ii=0,sig=0;
- const {kb,fO,offset}=f;
+ const {Bspec,fO,bias,fB}=f;
  for(let side of g.loads[f.id].sides){
   for(let i=0;i<g.n;i++){
-   let q=kb*(offset+fO*side.S[i]-g.V[i]),r=.5*(side.L[i]-Math.max(0,q));
+   let q=normalB(Bspec,bias+fO*side.S[i]-g.V[i],fB),r=.5*(side.L[i]-q);
    if(r<val){val=r;ii=i;sig=side.dir}
   }
  }
@@ -588,42 +599,84 @@ function critical(p,id,g){
  }
  return {vs,roots}
 }
+// Normal force is the inverse of X=fB*Q-t(Q), including both unilateral
+// mechanical stops. Q is wheel contact force, not the spring load on a stop.
+function springSpec(p,id){
+ const q=p['q'+id],k=p['k'+id],out=p['out'+id],back=p['back'+id];
+ return {q,k,out,back,ik:1/k,free:q/k,reach:Math.min(q/k,out)}
+}
+function stroke(B,Q){
+ return Math.max(-B.back,Math.min(B.out,(B.q-Q)*B.ik))
+}
+function normalB(B,x,fB){
+ if(x<=-B.reach)return 0;
+ if(x>=fB*(B.q+B.k*B.back)+B.back)return (x-B.back)/fB;
+ if(x<=fB*(B.q-B.k*B.out)-B.out)return (x+B.out)/fB;
+ return (x+B.free)/(fB+B.ik)
+}
+function stateB(B,Q,db){
+ if(db>eps) return B.out<B.free-eps?'伸出止擋 · 有間隙':B.out>B.free+eps?'彈簧卸載 · 有間隙':'伸出止擋與卸載';
+ if(Q<=eps)return '接觸臨界';
+ if(Q>=B.q+B.k*B.back-eps)return '壓縮止擋 · 接觸';
+ if(Q<=B.q-B.k*B.out+eps)return '伸出止擋 · 接觸';
+ return '彈簧隨動 · 接觸'
+}
+function railName(mode){return mode===1?'內軌':'外軌'}
+function placement(p,x,mode){
+ return (x<550?1:-1)*p.orient*mode
+}
+function stationRail(g,i){return g.body[i]>0?'右軌':'左軌'}
+function fieldNote(mode,s){return mode===1&&s===1?'手冊配置':'研究對照'}
 function travel(p,f,g,s){
- let {moment}=g.loads[f.id],{step,n}=g,dt=step/p.v,mu=p.m/1000,j=p.J/1000,A=mu/dt**2+p.cu/1000/dt,H=j/dt**2+p.ch/1000/dt;
- let {kb,fO,offset}=f,beta=kb*fO,ke=kb-beta*A;
- if(beta>=1)throw Error('等效剛度超過模型範圍');
- let data={},keys=['r1','r2','q','d1','d2','db','err','raw','delta','D','tot','S','trial'];
+ const {moment}=g.loads[f.id],{step,n}=g,dt=step/p.v,mu=p.m/1000,j=p.J/1000,A=mu/dt**2+p.cu/1000/dt,H=j/dt**2+p.ch/1000/dt;
+ const {fO,fB,Bspec:B,bias}=f,c=1-fO*A;
+ if(Math.min(fB+c/A,fB+c/(A+H))<=0)throw Error('桿件柔度超出接觸模型範圍。');
+ const data={},keys=['r1','r2','q','d1','d2','db','err','raw','delta','D','tot','S','trial','travelB'];
  for(let k of keys)data[k]=new Float64Array(n);
  let u=0,h=0,ud=0,hd=0,res=0,comp=0;
- let zS=p.F+s*p.hy,zQ=Math.max(0,kb*(offset+fO*zS)),zero=f.fH*p.F+fO*(zS-p.F)-f.fB*zQ;
- let minR=[Infinity,Infinity,Infinity],peak=[0,0,0,0,0],idx=[0,0,0,0,0],events=[[],[],[]],on=[false,false,false],maxRaw=0;
+ const zS=p.F+s*p.hy,zQ=normalB(B,bias+fO*zS,fB),zero=f.fH*p.F+fO*(zS-p.F)-fB*zQ;
+ let minR=[Infinity,Infinity,Infinity],peak=[0,0,0,0,0],idx=[0,0,0,0,0],events=[[],[],[]],on=[false,false,false],lo=Infinity,hi=-Infinity,stop=0;
  for(let jx=0;jx<n;jx++){
-  let i=s>0?jx:n-1-jx,S=g.S[i]+s*p.hy,D=g.D[i]+moment(s,S),q0=kb*(offset+fO*S-g.V[i]);
-  const U=A*u+mu*ud/dt-S,T0=H*h+j*hd/dt,C=q0-beta*(U+S);
+  const i=s>0?jx:n-1-jx,dist=i*step;
+  const reset=jx===0||Math.abs(dist-50)<1e-7||Math.abs(dist-550)<1e-7||Math.abs(dist-1050)<1e-7;
+  if(reset){u=h=ud=hd=0;on.fill(false)}
+  const S=g.S[i]+s*p.hy,base=bias-g.V[i],q0=normalB(B,base+fO*S,fB);
+  let D=g.D[i]+moment(s,S);
+  const U=A*u+mu*ud/dt-S,T0=H*h+j*hd/dt,X0=base-fO*U;
   let a,b,q,r1,r2,tot,rr;
   for(let it=0;it<16;it++){
-   let T=T0-D;
-   if(jx===0){
-    a=Math.max(0,(q0-S+Math.abs(D))/kb);b=-Math.sign(D)*a;
-    q=Math.max(0,q0-kb*a);tot=S;rr=D;
+   const W=T0-D;
+   if(reset){
+    const lim=S-Math.abs(D);
+    a=Math.max(0,base+fO*S-fB*lim+stroke(B,lim));b=-Math.sign(D)*a;
+    tot=S;rr=D
    }else{
-    a=Math.max(U/A,(U+C)/(A+ke));b=T/H;
+    // Eliminate a from Bc*a=L+Q. The extra compliance c/Bc enters
+    // the same normal-force law, so stops also change the end reactions.
+    a=(U+normalB(B,X0-c*U/A,fB+c/A))/A;b=W/H;
     if(a<Math.abs(b)){
-     let W=U+Math.abs(T);
-     a=Math.max(0,W/(A+H),(W+C)/(A+H+ke));b=Math.sign(T)*a
+     const L=U+Math.abs(W),Bc=A+H;
+     a=Math.max(0,(L+normalB(B,X0-c*L/Bc,fB+c/Bc))/Bc);
+     b=Math.sign(W)*a
     }
-    tot=A*a-U;rr=H*b-T;q=Math.max(0,C-ke*a)
+    tot=A*a-U;rr=H*b-W
    }
+   q=normalB(B,base+fO*tot-a,fB);
    r1=(tot-q+rr)*.5;r2=(tot-q-rr)*.5;
-   let next=g.D[i]+moment(s,tot);if(Math.abs(next-D)<1e-10)break;D=next;
+   const next=g.D[i]+moment(s,tot);if(Math.abs(next-D)<1e-10)break;D=next;
    if(it===15)throw Error('偏擺力矩未收斂')
   }
   if(!Number.isFinite(tot)||a>10||r1< -eps||r2< -eps)throw Error('超過小位移模型或接觸平衡範圍');
   r1=Math.max(0,r1);r2=Math.max(0,r2);
-  let delta=f.fH*p.F+fO*(tot-p.F)-f.fB*q,db=Math.max(0,p.gg+g.V[i]+a-delta-(p.q-q)/p.k);
-  let d1=a+b,d2=a-b;if(d1<eps)d1=0;if(d2<eps)d2=0;if(db<eps)db=0;
+  const t=stroke(B,q),delta=f.fH*p.F+fO*(tot-p.F)-fB*q;
+  let db=Math.max(0,p.gg+g.V[i]+a-delta-t),d1=a+b,d2=a-b;
+  if(d1<eps)d1=0;if(d2<eps)d2=0;if(db<eps)db=0;
+  if(t<=-B.back+eps)stop|=1;
+  if(t>=B.out-eps)stop|=2;
+  if(q<=eps&&B.reach>=B.free-eps)stop|=4;
+  hi=Math.max(hi,t);lo=Math.min(lo,t);
   let err=.5*(d1+d2)-db,raw=err-(delta-zero);
-  data.r1[i]=r1;data.r2[i]=r2;data.q[i]=q;data.d1[i]=d1;data.d2[i]=d2;data.db[i]=db;data.err[i]=err;data.raw[i]=raw;data.delta[i]=delta;data.D[i]=D;data.tot[i]=tot;data.S[i]=S;data.trial[i]=(S-Math.max(0,q0)-Math.abs(g.D[i]+moment(s,S)))/2;
+  data.travelB[i]=t;data.r1[i]=r1;data.r2[i]=r2;data.q[i]=q;data.d1[i]=d1;data.d2[i]=d2;data.db[i]=db;data.err[i]=err;data.raw[i]=raw;data.delta[i]=delta;data.D[i]=D;data.tot[i]=tot;data.S[i]=S;data.trial[i]=(S-q0-Math.abs(g.D[i]+moment(s,S)))/2;
   let row=[d1,d2,db,Math.abs(err),Math.abs(raw)];
   for(let z=0;z<5;z++){
    if(row[z]>peak[z]){peak[z]=row[z];idx[z]=i}
@@ -636,9 +689,9 @@ function travel(p,f,g,s){
   }
   res=Math.max(res,Math.abs(r1+r2+q-tot),Math.abs(r1-r2-rr),Math.abs(D-g.D[i]-moment(s,tot)));
   comp=Math.max(comp,Math.abs(r1*d1),Math.abs(r2*d2),Math.abs(q*db));
-  ud=jx?(a-u)/dt:0;hd=jx?(b-h)/dt:0;u=a;h=b
+  ud=reset?0:(a-u)/dt;hd=reset?0:(b-h)/dt;u=a;h=b
  }
- return {data,res,comp,zero,minR,peak,idx,events,s}
+ return {data,res,comp,zero,minR,peak,idx,events,s,lo,hi,stop}
 }
 
 const T=THREE, vec=(...args)=>new T.Vector3(...args);
@@ -1012,6 +1065,8 @@ class Model{
   let f=this.f,w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||!h)return;
   if(this.W!==w||this.H!==h){this.r.setSize(w,h,false);this.W=w;this.H=h}
   let flex=view.mode==='flex',low=view.mode==='low',joint=view.mode==='joint',cam=this.cam;
+  const flank=joint||flex?1:g.body[i];
+  this.unit.scale.z=flank;
   let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/view.zoom;
   if(joint)span=Math.max(430,305*w/h)/view.zoom;
   const fixed=fixedView(),level=isWide()?+$('bendLevel').value:0;
@@ -1068,6 +1123,9 @@ class Model{
     }
    })
   }
+  if(flank<0&&!this.r.isWebGLRenderer){
+   for(const material of Object.values(mats))material.side=T.DoubleSide
+  }
   this.r.render(this.scene,cam);
   function xy(v){v=v.clone().project(cam);return [(1+v.x)*w/2,(1-v.y)*h/2]}
   const motion=$('motionMark').checked&&!flex&&!low&&!joint;
@@ -1083,11 +1141,11 @@ class Model{
    const ends=this.sides.map(v=>proj(vec(v.position.x,-14,v.position.z)));
    const space=Math.min((w-width-16)/2,Math.max(width+6,(ends[0][0]-ends[1][0])/2));
    const xmid=clamp(ends[2][0],space+width/2+6,w-space-width/2-6);
-   const yline=Math.min(h-20,Math.max(ends[0][1],ends[1][1],ends[2][1])+40);
+   const yline=flank<0?clamp(Math.min(ends[0][1],ends[1][1],ends[2][1])-40,xmid-space-width/2<110?73:19,h-20):Math.min(h-20,Math.max(ends[0][1],ends[1][1],ends[2][1])+40);
    const [,gy]=proj(this.application.clone()),[ax,ay]=ends[3];
    const left=ax<width*1.45?1:-1;
    const x3=clamp(ax+left*(width*.72+15),width/2+8,w-width/2-8);
-   const y3=clamp(Math.min(ay-44,gy-32),x3-width/2<115?71:20,h-24);
+   const y3=flank<0?Math.min(h-20,ay+43):clamp(Math.min(ay-44,gy-32),x3-width/2<115?71:20,h-24);
    positions=[[xmid+space,yline],[xmid-space,yline],[xmid,yline],[x3,y3]]
   }
   if(view.labels)for(let j=0;j<(flex?3:4);j++){
@@ -1166,31 +1224,87 @@ class Model{
 
 const $=id=>document.getElementById(id),fmt=(x,n=3)=>Math.abs(x)<.5*10**(-n)?(0).toFixed(n):x.toFixed(n),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const names=['臺灣銀色機','日本乳白色機'],wheels=['P1','P2','B'],sgn=s=>s>0?'前進':'後退',each=[0,1];
-let p={...def},g,models=[],valid=false,running=false,dir=1,pos=800,last=0,cacheKey='',curves=[],generation=0,wait;
+let p={...def},g,models=[],valid=false,running=false,dir=1,pos=300,last=0,cacheKey='',curves=[],generation=0,wait;
 const groups=[
  ['兩機的橫桿 · 每側鏡像配置',[
  ['n0','臺灣每側支數',0,9,1],['d0','臺灣直徑 mm',3,20,.1],['n1','日本每側支數',0,9,1],['d1','日本直徑 mm',3,20,.1],['Er','橫桿彈性模數 MPa',20000,220000,1000],['w','梯形上邊 w mm',300,700,1]]],
  ['共同截面 · 面積 mm²，平面內截面二次矩 mm⁴',[
  ['E','梁板彈性模數 MPa',20000,220000,1000],['A','斜梁面積',50,1000,1],['I','斜梁二次矩',1500,500000,100],['Ab','上下梁面積',100,1600,1],['Ib','上下梁二次矩',10000,2000000,1000],['Ap','承載板等效面積',50,1200,1],['Ip','承載板二次矩',2000,2000000,1000]]],
  ['中央輪組、質量與行走條件',[
- ['q','B 初始力 N',0,60,.01],['k','B 等效剛度 N/mm',1,500,.1],['gg','裝配偏差 mm',-.5,.5,.001],['m','質量 kg',20,130,.1],['J','偏擺慣量 kg·m²',5,120,.1],['rho','上接點載重占比 ρ',0,1,.01],['v','行走速率 m/s',.2,1.11,.01]]],
+ ['gg','裝配偏差 mm',-.5,.5,.001],['m','質量 kg',20,130,.1],['J','偏擺慣量 kg·m²',5,120,.1],['rho','上接點載重占比 ρ',0,1,.01],['v','行走速率 m/s',.2,1.11,.01]]],
  ['預壓偏距、滾動阻力與阻尼',[
  ['e','對軌預壓偏距 mm',-120,120,.1],['mu','本體三輪滾阻係數',0,.08,.001],['mu3','對側輪滾阻係數',0,.08,.001],['T','軌頂總滾阻 N',0,10,.1],['cu','橫移阻尼 N·s/m',0,200,1],['ch','偏擺等效阻尼 N·s/m',0,200,1]]]
 ];
 $('advanced').innerHTML=groups.map(([title,fields])=>`<h3>${title}</h3><div class="grid">${fields.map(([key,lab,min,max,step])=>`<label>${lab}<input type="number" id="${key}" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div>`).join('')+'<p class="small" style="margin-top:12px">改變桿數或截面時，總質量與偏擺慣量維持指定值。兩機各自計算握點力矩及輪組滾阻。</p>';
 $('models').innerHTML=each.map(j=>`<section class="card ${j?'jp':''}"><div class="modeltop"><span class="tag">${j?'JP':'TW'}</span><h2>${names[j]}</h2><span id="count${j}" class="small"></span><span class="grow"></span><span class="status" id="status${j}"></span></div>
 <div class="vp" id="view${j}"><canvas aria-label="${names[j]} 3D 模型"></canvas><svg></svg></div>
-<div class="torque" id="moment${j}"></div><div class="critical" id="crit${j}"></div><div class="forces" id="forces${j}"></div><div class="measures" id="meas${j}"></div></section>`).join('');
+<div class="springRead" id="spring${j}"></div><div class="torque" id="moment${j}"></div><div class="critical" id="crit${j}"></div><div class="forces" id="forces${j}"></div><div class="measures" id="meas${j}"></div></section>`).join('');
 $('rodlist').innerHTML=each.map(j=>`<div><h3>${names[j]}</h3><div id="rod${j}" class="scroll"></div><p id="beam${j}" class="small"></p></div>`).join('');
 $('live').innerHTML=each.map(j=>`<div id="calc${j}" class="calc"></div>`).join('');
+const bFields=[['q','預壓力','N',0,150,.1],['k','彈簧剛度','N/mm',.1,500,.1],['out','伸出上限','mm',0,30,.01],['back','壓縮上限','mm',0,30,.01]];
+$('twoSprings').innerHTML=each.map(id=>'<div class="springBox"><div class="row"><b>'+names[id]+'</b><span class="grow"></span><output id="reach'+id+'"></output></div><div class="springFields">'+bFields.map(([key,label,unit,min,max,step])=>'<label>'+label+' <small>'+unit+'</small><input type="number" aria-label="'+names[id]+' B 輪'+label+' '+unit+'" id="'+key+id+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>').join('')+'</div></div>').join('');
+function copySpring(a,b){
+ bFields.forEach(([k])=>p[k+b]=p[k+a]);hydrate();rebuild()
+}
+$('link01').onclick=()=>copySpring(0,1);$('link10').onclick=()=>copySpring(1,0);
+$('springReset').onclick=()=>{for(let id of each)for(let [k] of bFields)p[k+id]=def[k+id];hydrate();rebuild()};
+function syncRail(){
+ for(const el of document.querySelectorAll('[data-rail]')){
+  const on=Number(el.dataset.rail)===railMode;
+  el.classList.toggle('sel',on);el.setAttribute('aria-pressed',String(on))
+ }
+ for(let j of each){
+  let B=springSpec(p,j);
+  $('reach'+j).textContent='可頂壓伸出 '+fmt(B.reach,3)+' mm · '+(B.free<B.out-eps?'預壓先歸零':B.out<B.free-eps?'先碰止擋':'同時到限')
+ }
+ $('railStatus').textContent=railName(railMode)+' · '+sgn(dir)+' · '+fieldNote(railMode,dir);
+ $('railStatus').classList.toggle('research',railMode<0||dir<0);
+ for(let el of document.querySelectorAll('[data-case-dir]')){
+  el.classList.toggle('sel',Number(el.dataset.caseDir)===dir)
+ }
+}
+function chooseRail(mode){
+ if(railMode===mode&&valid)return;
+ railMode=mode;shot=null;rebuild()
+}
+for(const b of document.querySelectorAll('[data-rail]'))b.onclick=()=>chooseRail(+b.dataset.rail);
+for(const b of document.querySelectorAll('[data-case-dir]'))b.onclick=()=>setdir(+b.dataset.caseDir);
+function springPanel(id,d,B){
+ const u=d.travelB,Q=d.q,load=Math.max(0,B.q-B.k*u),gap=d.db;
+ const reach=Math.max(B.back,B.out,.001),cx=290,scale=146/reach,slider=cx+u*scale;
+ const left=cx-B.back*scale,right=cx+B.out*scale,free=cx+B.reach*scale;
+ const off=gap>eps,hard=Math.abs(Q-load)>1e-6,paint=off?'#b3322d':hard?'#995100':'#007266';
+ const mode=u< -eps?'壓縮':u>eps?'伸出':'原位';
+ let coil='M40 34H57';
+ for(let n=1;n<=18;n++)coil+='L'+(57+(slider-16-57)*n/18)+' '+(n===18?34:n%2?21:47);
+ const trackMark=slider+28+(off?Math.max(6,Math.min(50,gap*28)):0);
+ const info=stateB(B,Q,gap);
+ $('spring'+id).innerHTML=`<div class="row"><b>B 輪 · ${mode} ${fmt(Math.abs(u),5)} mm</b><span class="grow"></span><strong style="color:${paint}">${info}</strong></div>
+ <svg viewBox="0 0 580 94" role="img" aria-label="B 輪行程示意，${info}">
+ <rect x="18" y="13" width="22" height="42" rx="3" fill="#607986"/>
+ <path d="${coil}H${slider}" stroke="#527685" stroke-width="3" stroke-linejoin="round" fill="none"/>
+ <rect x="${slider-7}" y="12" width="10" height="45" rx="2" fill="${paint}"/>
+ <circle cx="${slider+14}" cy="34" r="13" fill="#edf3f5" stroke="${paint}" stroke-width="3"/>
+ <circle cx="${slider+14}" cy="34" r="4" fill="${paint}"/>
+ <rect x="${trackMark}" y="7" width="14" height="53" fill="#9eafb7"/><path d="M${trackMark} 7v53" stroke="#385062" stroke-width="2"/>
+ ${off?'<rect x="'+(slider+28)+'" y="29" width="'+(trackMark-slider-28)+'" height="10" fill="#dc4b3e"/>':''}
+ <text x="570" y="39" font-size="16" text-anchor="end" fill="#425e71">軌側</text>
+ <path d="M${left} 65H${right}" stroke="#c7d4d9" stroke-width="7"/><path d="M${left} 65H${free}" stroke="#468c84" stroke-width="5"/>
+ <path d="M${left} 57v15M${right} 57v15M290 58v15" stroke="#536a79" stroke-width="2"/><path d="M${slider} 56v17" stroke="${paint}" stroke-width="5"/>
+ <g fill="#435e6e" font-size="16"><text x="16" y="88">壓縮 ${B.back} mm</text><text x="290" y="89" text-anchor="middle">0</text><text x="565" y="88" text-anchor="end">伸出 ${B.out} mm</text></g></svg>
+ <div class="springStats"><div><small>彈簧力 N</small><b>${fmt(load,4)}</b></div><div><small>軌側反力 N</small><b>${fmt(Q,4)}</b></div><div><small>止擋承力 N</small><b>${fmt(Math.abs(load-Q),4)}</b></div></div>
+ <p>綠線表示可頂壓範圍，間隙放大顯示。此處 B 輪間隙 <b class="${off?'bad':''}">${fmt(gap,6)} mm</b>。</p>`
+}
+
 const scenes=each.map(id=>new Model(id));
 function hydrate(){for(let k in p)$(k).value=p[k];$('slider').value=p.theta}
 function stay(){
+ $('segmentNotice').textContent='';
  running=false;cancelAnimationFrame(frameId);$('play').textContent='▶　播放';
- if(replay){$('rate').value=replay.rate;$('rate').disabled=false;$('rate').querySelector('[value="replay"]').remove();replay=null;$('playState').textContent='';$('replayGap').textContent='慢看離軌'}
+ if(replay){$('rate').value=replay.rate;$('rate').disabled=false;$('rate').querySelector('[value="replay"]').remove();replay=null;$('playState').textContent='';$('replayGap').textContent='慢看間隙'}
 }
 function setpos(x,stop=true){if(stop)stay();pos=clamp(Math.round(x*40)/40,0,NT);paint()}
-function setdir(s){stay();dir=s;if(valid)drawMap();plot();paint()}
+function setdir(s){stay();dir=s;syncRail();if(valid){drawMap();allCases();plot();paint()}}
 function angle(t){p.theta=+clamp(t,40,85).toFixed(3);$('theta').value=p.theta;$('slider').value=p.theta;rebuild()}
 function camera(mode){
  view.mode=mode;
@@ -1221,13 +1335,14 @@ function showcrit(){
  $('crit'+id).innerHTML=`<span>端輪卸載臨界角　<strong>${critText(id)}</strong></span><span class="small">θ ${fmt(p.theta,3)}°　架高 ${fmt(m.f.b,1)} mm</span>`
  })
 }
+let railMode=1;
 const testRadii=[6250,300], caseNames={6250:'高鐵正線',300:'臺北隧道段'};
 const radiusFmt=r=>r.toLocaleString('en-US',{maximumFractionDigits:3});
 let cases=new Map(),comparisonKey='',caseStamp='';
-const refName=()=>p.reference===1?'軌道中心線':'右軌量測線';
+const refName=()=>p.reference===1?'軌道中心線':'本體軌量測線';
 function buildCase(spec,track){
  const fail=each.filter(id=>track.loads[id].min<=1e-5);
- if(fail.length)throw Error(fail.map(id=>names[id]).join('、')+'的側向力不足以平衡偏擺力矩。請提高預壓、降低超高或減小附加力偶。');
+ if(fail.length)throw Error(fail.map(id=>names[id]).join('、')+'的側向力不足以平衡偏擺力矩。請提高 P3 預壓、降低超高或減小附加力偶。');
  return each.map(id=>{
   const f=frame(spec,id),plus=travel(spec,f,track,1),minus=travel(spec,f,track,-1);
   return {f,plus,minus,mar:margin(f,track,spec)}
@@ -1236,11 +1351,11 @@ function buildCase(spec,track){
 function setupCases(){
  const key=JSON.stringify({...p,R:null});
  if(key!==comparisonKey){cases.clear();comparisonKey=key}
- for(const R of testRadii){
-  if(cases.has(R))continue;
-  const spec={...p,R},track=route(spec);
-  try{cases.set(R,{spec,track,ms:buildCase(spec,track)})}
-  catch(e){cases.set(R,{spec,track,error:e.message})}
+ for(const mode of [1,-1])for(const R of testRadii){
+  if(cases.has(mode*R))continue;
+  const spec={...p,R},track=route(spec,.025,mode);
+  try{cases.set(mode*R,{spec,track,ms:buildCase(spec,track)})}
+  catch(e){cases.set(mode*R,{spec,track,error:e.message})}
  }
  caseStamp='';
  for(let R of testRadii){
@@ -1251,7 +1366,7 @@ function setupCases(){
   el.querySelector('.caseTitle small').textContent=R===p.R?'顯示中':'切換';
  }
  $('activeRadius').textContent='目前 R = '+radiusFmt(p.R)+' m。';
- const current=cases.get(p.R);
+ const current=cases.get(railMode*p.R);
  if(current?.error)throw Error(current.error);
  return current
 }
@@ -1263,13 +1378,13 @@ function compareNow(i){
  const stamp=[dir,i,valid].join('/');
  if(stamp===caseStamp)return;
  caseStamp=stamp;if(valid)tickComparison(i);
- $('compareAt').textContent=sgn(dir)+' · '+Number(pos.toFixed(3))+' m · '+(!valid?'請檢查設定':g?.curv[i]>0?'右軌在內彎':g?.curv[i]<0?'右軌在外彎':'曲率為零');
+ $('compareAt').textContent=sgn(dir)+' · '+Number(pos.toFixed(3))+' m · '+(!valid?'請檢查設定':stationRail(g,i)+' · '+(g.curv[i]===0?'曲率為零':railName(railMode)));
  for(let R of testRadii){
-  const item=cases.get(R),el=$('case'+R).querySelector('.caseValue');
+  const item=cases.get(railMode*R),el=$('case'+R).querySelector('.caseValue');
   if(!item||item.error){el.textContent=item?.error||'請調整設定';continue}
   const {track,ms}=item;
   const value=(label,v,red=false)=>'<span><small>'+label+'</small><b'+(red?' class="bad"':'')+'>'+v+'</b></span>';
-  el.innerHTML=value('右軌正矢 mm',fmt(track.V[i],6))+ms.map((m,id)=>{
+  el.innerHTML=value('本體軌正矢 mm',fmt(track.V[i],6))+ms.map((m,id)=>{
    const d=activeRun(m).data,vals=gapKeys.map(k=>d[k][i]),max=Math.max(...vals),j=vals.indexOf(max);
    let title=(id?'日本':'臺灣')+'最大間隙 mm';
    return value(title,max?wheels[j]+' '+(max<.000005?'&lt;0.00001':fmt(max,5)):'0 · 貼軌',max>0)
@@ -1281,6 +1396,7 @@ function planPoint(t,i){
 }
 const sagX=s=>55+530*s/NT,sagY=v=>133-v*54;
 function drawComparison(){
+ $('plotRail').textContent=railName(railMode)+' · 本體軌';
  let a='',b='';
  for(let i=0;i<=1100;i+=100){
   let x=46+.465*i;
@@ -1302,7 +1418,7 @@ function drawComparison(){
   b+='<path d="M'+x+' 25v216" stroke="#c9d8de" stroke-dasharray="4 4"/><text x="'+x+'" y="270" text-anchor="middle" fill="#455d6e">'+(s===1100?'1,100 m':s)+'</text>'
  }
  for(let R of testRadii){
-  const t=cases.get(R).track,color=R===6250?'#016e68':'#ae570e';
+  const t=cases.get(railMode*R).track,color=R===6250?'#016e68':'#ae570e';
   let pa='',pb='';
   for(let i=0;i<t.n;i+=80){
    let cmd=i?'L':'M',xy=planPoint(t,i);
@@ -1326,7 +1442,7 @@ function tickComparison(i){
  $('verticalR').setAttribute('transform','translate('+x+' 0)');
  let vals=[];
  for(let R of testRadii){
-  const t=cases.get(R).track,u=planPoint(t,i);
+  const t=cases.get(railMode*R).track,u=planPoint(t,i);
   $('planDot'+R).setAttribute('cx',u[0]);$('planDot'+R).setAttribute('cy',u[1]);
   $('sagDot'+R).setAttribute('cx',x);$('sagDot'+R).setAttribute('cy',sagY(t.V[i]));
   vals.push(fmt(t.V[i],6))
@@ -1339,61 +1455,70 @@ $('sagChart').onclick=e=>{
 };
 
 function allCases(){
+ caseStamp='';
  drawComparison();
- $('conditions').textContent=refName()+'半徑 · 右軌量測 · '+(p.orient>0?'先右後左':'先左後右')+' · 超高峰值 '+p.C+' mm · 預壓 '+p.F+' N · 角度 '+p.theta+'° · 前進附加力偶 '+p.M+' N·m';
+ $('conditions').textContent=sgn(dir)+' · '+refName()+'半徑 · '+(p.orient>0?'先右後左':'先左後右')+' · 超高峰值 '+p.C+' mm · P3 預壓 '+p.F+' N · θ '+p.theta+'° · 前進力偶 '+p.M+' N·m';
+ $('comparisonSetup').innerHTML=each.map(j=>{const B=springSpec(p,j);return names[j]+'　B 預壓 '+B.q+' N，剛度 '+B.k+' N/mm，伸出 '+B.out+' mm，壓縮 '+B.back+' mm'}).join('<br>');
  let rows='',complete=true;
- for(const R of testRadii){
-  let {ms,track,error}=cases.get(R);
-  if(error){complete=false;rows+='<tr><td>'+radiusFmt(R)+'</td><td colspan="7" class="bad">'+error+'</td></tr>';continue}
+ for(const mode of [1,-1])for(const R of testRadii){
+  let {ms,track,error}=cases.get(mode*R);
+  if(error){complete=false;rows+='<tr><td>'+railName(mode)+' '+radiusFmt(R)+'</td><td colspan="10" class="bad">'+error+'</td></tr>';continue}
   ms.forEach((m,j)=>{
-   for(let run of [m.plus,m.minus]){
-    let peakCell=k=>{
-     if(!run.peak[k])return '<td>0</td>';
-     return '<td><button class="jump bad" data-peakradius="'+R+'" data-station="'+run.idx[k]*track.step+'" data-direction="'+run.s+'" title="'+fmt(run.idx[k]*track.step,3)+' m">'+fmt(run.peak[k],6)+'</button></td>'
-    };
-    rows+='<tr'+(R===p.R?' class="mark"':'')+'><td>'+radiusFmt(R)+'</td><td>'+names[j]+'</td><td>'+sgn(run.s)+'</td>'+[0,1,2].map(peakCell).join('')+'<td>'+fmt(run.peak[3],6)+'</td><td>'+fmt(run.peak[4],6)+'</td></tr>';
-   }
+   const run=activeRun(m),props=' data-peakradius="'+R+'" data-placement="'+mode+'" data-direction="'+run.s+'"';
+   let peakCell=k=>{
+    if(!run.peak[k])return '<td>0</td>';
+    return '<td><button class="jump bad"'+props+' data-station="'+run.idx[k]*track.step+'" title="'+fmt(run.idx[k]*track.step,3)+' m">'+fmt(run.peak[k],6)+'</button></td>'
+   };
+   const cells=[run.stop&1?'壓縮到限':'',run.stop&2?'伸出到限':'',run.stop&4?'預壓歸零':''].filter(Boolean);
+   rows+='<tr class="'+(R===p.R&&mode===railMode?'mark ':'')+(mode<0?'outRow ':'')+(j?'':'divider')+'"><td><button class="casePick"'+props+' data-station="300">'+railName(mode)+' '+radiusFmt(R)+' m</button></td><td>'+names[j].slice(0,2)+'</td><td>'+fmt(Math.max(0,-run.lo),5)+'</td><td>'+fmt(Math.max(0,run.hi),5)+'</td><td>'+fmt(run.minR[2],4)+'</td>'+[2,0,1].map(peakCell).join('')+'<td>'+fmt(run.peak[3],6)+'</td><td>'+fmt(run.peak[4],6)+'</td><td'+(cells.length?' data-event':'')+'>'+(cells.join('、')||'隨動')+'</td></tr>';
   })
  }
- $('caseTable').innerHTML='<table><thead><tr><th>半徑 m</th><th>機型</th><th>方向</th><th>P1 間隙 mm</th><th>P2 間隙 mm</th><th>B 間隙 mm</th><th>最大 |離軌偏差| mm</th><th>最大 |含撓度偏差| mm</th></tr></thead><tbody>'+rows+'</tbody></table>';
- $('bothCsv').disabled=!complete
+ $('caseTable').innerHTML='<table><caption>分段試算 · '+sgn(dir)+'　行程、間隙與偏差取最大值，單位 mm</caption><thead><tr><th>位置與半徑</th><th>機型</th><th>B 壓縮</th><th>B 伸出</th><th>B 最小反力 N</th><th>B 間隙</th><th>P1 間隙</th><th>P2 間隙</th><th>|間隙偏差|</th><th>|含撓度偏差|</th><th>彈簧與止擋</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ $('bothCsv').disabled=!complete;
+ $('csvExplain').textContent=complete?'':'部分試算超出模型範圍，請調整設定後再匯出雙半徑資料。'
+}
+const bHeaders='軌別模式,本體位置,用途,段別,B預壓_N,B剛度_N每mm,伸出上限_mm,壓縮上限_mm,B可頂壓伸出_mm,B伸縮_mm,B彈簧力_N,B止擋承力_N,B狀態';
+function bRecord(t,run,i,B){
+ const d=run.data,x=d.travelB[i],load=Math.max(0,B.q-B.k*x),Q=d.q[i];
+ return [railName(t.mode),stationRail(t,i),fieldNote(t.mode,run.s),segment(i*t.step),B.q,B.k,B.out,B.back,fmt(B.reach,8),fmt(x,9),fmt(load,8),fmt(Math.abs(load-Q),8),stateB(B,Q,d.db[i])].join(',')
 }
 function pairedDownload(){
  if(!valid||$('bothCsv').disabled)return;
  stay();
- const settings=Object.keys(p).filter(key=>key!=='R'&&key!=='reference');
- const rows=['\ufeff路段,設定半徑_m,半徑基準,機型,行走,里程_m,參考線曲率_1每m,右軌曲率_1每m,右軌高差_mm,右軌正矢_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,離軌偏差_mm,含撓度偏差_mm,含撓度讀值_mm,握點力矩_Nm,總偏擺力矩_Nm,附加力偶_Nm,'+settings.map(k=>'設定_'+k).join(',')];
- for(let R of testRadii){
-  const {ms,track,spec}=cases.get(R),suffix=settings.map(k=>spec[k]).join(',');
+ const settings=Object.keys(p).filter(key=>key!=='R'&&key!=='reference'&&!bFields.some(([k])=>key===k+'0'||key===k+'1'));
+ const parts=['\ufeff路段,設定半徑_m,半徑基準,機型,行走,里程_m,參考線曲率_1每m,本體軌曲率_1每m,本體軌相對高差_mm,本體軌正矢_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,間隙偏差_mm,含撓度偏差_mm,含撓度讀值_mm,握點力矩_Nm,總偏擺力矩_Nm,附加力偶_Nm,'+bHeaders+','+settings.map(k=>'設定_'+k).join(',')+'\r\n'];
+ for(let mode of [1,-1])for(let R of testRadii){
+  const {ms,track,spec}=cases.get(mode*R),suffix=settings.map(k=>spec[k]).join(',');
   ms.forEach((m,j)=>{
    for(let run of [m.plus,m.minus]){
-    const a=run.data;
+    const a=run.data,rows=[];
     for(let t=0;t<track.n;t+=5){
      const i=run.s===1?t:track.n-1-t,M=track.loads[j].moment(run.s,a.tot[i],true);
-     rows.push([caseNames[R],R,refName(),names[j],sgn(run.s),fmt(i*track.step),track.curv[i].toExponential(10),track.railK[i].toExponential(10),...[ -p.C*R*track.curv[i],track.V[i],a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],a.err[i],a.raw[i],track.V[i]+a.raw[i],M.grip,M.total,M.couple].map(x=>fmt(x,9)),suffix].join(','))
+     rows.push([caseNames[R],R,refName(),names[j],sgn(run.s),fmt(i*track.step),track.curv[i].toExponential(10),track.railK[i].toExponential(10),...[-p.C*R*track.curv[i]*track.body[i],track.V[i],a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],a.err[i],a.raw[i],track.V[i]+a.raw[i],M.grip,M.total,M.couple].map(x=>fmt(x,9)),bRecord(track,run,i,m.f.Bspec),suffix].join(','))
     }
+    parts.push(new Blob([rows.join('\r\n')+'\r\n']))
    }
   })
  }
- const link=document.createElement('a'),url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));
- link.href=url;link.download='TrackMaster_R6250_R300_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob(parts,{type:'text/csv;charset=utf-8'}));
+ link.href=url;link.download='TrackMaster_v23_R6250_R300_inner_outer.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
 }
 $('bothCsv').onclick=pairedDownload;
 for(const R of testRadii)$('case'+R).onclick=$('near'+R).onclick=()=>pickRadius(R);
 $('caseTable').onclick=e=>{
  let b=e.target.closest('[data-peakradius]');if(!b)return;
  stay();dir=+b.dataset.direction;pos=+b.dataset.station;shot=null;
- if(p.R!==+b.dataset.peakradius)pickRadius(+b.dataset.peakradius);
- else{drawMap();plot();paint()}
+ railMode=+b.dataset.placement;p.R=+b.dataset.peakradius;hydrate();rebuild();
  document.querySelector('.transit').scrollIntoView({block:'start'})
 };
 
 function rebuild(){
- clearTimeout(wait);stay();valid=false;
+ clearTimeout(wait);stay();valid=false;syncRail();
  try{
-  const key=JSON.stringify({...p,theta:0}),changed=key!==cacheKey;
+  const key=JSON.stringify({...p,theta:0,railMode}),changed=key!==cacheKey;
   const current=setupCases();
-  if(changed){g=current?.track||route(p);cacheKey=key;curves=[];generation++}
+  if(changed){cacheKey=key;curves=[];generation++}
+  g=current?.track||route(p,.025,railMode);
   models=current?.ms||buildCase(p,g);
   $('caseResults').hidden=false;allCases();
   models.forEach((m,id)=>{
@@ -1445,19 +1570,19 @@ function momentPlan(hand,F){
 }
 function paint(){
  $('fw').classList.toggle('sel',dir>0);$('rv').classList.toggle('sel',dir<0);
- $('station').value=pos;$('s').value=+pos.toFixed(3);$('at').textContent=stage(pos);
+ $('station').value=pos;$('s').value=+pos.toFixed(3);$('at').textContent=stage(pos)+(valid?' · 本體在'+stationRail(g,Math.round(pos/g.step)):'');
  if(!valid)return;
  let i=Math.round(pos/g.step),V=g.V[i];
  models.forEach((m,j)=>{
   let run=dir===1?m.plus:m.minus,a=run.data,d={};for(let key in a)d[key]=a[key][i];
   const f=m.f,rec=f.deflect(d.tot,d.q,d.r1-d.r2);
-  m.d=d;m.rec=rec;
+  m.d=d;m.rec=rec;springPanel(j,d,f.Bspec);
   const load=g.loads[j],hand=load.hand,F=load.moment(dir,d.tot,true);
   $('moment'+j).innerHTML=`<div><span>縱向推力</span><b>${fmt(F.Fx,4)} <small>N</small></b></div><div><span>握點力矩</span><b>${fmt(F.grip,4)} <small>N·m</small></b></div><div><span>總偏擺力矩</span><b>${fmt(F.total,4)} <small>N·m</small></b></div>
    <span class="arm">握點 (xₕ, yₕ) = (${hand.x}, ${hand.y}) mm　側推力 ${fmt(F.Fy,2)} N　<span style="display:inline;white-space:nowrap">附加力偶 ${fmt(F.couple,2)} N·m</span></span>`;
   let gaps=[d.d1,d.d2,d.db],R=[d.r1,d.r2,d.q],off=wheels.filter((_,k)=>gaps[k]>0);
   $('status'+j).className='status'+(off.length?' bad':'');
-  $('status'+j).textContent=off.length?off.join('、')+' 離軌':Math.min(...R)<1e-7?'接觸臨界':'三點貼軌';
+  $('status'+j).textContent=off.length?off.join('、')+' 有間隙':Math.min(...R)<1e-7?'接觸臨界':'三點貼軌';
   $('forces'+j).innerHTML=wheels.map((name,k)=>`<div class="${gaps[k]?'bad':''}"><em>${name} 反力</em><b>${fmt(R[k],4)} N</b><small class="${gaps[k]?'bad':''}">間隙 ${fmt(gaps[k],6)} mm</small></div>`).join('');
   $('meas'+j).innerHTML=`<div><small>軌道正矢 mm</small><b>${fmt(V,6)}</b></div><div><small>離軌偏差 mm</small><b class="${d.err?'bad':''}">${fmt(d.err,6)}</b></div><div><small>含撓度偏差 mm</small><b>${fmt(d.raw,6)}</b></div>`;
   if($('rods').open){
@@ -1465,9 +1590,9 @@ function paint(){
    const peak=type=>Math.max(...rec.data.filter(z=>z.e.type===type).map(z=>Math.max(Math.abs(z.Mi),Math.abs(z.Mj))));
    $('beam'+j).textContent='最大絕對彎矩　斜梁 '+fmt(peak('斜梁')/1e3,4)+' N·m　底梁 '+fmt(peak('底梁')/1e3,4)+' N·m　承載板軸力 '+fmt(rec.data.at(-1).N)+' N'
   }
-  let q0=Math.max(0,f.kb*(f.offset+f.fO*d.S-V)),D0=g.D[i]+g.loads[j].moment(dir,d.S);
+  let q0=normalB(f.Bspec,f.bias+f.fO*d.S-V,f.fB),D0=g.D[i]+g.loads[j].moment(dir,d.S);
   if($('steps').open){
-   let dq=d.tot-d.q,dd=d.r1-d.r2,t=(p.q-d.q)/p.k,chi=rec.delta+t;
+   let dq=d.tot-d.q,dd=d.r1-d.r2,t=d.travelB,chi=rec.delta+t;
    let line='';
    let near=rec.rods[f.n-1];
    let rodcalc=near?'<h3>P1 側第 '+f.n+' 支橫桿</h3><p>L = '+fmt(near.e.L,3)+' mm，A = '+fmt(near.e.A,4)+' mm²。由兩端位移差得到 Δ = '+fmt(near.d*1000,6)+' μm。</p><p>N = ('+p.Er+' × '+fmt(near.e.A,4)+' / '+fmt(near.e.L,3)+') × ('+fmt(near.d,10)+') = <b>'+fmt(near.N,5)+' N</b>，σ = '+fmt(near.stress,6)+' MPa。</p>':'';
@@ -1475,7 +1600,7 @@ function paint(){
     let t=curves[j].roots[0],r=curves[j].detail;
     if(!r){let cf=frame(p,j,t),m=margin(cf,g,p),a=g.loads[j].sides[m.dir>0?0:1],S=a.S[m.i],Q=a.L[m.i],delta=cf.fH*p.F+cf.fO*(S-p.F)-cf.fB*Q;
      r=curves[j].detail={t,m,Q,S,delta}}
-    line=`<p>第一個交點在 ${sgn(r.m.dir)} ${fmt(r.m.i*g.step)} m，Q* = ${fmt(r.Q,6)} N。代回 δ + (Qₚ − Q*)/kᴮ = ${fmt(r.delta,7)} + ${fmt((p.q-r.Q)/p.k,7)} = ${fmt(p.gg+g.V[r.m.i],7)} mm，得到 θ ≈ ${fmt(t,4)}°。</p>`
+    line=`<p>第一個交點在 ${sgn(r.m.dir)} ${fmt(r.m.i*g.step)} m，Q* = ${fmt(r.Q,6)} N。代回 δ + tᴮ = ${fmt(r.delta,7)} + ${fmt(stroke(f.Bspec,r.Q),7)} = ${fmt(p.gg+g.V[r.m.i],7)} mm，得到 θ ≈ ${fmt(t,4)}°。</p>`
    }
    $('calc'+j).innerHTML=`<h3>${names[j]}</h3>${momentPlan(hand,F)}<div class="mono">
     <b>推桿與力矩</b>　握點 (${hand.x}, ${hand.y}) mm<br>
@@ -1490,13 +1615,13 @@ function paint(){
     D = M / aₘ − jḦ = ${fmt(d.D,6)} N　端輪反力差 Z = ${fmt(dd,6)} N<br>
     <b>接觸與撓度</b><br>
     fᴴ = ${fmt(f.fH*1000,6)}，fᴼ = ${fmt(f.fO*1000,6)}，fᴮ = ${fmt(f.fB*1000,6)} μm/N<br>
-    K = 1 / (fᴮ + 1/kᴮ) = ${fmt(f.kb,5)} N/mm<br>
+    彈簧隨動區間的等效剛度 K = 1 / (fᴮ + 1/kᴮ) = ${fmt(f.kb,5)} N/mm<br>
     假設兩端貼軌，Q₀ = ${fmt(q0,6)} N<br>
     較小端試算力 = (${fmt(d.S,5)} − ${fmt(q0,5)} − ${fmt(Math.abs(D0),5)}) / 2 = <b class="${d.trial<0?'bad':''}">${fmt(d.trial,6)} N</b><br>
     單側接觸解　總反力 T = ${fmt(d.tot,6)} N<br>
     δ = fᴴF + fᴼ(T − F) − fᴮQ = ${fmt(rec.delta,7)} mm<br>
-    B 伸出量 = (${p.q} − ${fmt(d.q,6)}) / ${p.k} = ${fmt(t,7)} mm<br>
-    右軌正矢 V = ${fmt(V,7)} mm　B 反力降至零時的伸出量 Qₚ / kᴮ = ${fmt(p.q/p.k,7)} mm<br>
+    B 伸縮量 = 限制 (${f.Bspec.q} − ${fmt(d.q,6)}) / ${f.Bspec.k} 於 [−${f.Bspec.back}, +${f.Bspec.out}] = ${fmt(t,7)} mm<br>
+    本體軌正矢 V = ${fmt(V,7)} mm　B 可頂壓伸出量 min(伸出上限, Qₚ / kᴮ) = ${fmt(f.Bspec.reach,7)} mm<br>
     <b>B</b>　Q = ${fmt(d.q,6)} N，δ + tᴮ = ${fmt(chi,7)} mm<br>
     ${d.db>0?'<b class="bad">B 失去接觸</b>　所需位移 '+fmt(p.gg+V+(d.d1+d.d2)/2,7)+' mm − 可達位移 '+fmt(chi,7)+' mm = '+fmt(d.db,7)+' mm<br>':''}
     <b>P1</b>　(${fmt(dq,6)} + (${fmt(dd,6)})) / 2 = ${fmt(d.r1,6)} N<br>
@@ -1512,8 +1637,8 @@ function paint(){
  tickMap();gapDiagram(i);compareNow(i);
  let a=models[0].d,delta=models[0].d.err-models[1].d.err;
  const dm=g.loads[1].moment(dir,models[1].d.tot)-g.loads[0].moment(dir,a.tot);
- $('common').innerHTML=`<p>${sgn(dir)} ${fmt(pos)} m　·　${stage(pos)}　·　右軌高差 ${fmt(-p.C*p.R*g.curv[i],3)} mm　·　${refName()} R = ${radiusFmt(p.R)} m　·　右軌曲率 ${g.railK[i].toExponential(6)} m⁻¹　·　正矢 ${fmt(V,6)} mm</p><p>S = ${p.F} + (${dir*p.hy}) + (${fmt(g.G[i],5)}) − ${fmt(p.m*g.acc[i],5)} = <b>${fmt(a.S,6)} N</b>。日本機減臺灣機的總偏擺力矩差為 <b>${fmt(dm,6)} N·m</b>。兩機各自依輪組反力更新滾阻。下圖從垂直軌面的方向看，橘線為質心到手力作用線的垂直距離。箭頭表示方向，力臂從 mm 換算為 m。</p>`;
- $('caption').innerHTML=`紅色標示側輪離軌，3D 標籤以 μm 顯示間隙。若有間隙，讀值僅用於誤差分析。此刻臺灣機與日本機的離軌偏差相差 <b>${fmt(Math.abs(delta)*1000,4)} μm</b>。`;
+ $('common').innerHTML=`<p>${sgn(dir)} ${fmt(pos)} m　·　${stage(pos)}　·　${stationRail(g,i)}（${railName(railMode)}配置）相對高差 ${fmt(-p.C*p.R*g.curv[i]*g.body[i],3)} mm　·　${refName()} R = ${radiusFmt(p.R)} m　·　本體軌曲率 ${g.railK[i].toExponential(6)} m⁻¹　·　正矢 ${fmt(V,6)} mm</p><p>S = ${p.F} + (${dir*p.hy}) + (${fmt(g.G[i],5)}) − ${fmt(p.m*g.acc[i],5)} = <b>${fmt(a.S,6)} N</b>。日本機減臺灣機的總偏擺力矩差為 <b>${fmt(dm,6)} N·m</b>。兩機各自依輪組反力更新滾阻。下圖從垂直軌面的方向看，橘線為質心到手力作用線的垂直距離。箭頭表示方向，力臂從 mm 換算為 m。</p>`;
+ $('caption').innerHTML=`紅色標示軌側量測輪與鋼軌間的間隙，未模擬軌頂行走輪脫軌，3D 標籤以 μm 顯示間隙。若有間隙，讀值僅用於誤差分析。此刻臺灣機與日本機的離軌偏差相差 <b>${fmt(Math.abs(delta)*1000,4)} μm</b>。`;
  drawScenes()
 }
 
@@ -1542,15 +1667,15 @@ function events(){
 function plot(){
  if(!valid)return;
  let k=$('metric').value,critical=k==='crit';
- let what={moment:[['握點力矩','#7838a2','grip'],['總偏擺力矩','#075e76','total']],crit:[['較小端試算力','#00685f']],force:[['P1','#00756b','r1'],['P2','#3869a6','r2'],['B','#bd7013','q']],gap:[['P1','#ce3934','d1'],['P2','#3869a6','d2'],['B','#bd7013','db']],err:[['離軌偏差','#c13d35','err'],['含撓度偏差','#0c746c','raw']]}[k];
+ let what={travelB:[['B 輪伸縮','#00685f','travelB'],['伸出上限','#aa5500','out'],['壓縮下限','#356198','back']],moment:[['握點力矩','#7838a2','grip'],['總偏擺力矩','#075e76','total']],crit:[['較小端試算力','#00685f']],force:[['P1','#00756b','r1'],['P2','#3869a6','r2'],['B','#bd7013','q']],gap:[['P1','#ce3934','d1'],['P2','#3869a6','d2'],['B','#bd7013','db']],err:[['離軌偏差','#c13d35','err'],['含撓度偏差','#0c746c','raw']]}[k];
  $('legend').innerHTML=(critical?'前後行走全程　':sgn(dir)+'　')+what.map(([n,c])=>'<b style="color:'+c+'">━ '+n+'</b>').join('　　 ');
  if(critical&&!curves.length){each.forEach(id=>$('chart'+id).textContent='搜尋中…');return}
  let max=0,min=0;
  let lines=models.map((m,id)=>what.map(([name,c,key])=>{
   const data=(dir>0?m.plus:m.minus).data;
-  let vals=critical?curves[id].vs.map(z=>z.v):k==='moment'?data.tot:data[key],v=[];
+  let constant=(key==='out'||key==='back');let vals=constant?data.travelB:critical?curves[id].vs.map(z=>z.v):k==='moment'?data.tot:data[key],v=[];
   for(let i=0;i<vals.length;i+=critical?1:20){
-   let y=k==='moment'?g.loads[id].moment(dir,vals[i],true)[key]:vals[i];max=Math.max(max,y);min=Math.min(min,y);
+   let y=constant?(key==='out'?models[id].f.Bspec.out:-models[id].f.Bspec.back):k==='moment'?g.loads[id].moment(dir,vals[i],true)[key]:vals[i];max=Math.max(max,y);min=Math.min(min,y);
    v.push({x:i/(vals.length-1),y})
   }
   return {v,c}
@@ -1589,7 +1714,7 @@ function exportLoad(id,run,i){
 }
 function download(){
  if(!valid)return;stay();
- let rows=['\ufeff機型,行走,里程_m,參考線曲率_1每m,右軌曲率_1每m,半徑基準,超高_mm,角度_deg,卸載角_deg,每側桿數,橫桿直徑_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,正矢_mm,離軌偏差_mm,含撓度偏差_mm,含撓度讀值_mm,底梁撓度_mm,接觸狀態,力矩_Nm,較小端試算力_N,'+loadHeaders+','+Object.keys(p).map(k=>'設定_'+k).join(',')];
+ let rows=['\ufeff機型,行走,里程_m,參考線曲率_1每m,本體軌曲率_1每m,半徑基準,本體軌相對高差_mm,角度_deg,卸載角_deg,每側桿數,橫桿直徑_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,正矢_mm,離軌偏差_mm,含撓度偏差_mm,含撓度讀值_mm,底梁撓度_mm,接觸狀態,力矩_Nm,較小端試算力_N,'+bHeaders+','+loadHeaders+','+Object.keys(p).map(k=>'設定_'+k).join(',')];
  let settings=Object.values(p).join(',');
  for(let id of each){
   let m=models[id],crit=curves[id]?.roots.map(x=>fmt(x,5)).join(' / ')||'無交點';
@@ -1597,11 +1722,11 @@ function download(){
    let a=run.data;
    for(let t=0;t<g.n;t+=5){
     let i=run.s>0?t:g.n-1-t;
-    rows.push([names[id],sgn(run.s),fmt(i*g.step),g.curv[i].toExponential(7),g.railK[i].toExponential(7),refName(),fmt(-p.C*g.curv[i]*p.R,6),p.theta,crit,m.f.n,m.f.dia,...[a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],g.V[i],a.err[i],a.raw[i],g.V[i]+a.raw[i],a.delta[i]].map(x=>fmt(x,9)),a.d1[i]+a.d2[i]+a.db[i]>0?'離軌':'貼軌',fmt(g.loads[id].moment(run.s,a.tot[i]),9),fmt(a.trial[i],9),exportLoad(id,run,i),settings].join(','))
+    rows.push([names[id],sgn(run.s),fmt(i*g.step),g.curv[i].toExponential(7),g.railK[i].toExponential(7),refName(),fmt(-p.C*g.curv[i]*p.R*g.body[i],6),p.theta,crit,m.f.n,m.f.dia,...[a.r1[i],a.r2[i],a.q[i],a.d1[i],a.d2[i],a.db[i],g.V[i],a.err[i],a.raw[i],g.V[i]+a.raw[i],a.delta[i]].map(x=>fmt(x,9)),a.d1[i]+a.d2[i]+a.db[i]>0?'離軌':'貼軌',fmt(g.loads[id].moment(run.s,a.tot[i]),9),fmt(a.trial[i],9),bRecord(g,run,i,m.f.Bspec),exportLoad(id,run,i),settings].join(','))
    }
   }
  }
- let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v22_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v23_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('param').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('param').textContent='桿件與施力　'+($('advanced').hidden?'＋':'−')};
 for(let k in p)$(k).onchange=()=>{
@@ -1616,7 +1741,7 @@ $('start').onclick=()=>setpos(dir>0?0:1100);
 $('fw').onclick=()=>setdir(1);$('rv').onclick=()=>setdir(-1);
 $('mid').onclick=()=>{pos=p.orient===1?800:300;angle(68)};
 $('twin').onclick=()=>{p.n1=p.n0;p.d1=p.d0;hydrate();rebuild()};
-$('reset').onclick=()=>{stay();$('bendLevel').value=1;p={...def};pos=800;dir=1;$('metric').value='gap';$('rate').value='1';view.fixed=true;shot=null;$('motionMark').checked=$('loadMark').checked=$('labels').checked=view.labels=true;hydrate();rebuild();camera('iso')};
+$('reset').onclick=()=>{stay();$('bendLevel').value=1;p={...def};railMode=1;pos=300;dir=1;$('metric').value='gap';$('rate').value='1';view.fixed=true;shot=null;$('motionMark').checked=$('loadMark').checked=$('labels').checked=view.labels=true;hydrate();rebuild();camera('iso')};
 $('metric').onchange=()=>{plot();paint()};
 $('bigger').onclick=()=>{view.zoom=clamp(view.zoom*1.17,.58,fixedView()?1.8:3);drawScenes()};
 $('smaller').onclick=()=>{view.zoom=clamp(view.zoom/1.17,.58,3);drawScenes()};
@@ -1665,7 +1790,7 @@ function drawMap(){
  start.sort((a,b)=>dir*(a.a-b.a));
  const earliest=start[0];
  $('replayGap').disabled=!earliest;
- $('replayGap').textContent=replay?'停止慢看':earliest?'慢看離軌':'全程貼軌';
+ $('replayGap').textContent=replay?'停止慢看':earliest?'慢看間隙':'全程貼軌';
  $('closeView').innerHTML=each.map(id=>{
   let {value,j,index}=extremes[id],first=start.find(e=>e.id===id);
   return `<div class="watch" id="watch${id}"><div class="wTitle"><b>${names[id]}</b><span id="flag${id}"></span></div>
@@ -1737,7 +1862,7 @@ function tickMap(){
   anyOff=anyOff||off;
   const active=wheels.filter((n,j)=>gaps[j]>0);
   $('watch'+id).classList.toggle('open',off);
-  $('flag'+id).textContent=off?active.join('、')+' 離軌':Math.min(d.q,d.r1,d.r2)<1e-7?'接觸臨界':'三點貼軌';
+  $('flag'+id).textContent=off?active.join('、')+' 有間隙':Math.min(d.q,d.r1,d.r2)<1e-7?'接觸臨界':'三點貼軌';
   $('reading'+id).textContent=off?(active.length>1?'最大 ':active[0]+' ')+(mx<.00001?'<0.01':fmt(mx*1000,2))+' μm':'間隙 0 μm';
   let items='<rect x="4" y="79" width="202" height="15" rx="3" fill="#b3c1c9"/><path d="M5 78H205" stroke="#425e71" stroke-width="3"/>';
   for(let [j,cx] of [[1,31],[2,105],[0,179]]){
@@ -1752,7 +1877,7 @@ function tickMap(){
  $('traveller20').setAttribute('fill',anyOff?'#c72b24':'#00685f');
  $('ruler20').setAttribute('transform',`translate(${x} 0)`);
  $('station').setAttribute('aria-valuetext',fmt(pos,3)+' 公尺，'+stage(pos));
- $('playState').textContent=replay?'慢看離軌　'+sgn(dir)+'　'+fmt(pos,3)+' m':anyOff?'紅框標出間隙，極小值保留可見寬度。':'拖曳路線圖可移動兩台儀器。';
+ $('playState').textContent=replay?'慢看間隙　'+sgn(dir)+'　'+fmt(pos,3)+' m':anyOff?'紅框標出間隙，極小值保留可見寬度。':'拖曳路線圖可移動兩台儀器。';
 }
 function selectMapPoint(e){
  const r=$('trajectory').getBoundingClientRect();
@@ -1785,17 +1910,25 @@ $('replayGap').onclick=()=>{
  $('replayGap').textContent='停止慢看';
  setpos(from,false);beginRun();document.querySelector('.transit').scrollIntoView({block:'start',behavior:'smooth'})
 };
+let runEnd=NT;
 function beginRun(){
+ $('segmentNotice').textContent='';
+ runEnd=(dir>0?[50,550,1050,NT]:[1050,550,50,0]).find(x=>(x-pos)*dir>1e-7)??(dir>0?NT:0);
  cancelAnimationFrame(frameId);$('play').textContent='Ⅱ　暫停';clock=pos;last=performance.now();running=true;frameId=requestAnimationFrame(animate)
 }
 function animate(now){
  if(!running)return;
  if(now-last>30){
   const dt=Math.min((now-last)/1000,.24);last=now;
-  const speed=replay?replay.speed:p.v*+$('rate').value,end=replay?replay.end:dir>0?1100:0;
+  const speed=replay?replay.speed:p.v*+$('rate').value,end=replay?replay.end:runEnd;
   clock=clamp(clock+dir*dt*speed,0,1100);
   if((clock-end)*dir>=0){
-   stay();setpos(end,false);return
+   stay();setpos(end,false);
+   if([50,550,1050].includes(end)){
+    const target=placement(p,end+dir*.025,railMode)===1?'右軌':'左軌';
+    $('segmentNotice').textContent=end===550?'550 m 反曲點分段停車。下一段把本體改放在'+target+'，按播放另起一段。':end+' m 直線與曲線分界。已分段停車，按播放開始下一段。'
+   }
+   return
   }
   setpos(clock,false)
  }
@@ -1813,6 +1946,8 @@ window.addEventListener('resize',()=>{if(valid){drawMap();paint()}});
 const initialQuery=new URLSearchParams(location.search);
 const inputR=Number(initialQuery.get('R')||initialQuery.get('r'));
 if(Number.isFinite(inputR)&&inputR>=300&&inputR<=20000)p.R=inputR;
+if(initialQuery.get('rail')==='outer')railMode=-1;
+if(initialQuery.get('couple')==='-1')p.M=-1;
 if(initialQuery.get('ref')==='rail')p.reference=0;
 if(initialQuery.get('couple')==='0')p.M=0;
 if(initialQuery.get('cant')==='0')p.C=0;
@@ -1854,7 +1989,7 @@ function gapDiagram(i){
 
 $('rodCsv').onclick=()=>{
  if(!valid)return;stay();
- let rows=['\ufeff機型,方向,里程_m,角度_deg,設定半徑_m,半徑基準,每側支數,端點,橫桿編號,直徑_mm,彈性模數_MPa,桿長_mm,沿軌位置_mm,底梁橫移_mm,斜梁橫移_mm,伸縮_um,軸力_N,正應力_MPa,狀態,'+loadHeaders];
+ let rows=['\ufeff機型,方向,里程_m,角度_deg,設定半徑_m,半徑基準,每側支數,端點,橫桿編號,直徑_mm,彈性模數_MPa,桿長_mm,沿軌位置_mm,底梁橫移_mm,斜梁橫移_mm,伸縮_um,軸力_N,正應力_MPa,狀態,'+bHeaders+','+loadHeaders];
  for(let j of each){
   let m=models[j],f=m.f;
   for(let run of [m.plus,m.minus]){
@@ -1862,7 +1997,7 @@ $('rodCsv').onclick=()=>{
    for(let k=0;k<g.n;k+=20){
     let i=run.s>0?k:g.n-1-k;
     let rec=f.deflect(a.tot[i],a.q[i],a.r1[i]-a.r2[i]);
-    const extra=exportLoad(j,run,i);
+    const extra=bRecord(g,run,i,f.Bspec)+','+exportLoad(j,run,i);
     for(let z of rec.rods){
      let e=z.e;
      rows.push([names[j],sgn(run.s),fmt(i*g.step),p.theta,p.R,refName(),f.n,e.side>0?'P1':'P2',e.num,f.dia,p.Er,fmt(e.L,7),fmt(f.pts[e.i].x,7),fmt(rec.u[e.i*3+1],11),fmt(rec.u[e.j*3+1],11),fmt(z.d*1000,9),fmt(z.N,9),fmt(z.stress,9),Math.abs(z.N)<1e-6?'零':z.N>0?'拉伸':'壓縮',extra].join(','))
@@ -1871,7 +2006,7 @@ $('rodCsv').onclick=()=>{
   }
  }
  let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
- link.href=url;link.download='TW_JP_rods_v22_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='TW_JP_rods_v23_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
 </script></body></html>
