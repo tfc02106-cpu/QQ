@@ -25,7 +25,7 @@
 <div class="position"><input type="number" id="s" value="800" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">下半 S</button><button data-to="800" id="s2">上半 S</button></div>
 <div class="timeline"><div class="trackbg"><span>直</span><span id="l1"></span><span id="l2"></span><span>直</span></div><svg id="map" aria-hidden="true"></svg><div id="cursor"></div><input id="station" type="range" min="0" max="1100" step=".025" value="800" aria-label="沿線里程"></div>
 </div></section>
-<div class="toolbar"><div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button><label class="row"><input id="labels" type="checkbox" checked>標示</label></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
+<div class="toolbar"><div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button><label class="row"><input id="labels" type="checkbox" checked>標示</label></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
 <div id="warn" hidden></div>
 <div class="cols" id="models"></div>
 <div class="caption" id="caption"></div>
@@ -219,7 +219,7 @@ mm⁴。上下梁取 400、250,000，斜梁取 100、3,500，承載板取
 <p>質量 71 kg，偏擺慣量 24 kg·m²，ρ = 0.5。預壓 100 N，中央輪初始力 14
 N，剛度 30 N/mm，裝配偏差為零。右軌為本體軌，先右後左，半徑 6,250
 m，超高峰值 180 mm，速率 1 m/s，每步 0.025 m。</p>
-<p>握點位於質心的負 y 方向 628 mm，沿軌偏距為零。前進手施力偶 −1
+<p>本算例的等效握點位於質心的負 y 方向 628 mm，沿軌偏距為零。前進手施力偶 −1
 N·m，後退改為 +1 N·m。橫向推力與對軌預壓偏距均為零。滾阻係數均為
 0.003，軌頂總阻力 0.2 N，兩個阻尼為 30 與 8 N·s/m。</p>
 <h1 id="預設算例與數值核對">09　預設算例與數值核對</h1>
@@ -252,7 +252,7 @@ mm，先右後左時均在上半 S。反轉彎道順序，位置改為下半 S�
 時兩台都貼軌。兩機相差的角度取決於共同設定，無法由橫桿支數直接推定實機優劣。</p>
 </article></details>
 <details id="modelsInfo" class="card"><summary>機型與手冊對照<span>實機外形與模型假設</span></summary><div class="inside">
-<div class="cols"><div><h3>台灣銀色機</h3><p>直立推把設於兩軌中央的銀色方梁上，連桿角縮小時隨可用空間避開儀器箱，儀器箱上方裝有顯示器。依現場照片可辨識的細桿，預設每側配置 3 支橫桿。</p></div>
+<div class="cols"><div><h3>台灣銀色機</h3><p>推桿底座固定在兩軌中央的銀色方梁上，頂端的黑色握把與方梁平行。從「沿軌看」可對照握把與儀器箱上方顯示器的位置。依現場照片可辨識的細桿，預設每側配置 3 支橫桿。</p></div>
 <div><h3>日本乳白色機</h3><p>乳白色架體以雙圓管橫跨兩軌，搭配斜把、藍色儀器箱與橘色接頭。依現場照片可辨識的細桿，預設每側配置 6 支橫桿。</p></div></div>
 <p>前後半架以鏡像配置，等距分桿。可在「桿件與施力」改變每側桿數，或選「相同桿數」檢查兩組解。兩側的控制箱、握把及跨軌梁按照片區分，力學上共用等效施力點與截面，便於單獨比較橫桿的影響。</p>
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。此處固定右軌跨過兩段反向曲線，前後行走是獨立的力學試算。</p>
@@ -426,7 +426,7 @@ function travel(p,f,g,s){
 }
 
 const T=THREE, vec=(...args)=>new T.Vector3(...args);
-let view={az:.38,el:.67,zoom:1.035,mode:'iso',labels:true};
+let view={az:.68,el:.67,zoom:1.035,mode:'iso',labels:true};
 const mats={},boxGeo=new T.BoxGeometry(),cylGeo=new T.CylinderGeometry(1,1,1,20),sphereGeo=new T.SphereGeometry(1,12,8);
 function mat(c){return mats[c]??=new T.MeshStandardMaterial({color:c,roughness:.61,metalness:.12})}
 function put(parent,geo,color,x,y,z){
@@ -572,9 +572,12 @@ class Model{
    pipe(unit,0xd5b77f,18,[-wh-32,147,zm+30],[83,168,-500]);
    cyl(unit,black,-wh-32,166,zm+30,18,92,'z')
   }else{
-   box(unit,shade,0,113,(zm+outer)/2,103,86,len);box(unit,cap,0,158,(zm+outer)/2,103,7,len);
+   // The silver crossbeam continues under the push post even at the smallest frame angles.
+   const endZ=Math.max(55,zm);
+   box(unit,shade,0,113,(endZ+outer)/2,103,86,endZ-outer);
+   box(unit,0xb3c3d1,0,158,(endZ+outer)/2,103,7,endZ-outer);
    box(unit,bright,0,113,-525,141,104,74);box(unit,orange,0,113,-571,120,86,26);
-   let mid=zm+f.b*.51,boxd=clamp(f.b*.84,194,327);
+   let boxd=clamp(f.b*.84,194,327),mid=Math.max(zm+f.b*.51,boxd/2+145);
    box(unit,ink3,0,162,mid,L*.85,44,boxd);
    box(unit,shell,0,216,mid,L*.72,74,boxd-23);
    for(let x of [-1,1])for(let z of [-1,1])cyl(unit,steel3,x*L*.44,204,mid+z*boxd*.45,12,134);
@@ -591,12 +594,25 @@ class Model{
    box(tablet,0x89c7d1,-28,28,15,88,12,2);
    for(let k=0;k<3;k++)box(tablet,0x699ea8,-14,3-15*k,15,116,5,2);
    wire(unit,ink3,6,[[-197,666,mid],[-205,509,mid+30],[-160,414,mid+20]]);
-   wire(unit,ink3,7,[[L*.42,266,mid],[L*.53,210,mid],[L*.44,174,zm-60],[45,161,zm-95]]);
-   const hz=Math.min(0,zm-72),xx=0; // Keep the upright on the bridge, clear of the case at acute angles.
-   box(unit,ink3,0,184,hz,74,44,68);
-   pipe(unit,shell,19,[0,183,hz],[xx,837,hz]);pipe(unit,steel3,24,[0,184,hz],[xx*.34,402,hz]);
-   cyl(unit,shell,xx,837,hz,23,397,'x');
-   for(let s of [-1,1])cyl(unit,black,xx+s*134,837,hz,27,158,'x')
+   const portZ=Math.max(100,Math.min(zm-95,mid-boxd/2-40));
+   wire(unit,ink3,7,[[L*.42,266,mid],[L*.53,210,mid],[L*.44,174,portZ+35],[45,161,portZ]]);
+   // Taiwan unit: local x runs along the rails, y is up, z runs between the rails.
+   const post=this.pushPost=group(unit,0,161.5,0);
+   box(post,steel3,0,6,0,84,12,78);
+   for(const x of [-31,31])for(const z of [-29,29])cyl(post,ink3,x,15,z,5,6);
+   cyl(post,bright,0,32,0,25,40);
+   box(post,shade,0,59,0,48,25,52);
+   cyl(post,steel3,0,60,0,10,62,'x');
+   const gripY=837-post.position.y;
+   cyl(post,shell,0,201,0,20,265);
+   cyl(post,bright,0,333,0,26,18);
+   pipe(post,ink3,5,[17,333,0],[36,348,0]);
+   pipe(post,shell,16,[0,334,0],[0,gripY,0]);
+   this.grip=cyl(post,shell,0,gripY,0,19,397,'z');
+   for(const side of [-1,1]){
+    cyl(post,black,0,gripY,side*134,23,158,'z');
+    for(const z of [58,68,200,210])cyl(post,0x0e171e,0,gripY,side*z,25,5,'z');
+   }
   }
   this.flex=group(this.g);
   this.fparts=f.bars.map(e=>{
@@ -612,12 +628,18 @@ class Model{
   let flex=view.mode==='flex',low=view.mode==='low',cam=this.cam;
   let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/view.zoom;
   cam.left=-span/2;cam.right=-cam.left;cam.top=span*h/(2*w);cam.bottom=-cam.top;
-  let pivot=vec(0,flex?110:low?35:140,flex?686-f.b/2:45),dist=6100;
+  const aligned=view.mode==='top'||view.mode==='along';
+  let pivot=vec(0,aligned?(view.mode==='along'?330:0):flex?110:low?35:140,aligned?0:flex?686-f.b/2:45),dist=6100;
   cam.position.copy(pivot).add(vec(Math.sin(view.az)*Math.cos(view.el),Math.sin(view.el),Math.cos(view.az)*Math.cos(view.el)).multiplyScalar(dist));
   cam.lookAt(pivot);cam.updateProjectionMatrix();
   this.flex.visible=flex;this.base.visible=!flex;this.ground.visible=!low;
   let C=-p.C*g.curv[i]*p.R,x=i*g.step;
   this.base.rotation.x=Math.atan2(C,1435);
+  // For inspection, reference the track plane so cant cannot offset the projected grip.
+  if(aligned){
+   cam.position.applyQuaternion(this.base.quaternion);
+   cam.quaternion.premultiply(this.base.quaternion);
+  }
   for(let {tie,k} of this.ties){
    let a=k*550-(x*1000)%550;tie.position.x=a;tie.position.z=.0005*g.curv[i]*a*a;tie.rotation.y=-g.curv[i]*a*.001
   }
@@ -654,6 +676,10 @@ class Model{
    let [X,Y]=xy(v),loss=gaps[j]>0,col=loss?'#c63230':j===2?'#9c5313':j===3?'#43566d':'#00685f';
    let bx=clamp(X+(X-w/2)*.18,width/2+5,w-width/2-5),by=clamp(Y+(Y>h*.5?42:-40),20,h-20);
    if(j===3&&view.mode==="iso")bx=clamp(X+95,width/2+5,w-width/2-5);
+   if(view.mode==='along'&&Math.abs(view.az-Math.PI/2)<.05){
+    bx=clamp(X+(j===3?1:-1)*(width/2+22),width/2+5,w-width/2-5);
+    by=clamp(Y+(j===0?18:j===1?-18:0),20,h-20);
+   }
    for(let a of taken)if(Math.abs(a[0]-bx)<width+2&&Math.abs(a[1]-by)<34)by=clamp(a[1]+(a[1]<h*.5?37:-37),20,h-20);
    taken.push([bx,by]);
    let label=labs[j]+'  '+(loss?(gaps[j]<.00001?'&lt;0.01':fmt(gaps[j]*1e3,2))+' μm':fmt(loads[j],2)+' N');
@@ -706,9 +732,12 @@ function setpos(x,stop=true){if(stop)stay();pos=clamp(Math.round(x*40)/40,0,NT);
 function setdir(s){stay();dir=s;plot();paint()}
 function angle(t){p.theta=+clamp(t,40,85).toFixed(3);$('theta').value=p.theta;$('slider').value=p.theta;rebuild()}
 function camera(mode){
- view.mode=mode;view.el=mode==='iso'?.67:mode==='low'?-.52:1.5707;view.az=mode==='iso'?.38:mode==='low'?-.27:0;view.zoom=mode==='iso'?1.035:1;
+ view.mode=mode;
+ view.el=mode==='along'?.23:mode==='iso'?.67:mode==='low'?-.52:1.5707;
+ view.az=mode==='along'?Math.PI/2:mode==='iso'?.68:mode==='low'?-.27:0;
+ view.zoom=mode==='along'?1.24:mode==='iso'?1.035:1;
  document.querySelectorAll('[data-mode]').forEach(el=>el.classList.toggle('sel',el.dataset.mode===mode));
- $('guide').innerHTML=mode==='flex'?'<span class="tension">橙色受拉</span>　<span class="compression">藍色受壓</span>　變形放大 100 倍':mode==='low'?'隱藏鋼軌，顯示軌頂大輪與軌側直軸輪':'拖曳旋轉，滾輪縮放，雙擊復位';
+ $('guide').innerHTML=mode==='flex'?'<span class="tension">橙色受拉</span>　<span class="compression">藍色受壓</span>　變形放大 100 倍':mode==='top'?'垂直軌面俯視，兩軌高差可切換至立體檢視':mode==='along'?'沿鋼軌看推桿與跨軌梁，視角隨軌面傾斜':mode==='low'?'隱藏鋼軌，顯示軌頂大輪與軌側直軸輪':'拖曳旋轉，滾輪縮放，雙擊復位';
  drawScenes()
 }
 function segment(x){return (x<50||x>1050)?'直線':x===550?'反曲點':x<550?'下半 S':'上半 S'}
