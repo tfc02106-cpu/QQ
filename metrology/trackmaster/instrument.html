@@ -19,8 +19,8 @@ main{grid-template-columns:minmax(0,1fr) 374px;padding:12px 1.5%;gap:12px}header
 <h3>軌頂下方 14 mm</h3><p>手冊本冊第 8 頁以當地軌頂下方 14 mm 為鋼軌內側量測基準。開啟「軌頂下 14 mm」可查看標示。</p>
 <h3>鋼軌內側的直立滾輪</h3><p>點選「內側三滾輪 V」可近看中央輪組。模型以這組側輪示意方向不整的量測，並將其合力記為 B 點反力。滾輪的尺寸與安裝位置為示意。</p>
 <h3>軌頂的橫軸行走輪</h3><p>行走輪在鋼軌頂面滾動。側輪間隙表示輪組離開鋼軌內側，這項間隙無法用來判定行走輪是否離開軌頂。</p></dialog><dialog id="ref"><div class="bar"><h2>本體與輪體支架</h2><button onclick="ref.close()">關閉 ×</button></div><p>右側為本體支架，左側為輪體支架。</p><p>原廠手冊第 4 頁（PDF 第 8 頁）標示本體全長 2,280 mm，中央至前後基準點各 1,000 mm，輪體支架長 590 mm。標準軌距 1,435 mm 取兩側鋼軌內緣間距，第 8 頁說明量測輪的量測點位於軌頂下方 14 mm。</p><p>第 10 頁以輪體側為水平基準。平面扭曲 F 由兩處水平讀值相減得到，F = C₂ − C₁。背距由軌距扣除相應的輪緣槽寬度求得。圖中 S 是為方便辨識距離感測器所加的代號。</p></dialog>
-<script src="./three.min.js"></script><script>
-const T=THREE,V=(...p)=>new T.Vector3(...p),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,20000),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+<script src="./three.min.js"></script><script src="./renderer.js"></script><script>
+const T=THREE,V=(...p)=>new T.Vector3(...p),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,20000),r=trackRenderer({canvas:cv,antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio,2));scene.add(new T.HemisphereLight(0xf5fbff,0xc0cfdf,1.85));let sun=new T.DirectionalLight(0xfff9ef,2.05);sun.position.set(-3,7,4);scene.add(sun)
 let track=new T.Group(),body=new T.Group(),group=track;scene.add(track,body);
 const metal=0xb3c2cb,steel=0x728698,dark=0x253d50,black=0x14232f,light=0xe4eaed,orange=0xf79532,up=V(0,1,0)

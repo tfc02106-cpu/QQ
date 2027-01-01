@@ -278,7 +278,7 @@ Eₛ 均為 70 GPa，A 與 Aₛ 均為 100 mm²，Iᵣ = 3,500 mm⁴，e₀ = 1.
 <p>本頁為對稱、鉸接、小斜率的準靜態近似，保留斜桿初始彎曲及高度變化。忽略摩擦、偏心、承載板挫屈、底梁軸力造成的二階效應及接頭彎矩。遇到載重極限時只顯示停止前的計算值。67.315°
 是這組算例的反力門檻，實機的接觸力與結構安全須另外驗證。</p>
 <p class="muted">理論參考　<a href="https://vtechworks.lib.vt.edu/bitstream/handle/10919/102306/Ch11_Buckling_Columns_Plates.pdf">Virginia Tech，Aerospace Structures，第 11 章</a>，雙桿桁架與初始彎曲柱。</p></details></main>
-<script src="./three.min.js"></script><script>
+<script src="./three.min.js"></script><script src="./renderer.js"></script><script>
 const $=id=>document.getElementById(id),rad=Math.PI/180,teal='#006f6a',rust='#b44c18',ink='#193447'
 const text=(x,y,s,c=ink,f=15,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+f+'" font-weight="550" text-anchor="'+a+'">'+s+'</text>'
 const line=(x,y,X,Y,c,w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
@@ -413,7 +413,7 @@ render();if(u<1)anim=requestAnimationFrame(step);else stop()}
 anim=requestAnimationFrame(step)}
 $('run').onclick=()=>play(false);$('sweep').onclick=()=>play(true);let current=null,boundary=null,lastParams='',gpu
 function build3(){
-const T=THREE,scene=new T.Scene(),view=$('three'),cam=new T.OrthographicCamera(-1,1,1,-1,.01,100),web=new T.WebGLRenderer({alpha:true,antialias:true}),V=(...x)=>new T.Vector3(...x)
+const T=THREE,scene=new T.Scene(),view=$('three'),cam=new T.OrthographicCamera(-1,1,1,-1,.01,100),web=trackRenderer({alpha:true,antialias:true}),V=(...x)=>new T.Vector3(...x)
 view.prepend(web.domElement);web.setPixelRatio(Math.min(devicePixelRatio,2));scene.add(new T.HemisphereLight(0xffffff,0xc0cdda,2.0));let sun=new T.DirectionalLight(0xfff7ea,2.1);sun.position.set(3,6,5);scene.add(sun)
 let model=new T.Group();scene.add(model)
 let az=.22,el=1.04,zoom=1
@@ -972,7 +972,7 @@ if(bad||p.z.limit){for(let id of ['m10','live10','bMsg'])el(id).textContent='超
 live13(p);actual14(p);if(stage3)stage3.draw()
 }
 function buildBend3(){
-const T=THREE,V=(...a)=>new T.Vector3(...a),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,90000),canvas=el('bCanvas'),r=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+const T=THREE,V=(...a)=>new T.Vector3(...a),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,90000),canvas=el('bCanvas'),r=trackRenderer({canvas,antialias:true,alpha:true})
 r.setPixelRatio(Math.min(devicePixelRatio,1.6))
 let track=new T.Group(),body=new T.Group(),group=track,sun=new T.DirectionalLight(0xfffaf3,2.2)
 sun.position.set(-3,7,4);scene.add(track,body,new T.HemisphereLight(0xffffff,0xcad7de,1.95),sun)
