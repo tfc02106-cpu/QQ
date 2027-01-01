@@ -213,6 +213,101 @@
 @media(max-width:940px){#twoSprings{grid-template-columns:1fr;gap:6px}.springFields label{font-size:13px}.selectorRow .grow{display:none}.springRead{padding:10px}.springStats{font-size:14px}}
 @media(max-width:700px){.selectorRow{gap:7px}.selectorRow button{font-size:13px;padding:6px 9px}.selectorRow .overviewLink{font-size:12px;padding:5px 6px;margin-left:auto}#railStatus{order:3;width:100%;font-size:14px}.manualNote{font-size:12px}.springBox output{font-size:12px}.springFields label{font-size:12px}.springBox small{font-size:11px}.springFields input{font-size:14px;padding:4px}.springRead .row{font-size:13px}#springSet .row{gap:5px 6px}#springSet .row>.grow{flex-basis:100%;height:0}#springSet button{font-size:12px;padding:3px 5px}.springStats small{font-size:11.5px}.springStats{font-size:14px}.springStats div{padding-left:5px}.springRead svg{min-height:60px}#twoSprings .springFields small{display:block}#twoSprings .row{justify-content:space-between}#caseResults .inside{padding:10px}.caseValue b{font-size:13px}#caseTable{max-height:460px;overflow:auto}#caseTable th{position:sticky;top:0;z-index:1}.selectorRow .overviewLink{white-space:normal}#models .modeltop .small{display:none}#caseTable td:first-child{position:sticky;left:0;background:#fff}#caseTable th:first-child{position:sticky;left:0;z-index:2}}
 @media(max-width:375px){#springSet button{font-size:11px}#twoSprings .springFields label{font-size:11px}.springBox output{font-size:11px}.springRead{padding:8px}.springStats{font-size:12px}.selectorRow .overviewLink{margin-left:0}#twoSprings .springFields input{padding:3px}}
+.gapHead{gap:8px 12px}.gapHead h2{font-size:20px}
+.gapHead button,.gapInfo select{font-size:14px;min-height:32px;padding:4px 10px}
+.gapHead>button{color:#065d5a}
+#gapSetup{font-size:14px;color:#70400e}
+.gapInfo{margin:6px 0 11px;font-size:13px;color:#425e6c}
+#gapContext{flex:1 1 490px}.gapInfo .grow{display:none}
+.gapInfo label{font-size:13px}.gapInfo select{font-size:13px;min-height:28px}
+.gapRail{display:flex;align-items:center;gap:8px;margin-top:9px;color:#506876;font-size:13px}
+.gapRail input{flex:1;min-width:0;cursor:ew-resize}
+.gapRail span{white-space:nowrap}
+.bendPanel{grid-template-columns:minmax(0,.82fr) minmax(0,2fr);gap:12px;margin-top:8px}
+.bendPanel .trackbg span{font-size:11px}
+#bendPanel .lane .trackbg{grid-template-columns:24px 1fr 1fr 24px}
+#bendPanel .legend20{font-size:12px;gap:4px 9px}
+#closeView{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.watch{background:#f8fbfc;padding:10px 12px;gap:6px;justify-content:flex-start}
+.watch .wTitle{font-size:16px;flex-wrap:wrap;gap:3px 6px}
+.watch .wTitle span{font-size:14px}
+.watch.open{background:#fffaf8;border-color:#e8ac9c}
+.watch.open .wTitle span{color:#ac2b1e}
+.watch svg{display:block;flex:none;max-height:none}
+.watch .magnifier{width:100%;height:auto;overflow:visible}
+.gapNumbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:4px}
+.gapNumbers>div{border-radius:5px;padding:3px 1px;color:#04695e;background:#e6f4ef}
+.gapNumbers>div.loss{color:#ab251b;background:#ffe4dc}
+.gapNumbers b,.gapNumbers span{display:block;white-space:nowrap}
+.gapNumbers b{font-size:16px}
+.gapNumbers span{font-size:12px}
+.trace{cursor:crosshair;touch-action:pan-y;user-select:none}
+.watch .trace{height:47px;width:100%}
+.traceAxis{display:flex;align-items:center;justify-content:space-between;color:#496372;font-size:11px;line-height:1}
+.watch .gapLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:1px}
+.watch .gapLinks button{font-size:12px;line-height:1.35;padding:3px 1px;white-space:normal}
+.watch .gapLinks b{display:block;font-size:13px;font-weight:600;white-space:nowrap}
+.watch .noGap{grid-column:1/-1;text-align:center;align-self:center;font-size:13px;color:#426559;line-height:41px}
+#gapExplanation{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;color:#435e6b;font-size:13px;margin-top:9px}
+#gapExplanation b{font-weight:600;color:#173d4c}
+#gapExplanation .call{font-weight:600;color:#a22d22}
+#bendNote{margin-top:3px}
+#bendPanel .lane{background:#f6fafb}
+#bendPanel .trajectory{min-height:141px}
+#bendPanel.wide .trajectory{min-height:310px}
+#bendPanel .laneTitle{padding:8px 12px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#bendPanel .laneTitle span{font-size:12px;color:#426170}
+#replayGap:not(:disabled){background:#a92d22;color:white;border-color:#a92d22}
+@media(max-width:1210px){
+ .bendPanel{grid-template-columns:minmax(295px,.9fr) minmax(0,2fr)}
+ .watch{padding:8px 9px}.gapNumbers b{font-size:14px}.gapNumbers span{font-size:11px}
+ .gapHead{gap:7px}.gapHead button,.gapInfo select{font-size:13px;padding:4px 8px}
+ #gapSetup{font-size:13px}
+ .watch .gapLinks b{font-size:12px}
+ #bendPanel .lane .trackbg{grid-template-columns:18px 1fr 1fr 18px}
+}
+@media(max-width:1000px){
+ .bendPanel{grid-template-columns:minmax(0,1fr);gap:10px}
+ #closeView{order:-1}.watch .wTitle{font-size:15px}
+ #bendPanel .trajectory{min-height:145px}
+ .gapInfo{gap:4px 10px}.gapHead .grow{display:none}
+ #gapContext{flex:1 1 450px}.gapHead h2{font-size:17px}
+}
+@media(max-width:670px){
+ #closeView{gap:6px}.watch{gap:5px;padding:7px}
+ .watch .wTitle{font-size:14px}.watch .wTitle span{font-size:12px}
+ .watch .gapLinks b{font-size:11px}
+ .gapNumbers{gap:2px}.gapNumbers b{font-size:12px}.gapNumbers span{font-size:10px}
+ .watch .trace{height:34px}.traceAxis{font-size:10px}
+ .watch .gapLinks button{font-size:11px}
+ .gapInfo{font-size:12px}.gapHead h2{order:-3}.gapHead>button{order:-2;margin-left:auto}.gapHead>button:last-child{margin-left:0}
+ .gapHead .switch{flex-basis:100%}.gapHead .switch button{flex:1;padding-inline:3px}
+ .gapHead button{font-size:12px;padding:3px 6px;min-height:29px}
+ .gapHead,.gapInfo{gap:5px}
+ #gapExplanation{font-size:12px}.gapInfo label{margin-left:auto}.gapInfo select{font-size:12px}
+ #gapUnit{margin-right:auto}.gapRail{font-size:12px}
+}
+@media(max-width:560px){
+ .watch .wTitle{justify-content:center;flex-direction:column;gap:0}
+ .gapNumbers{display:flex;flex-direction:column}
+ .gapNumbers>div{display:flex;align-items:center;justify-content:space-between;padding:2px 5px}
+ .gapNumbers span{font-size:11px}.gapNumbers b{font-size:13px}
+ .watch .gapLinks{grid-template-columns:1fr;gap:3px}
+ .watch .gapLinks button{display:flex;align-items:center;justify-content:space-between;padding:2px 5px;min-height:25px;font-size:12px}
+ .watch .gapLinks b{font-size:12px}
+ .watch .noGap{font-size:12px;line-height:1.5;padding:6px 0}
+ .watch{padding:6px}
+}
+@media(max-width:375px){
+ .watch .gapLinks b,.watch .gapLinks button{font-size:11px}
+ .watch .wTitle,.gapNumbers b{font-size:12px}
+ .watch .gapLinks button,.gapNumbers>div{padding:1px 3px}
+ .watch{padding:4px}.gapHead h2{font-size:15px}.gapHead button{font-size:11px}
+}
+
+#gapExplanation[hidden]{display:none}
+@media(max-width:360px){#bendPanel .lane .trackbg span{font-size:9px}.gapNumbers b{font-size:11.5px}}
+@media(min-width:561px) and (max-width:670px){.gapNumbers b{font-size:11px}.watch .gapLinks b{font-size:10px}}
 </style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
@@ -224,7 +319,7 @@
  </div>
  <b id="railStatus"></b>
  <span class="grow"></span>
- <button class="overviewLink" data-open="caseResults">正矢雙圖與內外軌比較 ↓</button>
+ <button id="seeGaps">側輪離軌間隙 ↓</button><button class="overviewLink" data-open="caseResults">正矢雙圖與內外軌比較 ↓</button>
 </div>
 <p class="manualNote">依手冊，曲線段將本體置於內軌並向前推。直線與曲線分段試算，過反曲點須重新架設。外軌及後退僅供研究對照。</p>
 <div id="scenarios">
@@ -273,18 +368,33 @@
 </div>
 <p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝梯形架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。附加力偶預設為 0，−1 N·m 為舊版力偶試算值。</p>
 <div id="advanced" hidden></div>
-<div class="transit">
+<div class="transit" id="gapView">
+<div class="row gapHead">
+ <h2>側輪離軌間隙</h2>
+ <div class="switch" role="group" aria-label="間隙對照條件">
+  <button data-gap-example="inner">內軌基準</button><button data-gap-example="outer">外軌對照</button><button data-gap-example="end">內軌端輪試算</button>
+ </div>
+ <b id="gapSetup"></b><span class="grow"></span>
+ <button id="toGapCurve">全程間隙曲線</button><button data-open="caseResults">正矢雙圖</button>
+</div>
+<div class="row gapInfo">
+ <span id="gapContext"></span><span class="grow"></span>
+ <label>縫隙顯示 <select id="gapGain"><option value="auto">自動放大</option><option value="1">原比例</option></select></label>
+ <select id="gapUnit" aria-label="間隙單位"><option value="mm">mm</option><option value="um">μm</option></select>
+</div>
+
 <div class="row"><button id="play" class="dark">▶　播放</button><div class="switch"><button id="fw" class="sel">前進 →</button><button id="rv">← 後退試算</button></div><button id="start" title="回到行走起點">↺ 起點</button>
 <select aria-label="播放倍率" id="rate"><option value="1" selected>1×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option></select>
 <div class="position"><input type="number" id="s" value="300" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">前半 S</button><button data-to="800" id="s2">後半 S</button><div class="row bendControls">
  <label for="bendLevel">S 彎顯示</label>
  <select id="bendLevel" aria-label="S 彎顯示"><option value="0">原比例</option><option value="1" selected>放大</option><option value="2">特大</option></select>
- <button id="replayGap">慢看間隙</button>
+ <button id="replayGap">重播此彎間隙</button>
 </div>
 </div>
+<div class="gapRail"><span>0 m</span><input type="range" id="gapRange" aria-label="側輪間隙觀察里程（公尺）" min="0" max="1100" step="0.025" value="300"><span>1,100 m</span></div>
 <div id="segmentNotice" role="status"></div>
 <div class="bendPanel" id="bendPanel">
- <div class="lane">
+ <div class="lane"><div class="laneTitle"><b>S 彎離軌區段</b><span id="gapRailInfo"></span></div>
   <div class="trackbg"><span>直</span><span id="l1"></span><span id="l2"></span><span>直</span></div>
   <div class="trajectory" id="trajectory">
    <svg id="map" aria-label="S 彎全程圖，紅色為側輪脫離區間" role="img"></svg>
@@ -294,6 +404,7 @@
  </div>
  <div id="closeView"></div>
 </div>
+<div id="gapExplanation"><b id="gainInfo"></b><span>俯視軌頂下 14 mm 的鋼軌內側，B 代表中央輪組。</span><span class="call">紅色標示縫隙，曲線顯示各里程三輪中的最大間隙。<span id="traceScale"></span></span></div>
 <div id="bendNote"><span id="rangeHint"></span><span id="playState"></span></div>
 
 </div></section>
@@ -301,7 +412,7 @@
 <div class="row moveBar"><div class="switch" role="group" aria-label="行進視角">
 <button id="fixedCam" aria-pressed="true" class="sel" title="固定軌道，觀察車體通過鏡頭">定點看車</button><button id="rideCam" aria-pressed="false" title="鏡頭隨車移動，放大檢查輪位">跟車</button></div>
 <span class="viewNote" id="motionNote"></span>
-<span class="grow"></span><div class="row keys"><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力方向</label><label class="row moveflag"><input id="motionMark" type="checkbox" checked>行進方向</label></div>
+<span class="grow"></span><div class="row keys"><label class="row"><input type="checkbox" id="gapLabels">間隙讀值</label><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力方向</label><label class="row moveflag"><input id="motionMark" type="checkbox" checked>行進方向</label></div>
 </div>
 <div class="row"><div class="switch" role="group" aria-label="3D 曲線半徑"><button id="near6250" title="高鐵正線">R 6,250 m</button><button id="near300" title="臺北隧道段">R 300 m</button></div><div class="switch" role="group" aria-label="3D 本體位置"><button data-rail="1">內軌</button><button data-rail="-1">外軌對照</button></div></div>
 <div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="joint" title="放大比較推桿底座">接頭</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
@@ -360,7 +471,7 @@
  </div>
 </details>
 <section class="card sheet" id="analysis">
-<div class="row"><h2>全程變化</h2><span class="grow"></span><select id="metric"><option value="travelB">B 輪伸縮與止擋　mm</option><option value="gap" selected>側輪間隙　mm</option><option value="force">側輪反力　N</option><option value="moment">握點與總偏擺力矩　N·m</option><option value="err">方向偏差　mm</option><option value="crit">臨界角與最小試算反力　N</option></select></div>
+<div class="row"><h2>全程變化</h2><button id="gapReturn">↑ 間隙特寫</button><span class="grow"></span><select id="metric"><option value="travelB">B 輪伸縮與止擋　mm</option><option value="gap" selected>側輪間隙　mm</option><option value="force">側輪反力　N</option><option value="moment">握點與總偏擺力矩　N·m</option><option value="err">方向偏差　mm</option><option value="crit">臨界角與最小試算反力　N</option></select></div>
 <div id="legend"></div>
 <div class="cols"><div><b>臺灣銀色機</b><div id="chart0" class="chart"></div></div><div><b>日本乳白色機</b><div id="chart1" class="chart"></div></div></div>
 <div class="small" id="chartnote"></div><div class="cols" id="contact"><div id="g0"></div><div id="g1"></div></div><div class="small">紅線放大標示輪緣至軌側的間隙，箭頭表示鋼軌反力方向。兩圖同時刻共用間隙比例，極小間隙保留最小顯示寬度。</div>
@@ -528,7 +639,7 @@ mm。</p>
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。本體為 P1、B、P2 所在側。選內軌時，右彎放在右軌，左彎放在左軌。選外軌時位置相反。各段獨立起算，播放在 50、550、1,050 m 暫停。反曲點以分段換軌呈現，接頭與桿件特寫保留本體局部視角。外軌及後退只作研究對照。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 24<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 25<span id="balance"></span></footer>
 </main>
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
@@ -1242,7 +1353,7 @@ class Model{
   function xy(v){v=v.clone().project(cam);return [(1+v.x)*w/2,(1-v.y)*h/2]}
   const motion=$('motionMark').checked&&!flex&&!low&&!joint;
   if(joint||(!motion&&!view.labels&&(!$('loadMark').checked||flex||low))){this.svg.innerHTML='';return}
-  const width=w<450?78:94,fs=w<450?11:12;
+  const width=$('gapLabels').checked?(w<450?88:108):(w<450?78:94),fs=w<450?11:12;
   let out='',taken=[];
   // Separate wheel readouts from the moving handle and from the two direction arrows.
   // In wide side views, lay out the three near wheels together in projected order.
@@ -1279,7 +1390,7 @@ class Model{
    for(let a of taken)if(Math.abs(a[0]-bx)<width+2&&Math.abs(a[1]-by)<34)by=clamp(a[1]+(a[1]<h*.5?37:-37),20,h-20);
    if(row)[bx,by]=positions[j];
    taken.push([bx,by]);
-   let label=labs[j]+'  '+(loss?(gaps[j]<.00001?'&lt;0.01':fmt(gaps[j]*1e3,2))+' μm':fmt(loads[j],2)+' N');
+   let label=labs[j]+'  '+($('gapLabels').checked&&j<3?gapText(gaps[j]).replace('<','&lt;'):loss?(gaps[j]<.00001?'&lt;0.01':fmt(gaps[j]*1e3,2))+' μm':fmt(loads[j],2)+' N');
    out+='<path d="M'+X+' '+Y+'L'+bx+' '+by+'" stroke="'+col+'" stroke-width="1.7"/><circle cx="'+X+'" cy="'+Y+'" r="5" stroke="white" stroke-width="2" fill="'+col+'"/>';
    if(loss)out+='<circle cx="'+X+'" cy="'+Y+'" r="15" fill="#e336332e" stroke="white" stroke-width="2"/><circle cx="'+X+'" cy="'+Y+'" r="12" fill="none" stroke="#cf302d" stroke-width="2.5" stroke-dasharray="4 2"/>';
    out+='<rect x="'+(bx-width/2)+'" y="'+(by-13)+'" rx="6" width="'+width+'" height="26" fill="'+col+'" stroke="white"/><text text-anchor="middle" x="'+bx+'" y="'+(by+4)+'" fill="white" font-size="'+fs+'" font-weight="700">'+label+'</text>'
@@ -1413,7 +1524,7 @@ function hydrate(){for(let k in p)$(k).value=p[k];$('slider').value=p.theta}
 function stay(){
  $('segmentNotice').textContent='';
  running=false;cancelAnimationFrame(frameId);$('play').textContent='▶　播放';
- if(replay){$('rate').value=replay.rate;$('rate').disabled=false;$('rate').querySelector('[value="replay"]').remove();replay=null;$('playState').textContent='';$('replayGap').textContent='慢看間隙'}
+ if(replay){$('rate').value=replay.rate;$('rate').disabled=false;$('rate').querySelector('[value="replay"]').remove();replay=null;$('playState').textContent='';$('replayGap').textContent='重播此彎間隙'}
 }
 function setpos(x,stop=true){if(stop)stay();pos=clamp(Math.round(x*40)/40,0,NT);paint()}
 function setdir(s){stay();dir=s;syncRail();if(valid){drawMap();allCases();plot();paint()}}
@@ -1666,7 +1777,7 @@ function pairedDownload(){
   })
  }
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob(parts,{type:'text/csv;charset=utf-8'}));
- link.href=url;link.download='TrackMaster_v24_R6250_R300_inner_outer.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
+ link.href=url;link.download='TrackMaster_v25_R6250_R300_inner_outer.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
 }
 $('bothCsv').onclick=pairedDownload;
 for(const R of testRadii)$('case'+R).onclick=$('near'+R).onclick=()=>pickRadius(R);
@@ -1694,13 +1805,13 @@ function rebuild(){
   $('l2').textContent='後半 S　'+(p.orient===1?'左彎':'右彎')+'　550 – 1050 m';
   drawMap();
   $('balance').textContent='最大平衡殘差 '+Math.max(...models.flatMap(m=>[m.plus.res,m.minus.res])).toExponential(2)+' N';
-  valid=true;$('warn').hidden=true;
+  valid=true;$('gapExplanation').hidden=false;$('gapRange').disabled=false;$('warn').hidden=true;
   for(let k of ['models','analysis','steps','rods','caption'])$(k).hidden=false;
   $('models').style.display='';$('csv').disabled=false;
   $('csv').disabled=!curves.length;showcrit();events();plot();paint();
   if(!curves.length){let gen=++generation;setTimeout(()=>{if(gen!==generation||!valid)return;curves=each.map(j=>critical(p,j,g));$('csv').disabled=false;showcrit();if($('metric').value==='crit')plot();paint()},65)}
  }catch(e){
-  valid=false;compareNow(Math.round(pos*40));$('caseResults').hidden=true;$('bendPanel').hidden=true;$('replayGap').disabled=true;$('rangeHint').textContent='';$('playState').textContent='';$('warn').textContent=e.message;$('warn').hidden=false;$('csv').disabled=true;
+  valid=false;$('gapExplanation').hidden=true;$('gapRange').disabled=true;$('gapContext').textContent='請檢查試算設定。';$('gapSetup').textContent='';compareNow(Math.round(pos*40));$('caseResults').hidden=true;$('bendPanel').hidden=true;$('replayGap').disabled=true;$('rangeHint').textContent='';$('playState').textContent='';$('warn').textContent=e.message;$('warn').hidden=false;$('csv').disabled=true;
   for(let k of ['analysis','steps','rods','caption'])$(k).hidden=true;
   $('models').style.display='none'
  }
@@ -1891,7 +2002,7 @@ function download(){
    }
   }
  }
- let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v24_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v25_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('param').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('param').textContent='桿件與施力　'+($('advanced').hidden?'＋':'−')};
 for(let k in p)$(k).onchange=()=>{
@@ -1942,6 +2053,141 @@ each.forEach(j=>$('chart'+j).onclick=e=>{
 let routeDisplay=null,replay=null,frameId=0,dragMap=null;
 const activeRun=m=>dir>0?m.plus:m.minus;
 const gapKeys=['d1','d2','db'];
+// Distances are the unilateral contact solution in millimetres. Only the
+// drawing uses the same magnification for the two machines.
+const wheelOrder=[1,2,0];
+const obsNames=['P1 前端','P2 後端','B 中央'];
+function gapText(value,unit=$('gapUnit').value){
+ const um=unit==='um',scale=um?1000:1,dec=um?2:5;
+ if(value===0)return '0 '+(um?'μm':'mm');
+ const n=value*scale;
+ return (n<10**(-dec)?'<'+(10**(-dec)).toFixed(dec):fmt(n,dec))+(um?' μm':' mm')
+}
+function gapEvent(hit,runs){
+ const {id,j,a,b}=hit,data=runs[id].data[gapKeys[j]];
+ let peak=a;
+ for(let i=a;i!==b+dir;i+=dir)if(data[i]>data[peak])peak=i;
+ const next=b+dir;
+ return {...hit,peak,back:next>=0&&next<g.n&&data[next]===0?next:null}
+}
+function gapPart(s){
+ return s<550||s===550&&dir<0?0:1
+}
+function currentEvents(){
+ const half=gapPart(pos);
+ return routeDisplay.start.filter(e=>gapPart(e.peak*g.step)===half)
+}
+function gapPresets(){
+ const regular=p.back0===3&&p.back1===3,short=p.back0===1.6&&p.back1===1.6;
+ const standard=Object.keys(def).every(k=>['back0','back1','orient'].includes(k)||p[k]===def[k]);
+ const selected=standard?(regular?(railMode>0?'inner':'outer'):short&&railMode>0?'end':''):'';
+ for(const el of document.querySelectorAll('[data-gap-example]')){
+  const on=el.dataset.gapExample===selected;
+  el.classList.toggle('sel',on);el.setAttribute('aria-pressed',String(on))
+ }
+ $('gapSetup').textContent=railName(railMode)+' · R = '+radiusFmt(p.R)+' m · '+(selected==='end'?'壓縮止擋試算':fieldNote(railMode,dir));
+ const limits=p.back0===p.back1?'兩機 B 輪壓縮上限 '+fmt(p.back0,2)+' mm':'B 輪壓縮上限　臺灣機 '+fmt(p.back0,2)+' mm、日本機 '+fmt(p.back1,2)+' mm';
+ $('gapContext').textContent=limits+'。'+(selected==='end'?'此例將上限從 3.00 調至 1.60 mm，觀察止擋承力後的端輪間隙。':selected==='outer'?'外軌為研究對照，可切回內軌比較同一里程。':selected==='inner'?'可切到外軌觀察 B 輪，或選內軌端輪試算觀察 P1、P2。':'依目前設定計算。選上方算例會套用該組參數。');
+ $('gapRailInfo').textContent=sgn(dir)+' · '+railName(railMode);
+}
+for(const el of document.querySelectorAll('[data-gap-example]')){
+ el.title='載入半徑 300 m 的試算設定，保留目前里程、行走方向和彎道順序';
+ el.onclick=()=>{
+  stay();const key=el.dataset.gapExample;
+  p={...def,orient:p.orient};railMode=key==='outer'?-1:1;
+  if(key==='end')p.back0=p.back1=1.6;
+  shot=null;hydrate();rebuild()
+ }
+}
+$('gapUnit').onchange=()=>{if(valid)paint()};
+$('gapGain').onchange=()=>{if(valid)tickMap()};
+$('gapRange').oninput=e=>setpos(+e.target.value);
+$('toGapCurve').onclick=()=>{
+ if(!valid)return;
+ stay();tickMap();$('metric').value='gap';plot();paint();$('analysis').scrollIntoView({block:'start'})
+};
+$('gapReturn').onclick=()=>document.querySelector('.transit').scrollIntoView({block:'start'});
+$('gapLabels').onchange=()=>{if(valid)drawScenes()};
+function miniTrace(run,id,max){
+ // Retain the peak within each two-metre bin, including brief separations.
+ let pth='';const count=550;
+ for(let j=0;j<=count;j++){
+  const mid=Math.round(j*(g.n-1)/count),lo=Math.max(0,mid-40),hi=Math.min(g.n,mid+40);
+  let v=0;
+  for(let i=lo;i<hi;i++)v=Math.max(v,run.data.d1[i],run.data.db[i],run.data.d2[i]);
+  pth+=(j?'L':'M')+(j*2)+' '+fmt(42-38*v/max,3)
+ }
+ return '<svg class="trace" id="trace'+id+'" role="img" aria-label="'+names[id]+'全程三輪中最大的側向間隙" viewBox="0 0 1100 47" preserveAspectRatio="none"><path d="M0 42H1100M550 0V44" stroke="#b7c9d1" vector-effect="non-scaling-stroke"/><path d="'+pth+'V42H0Z" fill="#f7b5a566"/><path d="'+pth+'" fill="none" stroke="'+(max>0&&run.peak.slice(0,3).some(v=>v>0)?'#b73e29':'#087367')+'" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0 0V46" id="tracePin'+id+'" stroke="#16384c" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'
+}
+function makeLenses(runs,maxGap){
+ gapPresets();
+ $('closeView').innerHTML=each.map(id=>{
+  const fields=wheelOrder.map(j=>'<div id="cell'+id+j+'"><span>'+obsNames[j]+'</span><b id="gapNum'+id+j+'"></b></div>').join('');
+  return '<div class="watch" id="watch'+id+'"><div class="wTitle"><b>'+names[id]+'</b><span id="flag'+id+'"></span></div>'+
+   '<svg class="magnifier" id="lens'+id+'" viewBox="0 0 408 127" role="img" aria-label="'+names[id]+'側輪與鋼軌內側間隙俯視圖"></svg>'+
+   '<div class="gapNumbers">'+fields+'</div>'+miniTrace(runs[id],id,maxGap)+
+   '<div class="traceAxis"><span>0 m</span><span>550 m</span><span>1,100 m</span></div><div class="gapLinks" id="jumpGap'+id+'"></div></div>'
+ }).join('');
+ for(const el of document.querySelectorAll('#closeView .trace')){
+  const seek=e=>{let b=el.getBoundingClientRect();setpos(NT*(e.clientX-b.left)/b.width)};
+  el.onpointerdown=e=>{if(e.button===0){el.setPointerCapture(e.pointerId);seek(e)}};
+  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))seek(e)}
+ }
+}
+function lensGraphic(id,gaps,gain){
+ const metal='wheelSteel'+id,rail='railFace'+id;
+ let s='<defs><linearGradient id="'+metal+'" x1="0" y1="0" x2=".9" y2=".75"><stop stop-color="#77909c"/><stop offset=".33" stop-color="#f7fbfd"/><stop offset=".6" stop-color="#adbdc8"/><stop offset="1" stop-color="#6d8291"/></linearGradient><linearGradient id="'+rail+'" x2="0" y2="1"><stop stop-color="#6c8290"/><stop offset=".28" stop-color="#d1dce2"/><stop offset="1" stop-color="#91a6b5"/></linearGradient></defs>';
+ s+='<rect x="2" y="103" width="404" height="22" rx="3" fill="url(#'+rail+')"/><path d="M2 104H406" stroke="#40596e" stroke-width="2"/>';
+ for(let n=0;n<3;n++){
+  const j=wheelOrder[n],x=68+n*136,v=gaps[j],off=v>0;
+  const dy=off?Math.max(gain>1?4:0,1.2*v*gain):0,cy=79-dy,c=off?'#b82c20':'#096b63';
+  s+='<g data-wheel="'+wheels[j]+'" data-mm="'+v+'">';
+  if(off){
+   const a=cy+24,b=103,t=Math.min(5,dy*.35),xx=x+34;
+   s+='<rect x="'+(x-11)+'" y="'+a+'" width="22" height="'+dy+'" fill="#ff776855"/><path d="M'+x+' '+a+'H'+(xx+5)+' M'+x+' '+b+'H'+(xx+5)+' M'+xx+' '+a+'V'+b+'" fill="none" stroke="#c12b20" stroke-width="1.8"/>';
+   if(dy>5)s+='<path d="M'+xx+' '+a+'l-4 '+t+'h8Z M'+xx+' '+b+'l-4 -'+t+'h8Z" fill="#bd281e"/>';
+   s+='<path d="M'+(x-14)+' 104h28" stroke="#c12b20" stroke-width="3"/>'
+  }else s+='<path d="M'+(x-8)+' 104h16" stroke="#087267" stroke-width="3"/>';
+  s+='<circle cx="'+x+'" cy="'+cy+'" r="22.5" fill="url(#'+metal+')" stroke="'+c+'" stroke-width="3"/>'+
+    '<circle cx="'+x+'" cy="'+cy+'" r="16.6" fill="'+(off?'#ffefeb':'#edfbf8')+'" stroke="'+c+'" stroke-width="1.25"/>'+
+    '<text x="'+x+'" y="'+(cy+6)+'" font-size="18" font-weight="750" fill="'+c+'" text-anchor="middle">'+wheels[j]+'</text></g>'
+ }
+ return s
+}
+function gapJumps(id,list){
+ const spans=list.filter(h=>h.id===id),selected=spans.find(h=>dir*(h.b*g.step-pos)>=0)||spans.at(-1);
+ const box=$('jumpGap'+id),key=selected?selected.j+'-'+selected.a+'-'+$('gapUnit').value:'none';
+ if(box.dataset.event===key)return;
+ box.dataset.event=key;
+ if(!selected){box.innerHTML='<span class="noGap">此半段三點全程貼軌</span>';return}
+ const {a,peak,back,j}=selected;
+ box.innerHTML=[[a,wheels[j]+' 初離'],[peak,'最大間隙'],[back,'重新貼軌']].map(([i,label])=>i==null?'<button disabled>段末仍有間隙</button>':'<button data-to="'+fmt(i*g.step,3)+'">'+label+'<b>'+fmt(i*g.step,3)+' m</b></button>').join('')
+}
+function tickLenses(){
+ const {maxGap}=routeDisplay,manual=$('gapGain').value==='1',list=currentEvents();
+ const gain=manual||!routeDisplay.earliest?1:Math.max(1,Math.floor(38/maxGap));
+ let off=false;
+ for(const id of each){
+  const d=models[id].d,gaps=gapKeys.map(k=>d[k]),active=wheels.filter((_,j)=>gaps[j]>0);
+  if(active.length)off=true;
+  $('watch'+id).classList.toggle('open',!!active.length);
+  $('flag'+id).textContent=active.length?active.join('、')+' 離軌':Math.min(d.q,d.r1,d.r2)<1e-7?'接觸臨界':'三點貼軌';
+  $('lens'+id).innerHTML=lensGraphic(id,gaps,gain);
+  $('tracePin'+id).setAttribute('transform','translate('+pos+' 0)');
+  for(const j of wheelOrder){
+   $('cell'+id+j).classList.toggle('loss',gaps[j]>0);
+   $('gapNum'+id+j).textContent=gapText(gaps[j])
+  }
+  gapJumps(id,list)
+ }
+ $('gapRange').value=pos;
+ $('traceScale').textContent=routeDisplay.earliest?'縱軸 0 至 '+gapText(maxGap)+'，兩機共用刻度。':'';
+ $('gainInfo').textContent=!routeDisplay.earliest?'全程三點貼軌，間隙為 0。':manual?'輪徑與縫隙採相同比例。':'兩機縫隙同步放大 '+gain.toLocaleString('en-US')+' 倍，微小間隙保留可見寬度。';
+ $('replayGap').disabled=!list.length&&!replay;
+ $('replayGap').textContent=replay?'停止重播':list.length?'重播此彎間隙':'此彎全程貼軌';
+ return off
+}
+
 function drawMap(){
  const level=+$('bendLevel').value;
  $('bendPanel').hidden=false;$('bendPanel').classList.toggle('wide',level===2);
@@ -1951,18 +2197,10 @@ function drawMap(){
  });
  const maxGap=Math.max(...extremes.map(d=>d.value),1e-9);
  const start=[];
- runs.forEach((run,id)=>run.events.forEach((spans,j)=>spans.forEach(([a,b])=>start.push({id,j,a,b}))));
+ runs.forEach((run,id)=>run.events.forEach((spans,j)=>spans.forEach(([a,b])=>start.push(gapEvent({id,j,a,b},runs)))));
  start.sort((a,b)=>dir*(a.a-b.a));
  const earliest=start[0];
- $('replayGap').disabled=!earliest;
- $('replayGap').textContent=replay?'停止慢看':earliest?'慢看間隙':'全程貼軌';
- $('closeView').innerHTML=each.map(id=>{
-  let {value,j,index}=extremes[id],first=start.find(e=>e.id===id);
-  return `<div class="watch" id="watch${id}"><div class="wTitle"><b>${names[id]}</b><span id="flag${id}"></span></div>
-  <svg id="lens${id}" viewBox="0 0 210 98" aria-label="${names[id]}側輪間隙放大圖"></svg><strong id="reading${id}"></strong>
-  <small>${first?('初離 '+wheels[first.j]+'　'+fmt(first.a*g.step,3)+' m'):'全程無側向間隙'}</small>
-  <button ${value?'data-i="'+index+'" data-dir="'+dir+'" data-peak="1"':'disabled'}>${value?'看峰值 '+wheels[j]+' · '+fmt(value*1000,2)+' μm':'三點全程貼軌'}</button></div>`
- }).join('');
+ makeLenses(runs,maxGap);
  $('rangeHint').textContent=level?'路線圖依起終點連線擺正，3D 僅將輪組行程外的曲率放大 '+(level===2?200:120)+' 倍。計算半徑為 '+p.R.toLocaleString('en-US')+' m。':'路線圖採等比例，起終點連線水平。3D 保留原曲率，側輪特寫放大間隙。';
  const svg=$('map'),w=svg.clientWidth,h=svg.clientHeight;
  // Rotate the plan only for display so that the two endpoints are level.
@@ -2021,28 +2259,13 @@ function drawMap(){
 }
 function tickMap(){
  if(!routeDisplay)return;
- let {maxGap,px,py,W,extremes}=routeDisplay,x=px(pos),y=py(pos),anyOff=false;
- each.forEach(id=>{
-  const m=models[id],d=m.d,gaps=gapKeys.map(k=>d[k]),mx=Math.max(...gaps),off=mx>0;
-  anyOff=anyOff||off;
-  const active=wheels.filter((n,j)=>gaps[j]>0);
-  $('watch'+id).classList.toggle('open',off);
-  $('flag'+id).textContent=off?active.join('、')+' 有間隙':Math.min(d.q,d.r1,d.r2)<1e-7?'接觸臨界':'三點貼軌';
-  $('reading'+id).textContent=off?(active.length>1?'最大 ':active[0]+' ')+(mx<.00001?'<0.01':fmt(mx*1000,2))+' μm':'間隙 0 μm';
-  let items='<rect x="4" y="79" width="202" height="15" rx="3" fill="#b3c1c9"/><path d="M5 78H205" stroke="#425e71" stroke-width="3"/>';
-  for(let [j,cx] of [[1,31],[2,105],[0,179]]){
-   let gap=gaps[j],color=gap?'#c73129':'#087367',dist=gap?Math.max(4,40*gap/maxGap):0,cy=62-dist;
-   if(gap)items+=`<rect x="${cx-7}" y="${cy+15}" width="14" height="${dist}" fill="#fd504d47"/><path d="M${cx} ${cy+15}h22V78h-22" stroke="#d12d23" stroke-width="2.4" fill="none"/>`;
-   items+=`<circle cx="${cx}" cy="${cy}" r="14.5" fill="${gap?'#ffefec':'#e8f6f3'}" stroke="${color}" stroke-width="3"/><text x="${cx}" y="${cy+4.8}" text-anchor="middle" font-size="14" font-weight="700" fill="${color}">${wheels[j]}</text>`
-  }
-  $('lens'+id).innerHTML=items
- });
+ const {px,py}=routeDisplay,x=px(pos),y=py(pos),anyOff=tickLenses();
  const rotation=180/Math.PI*routeDisplay.direction(pos)+(dir<0?180:0);
  $('traveller20').setAttribute('transform',`translate(${x} ${y}) rotate(${rotation})`);
  $('traveller20').setAttribute('fill',anyOff?'#c72b24':'#00685f');
  $('ruler20').setAttribute('transform',`translate(${x} 0)`);
  $('station').setAttribute('aria-valuetext',fmt(pos,3)+' 公尺，'+stage(pos));
- $('playState').textContent=replay?'慢看間隙　'+sgn(dir)+'　'+fmt(pos,3)+' m':anyOff?'紅框標出間隙，極小值保留可見寬度。':'拖曳路線圖可移動兩台儀器。';
+ $('playState').textContent=replay?'重播中　'+sgn(dir)+'　'+fmt(pos,3)+' m':anyOff?'拖曳曲線可查看間隙變化。':'拖曳路線或曲線可移動兩台儀器。';
 }
 function selectMapPoint(e){
  const r=$('trajectory').getBoundingClientRect();
@@ -2057,23 +2280,40 @@ $('trajectory').onpointerup=$('trajectory').onlostpointercapture=()=>{dragMap=nu
 $('bendLevel').onchange=()=>{
  if(valid){drawMap();tickMap();drawScenes()}
 };
+// Slow the two contact transitions in the replay only. The sampled
+// forces, gaps, and physical walking speed used by the solver are unchanged.
+function gapReplayFrames(list){
+ const low=gapPart(pos)===0?0:550,high=low+550;
+ const range=h=>{
+  const data=routeDisplay.runs[h.id].data[gapKeys[h.j]],limit=.99*data[h.peak];
+  let a=h.a,b=h.b;
+  while(a!==h.peak&&data[a]<limit)a+=dir;
+  while(b!==h.peak&&data[b]<limit)b-=dir;
+  return [h.a,a,b,h.b].map(i=>i*g.step*dir)
+ };
+ const rows=list.map(range),first=Math.min(...rows.map(q=>q[0])),last=Math.max(...rows.map(q=>q[3]));
+ const up=Math.min(...rows.map(q=>q[1])),down=Math.max(...rows.map(q=>q[2]));
+ const start=clamp((first-4)*dir,low,high),end=clamp((last+4)*dir,low,high);
+ return [[0,start],[1,first*dir],[6,up*dir],[8,down*dir],[13,last*dir],[14,end]]
+}
+function replayStation(play,dt){
+ play.t=Math.min(14,play.t+dt);
+ const f=play.frames;
+ let i=1;
+ while(i<f.length-1&&play.t>f[i][0])i++;
+ const [t0,s0]=f[i-1],[t1,s1]=f[i];
+ return s0+(s1-s0)*(play.t-t0)/(t1-t0)
+}
 $('replayGap').onclick=()=>{
- if(!valid||!routeDisplay.earliest)return;
+ if(!valid)return;
  if(replay){stay();tickMap();drawScenes();return}
+ const list=currentEvents();
+ if(!list.length)return;
  stay();
- let {earliest,start,runs}=routeDisplay,first=earliest.a*g.step;
- let from=clamp(first-3*dir,0,NT),to=first;
- for(let hit of start){
-  if((hit.a*g.step-first)*dir>12)break;
-  let data=runs[hit.id].data[gapKeys[hit.j]],peak=hit.a;
-  for(let i=hit.a;i!==hit.b+dir&&Math.abs(i-hit.a)*g.step<=18;i+=dir)if(data[i]>data[peak])peak=i;
-  if((peak*g.step-to)*dir>0)to=peak*g.step
- }
- if(from===to)to=clamp(from+dir*3,0,NT);
- replay={end:to,speed:Math.abs(to-from)/8,rate:$('rate').value};
- $('rate').add(new Option('慢看','replay'));$('rate').value='replay';$('rate').disabled=true;
- $('replayGap').textContent='停止慢看';
- setpos(from,false);beginRun();document.querySelector('.transit').scrollIntoView({block:'start',behavior:'smooth'})
+ const frames=gapReplayFrames(list);
+ replay={frames,t:0,end:frames.at(-1)[1],rate:$('rate').value};
+ $('rate').add(new Option('變速重播','replay'));$('rate').value='replay';$('rate').disabled=true;
+ setpos(frames[0][1],false);beginRun();document.querySelector('.transit').scrollIntoView({block:'start'})
 };
 let runEnd=NT;
 function beginRun(){
@@ -2085,9 +2325,9 @@ function animate(now){
  if(!running)return;
  if(now-last>30){
   const dt=Math.min((now-last)/1000,.24);last=now;
-  const speed=replay?replay.speed:p.v*+$('rate').value,end=replay?replay.end:runEnd;
-  clock=clamp(clock+dir*dt*speed,0,1100);
-  if((clock-end)*dir>=0){
+  const end=replay?replay.end:runEnd;
+  clock=replay?replayStation(replay,dt):clamp(clock+dir*dt*p.v*+$('rate').value,0,1100);
+  if(replay?replay.t>=14:(clock-end)*dir>=0){
    stay();setpos(end,false);
    if([50,550,1050].includes(end)){
     const target=placement(p,end+dir*.025,railMode)===1?'右軌':'左軌';
@@ -2100,6 +2340,7 @@ function animate(now){
  frameId=requestAnimationFrame(animate)
 }
 
+$('seeGaps').onclick=()=>$('gapView').scrollIntoView({block:'start'});
 let clock=0;
 $('play').onclick=()=>{
  if(!valid)return;
@@ -2117,7 +2358,17 @@ if(initialQuery.get('ref')==='rail')p.reference=0;
 if(initialQuery.get('couple')==='0')p.M=0;
 if(initialQuery.get('cant')==='0')p.C=0;
 if(initialQuery.get('s')&&Number.isFinite(+initialQuery.get('s')))pos=clamp(Math.round(+initialQuery.get('s')*40)/40,0,NT);
+const gapView=initialQuery.get('view')==='gaps';
+if(gapView){
+ view.fixed=false;$('gapLabels').checked=true;
+ if(initialQuery.get('example')==='end'){p.back0=p.back1=1.6;railMode=1}
+ if(initialQuery.get('dir')==='back')dir=-1
+}
 hydrate();rebuild();
+if(valid&&gapView){
+ camera('iso');
+ requestAnimationFrame(()=>$('gapView').scrollIntoView({block:'start'}))
+}
 if(valid&&initialQuery.get('view')==='compare'){
  requestAnimationFrame(()=>$('caseResults').scrollIntoView({block:'start'}))
 }
@@ -2171,7 +2422,7 @@ $('rodCsv').onclick=()=>{
   }
  }
  let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
- link.href=url;link.download='TW_JP_rods_v24_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='TW_JP_rods_v25_'+(railMode>0?'inner':'outer')+'_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
 </script></body></html>
