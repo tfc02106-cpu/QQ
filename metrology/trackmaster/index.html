@@ -45,10 +45,20 @@
 @media(max-width:850px){.bendPanel{grid-template-columns:1fr;gap:8px}.trajectory{min-height:160px}.bendPanel.wide .trajectory{min-height:215px}.watch svg{height:62px}.watch strong{font-size:16px}.watch{padding:8px 10px}.watch small{font-size:11px}.watch .wTitle{font-size:13px}.watch button{font-size:12px}.watch .wTitle span{font-size:11px}.legend20{font-size:11px}#scaleText{margin-left:0}.bendControls label{font-size:13px}}
 @media(max-width:465px){.watch{padding:6px}.lane .trackbg span{font-size:10px}.legend20{gap:2px 9px;font-size:11px}#scaleText{margin-left:auto}.watch small{font-size:10px}.watch strong{font-size:15px}#closeView{gap:6px}.watch .wTitle{font-size:12px}.watch .wTitle span{font-size:11px}.transit .bendControls{gap:3px}.transit #at{font-size:12px}.bendControls label{font-size:12px}}
 
+
+.moveBar{width:100%;padding:9px 12px;border:1px solid #d5e4e5;border-radius:10px;background:white}
+.viewNote{font-size:13px;color:#395764;font-variant-numeric:tabular-nums}
+.toolbar .moveBar label{font-size:14px;font-weight:650;gap:4px;cursor:pointer}
+.toolbar .moveBar .keys{gap:14px}
+.toolbar .moveBar input{width:15px;height:15px;margin:0}
+.moveBar .moveflag{color:#00804b}.moveBar .loadflag input{accent-color:#7b34af}.moveBar .moveflag input{accent-color:#00874b}
+#fixedCam,#rideCam{font-weight:650;padding:4px 14px;font-size:14px}
+@media(max-width:890px){.toolbar .moveBar .keys{gap:9px}.toolbar .moveBar label{font-size:13px}.viewNote{order:4;flex-basis:100%}.toolbar .moveBar .switch{order:0;width:auto}}
+@media(max-width:535px){.toolbar .moveBar{padding:8px;gap:8px}.toolbar .moveBar .grow{display:none}.toolbar .moveBar input{width:13px;height:13px}.toolbar .moveBar .keys{gap:6px}.toolbar .moveBar label{font-size:12px}.viewNote{font-size:12px}#fixedCam,#rideCam{padding:4px 7px;font-size:12px}}
 </style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
-<div class="intro"><div><h1>台灣銀色機與日本乳白色機｜S 彎側輪接觸分析</h1><p>臺灣機採中央直桿，日本機採偏置斜桿。紫點標示合力作用點，箭頭表示推力方向。兩機分別計算握點力矩與側輪反力。</p></div><div class="row examples"><button id="mid">比較 68°</button><button id="twin">相同桿數</button><button id="reset">重設算例</button></div></div>
+<div class="intro"><div><h1>台灣銀色機與日本乳白色機｜S 彎側輪接觸分析</h1><p>臺灣機採中央直桿，日本機採偏置斜桿。紫色箭頭從握點指出施力方向，綠色箭頭表示車體行進方向。加入側向推力時，兩支箭頭的方向會不同。</p></div><div class="row examples"><button id="mid">比較 68°</button><button id="twin">相同桿數</button><button id="reset">重設算例</button></div></div>
 <section class="controls card">
 <div class="inputs">
 <div class="angle"><div class="row"><label for="theta">連桿角 θ</label><input type="number" min="40" max="85" step=".001" id="theta"> ° <span class="small">從跨軌方向量起</span></div><input aria-label="角度" type="range" id="slider" min="40" max="85" step=".01"></div>
@@ -71,7 +81,7 @@
 <div id="advanced" hidden></div>
 <div class="transit">
 <div class="row"><button id="play" class="dark">▶　播放</button><div class="switch"><button id="fw" class="sel">前進 →</button><button id="rv">← 後退</button></div><button id="start" title="回到行走起點">↺ 起點</button>
-<select aria-label="播放倍率" id="rate"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option></select>
+<select aria-label="播放倍率" id="rate"><option value="1" selected>1×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option></select>
 <div class="position"><input type="number" id="s" value="800" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">下半 S</button><button data-to="800" id="s2">上半 S</button><div class="row bendControls">
  <label for="bendLevel">S 彎顯示</label>
  <select id="bendLevel" aria-label="S 彎顯示"><option value="0">原比例</option><option value="1" selected>放大</option><option value="2">特大</option></select>
@@ -92,7 +102,13 @@
 <div id="bendNote"><span id="rangeHint"></span><span id="playState"></span></div>
 
 </div></section>
-<div class="toolbar"><div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="joint" title="放大比較推桿底座">接頭</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力</label></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
+<div class="toolbar">
+<div class="row moveBar"><div class="switch" role="group" aria-label="行進視角">
+<button id="fixedCam" aria-pressed="true" class="sel" title="固定軌道，觀察車體通過鏡頭">定點看車</button><button id="rideCam" aria-pressed="false" title="鏡頭隨車移動，放大檢查輪位">跟車</button></div>
+<span class="viewNote" id="motionNote"></span>
+<span class="grow"></span><div class="row keys"><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力方向</label><label class="row moveflag"><input id="motionMark" type="checkbox" checked>行進方向</label></div>
+</div>
+<div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="joint" title="放大比較推桿底座">接頭</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
 <div id="warn" hidden></div>
 <div class="cols" id="models"></div>
 <div class="caption" id="caption"></div>
@@ -321,7 +337,7 @@ mm，重力沿軌面分量抵銷部分預壓。動態解在等曲率段內回到
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。此處固定右軌跨過兩段反向曲線，前後行走是獨立的力學試算。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 20<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 21<span id="balance"></span></footer>
 </main>
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
@@ -517,7 +533,40 @@ function travel(p,f,g,s){
 }
 
 const T=THREE, vec=(...args)=>new T.Vector3(...args);
-let view={az:-.58,el:.67,zoom:.91,mode:'iso',labels:true};
+let view={az:-.38,el:.68,zoom:1,mode:'iso',labels:true,fixed:true};
+// A trackside shot is anchored to one station for the entire passage.
+// Reframe by a hard cut between sections, never by interpolating the vehicle back.
+let shot=null;
+function isWide(){return view.mode==='iso'||view.mode==='top'}
+function fixedView(){return view.fixed&&isWide()}
+function shotAt(s){
+ const half=Math.max(.35,Math.min(2,Math.floor((3.65/view.zoom-1.65)*40)/40));
+ if(!shot||shot.half!==half)shot={mid:s,half};
+ const delta=s-shot.mid,step=2*half;
+ if(Math.abs(delta)>half+1e-7){
+  const n=Math.sign(delta)*Math.ceil((Math.abs(delta)-half-1e-7)/step);
+  shot={mid:shot.mid+step*n,half}
+ }
+ return shot
+}
+function syncView(){
+ const fixed=fixedView(),inspect=!isWide(),fast=+$('rate').value>1;
+ for(const [id,on] of [['fixedCam',fixed],['rideCam',!fixed&&!inspect]]){
+  $(id).classList.toggle('sel',on);$(id).setAttribute('aria-pressed',String(on))
+ }
+ const note=inspect?'選「定點看車」或「跟車」回到行進畫面。':fixed?
+   '軌枕固定，每 '+Number((shot.half*2).toFixed(2))+' m 切換鏡位。'+
+   '目前 '+Number(Math.max(0,shot.mid-shot.half).toFixed(3))+' – '+Number(Math.min(1100,shot.mid+shot.half).toFixed(3))+' m':
+   fast?'加速播放時鏡頭跟車，選「定點看車」切回 1 倍速。':'鏡頭隨車移動，軌枕往反方向移動。';
+ if($('motionNote').textContent!==note)$('motionNote').textContent=note
+}
+function setTracking(fixed){
+ view.fixed=fixed;shot=null;
+ if(fixed&&!replay)$('rate').value='1';
+ if(fixed&&replay)replay.rate='1';
+ camera(isWide()?view.mode:'iso')
+}
+
 const mats={},boxGeo=new T.BoxGeometry(),cylGeo=new T.CylinderGeometry(1,1,1,20),nutGeo=new T.CylinderGeometry(19,19,10,6),sphereGeo=new T.SphereGeometry(1,12,8);
 function mat(c){return mats[c]??=new T.MeshStandardMaterial({color:c,roughness:.61,metalness:.12})}
 function put(parent,geo,color,x,y,z){
@@ -550,23 +599,41 @@ const ink3=0x263849,black=0x18262e,steel3=0x8496a5,bright=0xdce6ee,orange=0xfc87
 
 // A continuous rail section swept normal to the curve. The displayed curvature
 // changes only beyond the two end wheels. The solver always uses g.curv.
-function visualSection(kappa,level){
+function visualSection(kappa,level,guard=1000){
  const k=kappa/1000,km=level===0?k:k*(level===2?4250:2900);
  function arc(x,z,a,len,k0){
   let h=.5*k0*len,r=Math.abs(h)<1e-8?len:len*Math.sin(h)/h;
   return [x+r*Math.cos(a+h),z+r*Math.sin(a+h),a+2*h]
  }
- const anchor=arc(0,0,0,1000,k),smax=km===0?Infinity:Math.max(0,(1.04-Math.abs(anchor[2]))/Math.abs(km));
+ const anchor=arc(0,0,0,guard,k),smax=km===0?Infinity:Math.max(0,(1.04-Math.abs(anchor[2]))/Math.abs(km));
  return function(s){
-  let L=Math.abs(s),u=L-1000,sign=s<0?-1:1;
+  let L=Math.abs(s),u=L-guard,sign=s<0?-1:1;
   let q=u<=0?arc(0,0,0,L,k):arc(...anchor,Math.min(smax,u),km);
   if(u>smax)q=arc(...q,u-smax,0);
   return {x:sign*q[0],z:q[1],a:sign*q[2]}
  }
 }
+// Stationary track in a local tangent frame. The rail, ties and vehicle all
+// sample the same centreline and cant. Only distant scenery is exaggerated.
+function trackside(g,p,shot,level){
+ const mid=shot.mid,y0=g.y(mid),slope=t=>(g.y(t+.01)-g.y(t-.01))/20;
+ const m0=slope(mid),bank=t=>Math.atan2(-p.C*p.R*g.k(t),1435),tilt=bank(mid);
+ const guard=shot.half*1000+1200,outer=visualSection(g.k(mid),level,guard);
+ const exact=x=>{
+  const t=mid+x/1000;
+  return {x,z:g.y(t)-y0-x*m0,a:Math.atan(slope(t)-m0),roll:bank(t)-tilt}
+ };
+ const edges=[-guard,guard].map(x=>[exact(x),outer(x)]);
+ function section(s){
+  if(!level||Math.abs(s)<=guard)return exact(s);
+  const [e,o]=edges[s<0?0:1],q=outer(s),d=e.a-o.a,c=Math.cos(d),v=Math.sin(d);
+  return {x:e.x+c*(q.x-o.x)-v*(q.z-o.z),z:e.z+v*(q.x-o.x)+c*(q.z-o.z),a:q.a+d,roll:e.roll}
+ }
+ return {section,tilt}
+}
 function makeBed(parent){
  let bed=group(parent),ties=[],bands=[];
- for(let i=-9;i<=9;i++){
+ for(let i=-14;i<=14;i++){
   let tie=group(bed);ties.push({tie,i});
   box(tie,0xb9c4c8,0,-236,0,238,122,2420);
   box(tie,0xd0d8d9,0,-178,0,232,20,2410);
@@ -579,14 +646,15 @@ function makeBed(parent){
   }
  }
  let last='',station=[];
- for(let x=-5500;x<=5500;x+=100)station.push(x);
- for(let [c,y,t,w] of [[0x566677,-143,20,145],[0x7c91a0,-88,98,22],[0x738393,-28,40,70],[0xb5c4cf,-6,12,70]]){
+ for(let x=-8000;x<=8000;x+=100)station.push(x);
+ let blur=group(bed);
+ for(let [c,y,t,w] of [[0xb8c5ca,-196,76,830],[0x566677,-143,20,145],[0x7c91a0,-88,98,22],[0x738393,-28,40,70],[0xb5c4cf,-6,12,70]]){
   let geom=new T.BufferGeometry(),indices=[],pos=new T.BufferAttribute(new Float32Array(station.length*8*2*3),3);
   pos.setUsage(T.DynamicDrawUsage);geom.setAttribute('position',pos);
   for(let i=1;i<station.length;i++)for(let j=0;j<16;j+=2){
    let m=(i-1)*16+j;indices.push(m,m+16,m+1,m+16,m+17,m+1)
   }
-  geom.setIndex(indices);let obj=put(bed,geom,c,0,0,0);obj.frustumCulled=false;
+  geom.setIndex(indices);let obj=put(w===830?blur:bed,geom,c,0,0,0);obj.frustumCulled=false;
   const corners=[];
   for(let center of [-752.5,752.5]){
    const a=center-w/2,b=center+w/2,l=y-t/2,h=y+t/2;
@@ -595,24 +663,32 @@ function makeBed(parent){
   bands.push({geom,pos,corners})
  }
  let section;
- return {bed,update(k,level,dist){
-  let key=k+'|'+level;
+ // Long exposures blend repeating ties at high playback rates.
+
+ return {bed,ties,update(k,level,dist,stationary,fast){
+  let key=stationary||k+'|'+level;
   if(key!==last){
-   last=key;section=visualSection(k,level);
+   last=key;section=stationary?stationary.section:visualSection(k,level);
    const stations=station.map(s=>section(s));
    for(let {geom,pos,corners} of bands){
     let j=0;
-    for(let {x,z,a} of stations){
-     let sn=Math.sin(a),cs=Math.cos(a);
-     for(let [height,offset] of corners)pos.setXYZ(j++,x-offset*sn,height,z+offset*cs)
+    for(let {x,z,a,roll=0} of stations){
+     let sn=Math.sin(a),cs=Math.cos(a),sr=Math.sin(roll),cr=Math.cos(roll);
+     for(let [height,offset] of corners){
+      const cross=offset*cr+height*sr;
+      pos.setXYZ(j++,x-cross*sn,height*cr-offset*sr,z+cross*cs)
+     }
     }
     pos.needsUpdate=true;geom.computeVertexNormals();geom.computeBoundingSphere()
    }
   }
+  blur.visible=fast;
   for(let {i,tie} of ties){
-   let s=i*550-(dist*1000)%550,{x,z,a}=section(s);
-   tie.position.set(x,0,z);tie.rotation.y=-a;
-   tie.visible=Math.abs(s)<(view.zoom<.76?5300:3750)
+   const s=i*550-(dist*1000)%550;
+   tie.visible=!fast&&Math.abs(s)<(stationary?7800:view.zoom<.76?5300:3750);
+   if(!tie.visible)continue;
+   const {x,z,a,roll=0}=section(s);
+   tie.position.set(x,0,z);tie.rotation.set(roll,-a,0,'YXZ')
   }
  }}
 }
@@ -631,7 +707,7 @@ class Model{
   this.cv.onpointerdown=e=>{dragging=[e.clientX,e.clientY,view.az,view.el];this.cv.setPointerCapture(e.pointerId)};
   this.cv.onpointermove=e=>{if(!dragging)return;view.az=dragging[2]-(e.clientX-dragging[0])*.008;view.el=clamp(dragging[3]+(e.clientY-dragging[1])*.007,-1.55,1.5707);drawScenes()};
   this.cv.onlostpointercapture=this.cv.onpointerup=()=>dragging=null;
-  this.cv.onwheel=e=>{e.preventDefault();view.zoom=clamp(view.zoom*Math.exp(-e.deltaY*.0012),.58,3);drawScenes()};
+  this.cv.onwheel=e=>{e.preventDefault();view.zoom=clamp(view.zoom*Math.exp(-e.deltaY*.0012),.58,fixedView()?1.8:3);drawScenes()};
   this.cv.ondblclick=()=>camera('iso')
  }
  build(p,f){
@@ -829,7 +905,9 @@ class Model{
   let flex=view.mode==='flex',low=view.mode==='low',joint=view.mode==='joint',cam=this.cam;
   let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/view.zoom;
   if(joint)span=Math.max(430,305*w/h)/view.zoom;
-  if(view.mode==='iso'||view.mode==='top')span*=[1,1.13,1.32][+$('bendLevel').value];
+  const fixed=fixedView(),level=isWide()?+$('bendLevel').value:0;
+  if(fixed)span=Math.max(7300,4150*w/h)/view.zoom;
+  if(!fixed&&isWide())span*=[1,1.13,1.32][+$('bendLevel').value];
   cam.left=-span/2;cam.right=-cam.left;cam.top=span*h/(2*w);cam.bottom=-cam.top;
   const aligned=joint||view.mode==='top'||view.mode==='along';
   let pivot=vec(0,aligned?(view.mode==='along'?330:0):flex?110:low?35:140,aligned?0:flex?686-f.b/2:45),dist=6100;
@@ -838,15 +916,28 @@ class Model{
   cam.lookAt(pivot);cam.updateProjectionMatrix();
   this.flex.visible=flex;this.base.visible=!flex;this.ground.visible=!low&&!joint;
   let C=-p.C*g.curv[i]*p.R,x=i*g.step;
-  this.base.rotation.x=Math.atan2(C,1435);
+  let land=null;
+  if(fixed){
+   if(this.roadShot!==shot||this.roadSource!==g||this.roadLevel!==level){
+    this.land=trackside(g,p,shot,level);
+    this.roadShot=shot;this.roadSource=g;this.roadLevel=level
+   }
+   land=this.land;
+   const q=land.section(1000*(x-shot.mid));
+   this.unit.position.set(q.x,0,q.z);
+   this.unit.rotation.set(q.roll,-q.a,0,'YXZ');
+  }else{
+   this.unit.position.set(0,0,0);this.unit.rotation.set(0,0,0,'YXZ')
+  }
+  this.base.rotation.x=land?land.tilt:Math.atan2(C,1435);
   // For inspection, reference the track plane so cant cannot offset the projected grip.
   if(aligned){
    cam.position.applyQuaternion(this.base.quaternion);
    cam.quaternion.premultiply(this.base.quaternion);
   }
   if(this.ground.visible&&!flex){
-   const zoomCurve=(view.mode==='iso'||view.mode==='top')?+$('bendLevel').value:0;
-   this.road.update(g.curv[i],zoomCurve,x)
+   const fast=running&&!fixed&&!replay&&+$('rate').value>1;
+   this.road.update(g.curv[i],level,fixed?shot.mid:x,land,fast)
   }
   let gaps=[d.d1,d.d2,d.db,0],loads=[d.r1,d.r2,d.q,p.F],labs=['P1','P2','B','P3'];
   for(let j=0;j<4;j++){
@@ -870,11 +961,28 @@ class Model{
   }
   this.r.render(this.scene,cam);
   function xy(v){v=v.clone().project(cam);return [(1+v.x)*w/2,(1-v.y)*h/2]}
-  if(joint||(!view.labels&&(!$('loadMark').checked||flex||low))){this.svg.innerHTML='';return}
+  const motion=$('motionMark').checked&&!flex&&!low&&!joint;
+  if(joint||(!motion&&!view.labels&&(!$('loadMark').checked||flex||low))){this.svg.innerHTML='';return}
   const width=w<450?78:94,fs=w<450?11:12;
   let out='',taken=[];
+  // Separate wheel readouts from the moving handle and from the two direction arrows.
+  // In wide side views, lay out the three near wheels together in projected order.
+  const row=view.labels&&fixed&&Math.cos(view.az)>.64&&view.el>.32;
+  let positions=[];
+  if(row){
+   const proj=point=>xy(this.unit.localToWorld(point));
+   const ends=this.sides.map(v=>proj(vec(v.position.x,-14,v.position.z)));
+   const space=Math.min((w-width-16)/2,Math.max(width+6,(ends[0][0]-ends[1][0])/2));
+   const xmid=clamp(ends[2][0],space+width/2+6,w-space-width/2-6);
+   const yline=Math.min(h-20,Math.max(ends[0][1],ends[1][1],ends[2][1])+40);
+   const [,gy]=proj(this.application.clone()),[ax,ay]=ends[3];
+   const left=ax<width*1.45?1:-1;
+   const x3=clamp(ax+left*(width*.72+15),width/2+8,w-width/2-8);
+   const y3=clamp(Math.min(ay-44,gy-32),x3-width/2<115?71:20,h-24);
+   positions=[[xmid+space,yline],[xmid-space,yline],[xmid,yline],[x3,y3]]
+  }
   if(view.labels)for(let j=0;j<(flex?3:4);j++){
-   let v=flex?defPos[[...f.ends,0][j]]:this.base.localToWorld(vec(this.sides[j].position.x,-14,this.sides[j].position.z));
+   let v=flex?defPos[[...f.ends,0][j]]:this.unit.localToWorld(vec(this.sides[j].position.x,-14,this.sides[j].position.z));
    let [X,Y]=xy(v),loss=gaps[j]>0,col=loss?'#c63230':j===2?'#9c5313':j===3?'#43566d':'#00685f';
    let bx=clamp(X+(X-w/2)*.18,width/2+5,w-width/2-5),by=clamp(Y+(Y>h*.5?42:-40),20,h-20);
    if(j===3&&(view.mode==="iso"||view.mode==="top")){
@@ -884,12 +992,13 @@ class Model{
     bx=clamp(X+(j===3?1:-1)*(width/2+22),width/2+5,w-width/2-5);
     by=clamp(Y+(j===0?18:j===1?-18:0),20,h-20);
    }
-   if(view.mode==='iso'&&w<505&&Math.abs(view.az+.58)<.08){
+   if(!fixed&&view.mode==='iso'&&w<505&&Math.abs(view.az+.58)<.08){
     if(j===1){bx=clamp(X-width/2-19,width/2+5,w-width/2-5);by=clamp(Y-20,20,h-20)}
     if(j===2){bx=X;by=clamp(Y+43,20,h-20)}
    }
    if(Math.hypot(X-bx,Y-by)<32)bx=clamp(X+(X<w/2?1:-1)*(width/2+24),width/2+5,w-width/2-5);
    for(let a of taken)if(Math.abs(a[0]-bx)<width+2&&Math.abs(a[1]-by)<34)by=clamp(a[1]+(a[1]<h*.5?37:-37),20,h-20);
+   if(row)[bx,by]=positions[j];
    taken.push([bx,by]);
    let label=labs[j]+'  '+(loss?(gaps[j]<.00001?'&lt;0.01':fmt(gaps[j]*1e3,2))+' μm':fmt(loads[j],2)+' N');
    out+='<path d="M'+X+' '+Y+'L'+bx+' '+by+'" stroke="'+col+'" stroke-width="1.7"/><circle cx="'+X+'" cy="'+Y+'" r="5" stroke="white" stroke-width="2" fill="'+col+'"/>';
@@ -910,14 +1019,32 @@ class Model{
     let [X,Y]=xy(defPos[idx]);out+='<text x="'+X+'" y="'+(Y-12)+'" fill="#1e3a4d" text-anchor="middle" font-weight="700" font-size="15">'+lbl+'</text>'
    }
   }
+  if(motion){
+   const [ax,ay]=xy(this.unit.localToWorld(vec(0,0,0))),[bx,by]=xy(this.unit.localToWorld(vec(dir*1000,0,0)));
+   const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI,edge=Math.hypot(bx-ax,by-ay)<3;
+   const label=sgn(dir),mark=edge?(dir*Math.sin(view.az)>0?'⊙':'⊗'):'';
+   const size=w<450?12:13;
+   const locationText=fmt(pos,3)+' m';
+   out+='<g class="driveVector" data-dir="'+dir+'" aria-label="行進方向 '+label+'"><rect x="8" y="8" width="102" height="45" rx="9" stroke="#abd9c3" fill="#f6fffa" fill-opacity=".96"/>';
+   out+=edge?'<text x="31" y="28" font-size="21" text-anchor="middle" fill="#007641">'+mark+'</text>':
+    '<g transform="translate(32 21) rotate('+angle+')"><path d="M-15 -2.5H4V-8L17 0 4 8V2.5H-15Z" fill="#00854b"/></g>';
+   out+='<text x="76" y="26" text-anchor="middle" font-weight="750" font-size="'+(size+1)+'" fill="#00663e">'+label+'</text><text x="59" y="45" text-anchor="middle" font-weight="600" font-size="12" fill="#1e5b4c">'+locationText+'</text></g>';
+   if(!edge&&isWide()){
+    const [sx,sy]=xy(this.unit.localToWorld(vec(dir*825,175,-65)));
+    const len=clamp(Math.hypot(bx-ax,by-ay)*.65,32,62);
+    if(sx>len/2+3&&sx<w-len/2-3&&sy>23&&sy<h-20){
+     out+='<g class="vehicleVector" transform="translate('+sx+' '+sy+') rotate('+angle+')"><path d="M'+(-len/2)+' -3H'+(len/2-13)+'V-9L'+len/2+' 0 '+(len/2-13)+' 9V3H'+(-len/2)+'Z" fill="#00854b" stroke="white" stroke-linejoin="round" stroke-width="2"/></g>'
+    }
+   }
+  }
   if(!flex&&!low&&$('loadMark').checked){
-   const [hx,hy]=xy(this.base.localToWorld(this.application.clone()));
+   const [hx,hy]=xy(this.unit.localToWorld(this.application.clone()));
    const force=g.loads[this.id].moment(dir,d.tot,true);
    const along=vec(force.Fx,0,force.Fy),mag=along.length();
    if(mag>1e-9){
-    const [tx,ty]=xy(this.base.localToWorld(this.application.clone().addScaledVector(along,300/mag)));
-    const angle=Math.atan2(ty-hy,tx-hx)*180/Math.PI,len=clamp(Math.hypot(tx-hx,ty-hy),0,76);
-    if(len>14)out+='<g transform="translate('+hx+' '+hy+') rotate('+angle+')"><path d="M0 0H'+len+'" stroke="white" stroke-width="6"/><path d="M0 0H'+len+'" stroke="#7b34af" stroke-width="3.3"/><path d="M'+len+' 0l-12 -6v12Z" fill="#7b34af"/></g>'
+    const [tx,ty]=xy(this.unit.localToWorld(this.application.clone().addScaledVector(along,300/mag)));
+    const angle=Math.atan2(ty-hy,tx-hx)*180/Math.PI,len=clamp(Math.hypot(tx-hx,ty-hy)*(fixed?1.65:1),0,76);
+    if(len>9)out+='<g class="handVector" transform="translate('+hx+' '+hy+') rotate('+angle+')"><path d="M0 0H'+len+'" stroke="white" stroke-width="6"/><path d="M0 0H'+len+'" stroke="#7b34af" stroke-width="3.3"/><path d="M'+len+' 0l-12 -6v12Z" fill="#7b34af"/></g>'
     else out+='<circle cx="'+hx+'" cy="'+hy+'" r="10" fill="none" stroke="#7b34af" stroke-width="2"/>'
    }
    out+='<circle cx="'+hx+'" cy="'+hy+'" r="5.6" fill="#7b34af" stroke="white" stroke-width="2"/>';
@@ -958,9 +1085,9 @@ function setdir(s){stay();dir=s;if(valid)drawMap();plot();paint()}
 function angle(t){p.theta=+clamp(t,40,85).toFixed(3);$('theta').value=p.theta;$('slider').value=p.theta;rebuild()}
 function camera(mode){
  view.mode=mode;
- view.el=mode==='along'?.23:mode==='iso'?.67:mode==='low'?-.52:1.5707;
- view.az=mode==='along'?Math.PI/2:mode==='iso'?-.58:mode==='low'?-.27:0;
- view.zoom=mode==='along'?1.24:mode==='iso'?.91:1;
+ view.el=mode==='along'?.23:mode==='iso'?(fixedView()?.68:.67):mode==='low'?-.52:1.5707;
+ view.az=mode==='along'?Math.PI/2:mode==='iso'?(fixedView()?-.38:-.58):mode==='low'?-.27:0;
+ view.zoom=mode==='along'?1.24:mode==='iso'&&!fixedView()?.91:1;
  if(mode==='joint'){view.az=-.89;view.el=.58}
  document.querySelectorAll('[data-mode]').forEach(el=>el.classList.toggle('sel',el.dataset.mode===mode));
  $('guide').innerHTML=mode==='joint'?'拖曳旋轉接頭視角，滾輪縮放。日本機轉軸在雙圓管之間。':mode==='flex'?'<span class="tension">橙色受拉</span>　<span class="compression">藍色受壓</span>　變形放大 100 倍':mode==='top'?'垂直軌面俯視，兩軌高差可切換至立體檢視':mode==='along'?'沿鋼軌看推桿與跨軌梁，視角隨軌面傾斜':mode==='low'?'隱藏鋼軌，顯示軌頂大輪與軌側直軸輪':'拖曳旋轉，滾輪縮放，雙擊復位';
@@ -972,6 +1099,8 @@ function stage(x){
  return x<50||x>1050||x===550?segment(x):segment(x)+' · '+t+' · '+((x>=200&&x<=400)||(x>=700&&x<=900)?'圓曲線':'緩和曲線')
 }
 function drawScenes(){
+ if(fixedView())shotAt(pos);
+ syncView();
  if(valid)models.forEach((m,id)=>scenes[id].render(p,g,Math.round(pos/g.step),m.d,m.rec))
 }
 function critText(j){
@@ -1196,7 +1325,7 @@ function download(){
    }
   }
  }
- let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v19_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v21_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('param').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('param').textContent='桿件與施力　'+($('advanced').hidden?'＋':'−')};
 for(let k in p)$(k).onchange=()=>{
@@ -1211,11 +1340,19 @@ $('start').onclick=()=>setpos(dir>0?0:1100);
 $('fw').onclick=()=>setdir(1);$('rv').onclick=()=>setdir(-1);
 $('mid').onclick=()=>{pos=p.orient===1?800:300;angle(68)};
 $('twin').onclick=()=>{p.n1=p.n0;p.d1=p.d0;hydrate();rebuild()};
-$('reset').onclick=()=>{stay();$('bendLevel').value=1;p={...def};pos=800;dir=1;$('metric').value='gap';$('rate').value=30;hydrate();rebuild();camera('iso')};
+$('reset').onclick=()=>{stay();$('bendLevel').value=1;p={...def};pos=800;dir=1;$('metric').value='gap';$('rate').value='1';view.fixed=true;shot=null;$('motionMark').checked=$('loadMark').checked=$('labels').checked=view.labels=true;hydrate();rebuild();camera('iso')};
 $('metric').onchange=()=>{plot();paint()};
-$('bigger').onclick=()=>{view.zoom=clamp(view.zoom*1.17,.58,3);drawScenes()};
+$('bigger').onclick=()=>{view.zoom=clamp(view.zoom*1.17,.58,fixedView()?1.8:3);drawScenes()};
 $('smaller').onclick=()=>{view.zoom=clamp(view.zoom/1.17,.58,3);drawScenes()};
-$('loadMark').onchange=drawScenes;
+$('loadMark').onchange=$('motionMark').onchange=drawScenes;
+$('fixedCam').onclick=()=>setTracking(true);
+$('rideCam').onclick=()=>setTracking(false);
+$('rate').onchange=()=>{
+ if(+$('rate').value>1&&view.fixed){
+  view.fixed=false;
+  if(isWide())camera(view.mode);else drawScenes()
+ }else drawScenes()
+};
 $('mounted').onclick=()=>{p.twY=def.twY;p.jpX=def.jpX;p.jpY=def.jpY;hydrate();rebuild()};
 $('centered').onclick=()=>{p.twY=p.jpX=p.jpY=0;hydrate();rebuild()};
 $('pure').onclick=()=>{p.M=0;hydrate();rebuild()};
@@ -1259,7 +1396,7 @@ function drawMap(){
   <small>${first?('初離 '+wheels[first.j]+'　'+fmt(first.a*g.step,3)+' m'):'全程無側向間隙'}</small>
   <button ${value?'data-i="'+index+'" data-dir="'+dir+'" data-peak="1"':'disabled'}>${value?'看峰值 '+wheels[j]+' · '+fmt(value*1000,2)+' μm':'三點全程貼軌'}</button></div>`
  }).join('');
- $('rangeHint').textContent=level?'路線圖橫向放大，立體與俯視圖放大兩端輪以外的彎曲。側輪特寫共用間隙比例，計算半徑仍為 '+p.R.toLocaleString('en-US')+' m。':'路線圖與 3D 依原曲率顯示，側輪特寫保留間隙放大。';
+ $('rangeHint').textContent=level?'路線圖橫向放大，立體與俯視圖只放大輪組行程外的彎曲。側輪特寫共用間隙比例，計算半徑仍為 '+p.R.toLocaleString('en-US')+' m。':'路線圖與 3D 依原曲率顯示，側輪特寫保留間隙放大。';
  const svg=$('map'),w=svg.clientWidth,h=svg.clientHeight;
  const pad=18,W=Math.max(1,w-2*pad),end=g.y(NT),gain=level?Math.max(1,(h-60)/Math.abs(end)*6250/p.R*1000*NT/W):1;
  const px=x=>pad+W*x/NT,py=x=>h/2+(g.y(x)-end/2)*W*gain/(NT*1000);
@@ -1340,7 +1477,7 @@ $('bendLevel').onchange=()=>{
 };
 $('replayGap').onclick=()=>{
  if(!valid||!routeDisplay.earliest)return;
- if(replay){stay();tickMap();return}
+ if(replay){stay();tickMap();drawScenes();return}
  stay();
  let {earliest,start,runs}=routeDisplay,first=earliest.a*g.step;
  let from=clamp(first-3*dir,0,NT),to=first;
@@ -1376,12 +1513,15 @@ function animate(now){
 let clock=0;
 $('play').onclick=()=>{
  if(!valid)return;
- if(running){stay();tickMap();return}
+ if(running){stay();tickMap();drawScenes();return}
  if((dir>0&&pos===1100)||(dir<0&&pos===0))setpos(dir>0?0:1100);
  beginRun()
 };
 window.addEventListener('resize',()=>{if(valid){drawMap();paint()}});
 hydrate();rebuild();
+if(valid&&new URLSearchParams(location.search).get('view')==='motion'){
+ requestAnimationFrame(()=>document.querySelector('.transit').scrollIntoView({block:'start'}))
+}
 if(valid && new URLSearchParams(location.search).get('view')==='joint'){
  camera('joint');
  requestAnimationFrame(()=>{
@@ -1429,7 +1569,7 @@ $('rodCsv').onclick=()=>{
   }
  }
  let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
- link.href=url;link.download='TW_JP_rods_v19_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='TW_JP_rods_v21_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
 </script></body></html>
