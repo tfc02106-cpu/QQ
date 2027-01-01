@@ -1,10 +1,12 @@
 <!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrackMaster｜台灣銀色機 × 日本乳白色機｜S 彎側輪接觸分析</title><style>*{box-sizing:border-box}body{margin:0;color:#142d3b;background:#f3f6f6;font:15px/1.56 "Segoe UI","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;accent-color:#006b62}button,select,input[type=number]{background:white;border:1px solid #ced8db;border-radius:7px;padding:6px 10px;min-height:34px;font-size:14px}button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}button{font-weight:600;white-space:nowrap}button:hover,select:hover{border-color:#5b9c96;background:#edf7f5}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #117e78}button.dark,.switch .sel{background:#00685f;color:white;border-color:#00685f}button.dark{min-width:88px}input[type=number]{padding:5px 7px;font-weight:650}input[type=range]{margin:0;width:100%}label{font-size:14px;font-weight:600}label small,small,.small,.caption,p,#guide,summary span,footer{color:#536977;font-weight:400}p{margin:4px 0 10px}small,.small,.caption,#guide,summary span,footer{font-size:13px}.wrap{width:min(1420px,95%);margin:auto}header{background:white;border-bottom:1px solid #d9e2e4}.bar,.row,.intro,.toolbar,footer{display:flex;align-items:center;gap:9px}.row{flex-wrap:wrap}.bar{height:59px}.bar b{font-size:16px}.bar small{border-left:1px solid #c7d4d5;padding-left:15px;margin-left:6px}.bar button{border:0}.bar button:last-child{color:#00685f;background:#e3f3f0}.grow{flex:1}.intro,.toolbar,footer{justify-content:space-between;flex-wrap:wrap}.intro{margin:20px 0 16px}.intro p{margin:3px 0 0;font-size:14px}h1,h2,h3{line-height:1.3;margin:0;letter-spacing:.01em}h1{font-size:clamp(24px,2vw,32px);font-weight:740}h2{font-size:20px}h3{font-size:16px;margin:18px 0 10px}
-.card{background:white;border:1px solid #d5dfe1;border-radius:13px;box-shadow:0 2px 4px #233e4c04;overflow:hidden}.controls{padding:16px 21px}.inputs{display:grid;grid-template-columns:minmax(250px,2.4fr) repeat(4,1fr) auto;align-items:center;gap:18px}.inputs label:not(.row)>input,.inputs label>select{display:block;width:100%;margin-top:4px}.inputs>label{min-width:0}#theta{color:#00695c;width:91px;font-size:17px;padding:2px 6px}.angle{padding-right:12px}.angle input[type=range]{display:block;margin-top:9px}#param{align-self:end}.transit{border-top:1px solid #e0e7e8;margin-top:14px;padding-top:12px}.switch{display:inline-flex;gap:0}.switch button{border-radius:0}.switch button:first-child{border-radius:7px 0 0 7px}.switch button:last-child{border-radius:0 7px 7px 0}.switch button+button{margin-left:-1px}#s{width:100px;font-size:15px}#at{color:#136b65;font-size:14px}.position{margin-left:10px}.timeline{position:relative;margin:12px 6px 0;isolation:isolate}.trackbg{display:grid;grid-template-columns:1fr 10fr 10fr 1fr;gap:1px;border-radius:5px;overflow:hidden;text-align:center;font-size:12px;font-weight:600}.trackbg span{background:#ecf0f1;padding:2px 0}.trackbg span:nth-child(2){background:#dfece9;color:#275e5a}.trackbg span:nth-child(3){background:#e3eaf6;color:#345580}.timeline input{position:absolute;inset:-4px 0;height:32px;opacity:0}.timeline #cursor{position:absolute;top:-3px;bottom:-3px;background:#15374c;border-radius:2px;width:3px;box-shadow:0 0 0 1px white}.timeline #cursor:before{content:"";position:absolute;top:-1px;left:-4px;border:6px solid transparent;border-top:8px solid #15374c}.toolbar{margin:15px 0 11px}.toolbar button{min-height:31px;padding:4px 10px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.modeltop{display:flex;align-items:center;gap:10px;padding:14px 16px}.modeltop h2{font-size:19px}.tag,.status{font-size:13px;letter-spacing:.02em;font-weight:700;padding:4px 8px;border-radius:6px;background:#e1ebf1;color:#28516b}.jp .tag{background:#fff0ce;color:#875323}.status{background:#e4f3ed;color:#006050}.bad{color:#bc302d!important}.status.bad{background:#fce9e7}.vp{position:relative;background:radial-gradient(ellipse at 50% 38%,#fff 1%,#ecf3f5 72%,#e8eff1);overflow:hidden;height:clamp(300px,29vw,452px);border-block:1px solid #dbe5e8}.jp .vp{background:radial-gradient(ellipse at 50% 38%,#fff 1%,#f3f2eb 76%,#eeefe9)}.vp canvas,.vp svg{position:absolute;inset:0;width:100%;height:100%}.vp canvas{touch-action:none;cursor:grab}.vp canvas:active{cursor:grabbing}.vp svg{pointer-events:none}.critical{padding:9px 16px;border-bottom:1px solid #e0e7ea;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}.critical strong{font-size:19px;color:#0a6861}.critical button,.jump{border:0;background:#eff5f6;padding:3px 8px;min-height:24px;color:#134d65}.forces,.measures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:12px 4px;text-align:center}.forces>div+div,.measures>div+div{border-left:1px solid #e2e8e9}.forces b{font-size:21px;display:block;line-height:1.5}.forces small,.measures small{display:block;font-size:13px}.forces em{font-style:normal;font-weight:700;font-size:14px}.measures{background:#f8fafb;border-top:1px solid #e2e8e9;padding-block:9px}.measures b{font-size:16px}.caption{margin:10px 4px 16px}.sheet,.inside{padding:18px 22px}.sheet .cols{gap:24px}.chart svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}.chart text{font-family:inherit}.sheet #legend{font-size:14px;margin:8px 0 12px}details{margin-top:14px}summary{padding:15px 21px;font-weight:700;font-size:17px;cursor:pointer}summary span{float:right}details[open] summary{border-bottom:1px solid #dfe6e8}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #e4e9e9}th{color:#46606e;font-size:13px;background:#eef3f5}td:first-child,th:first-child{text-align:left}.scroll+.small{margin-top:8px}.tension{color:#a55112}.compression{color:#125f91}.mono{background:#f4f8f9;padding:14px 16px;border-radius:7px;line-height:1.9;overflow-wrap:anywhere}.mono b{color:#135654}.calc{font-size:14px}.calc p{color:#273f4e}.calc h3{margin-top:10px}#advanced{border-top:1px solid #dfe6e8;margin-top:16px}#advanced input{width:100%;display:block;margin-top:3px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(149px,1fr))}.grid label{font-size:13px}#warn{padding:14px;color:#ad3027;background:#ffebe5;border:1px solid #ffd3c4;border-radius:8px;margin-bottom:12px}article{max-width:930px;margin:auto;padding:5px 24px 35px}article h1{font-size:22px;border-top:1px solid #dce7e8;padding-top:21px;margin:28px 0 14px}article h1:first-child{border:0;margin-top:0}article h2{margin:16px 0 9px;font-size:17px;color:#126057}article p{color:#203748;line-height:1.75;overflow:auto}math[display=block]{background:#f1f6f7;padding:12px;min-width:max-content;margin:3px 0;font-size:1.1em}math{font-family:"Cambria Math","STIX Two Math",math}article b,article strong{color:#00675b}footer{margin:22px 0 34px}
+.card{background:white;border:1px solid #d5dfe1;border-radius:13px;box-shadow:0 2px 4px #233e4c04;overflow:hidden}.controls{padding:16px 21px}.inputs{display:grid;grid-template-columns:minmax(250px,2.4fr) repeat(4,1fr) auto;align-items:center;gap:18px}.inputs label:not(.row)>input,.inputs label>select{display:block;width:100%;margin-top:4px}.inputs>label{min-width:0}#theta{color:#00695c;width:91px;font-size:17px;padding:2px 6px}.angle{padding-right:12px}.angle input[type=range]{display:block;margin-top:9px}#param{align-self:end}.transit{border-top:1px solid #e0e7e8;margin-top:14px;padding-top:12px}.switch{display:inline-flex;gap:0}.switch button{border-radius:0}.switch button:first-child{border-radius:7px 0 0 7px}.switch button:last-child{border-radius:0 7px 7px 0}.switch button+button{margin-left:-1px}#s{width:100px;font-size:15px}#at{color:#136b65;font-size:14px}.position{margin-left:10px}.trackbg{display:grid;grid-template-columns:1fr 10fr 10fr 1fr;gap:1px;border-radius:5px;overflow:hidden;text-align:center;font-size:12px;font-weight:600}.trackbg span{background:#ecf0f1;padding:2px 0}.trackbg span:nth-child(2){background:#dfece9;color:#275e5a}.trackbg span:nth-child(3){background:#e3eaf6;color:#345580}
+.toolbar{margin:15px 0 11px}.toolbar button{min-height:31px;padding:4px 10px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.modeltop{display:flex;align-items:center;gap:10px;padding:14px 16px}.modeltop h2{font-size:19px}.tag,.status{font-size:13px;letter-spacing:.02em;font-weight:700;padding:4px 8px;border-radius:6px;background:#e1ebf1;color:#28516b}.jp .tag{background:#fff0ce;color:#875323}.status{background:#e4f3ed;color:#006050}.bad{color:#bc302d!important}.status.bad{background:#fce9e7}.vp{position:relative;background:radial-gradient(ellipse at 50% 38%,#fff 1%,#ecf3f5 72%,#e8eff1);overflow:hidden;height:clamp(300px,29vw,452px);border-block:1px solid #dbe5e8}.jp .vp{background:radial-gradient(ellipse at 50% 38%,#fff 1%,#f3f2eb 76%,#eeefe9)}.vp canvas,.vp svg{position:absolute;inset:0;width:100%;height:100%}.vp canvas{touch-action:none;cursor:grab}.vp canvas:active{cursor:grabbing}.vp svg{pointer-events:none}.critical{padding:9px 16px;border-bottom:1px solid #e0e7ea;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}.critical strong{font-size:19px;color:#0a6861}.critical button,.jump{border:0;background:#eff5f6;padding:3px 8px;min-height:24px;color:#134d65}.forces,.measures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:12px 4px;text-align:center}.forces>div+div,.measures>div+div{border-left:1px solid #e2e8e9}.forces b{font-size:21px;display:block;line-height:1.5}.forces small,.measures small{display:block;font-size:13px}.forces em{font-style:normal;font-weight:700;font-size:14px}.measures{background:#f8fafb;border-top:1px solid #e2e8e9;padding-block:9px}.measures b{font-size:16px}.caption{margin:10px 4px 16px}.sheet,.inside{padding:18px 22px}.sheet .cols{gap:24px}.chart svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}.chart text{font-family:inherit}.sheet #legend{font-size:14px;margin:8px 0 12px}details{margin-top:14px}summary{padding:15px 21px;font-weight:700;font-size:17px;cursor:pointer}summary span{float:right}details[open] summary{border-bottom:1px solid #dfe6e8}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #e4e9e9}th{color:#46606e;font-size:13px;background:#eef3f5}td:first-child,th:first-child{text-align:left}.scroll+.small{margin-top:8px}.tension{color:#a55112}.compression{color:#125f91}.mono{background:#f4f8f9;padding:14px 16px;border-radius:7px;line-height:1.9;overflow-wrap:anywhere}.mono b{color:#135654}.calc{font-size:14px}.calc p{color:#273f4e}.calc h3{margin-top:10px}#advanced{border-top:1px solid #dfe6e8;margin-top:16px}#advanced input{width:100%;display:block;margin-top:3px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(149px,1fr))}.grid label{font-size:13px}#warn{padding:14px;color:#ad3027;background:#ffebe5;border:1px solid #ffd3c4;border-radius:8px;margin-bottom:12px}article{max-width:930px;margin:auto;padding:5px 24px 35px}article h1{font-size:22px;border-top:1px solid #dce7e8;padding-top:21px;margin:28px 0 14px}article h1:first-child{border:0;margin-top:0}article h2{margin:16px 0 9px;font-size:17px;color:#126057}article p{color:#203748;line-height:1.75;overflow:auto}math[display=block]{background:#f1f6f7;padding:12px;min-width:max-content;margin:3px 0;font-size:1.1em}math{font-family:"Cambria Math","STIX Two Math",math}article b,article strong{color:#00675b}footer{margin:22px 0 34px}
 @media(max-width:1100px){.inputs{grid-template-columns:2fr repeat(3,1fr)}.inputs label:has(#orient){grid-column:1/2}.inputs button{grid-column:2/4}.modeltop{gap:6px;padding:11px}.modeltop h2{font-size:17px}.modeltop .small{font-size:12px}.forces b{font-size:18px}.forces small,.measures small{font-size:12px}.sheet,.inside{padding:16px}.vp{height:32vw;min-height:280px}.cols{gap:10px}}
 @media(max-width:780px){.wrap{width:96%}.bar small,.modeltop .small,#guide,.angle .small{display:none}.bar{gap:4px}.bar button{font-size:12px;padding:4px 6px}.bar b{font-size:14px}.intro{margin:14px 0 10px}.intro p{font-size:13px}.controls{padding:12px}.inputs{gap:10px;grid-template-columns:1fr 1fr 1fr}.inputs .angle{grid-column:1/-1;padding:0}.inputs label:has(#orient){grid-column:1/3}.inputs button{grid-column:3/4}.transit .row,.toolbar .row{gap:5px}.transit button,.transit select,.toolbar button{padding:4px 7px;font-size:13px}.toolbar b,.transit .grow{display:none}.position{margin:0}#s{width:87px}.trackbg{font-size:10px}.toolbar .switch button{padding:4px 6px}.toolbar .row label{font-size:12px}.cols{grid-template-columns:1fr}.vp{height:62vw;min-height:240px;max-height:420px}.modeltop .small{display:block}.forces b{font-size:19px}.inside,.sheet,article{padding:12px}summary{padding:11px 13px;font-size:16px}summary span{display:none}.small{font-size:12px}#at{font-size:12px}footer{flex-direction:column}table{font-size:13px}td,th{padding:6px 7px}}
 @media(max-width:410px){.bar svg{display:none}.bar button{padding:3px}.modeltop .small{display:none}.position{width:auto}.inputs button{font-size:12px;padding:5px}.measures small,.forces small{font-size:11px}.toolbar .row{gap:3px}.toolbar button{padding:4px}.status{padding:3px 4px}}
-#map{width:100%;height:36px;display:block;overflow:visible}.timeline input{height:100%;inset:0}.timeline #cursor{top:25px;bottom:0;background:#15374c}.timeline #cursor:before{top:-2px}#contact{border-top:1px solid #dce5e7;margin-top:16px;padding-top:14px}#contact svg{display:block;width:100%}#contact h3{margin-top:4px}.critical .small{font-size:12px}#chartnote{line-height:1.6}.vp svg{font-family:"Segoe UI","Microsoft JhengHei",sans-serif}html{scroll-padding-top:15px}
+
+#contact{border-top:1px solid #dce5e7;margin-top:16px;padding-top:14px}#contact svg{display:block;width:100%}#contact h3{margin-top:4px}.critical .small{font-size:12px}#chartnote{line-height:1.6}.vp svg{font-family:"Segoe UI","Microsoft JhengHei",sans-serif}html{scroll-padding-top:15px}
 @media(min-width:781px) and (max-width:1100px){.inputs{grid-template-columns:2fr 1fr 1fr 1fr 1fr}.inputs label:has(#orient){grid-column:auto}.inputs button{grid-column:1/3}.angle .small{display:none}}
 .bar a.home{font-size:15px;font-weight:650;text-decoration:none;color:#00685f}.bar a.home:hover{text-decoration:underline}@media(max-width:420px){.bar a.home{font-size:13px}.intro h1{font-size:21px}}.gripSettings{border-top:1px solid #dce6eb;margin-top:13px;padding-top:12px;display:flex;gap:15px;flex-wrap:wrap;align-items:end}
 .gripInputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;flex:1 1 735px}
@@ -16,6 +18,33 @@
 .torque .arm{grid-column:1/-1;font-size:13px;line-height:1.45;color:#46596a}.loadflag{color:#7638a2}
 @media(max-width:760px){.gripInputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gripSettings{gap:9px}.gripInputs label{font-size:12px}.torque{padding:9px;gap:4px}.torque b{font-size:15px}.torque span,.torque .arm{font-size:12px}.torque b small{font-size:10px}.presets button{font-size:13px}.toolbar .switch button{padding:5px 6px}.toolbar .row{gap:5px}}
 @media(max-width:420px){.toolbar .switch button{padding-inline:3px;font-size:12px}.gripInputs label{font-size:11px}.torque b small{display:block}.toolbar .switch{order:-1;width:100%}.toolbar .switch button{flex:1;white-space:nowrap}}
+
+.bendControls{margin-left:6px;gap:6px}.bendControls label{color:#214958}.bendControls button{color:#a22c22;background:#fff4f0;border-color:#f1c4bb}.bendControls button:hover{background:#fde4dc}.bendControls button:disabled{color:#627582;background:#f2f5f6;border-color:#dae3e4;cursor:default}
+.bendPanel{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(405px,1fr);gap:16px;margin-top:14px}.bendPanel[hidden]{display:none}.lane{border-radius:9px;border:1px solid #d6e1e4;min-width:0;background:#f7fafb;overflow:hidden;display:flex;flex-direction:column}.lane .trackbg{border-radius:0}.lane .trackbg span{padding:4px 0}
+.trajectory{position:relative;min-height:165px;flex:1;touch-action:pan-y;cursor:ew-resize;user-select:none;background-image:radial-gradient(#cbdbdf 0.85px,transparent .85px);background-size:16px 16px}
+.bendPanel.wide .trajectory{min-height:255px}
+#map{position:absolute;width:100%;height:100%;inset:0;overflow:hidden}
+.trajectory:focus-within{outline:2px solid #208076;outline-offset:-2px}
+.trajectory input{position:absolute;width:100%;height:100%;opacity:0;inset:0;cursor:ew-resize;pointer-events:none}
+.legend20{background:#fff;border-top:1px solid #d9e3e4;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#4d6472;font-size:12px;padding:5px 11px}
+.legend20 i{display:inline-block;width:17px;height:5px;background:#cf3530;vertical-align:middle;margin-right:6px;border-radius:2px}
+#scaleText{margin-left:auto}
+#closeView{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.watch{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;border:1px solid #d7e2e4;border-radius:9px;padding:10px 13px;background:#fbfdfd}
+.watch.open{border-color:#e8b5ad;background:#fffaf8}
+.watch .wTitle{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px}
+.watch .wTitle span{color:#00685f;font-size:13px;font-weight:650}
+.watch.open .wTitle span,.watch.open strong{color:#be3029}
+.watch svg{width:100%;height:80px;display:block;flex:auto;max-height:120px}
+.watch strong{text-align:center;color:#1b4355;font-size:18px;letter-spacing:.015em;line-height:1.25}
+.watch small{display:block;text-align:center;font-size:12px;margin:5px 0 7px;white-space:nowrap}
+.watch button{padding:4px 5px;min-height:29px;white-space:normal;font-size:13px;color:#285468;background:white}
+.watch button:disabled{color:#667985;background:#f4f7f7;cursor:default}
+#bendNote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#536977;margin-top:7px}#playState{font-weight:700;color:#ae332a}
+@media(max-width:1060px){.bendPanel{gap:10px;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr)}.watch{padding:9px 7px}.watch .wTitle{font-size:14px}.legend20{gap:4px 8px;font-size:11px;padding:4px 6px}.bendControls{margin-left:0}.watch .wTitle span{font-size:12px}}
+@media(max-width:850px){.bendPanel{grid-template-columns:1fr;gap:8px}.trajectory{min-height:160px}.bendPanel.wide .trajectory{min-height:215px}.watch svg{height:62px}.watch strong{font-size:16px}.watch{padding:8px 10px}.watch small{font-size:11px}.watch .wTitle{font-size:13px}.watch button{font-size:12px}.watch .wTitle span{font-size:11px}.legend20{font-size:11px}#scaleText{margin-left:0}.bendControls label{font-size:13px}}
+@media(max-width:465px){.watch{padding:6px}.lane .trackbg span{font-size:10px}.legend20{gap:2px 9px;font-size:11px}#scaleText{margin-left:auto}.watch small{font-size:10px}.watch strong{font-size:15px}#closeView{gap:6px}.watch .wTitle{font-size:12px}.watch .wTitle span{font-size:11px}.transit .bendControls{gap:3px}.transit #at{font-size:12px}.bendControls label{font-size:12px}}
+
 </style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
@@ -38,13 +67,30 @@
  </div>
  <div class="row presets"><button id="mounted">預設握點</button><button id="centered">兩機置中</button><button id="pure">取消力偶</button></div>
 </div>
-<p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝三角架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。附加力偶 −1 N·m 為比較用假設，可按「取消力偶」歸零。</p>
+<p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝梯形架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。附加力偶 −1 N·m 為比較用假設，可按「取消力偶」歸零。</p>
 <div id="advanced" hidden></div>
 <div class="transit">
 <div class="row"><button id="play" class="dark">▶　播放</button><div class="switch"><button id="fw" class="sel">前進 →</button><button id="rv">← 後退</button></div><button id="start" title="回到行走起點">↺ 起點</button>
 <select aria-label="播放倍率" id="rate"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option></select>
-<div class="position"><input type="number" id="s" value="800" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">下半 S</button><button data-to="800" id="s2">上半 S</button></div>
-<div class="timeline"><div class="trackbg"><span>直</span><span id="l1"></span><span id="l2"></span><span>直</span></div><svg id="map" aria-hidden="true"></svg><div id="cursor"></div><input id="station" type="range" min="0" max="1100" step=".025" value="800" aria-label="沿線里程"></div>
+<div class="position"><input type="number" id="s" value="800" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">下半 S</button><button data-to="800" id="s2">上半 S</button><div class="row bendControls">
+ <label for="bendLevel">S 彎顯示</label>
+ <select id="bendLevel" aria-label="S 彎顯示"><option value="0">原比例</option><option value="1" selected>放大</option><option value="2">特大</option></select>
+ <button id="replayGap">慢看離軌</button>
+</div>
+</div>
+<div class="bendPanel" id="bendPanel">
+ <div class="lane">
+  <div class="trackbg"><span>直</span><span id="l1"></span><span id="l2"></span><span>直</span></div>
+  <div class="trajectory" id="trajectory">
+   <svg id="map" aria-label="S 彎全程圖，紅色為側輪脫離區間" role="img"></svg>
+   <input id="station" type="range" min="0" max="1100" step=".025" value="800" aria-label="沿線里程">
+  </div>
+  <div class="legend20"><span><i></i>側輪離軌</span><span>上線為台灣機，下線為日本機</span><span id="scaleText"></span></div>
+ </div>
+ <div id="closeView"></div>
+</div>
+<div id="bendNote"><span id="rangeHint"></span><span id="playState"></span></div>
+
 </div></section>
 <div class="toolbar"><div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="joint" title="放大比較推桿底座">接頭</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力</label></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
 <div id="warn" hidden></div>
@@ -275,7 +321,7 @@ mm，重力沿軌面分量抵銷部分預壓。動態解在等曲率段內回到
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。此處固定右軌跨過兩段反向曲線，前後行走是獨立的力學試算。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 19<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 20<span id="balance"></span></footer>
 </main>
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
@@ -501,6 +547,76 @@ function wire(g,c,r,arr){
  for(let i=1;i<points.length;i++)join(cyl(g,c,0,0,0,r,1.01),points[i-1],points[i])
 }
 const ink3=0x263849,black=0x18262e,steel3=0x8496a5,bright=0xdce6ee,orange=0xfc871b,red3=0xd73337,bronze=0xb85a0a;
+
+// A continuous rail section swept normal to the curve. The displayed curvature
+// changes only beyond the two end wheels. The solver always uses g.curv.
+function visualSection(kappa,level){
+ const k=kappa/1000,km=level===0?k:k*(level===2?4250:2900);
+ function arc(x,z,a,len,k0){
+  let h=.5*k0*len,r=Math.abs(h)<1e-8?len:len*Math.sin(h)/h;
+  return [x+r*Math.cos(a+h),z+r*Math.sin(a+h),a+2*h]
+ }
+ const anchor=arc(0,0,0,1000,k),smax=km===0?Infinity:Math.max(0,(1.04-Math.abs(anchor[2]))/Math.abs(km));
+ return function(s){
+  let L=Math.abs(s),u=L-1000,sign=s<0?-1:1;
+  let q=u<=0?arc(0,0,0,L,k):arc(...anchor,Math.min(smax,u),km);
+  if(u>smax)q=arc(...q,u-smax,0);
+  return {x:sign*q[0],z:q[1],a:sign*q[2]}
+ }
+}
+function makeBed(parent){
+ let bed=group(parent),ties=[],bands=[];
+ for(let i=-9;i<=9;i++){
+  let tie=group(bed);ties.push({tie,i});
+  box(tie,0xb9c4c8,0,-236,0,238,122,2420);
+  box(tie,0xd0d8d9,0,-178,0,232,20,2410);
+  for(let side of [-1,1]){
+   const z=side*752.5;box(tie,0x627384,0,-161,z,210,18,300);
+   for(let j of [-1,1]){
+    box(tie,0x596b7b,0,-136,z+j*97,128,40,55);
+    cyl(tie,steel3,0,-108,z+j*95,16,20)
+   }
+  }
+ }
+ let last='',station=[];
+ for(let x=-5500;x<=5500;x+=100)station.push(x);
+ for(let [c,y,t,w] of [[0x566677,-143,20,145],[0x7c91a0,-88,98,22],[0x738393,-28,40,70],[0xb5c4cf,-6,12,70]]){
+  let geom=new T.BufferGeometry(),indices=[],pos=new T.BufferAttribute(new Float32Array(station.length*8*2*3),3);
+  pos.setUsage(T.DynamicDrawUsage);geom.setAttribute('position',pos);
+  for(let i=1;i<station.length;i++)for(let j=0;j<16;j+=2){
+   let m=(i-1)*16+j;indices.push(m,m+16,m+1,m+16,m+17,m+1)
+  }
+  geom.setIndex(indices);let obj=put(bed,geom,c,0,0,0);obj.frustumCulled=false;
+  const corners=[];
+  for(let center of [-752.5,752.5]){
+   const a=center-w/2,b=center+w/2,l=y-t/2,h=y+t/2;
+   corners.push([h,b],[h,a],[h,a],[l,a],[l,a],[l,b],[l,b],[h,b])
+  }
+  bands.push({geom,pos,corners})
+ }
+ let section;
+ return {bed,update(k,level,dist){
+  let key=k+'|'+level;
+  if(key!==last){
+   last=key;section=visualSection(k,level);
+   const stations=station.map(s=>section(s));
+   for(let {geom,pos,corners} of bands){
+    let j=0;
+    for(let {x,z,a} of stations){
+     let sn=Math.sin(a),cs=Math.cos(a);
+     for(let [height,offset] of corners)pos.setXYZ(j++,x-offset*sn,height,z+offset*cs)
+    }
+    pos.needsUpdate=true;geom.computeVertexNormals();geom.computeBoundingSphere()
+   }
+  }
+  for(let {i,tie} of ties){
+   let s=i*550-(dist*1000)%550,{x,z,a}=section(s);
+   tie.position.set(x,0,z);tie.rotation.y=-a;
+   tie.visible=Math.abs(s)<(view.zoom<.76?5300:3750)
+  }
+ }}
+}
+
 class Model{
  constructor(id){
   this.id=id;
@@ -524,26 +640,9 @@ class Model{
   const base=this.base=group(this.g),ground=this.ground=group(base),unit=this.unit=group(base),jp=this.id===1;
   const shell=jp?0xfff3d5:0xc4d2dd,shade=jp?0xd9caaa:0x91a4b5,cap=jp?0xffefc5:0xe3ebef;
   const Z=686,zm=Z-f.b,L=f.w,wh=L/2;
-  this.ties=[];this.rails=[];this.sides=[];this.tops=[];this.links=[];
-  for(let k=-5;k<=5;k++){
-   let tie=group(ground);this.ties.push({tie,k});
-   box(tie,0xb9c4c8,0,-236,0,238,122,2420);
-   box(tie,0xd0d8d9,0,-178,0,232,20,2410);
-   for(let s of [-1,1]){
-    const z=s*752.5;box(tie,0x627384,0,-161,z,210,18,300);
-    for(let j of [-1,1]){
-     box(tie,0x596b7b,0,-136,z+j*97,128,40,55);cyl(tie,steel3,0,-108,z+j*95,16,20)
-    }
-   }
-  }
-  for(let s of [-1,1]){
-   let z=s*752.5;
-   for(let i=-4;i<=4;i++){
-    let r=group(ground);this.rails.push({r,x:i*1000,z});
-    box(r,0x566677,0,-143,0,1000.05,20,145);box(r,0x7c91a0,0,-88,0,1000.05,98,22);
-    box(r,0x738393,0,-28,0,1000.05,40,70);box(r,0xb5c4cf,0,-6,0,1000.05,12,70)
-   }
-  }
+  this.sides=[];this.tops=[];this.links=[];
+  if(!this.road)this.road=makeBed(ground);
+  else ground.add(this.road.bed);
   // Longitudinal side member, split upper edge, and plate
   box(unit,shade,0,93,Z,2250,92,48);box(unit,shell,0,135,Z,2280,22,72);
   box(unit,steel3,0,80,Z+29,2250,12,14);box(unit,shell,0,109,zm,L+54,56,42);
@@ -730,6 +829,7 @@ class Model{
   let flex=view.mode==='flex',low=view.mode==='low',joint=view.mode==='joint',cam=this.cam;
   let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/view.zoom;
   if(joint)span=Math.max(430,305*w/h)/view.zoom;
+  if(view.mode==='iso'||view.mode==='top')span*=[1,1.13,1.32][+$('bendLevel').value];
   cam.left=-span/2;cam.right=-cam.left;cam.top=span*h/(2*w);cam.bottom=-cam.top;
   const aligned=joint||view.mode==='top'||view.mode==='along';
   let pivot=vec(0,aligned?(view.mode==='along'?330:0):flex?110:low?35:140,aligned?0:flex?686-f.b/2:45),dist=6100;
@@ -744,11 +844,9 @@ class Model{
    cam.position.applyQuaternion(this.base.quaternion);
    cam.quaternion.premultiply(this.base.quaternion);
   }
-  for(let {tie,k} of this.ties){
-   let a=k*550-(x*1000)%550;tie.position.x=a;tie.position.z=.0005*g.curv[i]*a*a;tie.rotation.y=-g.curv[i]*a*.001
-  }
-  for(let {r,x,z} of this.rails){
-   r.position.x=x;r.position.z=z+.0005*g.curv[i]*(x*x+250000);r.rotation.y=-g.curv[i]*x*.001
+  if(this.ground.visible&&!flex){
+   const zoomCurve=(view.mode==='iso'||view.mode==='top')?+$('bendLevel').value:0;
+   this.road.update(g.curv[i],zoomCurve,x)
   }
   let gaps=[d.d1,d.d2,d.db,0],loads=[d.r1,d.r2,d.q,p.F],labs=['P1','P2','B','P3'];
   for(let j=0;j<4;j++){
@@ -795,7 +893,7 @@ class Model{
    taken.push([bx,by]);
    let label=labs[j]+'  '+(loss?(gaps[j]<.00001?'&lt;0.01':fmt(gaps[j]*1e3,2))+' μm':fmt(loads[j],2)+' N');
    out+='<path d="M'+X+' '+Y+'L'+bx+' '+by+'" stroke="'+col+'" stroke-width="1.7"/><circle cx="'+X+'" cy="'+Y+'" r="5" stroke="white" stroke-width="2" fill="'+col+'"/>';
-   if(loss)out+='<circle cx="'+X+'" cy="'+Y+'" r="11" fill="none" stroke="#cf302d" stroke-width="2.5" stroke-dasharray="4 2"/>';
+   if(loss)out+='<circle cx="'+X+'" cy="'+Y+'" r="15" fill="#e336332e" stroke="white" stroke-width="2"/><circle cx="'+X+'" cy="'+Y+'" r="12" fill="none" stroke="#cf302d" stroke-width="2.5" stroke-dasharray="4 2"/>';
    out+='<rect x="'+(bx-width/2)+'" y="'+(by-13)+'" rx="6" width="'+width+'" height="26" fill="'+col+'" stroke="white"/><text text-anchor="middle" x="'+bx+'" y="'+(by+4)+'" fill="white" font-size="'+fs+'" font-weight="700">'+label+'</text>'
   }
   if(flex&&view.labels){
@@ -851,9 +949,12 @@ $('rodlist').innerHTML=each.map(j=>`<div><h3>${names[j]}</h3><div id="rod${j}" c
 $('live').innerHTML=each.map(j=>`<div id="calc${j}" class="calc"></div>`).join('');
 const scenes=each.map(id=>new Model(id));
 function hydrate(){for(let k in p)$(k).value=p[k];$('slider').value=p.theta}
-function stay(){running=false;$('play').textContent='▶　播放'}
+function stay(){
+ running=false;cancelAnimationFrame(frameId);$('play').textContent='▶　播放';
+ if(replay){$('rate').value=replay.rate;$('rate').disabled=false;$('rate').querySelector('[value="replay"]').remove();replay=null;$('playState').textContent='';$('replayGap').textContent='慢看離軌'}
+}
 function setpos(x,stop=true){if(stop)stay();pos=clamp(Math.round(x*40)/40,0,NT);paint()}
-function setdir(s){stay();dir=s;plot();paint()}
+function setdir(s){stay();dir=s;if(valid)drawMap();plot();paint()}
 function angle(t){p.theta=+clamp(t,40,85).toFixed(3);$('theta').value=p.theta;$('slider').value=p.theta;rebuild()}
 function camera(mode){
  view.mode=mode;
@@ -906,7 +1007,7 @@ function rebuild(){
   $('csv').disabled=!curves.length;showcrit();events();plot();paint();
   if(!curves.length){let gen=++generation;setTimeout(()=>{if(gen!==generation||!valid)return;curves=each.map(j=>critical(p,j,g));$('csv').disabled=false;showcrit();if($('metric').value==='crit')plot();paint()},65)}
  }catch(e){
-  valid=false;$('warn').textContent=e.message;$('warn').hidden=false;$('csv').disabled=true;
+  valid=false;$('bendPanel').hidden=true;$('replayGap').disabled=true;$('rangeHint').textContent='';$('playState').textContent='';$('warn').textContent=e.message;$('warn').hidden=false;$('csv').disabled=true;
   for(let k of ['analysis','steps','rods','caption'])$(k).hidden=true;
   $('models').style.display='none'
  }
@@ -941,7 +1042,7 @@ function momentPlan(hand,F){
 }
 function paint(){
  $('fw').classList.toggle('sel',dir>0);$('rv').classList.toggle('sel',dir<0);
- $('station').value=pos;$('s').value=+pos.toFixed(3);$('at').textContent=stage(pos);$('cursor').style.left=pos/11+'%';
+ $('station').value=pos;$('s').value=+pos.toFixed(3);$('at').textContent=stage(pos);
  if(!valid)return;
  let i=Math.round(pos/g.step),V=g.V[i];
  models.forEach((m,j)=>{
@@ -1003,7 +1104,7 @@ function paint(){
   }
   let cursor=$('cr'+j);if(cursor){let x=$('metric').value==='crit'?(p.theta-40)/45:pos/1100;cursor.setAttribute('transform','translate('+(65+x*522)+' 0)')}
  });
- gapDiagram(i);
+ tickMap();gapDiagram(i);
  let a=models[0].d,delta=models[0].d.err-models[1].d.err;
  const dm=g.loads[1].moment(dir,models[1].d.tot)-g.loads[0].moment(dir,a.tot);
  $('common').innerHTML=`<p>${sgn(dir)} ${fmt(pos)} m　·　${stage(pos)}　·　右軌高差 ${fmt(-p.C*p.R*g.curv[i],3)} mm　·　曲率 ${g.curv[i].toExponential(4)} m⁻¹</p><p>S = ${p.F} + (${dir*p.hy}) + (${fmt(g.G[i],5)}) − ${fmt(p.m*g.acc[i],5)} = <b>${fmt(a.S,6)} N</b>。日本機減臺灣機的總偏擺力矩差為 <b>${fmt(dm,6)} N·m</b>。兩機各自依輪組反力更新滾阻。下圖從垂直軌面的方向看，橘線為質心到手力作用線的垂直距離。箭頭表示方向，力臂從 mm 換算為 m。</p>`;
@@ -1110,7 +1211,7 @@ $('start').onclick=()=>setpos(dir>0?0:1100);
 $('fw').onclick=()=>setdir(1);$('rv').onclick=()=>setdir(-1);
 $('mid').onclick=()=>{pos=p.orient===1?800:300;angle(68)};
 $('twin').onclick=()=>{p.n1=p.n0;p.d1=p.d0;hydrate();rebuild()};
-$('reset').onclick=()=>{p={...def};pos=800;dir=1;$('metric').value='gap';$('rate').value=30;hydrate();rebuild();camera('iso')};
+$('reset').onclick=()=>{stay();$('bendLevel').value=1;p={...def};pos=800;dir=1;$('metric').value='gap';$('rate').value=30;hydrate();rebuild();camera('iso')};
 $('metric').onchange=()=>{plot();paint()};
 $('bigger').onclick=()=>{view.zoom=clamp(view.zoom*1.17,.58,3);drawScenes()};
 $('smaller').onclick=()=>{view.zoom=clamp(view.zoom/1.17,.58,3);drawScenes()};
@@ -1126,27 +1227,158 @@ document.addEventListener('click',e=>{
  let d=a.dataset;if(d.mode)camera(d.mode);
  if(d.open){$(d.open).open=true;$(d.open).scrollIntoView({behavior:'smooth'})}
  if(d.angle)angle(Number(d.angle));
- if(d.i){setdir(+d.dir);setpos(+d.i*g.step);$('models').scrollIntoView({block:'center'})}
+ if(d.i){setdir(+d.dir);setpos(+d.i*g.step);if(!d.peak)$('models').scrollIntoView({block:'center'})}
  if(d.to)setpos(Number(d.to))
 });
 each.forEach(j=>$('chart'+j).onclick=e=>{
  let rect=$('chart'+j).getBoundingClientRect(),v=clamp(((e.clientX-rect.left)/rect.width*610-65)/522,0,1);
  if($('metric').value==='crit')angle(40+45*v);else setpos(1100*v)
 });
+
+let routeDisplay=null,replay=null,frameId=0,dragMap=null;
+const activeRun=m=>dir>0?m.plus:m.minus;
+const gapKeys=['d1','d2','db'];
+function drawMap(){
+ const level=+$('bendLevel').value;
+ $('bendPanel').hidden=false;$('bendPanel').classList.toggle('wide',level===2);
+ const runs=models.map(activeRun),extremes=runs.map(run=>{
+  let value=Math.max(...run.peak.slice(0,3)),j=run.peak.indexOf(value);
+  return {value,j,index:run.idx[j]}
+ });
+ const maxGap=Math.max(...extremes.map(d=>d.value),1e-9);
+ const start=[];
+ runs.forEach((run,id)=>run.events.forEach((spans,j)=>spans.forEach(([a,b])=>start.push({id,j,a,b}))));
+ start.sort((a,b)=>dir*(a.a-b.a));
+ const earliest=start[0];
+ $('replayGap').disabled=!earliest;
+ $('replayGap').textContent=replay?'停止慢看':earliest?'慢看離軌':'全程貼軌';
+ $('closeView').innerHTML=each.map(id=>{
+  let {value,j,index}=extremes[id],first=start.find(e=>e.id===id);
+  return `<div class="watch" id="watch${id}"><div class="wTitle"><b>${names[id]}</b><span id="flag${id}"></span></div>
+  <svg id="lens${id}" viewBox="0 0 210 98" aria-label="${names[id]}側輪間隙放大圖"></svg><strong id="reading${id}"></strong>
+  <small>${first?('初離 '+wheels[first.j]+'　'+fmt(first.a*g.step,3)+' m'):'全程無側向間隙'}</small>
+  <button ${value?'data-i="'+index+'" data-dir="'+dir+'" data-peak="1"':'disabled'}>${value?'看峰值 '+wheels[j]+' · '+fmt(value*1000,2)+' μm':'三點全程貼軌'}</button></div>`
+ }).join('');
+ $('rangeHint').textContent=level?'路線圖橫向放大，立體與俯視圖放大兩端輪以外的彎曲。側輪特寫共用間隙比例，計算半徑仍為 '+p.R.toLocaleString('en-US')+' m。':'路線圖與 3D 依原曲率顯示，側輪特寫保留間隙放大。';
+ const svg=$('map'),w=svg.clientWidth,h=svg.clientHeight;
+ const pad=18,W=Math.max(1,w-2*pad),end=g.y(NT),gain=level?Math.max(1,(h-60)/Math.abs(end)*6250/p.R*1000*NT/W):1;
+ const px=x=>pad+W*x/NT,py=x=>h/2+(g.y(x)-end/2)*W*gain/(NT*1000);
+ const point=(s,row)=>[px(s),py(s)+(row===0?-6:row===1?6:0)];
+ const trajectory=(a,b,row)=>{
+  if(a>b)[a,b]=[b,a];
+  const v=['M'+point(a,row).map(z=>fmt(z,2)).join(' ')];
+  for(let s=a+4;s<b;s+=4)v.push('L'+point(s,row).map(z=>fmt(z,2)).join(' '));
+  v.push('L'+point(b,row).map(z=>fmt(z,2)).join(' '));return v.join('')
+ };
+ $('scaleText').textContent=level?'橫向 ×'+fmt(gain,1):'原比例';
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let layer=`<path d="M${w/2} 0V${h}" stroke="#b0c2cb" stroke-dasharray="4 4"/><text x="${w/2}" y="16" fill="#506978" text-anchor="middle" style="paint-order:stroke;stroke:#f7fafb;stroke-width:5" font-size="11.5">反曲點 550 m</text>`;
+ const stationText=(v,z)=>`<text x="${px(v)}" y="${py(v)+(py(v)>h/2?-21:26)}" text-anchor="${v===0?'start':'end'}" fill="#355369" font-size="12" font-weight="600">${z}</text>`;
+ layer+=stationText(0,'0 m')+stationText(1100,'1,100 m');
+ let sleepers='';
+ for(let n=0,N=Math.max(25,Math.round(W/10));n<=N;n++){
+  let s=n/N*NT,tx=px(s),ty=py(s),slope=(py(s+1)-py(s-1))*NT/(2*W);
+  sleepers+=`M${fmt(tx+9*slope,1)} ${fmt(ty-9,1)}l${fmt(-18*slope,1)} 18`
+ }
+ layer+=`<path d="${sleepers}" stroke="#c1cdd2" stroke-width="3.5" stroke-linecap="round"/>`;
+ for(let id of each){
+  let d=trajectory(0,NT,id);
+  layer+=`<path d="${d}" stroke="#466376" stroke-width="3.8" fill="none" stroke-linecap="round"/>`;
+ }
+ for(let {id,a,b} of start){
+  let d=trajectory(a*g.step,b*g.step,id);
+  layer+=`<path class="open-zone" data-id="${id}" d="${d}" stroke="#ffccc0" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#d7342b" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+ }
+ if(w>460){
+  for(let q of [0,1]){
+   const x=px(q===0?265:835),a=q===0?300:800,b=py(a)<h/2?h-25:25;
+   if(level)layer+=`<text x="${x}" y="${b+4}" text-anchor="middle" font-size="13" font-weight="650" fill="#455f70">${q?'上半 S':'下半 S'}　${(q===0)===(p.orient===1)?'右彎':'左彎'}</text>`
+  }
+ }
+ layer+=`<path id="ruler20" d="M0 0V${h}" stroke="#244f60" stroke-width="1.3" stroke-dasharray="4 4"/>
+ <g id="traveller20"><circle r="15" stroke="white" stroke-width="3"/><path d="M-8 -2H0V-7L9 0L0 7V2H-8Z" fill="white"/></g>`;
+ svg.innerHTML=layer;
+ routeDisplay={runs,extremes,maxGap,earliest,start,px,py,W,pad};
+}
+function tickMap(){
+ if(!routeDisplay)return;
+ let {maxGap,px,py,W,extremes}=routeDisplay,x=px(pos),y=py(pos),anyOff=false;
+ each.forEach(id=>{
+  const m=models[id],d=m.d,gaps=gapKeys.map(k=>d[k]),mx=Math.max(...gaps),off=mx>0;
+  anyOff=anyOff||off;
+  const active=wheels.filter((n,j)=>gaps[j]>0);
+  $('watch'+id).classList.toggle('open',off);
+  $('flag'+id).textContent=off?active.join('、')+' 離軌':Math.min(d.q,d.r1,d.r2)<1e-7?'接觸臨界':'三點貼軌';
+  $('reading'+id).textContent=off?(active.length>1?'最大 ':active[0]+' ')+(mx<.00001?'<0.01':fmt(mx*1000,2))+' μm':'間隙 0 μm';
+  let items='<rect x="4" y="79" width="202" height="15" rx="3" fill="#b3c1c9"/><path d="M5 78H205" stroke="#425e71" stroke-width="3"/>';
+  for(let [j,cx] of [[1,31],[2,105],[0,179]]){
+   let gap=gaps[j],color=gap?'#c73129':'#087367',dist=gap?Math.max(4,40*gap/maxGap):0,cy=62-dist;
+   if(gap)items+=`<rect x="${cx-7}" y="${cy+15}" width="14" height="${dist}" fill="#fd504d47"/><path d="M${cx} ${cy+15}h22V78h-22" stroke="#d12d23" stroke-width="2.4" fill="none"/>`;
+   items+=`<circle cx="${cx}" cy="${cy}" r="14.5" fill="${gap?'#ffefec':'#e8f6f3'}" stroke="${color}" stroke-width="3"/><text x="${cx}" y="${cy+4.8}" text-anchor="middle" font-size="14" font-weight="700" fill="${color}">${wheels[j]}</text>`
+  }
+  $('lens'+id).innerHTML=items
+ });
+ const rotation=180/Math.PI*Math.atan2(py(pos+1)-py(pos-1),2*W/NT)+(dir<0?180:0);
+ $('traveller20').setAttribute('transform',`translate(${x} ${y}) rotate(${rotation})`);
+ $('traveller20').setAttribute('fill',anyOff?'#c72b24':'#00685f');
+ $('ruler20').setAttribute('transform',`translate(${x} 0)`);
+ $('station').setAttribute('aria-valuetext',fmt(pos,3)+' 公尺，'+stage(pos));
+ $('playState').textContent=replay?'慢看離軌　'+sgn(dir)+'　'+fmt(pos,3)+' m':anyOff?'紅框標出間隙，極小值保留可見寬度。':'拖曳路線圖可移動兩台儀器。';
+}
+function selectMapPoint(e){
+ const r=$('trajectory').getBoundingClientRect(),v=(e.clientX-r.left-routeDisplay.pad)/routeDisplay.W;
+ setpos(clamp(v,0,1)*NT)
+}
+$('trajectory').onpointerdown=e=>{
+ if(!valid||e.button!==0)return;
+ dragMap=e.pointerId;$('trajectory').setPointerCapture(dragMap);selectMapPoint(e)
+};
+$('trajectory').onpointermove=e=>{if(valid&&dragMap===e.pointerId)selectMapPoint(e)};
+$('trajectory').onpointerup=$('trajectory').onlostpointercapture=()=>{dragMap=null};
+$('bendLevel').onchange=()=>{
+ if(valid){drawMap();tickMap();drawScenes()}
+};
+$('replayGap').onclick=()=>{
+ if(!valid||!routeDisplay.earliest)return;
+ if(replay){stay();tickMap();return}
+ stay();
+ let {earliest,start,runs}=routeDisplay,first=earliest.a*g.step;
+ let from=clamp(first-3*dir,0,NT),to=first;
+ for(let hit of start){
+  if((hit.a*g.step-first)*dir>12)break;
+  let data=runs[hit.id].data[gapKeys[hit.j]],peak=hit.a;
+  for(let i=hit.a;i!==hit.b+dir&&Math.abs(i-hit.a)*g.step<=18;i+=dir)if(data[i]>data[peak])peak=i;
+  if((peak*g.step-to)*dir>0)to=peak*g.step
+ }
+ if(from===to)to=clamp(from+dir*3,0,NT);
+ replay={end:to,speed:Math.abs(to-from)/8,rate:$('rate').value};
+ $('rate').add(new Option('慢看','replay'));$('rate').value='replay';$('rate').disabled=true;
+ $('replayGap').textContent='停止慢看';
+ setpos(from,false);beginRun();document.querySelector('.transit').scrollIntoView({block:'start',behavior:'smooth'})
+};
+function beginRun(){
+ cancelAnimationFrame(frameId);$('play').textContent='Ⅱ　暫停';clock=pos;last=performance.now();running=true;frameId=requestAnimationFrame(animate)
+}
 function animate(now){
  if(!running)return;
  if(now-last>30){
-  let dt=Math.min((now-last)/1000,.24);last=now;clock=clamp(clock+dir*dt*p.v*+$('rate').value,0,1100);setpos(clock,false);
-  if(clock===0||clock===1100){stay();return}
+  const dt=Math.min((now-last)/1000,.24);last=now;
+  const speed=replay?replay.speed:p.v*+$('rate').value,end=replay?replay.end:dir>0?1100:0;
+  clock=clamp(clock+dir*dt*speed,0,1100);
+  if((clock-end)*dir>=0){
+   stay();setpos(end,false);return
+  }
+  setpos(clock,false)
  }
- requestAnimationFrame(animate)
+ frameId=requestAnimationFrame(animate)
 }
+
 let clock=0;
 $('play').onclick=()=>{
  if(!valid)return;
- if(running){stay();return}
+ if(running){stay();tickMap();return}
  if((dir>0&&pos===1100)||(dir<0&&pos===0))setpos(dir>0?0:1100);
- $('play').textContent='Ⅱ　暫停';clock=pos;last=performance.now();running=true;requestAnimationFrame(animate)
+ beginRun()
 };
 window.addEventListener('resize',()=>{if(valid){drawMap();paint()}});
 hydrate();rebuild();
@@ -1159,13 +1391,6 @@ if(valid && new URLSearchParams(location.search).get('view')==='joint'){
 }
 
 
-function drawMap(){
- const w=$('map').clientWidth;
- let path='';
- for(let x=0;x<=1100;x+=5)path+=(x?'L':'M')+fmt(w*x/1100,2)+' '+fmt(18+11*(2*g.y(x)/Math.abs(g.y(1100))-p.orient),2);
- let a=`<path d="${path}" stroke="#8da4ab" stroke-width="6" fill="none"/><path d="${path}" stroke="#fff" stroke-width="3.5" fill="none"/>`;
- $('map').innerHTML=a
-}
 function gapDiagram(i){
  const max=Math.max(1.e-6,...models.flatMap(m=>[m.d.d1,m.d.d2,m.d.db]));
  each.forEach(id=>{
