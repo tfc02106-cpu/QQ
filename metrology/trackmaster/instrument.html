@@ -1,0 +1,311 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrackMaster KS5745A｜軌道檢測儀</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#172e41;font:15px/1.5 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif}header,nav,.bar,footer,button,.item{display:flex;align-items:center;gap:10px}header{padding:14px 3%;background:#112d41;color:white}header svg{width:38px}h1{font-size:21px;margin:0}small{font:600 12px Calibri,sans-serif;letter-spacing:2px;color:#86e1dc}button{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #d4dfe6;border-radius:8px;padding:7px 12px;justify-content:center}button:hover,button.active{background:#e0f5f3;border-color:#15948e;color:#065f60}header button{margin-left:auto;background:#264559;border-color:#577080;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:14px;padding:16px 2%;max-width:1850px;margin:auto}article,aside{background:white;border:1px solid #d6e1e8;border-radius:14px;overflow:hidden}article{display:flex;flex-direction:column}nav,footer{padding:12px 15px;flex-wrap:wrap;font-size:14px}nav{border-bottom:1px solid #dae5eb;gap:6px}nav button{padding:6px 10px}#stage{position:relative;flex:1;min-height:clamp(470px,66vh,1000px);background:radial-gradient(ellipse at center,#fff,#eaf1f6);touch-action:none;cursor:grab;overflow:hidden;user-select:none}#stage:active{cursor:grabbing}canvas,#overlay{position:absolute;inset:0;width:100%;height:100%}#overlay{pointer-events:none}#overlay g{pointer-events:all;cursor:pointer}footer{justify-content:space-between;color:#546c7e}label{display:flex;align-items:center;gap:4px}input{accent-color:#087f80}aside{padding:17px}h2{font-size:18px;margin:0}.bar{justify-content:space-between;margin-bottom:12px}.bar button{font-size:13px;padding:4px 9px}.item{width:100%;margin:5px 0;font-weight:bold;padding:8px;justify-content:flex-start;border-color:#e6ecf0}.item b{width:51px;padding:3px 0;border-radius:5px;font:bold 15px/1.4 Calibri,sans-serif;color:white}.item span{margin-left:auto;font-size:13px;font-weight:400;color:#496277}#info{padding:13px;background:#edf5f8;border-radius:9px;margin-top:14px;font-size:14px;line-height:1.75}#info strong{display:block;margin-bottom:5px;font-size:16px}.note{margin:12px 0 0;color:#526a7b;font-size:13px}.zoom{position:absolute;bottom:12px;right:12px;display:flex;gap:5px}.zoom button{font-size:20px;width:36px;height:36px}.tip{position:absolute;top:12px;left:15px;font-size:13px;color:#455f73;pointer-events:none}dialog{border:0;padding:22px;color:inherit;border-radius:15px;width:min(820px,94vw)}dialog::backdrop{background:#132c3dbb}dialog img{width:100%}p{line-height:1.8} @media(max-width:990px){main{grid-template-columns:1fr}#list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.item{margin:0}#stage{min-height:55vh}}@media(max-width:590px){h1{font-size:16px}header svg{display:none}nav,footer{gap:5px;padding:8px;font-size:13px}nav button{padding:6px}#stage{min-height:410px}aside{padding:12px}.item{font-size:13px;gap:4px;padding:5px}.item span{display:none}.item b{width:42px}header button{font-size:12px;padding:6px}.tip{font-size:12px}}
+main{grid-template-columns:minmax(0,1fr) 374px;padding:12px 1.5%;gap:12px}header{padding:8px 2%}#stage{min-height:390px}article{align-self:start}nav{padding:7px 12px}footer{padding:7px 12px}.ctl{padding:12px 15px;background:#f7fafc;border-top:1px solid #dae5eb}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.row+.row{margin-top:10px}.row button,select{font:inherit;padding:6px 10px;border:1px solid #bed1dc;border-radius:7px;background:white;color:#12364a}.row button:hover{background:#dcf3ef}#play{background:#087e79;color:white;min-width:86px}.row input[type=range]{min-width:60px;flex:1;width:85px}#seek{width:100%;margin:10px 0 4px;accent-color:#087e79}#dist{font-variant-numeric:tabular-nums;margin-left:auto}.hero{background:#122f43;color:white;border-radius:10px;padding:12px 16px;font-size:14px}.hero b{font:700 36px/1.25 Calibri,monospace;color:#91f4df}.hero div{display:flex;align-items:center;justify-content:space-between}#desc{color:#d1e3ec;font-size:13px}.vals{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.vals div{background:#eaf5f5;color:#045f60;padding:7px;border-radius:6px;font-size:13px}.vals b{float:right;font:700 16px Calibri,monospace}.vals div:last-child{background:#fff0e2;color:#a34305}aside{padding:13px}#graphs{display:block;width:100%;margin:6px auto}details{margin-top:10px}summary{cursor:pointer;color:#086764;font-weight:bold}#eq{font:600 15px/1.55 Calibri,monospace;color:#204259;background:#eff4f8;padding:7px 10px;border-radius:6px}#live{position:absolute;top:38px;left:14px;color:#163749;background:#ffffffea;border-radius:6px;padding:4px 9px;pointer-events:none;font-weight:bold;font-size:14px}.tip{top:8px}.ctl label{gap:6px}.ctl .adjust{flex:1;min-width:205px}.ctl output{min-width:58px;font-variant-numeric:tabular-nums}.badge{color:#9f4512;font-size:13px}#stage{height:clamp(415px,54vh,850px);flex:none}#modebar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:6px 12px;font-size:14px}#modebar button{padding:5px 8px}@media(max-width:990px){main{grid-template-columns:1fr}#graphs{max-width:450px}}@media(max-width:560px){#stage{height:370px;min-height:350px}.row{font-size:13px;gap:5px}.row button,select{padding:5px}.ctl{padding:9px}.tip{font-size:11px}#live{top:30px;font-size:12px}#modebar{font-size:12px}header h1{font-size:15px}#dist{margin:0}nav{padding:6px}nav button{padding:5px}}
+#crossPanel{display:flex;align-items:center;justify-content:center;gap:12px;background:#f4f9fa;border-top:1px solid #d4e1e6;font-size:13px;line-height:1.7;padding:4px 8px;color:#36536a}#cross{width:44%;max-width:365px}#sideTitle{color:#075961;font-size:15px}#sideValues{font-variant-numeric:tabular-nums;color:#152e42}#stage{height:clamp(360px,45vh,700px);min-height:340px}@media(max-width:700px){#crossPanel{flex-direction:column;gap:2px;text-align:center;font-size:12px}#cross{width:100%}}</style>
+<header><svg viewBox="0 0 40 40" fill="none" stroke="#86e1dc" stroke-width="3"><path d="M14 3L5 37M26 3L35 37M8 10H32M5 20H35M1 31H39"/></svg><div><small>TRACKMASTER　/　KS5745A</small><h1>軌頂行走與內側導引</h1></div><button onclick="ref.showModal()">支架與尺寸</button></header>
+<main><article><nav id="views"></nav><div id="modebar"><label><input id="follow" type="checkbox" checked>跟隨儀器</label><button id="support">三點支撐示意</button><button id="measure">感測器配置</button></div><div class="row" style="padding:4px 12px 8px"><button id="p1btn">P1 滾輪</button><button id="p2btn">P2 滾輪</button><button id="p3btn">P3 滾輪</button><button id="btmbtn">內側三滾輪 V</button><button id="guideBtn">雙導桿特寫</button><button id="rollerBtn">中央輪特寫</button><label><input type="checkbox" id="show14" checked>軌頂下 14 mm</label><button onclick="gallery.showModal()">量測點與輪組說明</button><span class="badge" id="focusNote"></span></div><div id="stage"><div id="live" style="z-index:2"></div><canvas id="cv"></canvas><svg id="overlay"></svg><div class="tip">拖曳旋轉　滾輪或雙指縮放　右鍵平移</div><div class="zoom"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="放大">＋</button></div></div>
+<div id="crossPanel"><svg id="cross" viewBox="0 0 360 114" role="img" aria-label="鋼軌內側量測點橫斷面"></svg><div><b id="sideTitle"></b><br><span id="sideValues"></span><br>量測點隨當地軌頂升降，垂直間距固定為 14 mm。<br>紅點為量測基準，圖中數值未放大。</div></div><section class="ctl"><div class="row"><button id="play">▶ 播放</button><button id="home">回起點</button><select id="speed" aria-label="行進速度"><option value="100">0.10 m/s</option><option value="300" selected>0.30 m/s</option><option value="600">0.60 m/s</option><option value="1000">1.00 m/s</option></select><label><input type="checkbox" id="repeat">循環</label><strong id="dist"></strong></div>
+<input id="seek" aria-label="中央量測輪里程" type="range" min="0" max="5000" value="0" step="1">
+<div class="row">移到峰頂<button data-x="1500">P1 前輪</button><button data-x="2500">M 中央輪</button><button data-x="3500">P2 後輪</button></div>
+<div class="row"><label class="adjust">隆起高度<input id="amp" type="range" min="0" max="10" step=".5" value="6"><output id="ampval"></output></label><label class="adjust">隆起長度<input id="len" type="range" min="600" max="2800" step="100" value="1200"><output id="lenval"></output></label></div>
+<div class="row"><label>3D 高度倍率<select id="gain"><option value="1">1 倍</option><option value="3">3 倍</option><option value="5" selected>5 倍</option></select></label><span class="badge">僅放大畫面，讀值維持原值</span></div></section><footer><label><input id="tags" type="checkbox" checked>感測器標示</label><label><input id="arrows" type="checkbox" checked>量測方向</label><label><input id="rails" type="checkbox" checked>鋼軌</label><label><input id="parts" type="checkbox">機構名稱</label></footer></article>
+<aside><div class="hero"><div>高低不整 H <span><b id="readout"></b> mm</span></div><span id="desc"></span></div>
+<div class="bar" style="margin:10px 0 0"><h2 style="font-size:15px">軌面高度</h2><span>mm</span></div><div class="vals"><div>P1 前支撐<b id="v1"></b></div><div>P2 後支撐<b id="v2"></b></div><div>P3 左支撐<b>0.000</b></div><div>M 中央輪<b id="vm"></b></div></div>
+<div id="eq"></div><svg viewBox="0 0 340 278" id="graphs" role="img" aria-label="右軌縱剖面、前後支撐點連線及高低不整曲線"></svg>
+<div class="note" style="margin:0">橫向大輪沿軌頂滾動，直立小輪貼靠鋼軌內側。此例只有右軌垂直隆起，方向不整 V 為 0。右軌隆起中心在 2.50 m，左軌維持水平。以三點支撐的幾何模型模擬，忽略輪徑與彈性變形。M 高於前後支撐點連線時，H 為正。橘色軌段為隆起範圍，藍線為模擬值。</div>
+<details id="sensors"><summary>感測器與量測原理</summary><div class="bar"><h2>量測位置與方向</h2><button id="all" class="active">顯示全部</button></div><div id="list"></div><div id="info"></div><p class="note">依原廠手冊第 2、4、8–10、13 頁與左營基地現場照片繪製。感測器位置與外形為示意，箭頭表示量測軸向，圓圈表示沿視線方向，不代表訊號正負或行程大小。</p></details></aside></main>
+<dialog id="gallery"><div class="bar"><h2>量測點與輪組</h2><button onclick="gallery.close()">關閉 ×</button></div>
+<h3>軌頂下方 14 mm</h3><p>手冊本冊第 8 頁以當地軌頂下方 14 mm 為鋼軌內側量測基準。開啟「軌頂下 14 mm」可查看標示。</p>
+<h3>鋼軌內側的直立滾輪</h3><p>點選「內側三滾輪 V」可近看中央輪組。模型以這組側輪示意方向不整的量測，並將其合力記為 B 點反力。滾輪的尺寸與安裝位置為示意。</p>
+<h3>軌頂的橫軸行走輪</h3><p>行走輪在鋼軌頂面滾動。側輪間隙表示輪組離開鋼軌內側，這項間隙無法用來判定行走輪是否離開軌頂。</p></dialog><dialog id="ref"><div class="bar"><h2>本體與輪體支架</h2><button onclick="ref.close()">關閉 ×</button></div><p>右側為本體支架，左側為輪體支架。</p><p>原廠手冊第 4 頁（PDF 第 8 頁）標示本體全長 2,280 mm，中央至前後基準點各 1,000 mm，輪體支架長 590 mm。標準軌距 1,435 mm 取兩側鋼軌內緣間距，第 8 頁說明量測輪的量測點位於軌頂下方 14 mm。</p><p>第 10 頁以輪體側為水平基準。平面扭曲 F 由兩處水平讀值相減得到，F = C₂ − C₁。背距由軌距扣除相應的輪緣槽寬度求得。圖中 S 是為方便辨識距離感測器所加的代號。</p></dialog>
+<script src="./three.min.js"></script><script>
+const T=THREE,V=(...p)=>new T.Vector3(...p),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,20000),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));scene.add(new T.HemisphereLight(0xf5fbff,0xc0cfdf,1.85));let sun=new T.DirectionalLight(0xfff9ef,2.05);sun.position.set(-3,7,4);scene.add(sun)
+let track=new T.Group(),body=new T.Group(),group=track;scene.add(track,body);
+const metal=0xb3c2cb,steel=0x728698,dark=0x253d50,black=0x14232f,light=0xe4eaed,orange=0xf79532,up=V(0,1,0)
+function mesh(geo,c,p,edge=false){let m=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,roughness:.56,metalness:.18}));m.position.copy(p);group.add(m);if(edge)m.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:0x223a49,transparent:true,opacity:.36})));return m}
+function box(x,y,z,w,h,l,c,e=true){return mesh(new T.BoxGeometry(w,h,l),c,V(x,y,z),e)}
+function rod(a,b,d,c,n=20){let A=V(...a),B=V(...b),m=mesh(new T.CylinderGeometry(d,d,A.distanceTo(B),n),c,A.clone().lerp(B,.5));m.quaternion.setFromUnitVectors(up,B.sub(A).normalize());return m}
+function wire(p,d=5,c=black){mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(a=>V(...a))),36,d,8),c,V())}
+let sleepers=[],strips=[]
+for(let z=-4500;z<=4500;z+=500){group=new T.Group();track.add(group);sleepers.push([z,group]);box(0,-241,z,2360,116,216,0xc6cdd1);for(let x of [-752,752]){box(x,-177,z,300,18,170,steel);for(let a of [-1,1]){box(x+a*99,-155,z,62,28,80,dark);rod([x+a*109,-144,z],[x+a*109,-121,z],16,steel,6)}}}
+group=track
+for(let x of [-752.5,752.5])for(let [y,W,D,c] of [[-159,150,18,steel],[-98,19,111,steel],[-23,70,46,0x95a5b1],[-2,62,4,metal]]){
+let geo=new T.BoxGeometry(W,D,9500,1,1,x>0?4750:1);mesh(geo,c,V(x,y,0));if(x>0)strips.push([geo,geo.attributes.position.array.slice()])}
+let highGeo=new T.PlaneGeometry(65,1,1,140);highGeo.rotateX(-Math.PI/2);mesh(highGeo,0xe88029,V(752.5,1,0))
+group=body
+const drums=[],bottomRow=[],sideRolls=[],depthMM=14
+function sideRoll(sign,z,R,center=false){
+ const prev=group,unit=new T.Group(),spin=new T.Group(),x=sign*(717.5-R)
+ scene.add(unit);unit.add(spin);group=spin
+ const roll=drum([0,-14,0],[0,14,0],R)
+ roll.material.color.setHex(center?0x77afcb:0xb0c1c9)
+ rod([0,-17,0],[0,-14,0],R*.62,steel,32)
+ rod([0,-19,0],[0,-17,0],5,dark,6)
+ box(0,0,R-.4,3,25,1.1,center?0x11508d:0x475967,false)
+ group=unit
+ rod([0,14,0],[0,39,0],R*.52,steel,24)
+ const shaft=rod([0,0,0],[0,1,0],6,metal,24)
+ group=prev
+ sideRolls.push({sign,z,R,x,spin,unit,shaft,center})
+ if(center)bottomRow.push(unit)
+ return unit
+}
+function sidePoint(roll){return body.worldToLocal(roll.position.clone()).toArray()}
+function moveSides(){
+ for(const a of sideRolls){
+ let y=a.sign>0?K*bump(pos-a.z):0
+ a.unit.position.set(a.x,y-depthMM,2500-pos+a.z)
+ a.top=V(a.sign*717.5,y,a.unit.position.z)
+ a.contact=a.top.clone().add(V(0,-depthMM,0))
+ a.spin.rotation.y=-a.sign*pos/a.R
+ const top=body.localToWorld(V(a.x,a.center?81:75,a.z)).y-y+14
+ a.shaft.scale.y=Math.max(1,top-21);a.shaft.position.y=21+a.shaft.scale.y/2
+ }
+}
+function drum(a,b,radius){
+ const m=rod(a,b,radius,0xb8c3ca,64)
+ m.material.roughness=.32;m.material.metalness=.32
+ return m
+}
+function wheel(x,z,R){
+ drums.push(drum([x-52,R,z],[x+52,R,z],R))
+ rod([x-73,R,z],[x+73,R,z],10,steel,32)
+ for(let a of [-1,1]){
+ box(x+a*61,84,z,10,99,31,light)
+ box(x+a*44,122,z,44,23,35,light)
+ rod([x+a*65,R,z],[x+a*73,R,z],12,steel,6)
+ }
+let q=Math.sign(x)*696.5;sideRoll(Math.sign(x),z,21);box(q,83,z,39,18,37,steel)}
+for(let z of [-1000,1000])wheel(752.5,z,43);wheel(-752.5,0,43)
+let slide=new T.Group();body.add(slide);group=slide;for(let [w,d,c] of [[54,33,metal],[57,28,steel],[61,17,dark],[130,8,steel]])rod([752.5-w/2,33,0],[752.5+w/2,33,0],d,c)
+for(let x of [717,788]){box(x,48,0,12,58,35,orange);rod([x,67,0],[x,142,0],8,metal)}
+group=body;for(let x of [717,788])box(x,124,0,21,38,40,dark);
+function beam(x,L,h){box(x,144,0,66,h,L,metal);for(let a of [-1,1]){box(x+a*34,144,0,3,8,L,steel,false);box(x,144,a*(L/2-8),75,h+9,16,dark);for(let z of [-L*.44,0,L*.44])rod([x+a*32,144,z],[x+a*43,144,z],10,light,6)}box(x,144+h/2,0,24,3,L,light,false)}
+beam(752.5,2280,99);beam(-752.5,590,64)
+for(let z of [-1000,1000,-510,510,0]){box(752,146,z,91,120,68,steel);for(let a of [-1,1])rod([752+a*25,207,z],[752+a*25,217,z],9,light,6)}
+for(let s of [-1,1]){let z=s*245;box(-715,88,z,120,23,40,steel);sideRoll(-1,z,21);box(745,75,s*1085,44,55,36,dark)}
+const ivory=0xe9e6db,chrome=0x9eabb5
+box(-300,142,0,861,74,90,0x79879f)
+box(-603,144,0,208,81,100,ivory)
+box(129,145,0,45,100,362,ivory)
+box(690,145,0,52,111,373,ivory)
+for(let a of [-1,1]){
+ let z=a*105
+ rod([145,144,z],[686,144,z],14,chrome,36)
+ rod([146,144,z],[395,144,z],32,ivory,32)
+ rod([388,144,z],[410,144,z],33,dark)
+ rod([410,144,z],[416,144,z],21,steel)
+ box(647,144,z,30,75,86,ivory)
+ rod([613,144,z],[648,144,z],26,ivory)
+ rod([608,144,z],[615,144,z],20,dark)
+ for(let b of [-1,1])for(let c of [-1,1]){
+ let y=144+b*25,q=z+c*29
+ rod([622,y,q],[636,y,q],8,steel,16)
+ rod([620,y,q],[624,y,q],4,black,6)}
+ for(let i=0;i<3;i++)rod([350-37*i,174,z],[350-37*i,179,z],6,steel,6)
+}
+box(235,142,0,49,45,180,ivory)
+rod([235,162,0],[235,193,0],11,steel)
+rod([235,189,-39],[235,189,39],4,chrome)
+for(let a of [-1,1]){
+let q=a*191
+box(139,145,q,104,22,17,orange).rotation.z=.14
+rod([171,148,q-12],[171,148,q+12],10,steel)
+let helix=[];for(let i=0;i<=160;i++){let t=i/160;helix.push(V(106+62*t,166+5*Math.sin(t*24*Math.PI),q+5*Math.cos(t*24*Math.PI)))}
+mesh(new T.TubeGeometry(new T.CatmullRomCurve3(helix),170,1.35,6),steel,V())}
+for(let s of [-1,1]){box(455,158,s*217,585,51,47,metal);rod([180,154,s*217],[722,142,s*831],17,steel);rod([165,143,s*188],[165,143,0],18,steel);box(-622,132,s*33,210,14,14,dark)}
+for(let x of [-703,-457,138]){box(x,144,0,55,89,104,steel);rod([x,189,0],[x,204,0],13,light,6)}
+rod([-446,180,0],[-628,838,0],22,chrome);rod([-446,180,0],[-532,491,0],26,ivory);rod([-532,491,0],[-537,509,0],29,dark);rod([-790,838,0],[-466,838,0],30,black);rod([-779,838,0],[-477,838,0],32,orange);box(-446,206,0,73,53,80,dark)
+for(let x of [-487,-405])rod([x-6,203,0],[x+6,203,0],31,ivory)
+for(let [x,z,y] of [[752,1000,210],[752,-1000,210],[-752,0,178]])wire([[x,y,z-67],[x,y+62,z-62],[x,y+66,z+62],[x,y,z+67]],11,orange)
+for(let a of [-1,1])for(let z of [420,625])rod([180+(z-217)*.88,151,z*a],[730,151,z*a],9,light)
+for(let a of [-1,1])rod([-446,203,a*34],[-446,203,a*52],17,orange)
+const upper=new T.Group();body.add(upper);group=upper;box(364,207,0,381,20,443,steel);box(364,265,0,340,102,375,0xe59927);box(364,318,0,357,15,387,dark)
+for(let s of [-1,1]){box(364,270,s*191,136,43,10,steel);for(let x of [206,522]){rod([x,211,184*s],[x,457,184*s],9,steel);rod([x,458,184*s],[x,482,184*s],13,orange)}rod([200,460,184*s],[530,460,184*s],10,metal);rod([200,460,-184],[200,460,184],10,steel)}
+box(362,395,0,285,135,235,dark);box(362,470,0,267,12,176,steel);box(362,555,-84,279,173,19,black);box(362,555,-73,254,150,5,0x1a3247);box(362,481,12,233,9,113,dark);box(362,396,120,232,94,8,0x73bac7)
+for(let j=0;j<4;j++){wire([[210,268,90-j*30],[100,267,132-j*26],[96,370,155-j*22],[207,418,74-j*34]],5,j==1?orange:black);wire([[250,267,-185],[220,223,-255],[497,201,-245-j*15],[674,162,-143-j*21]],4)}
+wire([[-725,170,0],[-605,204,38],[-180,195,30],[110,210,43],[197,265,57]])
+group=body
+const lower=new T.Group();body.add(lower);group=lower
+box(661,85,0,87,15,217,0xe9e6db)
+for(let z of [-68,0,68]){
+ sideRoll(1,z,24,true)
+ rod([619,85,z],[612,85,z],6,steel,6)
+}
+group=body;const data=[
+['H','高低不整','垂直','#b73e25',[752,250,0],[0,1,0],'本體中央的高低感測器量測鋼軌相對於前後兩點連線的垂直偏差。兩端基準點相距 2,000 mm。'],
+['V','方向不整','橫向','#155cb9',[639,126,-168],[1,0,0],'右軌內側三個直立滾輪貼靠軌頭側面，示意量測相對於前後基準連線的橫向偏差。此處僅設定垂直隆起，因此沒有橫向偏差。'],
+['G','軌距不整','橫向','#007c71',[-44,142,36],[1,0,0],'位於跨軌支架中段。軌距以 1,435 mm 為零偏差，計算時併入方向感測器 V 的讀值。'],
+['C','水平不整','橫向傾角','#8642b4',[113,237,0],[1,0,0],'以輪體側為基準，感測支架繞軌道縱軸的傾斜，再換算兩軌高差。弧線表示傾斜方向。'],
+['BG-a','本體側背距','橫向','#a15a00',[702.5,62,180],[1,0,0],'本體側的探輪沿橫向感測輪緣槽。原廠計算式以 V 和 BG-a 的讀值及輪軸直徑求槽寬，再從軌距扣除槽寬。'],
+['BG-b','輪體側背距','橫向','#a15a00',[-702.5,62,-95],[1,0,0],'輪體側探輪感測輪緣槽，依 BG-b 讀值及輪軸直徑求槽寬，再從軌距扣除槽寬。'],
+['S','行進距離','縱向','#3d526c',[824,33,0],[0,0,1],'本體中央行走輪的感測輪軸記錄沿軌道行進的距離。原廠規格的感測間隔為 0.125 m。S 為本圖代號。']]
+data.forEach(([k,n,dir,c,[x,y,z]],i)=>{
+if(i===6)group=slide;box(x,y,z,i===2?109:67,i===0?90:54,61,c);group=body
+if(i===3)box(x,205,z,53,22,60,steel)
+if(i===1){box(669,116,z,66,15,18,steel);rod([639,106,z],[652,84,-68],9,steel)}
+if(i===4||i===5){sideRoll(Math.sign(x),z,15);box(x,97,z,40,36,41,steel);box(Math.sign(x)*720,111,z,94,17,34,metal)}
+let b=document.createElement('button');b.className='item';b.innerHTML='<b style="background:'+c+'">'+k+'</b>'+n+'<span>'+dir+'</span>';b.onclick=()=>select(i);list.append(b)})
+const structure=[['本體支架',[752,144,900]],['輪體支架',[-752,144,225]],['壓桿',[-566,613,0]],['資料擷取裝置',[360,466,0]],['跨軌支架',[-210,142,0]]]
+const covers=[...slide.children.filter(o=>o.position.x>810),...body.children.filter(o=>o.position.x>710&&o.position.x<805&&o.position.y>=94&&o.position.y<260&&Math.abs(o.position.z)<85&&o.isMesh)]
+let focusMode=0;let selected=-1,az=-.52,el=.74,zoom=1,dx=0,dy=0,w,h,mode=0
+let tri=false
+function supportMode(){select(-1);tri=true;parts.checked=tags.checked=arrows.checked=false;support.classList.add('active');measure.classList.remove('active');all.classList.remove('active')
+info.innerHTML='<strong>三點支撐示意</strong><b style="color:#006f6b">P1、P2</b> 是本體側相距 2 m 的圓柱形滾輪接觸點，<b style="color:#006f6b">P3</b> 是對側圓柱形滾輪的接觸點。直立滾輪貼靠軌頭內側，橫向大滾輪沿軌頂行走。虛線連接三個推定支撐點。<br><b style="color:#ae4707">M</b> 在 P1、P2 中間，表示高低量測接觸點，距兩端各 1 m。<br>支撐分工與中央輪的活動機構為原理示意，照片未顯示各輪承載情形。'
+draw()}
+support.onclick=()=>{view(0);supportMode()};measure.onclick=()=>{select(-1);sensors.open=true}
+function select(i){if(focusMode){clearFocus();zoom=1;dx=dy=0;az=-.52;el=.74}tri=false;support.classList.remove('active');measure.classList.add('active');selected=i;all.classList.toggle('active',i<0);[...list.children].forEach((b,j)=>b.classList.toggle('active',i===j));info.innerHTML=i<0?'<strong>2 m 弦測法</strong>本體前後兩個基準點各距中央 1 m。選取上方項目或圖中的代號，可單獨查看該感測器。平面扭曲 F 取兩處水平讀值之差。':'<strong style="color:'+data[i][3]+'">'+data[i][0]+'　'+data[i][1]+' · '+data[i][2]+'</strong>'+data[i][6];if(i<0){tags.checked=arrows.checked=true;parts.checked=false}if(i>=0){tags.checked=arrows.checked=true;parts.checked=false;if(Math.abs(Math.sin(el))>.95&&i===0||Math.abs(Math.cos(az))<.1&&[1,2,4,5].includes(i)||Math.abs(Math.sin(az))<.1&&i===6)view(0)}draw()}
+all.onclick=()=>select(-1)
+const presets=[['立體',-.52,.74],['俯視',0,Math.PI/2-.0001],['正視',0,0],['側視',Math.PI/2,0],['底視',0,-Math.PI/2+.0001],['重設',-.52,.74]]
+const moreBtns=[p1btn,p2btn,p3btn,btmbtn],centers=[[752.5,50,-1000],[752.5,50,1000],[-752.5,50,0],[636,44,0]]
+let restoreRail=null
+moreBtns.forEach((b,j)=>b.onclick=()=>closeup(3+j))
+function clearFocus(){if(restoreRail!==null){rails.checked=restoreRail;restoreRail=null}moreBtns.forEach(b=>b.classList.remove('active'));covers.forEach(o=>o.visible=true);focusMode=0;upper.visible=true;focusNote.textContent='';guideBtn.classList.remove('active');rollerBtn.classList.remove('active')}
+function closeup(i){
+ if(focusMode===i){view(0);supportMode();return}
+ select(-1);clearFocus();focusMode=i;upper.visible=false;if(i===2)covers.forEach(o=>o.visible=false);tags.checked=arrows.checked=false;measure.classList.remove('active');follow.checked=true;dx=dy=0;mode=-1
+ if(i>=3){
+ let j=i-3;moreBtns[j].classList.add('active')
+ az=i===6?-1.03:j===2?.83:j===1?-1.96:-1.18;el=i===6?.065:.15
+ zoom=7.8
+ restoreRail=rails.checked;rails.checked=true
+ focusNote.textContent=i===6?'紅點標示軌頂下方 14 mm，藍箭頭表示橫向量測方向。':'P'+(j+1)+' 大滾輪沿軌頂行走，小滾輪貼靠軌頭內側。'
+ draw();return
+ }
+ az=i===1?-.68:.89;el=i===1?.8:.15;zoom=i===1?3.05:5.8
+ focusNote.textContent=i===1?'上方設備已隱藏，導桿沿跨軌方向配置。':'局部隱藏支架與感測器，顯示輪架升降。'
+ ;(i===1?guideBtn:rollerBtn).classList.add('active');draw()
+}
+guideBtn.onclick=()=>closeup(1);rollerBtn.onclick=()=>closeup(2)
+function view(i){clearFocus();[,az,el]=presets[i];mode=i%5;zoom=1;dx=dy=0;if(i===5){tags.checked=arrows.checked=rails.checked=true;parts.checked=false;supportMode()}draw()}
+presets.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>view(i);views.append(b)})
+function project(a){let p=body.localToWorld(V(...a)).project(cam);return [(1+p.x)*w/2,(1-p.y)*h/2]}
+function draw(){
+w=stage.clientWidth;h=stage.clientHeight;if(!w||!h)return
+if(cv.clientWidth!==w||cv.clientHeight!==h||Math.abs(cv.width-w*r.getPixelRatio())>1||Math.abs(cv.height-h*r.getPixelRatio())>1)r.setSize(w,h,false)
+let sc=Math.min((w-(w<550?85:150))/(2100*Math.abs(Math.cos(az))+2500*Math.abs(Math.sin(az))), (h-90)/(1360*Math.cos(el)+(2360*Math.abs(Math.cos(az))+1840*Math.abs(Math.sin(az)))*Math.abs(Math.sin(el))))*zoom*(w>560&&mode===0?1.18:1)
+cam.left=(-w/2-dx)/sc;cam.right=(w/2-dx)/sc;cam.top=(h/2+dy)/sc;cam.bottom=(-h/2+dy)/sc;cam.updateProjectionMatrix()
+if(!follow.checked){let ratio=1+1.93*Math.max(Math.abs(Math.sin(az)),Math.abs(Math.sin(el)*Math.cos(az)));cam.left*=ratio;cam.right*=ratio;cam.top*=ratio;cam.bottom*=ratio;sc/=ratio;cam.updateProjectionMatrix()}
+let center=V(0,182,follow.checked?2500-pos:0);if(focusMode){body.updateMatrixWorld(true);center=focusMode===6?bottomRow[1].position.clone():body.localToWorld(focusMode>=3?V(...centers[focusMode-3]):focusMode===1?V(425,150,0):V(753,65,0))}cam.position.copy(center).addScaledVector(V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),6500);cam.lookAt(center);track.visible=rails.checked;r.render(scene,cam)
+;[...views.children].forEach((b,j)=>b.classList.toggle('active',j===mode))
+let lines='',labels='',marks='',items=[]
+function arr(a,b,c,both=true,curve=''){let L=Math.hypot(a[0]-b[0],a[1]-b[1]);if(L<10){marks+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="8" stroke="'+c+'" fill="white" stroke-width="2"/>';return}
+let path='M'+a+(curve||' L')+b;marks+='<path d="'+path+'" stroke="white" fill="none" stroke-width="6"/><path d="'+path+'" stroke="'+c+'" fill="none" stroke-width="3"/>'
+function head(p,q){marks+='<path d="M0 0L-10 -5L-10 5Z" fill="'+c+'" transform="translate('+p+') rotate('+Math.atan2(p[1]-q[1],p[0]-q[0])*180/Math.PI+')"/>'}head(b,a);if(both)head(a,b)}
+data.forEach(([k,n,d,c,p,axis],i)=>{if(selected>=0&&selected!==i)return
+if(i===1)p=body.worldToLocal(sideRolls.find(a=>a.center&&a.z===0).contact.clone()).toArray();if(i===6)p=[p[0],p[1]+slide.position.y,p[2]];let a=project(p),[x,y]=a,dist=(selected<0?26:67)/sc
+if(arrows.checked){let ends=[-1,1].map(s=>project(p.map((v,j)=>v+s*axis[j]*dist)))
+if(i===3){let l=project([p[0],p[1]+dist*.66,0]);arr(...ends,c,true,' Q'+l+' ')}else arr(...ends,c,i!==6)
+marks+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'" stroke="white" stroke-width="2"/>'}
+if(tags.checked)items.push({x,y,c,k,i})})
+if(parts.checked)structure.forEach(([k,p])=>{let [x,y]=project(p);items.push({x,y,c:'#293f51',k,i:-1})})
+items.sort((a,b)=>a.x-b.x);let split=items.length===1?(items[0].x<w/2?1:0):Math.ceil(items.length*.41)
+for(let s of [0,1]){let stack=(s?items.slice(split):items.slice(0,split)).sort((a,b)=>Math.abs(a.y-b.y)<8&&s?b.x-a.x:a.y-b.y),gap=Math.min(58,(h-108)/Math.max(1,stack.length-1)),prev=29-gap
+stack.forEach(({x,y,c,k,i},j)=>{let width=i<0?k.length*13+14:k.length>1?54:34,tx=s?w-width-12:12,ty=Math.min(h-66-(stack.length-j-1)*gap,Math.max(56,prev+gap,h*.5+(y-h*.5)*1.5));prev=ty
+let end=s?tx:tx+width;lines+='<path d="M'+x+','+y+' L'+(end+(s?-1:1)*17)+','+ty+' H'+end+'" fill="none" stroke="'+c+'" stroke-width="1.4" opacity=".8"/>';if(i<0||!arrows.checked)lines+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+c+'"/>'
+labels+='<g transform="translate('+tx+' '+(ty-14)+')" '+(i>=0?'onclick="select('+i+')"':'')+'><rect width="'+width+'" height="28" rx="6" fill="'+c+'"/><text x="'+width/2+'" y="19" font-size="'+(i<0?12:15)+'" font-weight="bold" text-anchor="middle" fill="white">'+k+'</text></g>'})}
+if(tri){
+let u=[[752.5,0,-1000],[752.5,0,1000],[-752.5,0,0],[752.5,slide.position.y,0]].map(project)
+marks='<polygon points="'+u.slice(0,3).join(' ')+'" fill="#20c6c2" fill-opacity=".14" stroke="white" stroke-width="4"/><polygon points="'+u.slice(0,3).join(' ')+'" fill="none" stroke="#007d79" stroke-width="2.5" stroke-dasharray="8 5"/>'
+let refPt=project([752.5,0,0]);marks+='<path d="M'+refPt+'L'+u[3]+'" stroke="#dd6109" stroke-width="4"/>'
+let mid=u[3],together=Math.hypot(u[0][0]-mid[0],u[0][1]-mid[1])<36,side=Math.hypot(u[2][0]-mid[0],u[2][1]-mid[1])<36
+u.forEach(([x,y],i)=>{let c=i===3?'#bc4b06':'#006d69',dir=(Math.cos(az)>=0?1:-1)*(i===2?-1:1),X=x+dir*(w<500?30:49),Y=y+(together?[ -54,54,0,0][i]:side?[0,0,-30,30][i]:0)
+X=Math.max(21,Math.min(w-21,X));Y=Math.max(18,Math.min(h-18,Y))
+marks+='<path d="M'+x+','+y+'L'+X+','+Y+'" stroke="'+c+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'" stroke="white" stroke-width="2"/><rect x="'+(X-18)+'" y="'+(Y-14)+'" width="36" height="28" rx="7" fill="'+c+'" stroke="white"/><text x="'+X+'" y="'+(Y+5)+'" fill="white" font-size="15" font-weight="bold" text-anchor="middle">'+['P1','P2','P3','M'][i]+'</text>'})
+marks+='<text x="12" y="'+(h-20)+'" font-size="13" font-weight="bold" fill="#006d69">P1–P3　推定支撐點<tspan fill="#ae4707">　 M　量測點</tspan></text>'
+}
+if(focusMode){
+let notes=focusMode===1?[['套筒',[276,163,105]],['導桿',[516,154,-105]],['固定座',[636,170,105]]]:[['量測輪',[780,33+slide.position.y,0]],['輪架',[790,65+slide.position.y,0]]]
+if(focusMode>=3&&focusMode<=5){
+ let [x,y,z]=centers[focusMode-3],j=focusMode-3
+ notes=[['軌頂大輪',[x,43,z+(focusMode===4?-42:42)]],['內側小輪',sidePoint(sideRolls[j].unit)]]
+}
+if(focusMode===6){
+ notes=bottomRow.map((obj,i)=>['側輪 '+(i+1),sidePoint(obj)])
+ let c=sideRolls.find(a=>a.center&&a.z===0).contact.clone(),p0=body.worldToLocal(c.clone().add(V(-100,0,0))).toArray(),p1=body.worldToLocal(c.clone().add(V(13,0,0))).toArray()
+ arr(project(p0),project(p1),'#115cb5')
+}
+notes.forEach(([name,v],i)=>{let [x,y]=project(v),X=focusMode===6?[50,w*.50,w-50][i]:i%2?w-49:47,Y=focusMode===6?h*.81:h*(.28+i*.46)
+labels+='<path d="M'+x+','+y+'L'+X+','+Y+'" stroke="#00585b" stroke-width="1.8"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#007875" stroke="white"/><rect x="'+(X-34)+'" y="'+(Y-14)+'" width="68" height="28" rx="6" fill="#075961"/><text x="'+X+'" y="'+(Y+5)+'" text-anchor="middle" fill="white" font-size="14">'+name+'</text>'})}
+show14.closest("label").style.display=focusMode>=3?"flex":"none";let sectionOn=show14.checked&&focusMode>=3&&focusMode<=6
+crossPanel.style.display=sectionOn?'flex':'none'
+let dots=''
+if(sectionOn){
+ let three=focusMode===6,chosen=three?sideRolls.filter(a=>a.center):[sideRolls[focusMode-3]],mainRoll=three?chosen[1]:chosen[0]
+ function screen(pt){let q=pt.clone().project(cam);return [(1+q.x)*w/2,(1-q.y)*h/2]}
+ for(const a of chosen){
+ let [x,y]=screen(a.contact),[tx,ty]=screen(a.top)
+ dots+='<path d="M'+tx+','+ty+'L'+x+','+y+'" stroke="white" stroke-width="4"/><path d="M'+tx+','+ty+'L'+x+','+y+'" stroke="#b72b16" stroke-width="2"/><circle cx="'+tx+'" cy="'+ty+'" r="3.6" fill="#183d54" stroke="white"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#df391c" stroke="white" stroke-width="1.6"/>'
+ if(a===mainRoll){
+ let X=Math.max(49,Math.min(w-49,x+(three?61:0))),Y=Math.max(83,y-76)
+ dots+='<path d="M'+x+','+y+'L'+X+','+Y+'" stroke="#ac2b18" stroke-width="1.5"/><rect x="'+(X-42)+'" y="'+(Y-13)+'" width="84" height="25" rx="5" fill="#a82b18"/><text x="'+X+'" y="'+(Y+5)+'" fill="white" text-anchor="middle" font-weight="bold" font-size="14">−14 mm</text>'
+ }}
+ let zt=mainRoll.sign<0?0:bump(pos-mainRoll.z),down=zt-depthMM,cy=30-zt*1.25
+ sideTitle.textContent=(three?'右軌中央側輪':'P'+(focusMode-2)+' 內側滾輪')+' · 橫斷面'
+ sideValues.textContent='軌頂 '+zt.toFixed(3)+' mm　量測點 '+down.toFixed(3)+' mm'
+ let left=mainRoll.sign<0
+ cross.innerHTML='<g transform="translate(0 '+cy+')"><g transform="'+(left?'translate(360 0) scale(-1 1)':'')+'"><path d="M141 0H221V45H194V74H168V45H141Z" fill="#a9bbc8" stroke="#4c6376"/><rect x="78" y="0" width="63" height="56" rx="2" fill="#6ea5b8" stroke="#29576a"/><rect x="103" y="-16" width="13" height="16" fill="#587886"/><path d="M141 0H277M141 28H277" stroke="#4c6376" stroke-dasharray="4 3"/><path d="M257 0V28M252 6L257 0L262 6M252 22L257 28L262 22" fill="none" stroke="#af2b17" stroke-width="1.8"/><path d="M141 28L109 70H35" stroke="#af2b17" fill="none"/><circle cx="141" cy="28" r="5" fill="#dc3517" stroke="white"/></g>'+txt(left?64:296,19,'14 mm','#af2b17','middle',15)+txt(left?179:181,-5,'軌頂')+txt(left?295:65,65,'量測點','#af2b17')+txt(left?250:109,33,'側輪','#102c42')+txt(180,42,'鋼軌')+'</g>'
+}
+overlay.innerHTML=lines+marks+labels+dots}
+show14.onchange=()=>{if(show14.checked&&focusMode<3)closeup(6);else draw()}
+function scale(f){zoom=Math.max(.42,Math.min(14,zoom*f));draw()}
+plus.onclick=()=>scale(1.2);minus.onclick=()=>scale(1/1.2)
+for(let b of [tags,arrows,rails,parts])b.onchange=()=>{if(focusMode&&b!==rails){view(0)}if(tri&&b!==rails){select(-1);if(b===parts)parts.checked=true}if(b===parts&&parts.checked){tags.checked=arrows.checked=false}else if(b===parts){tags.checked=arrows.checked=true}draw()}
+cv.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.001))};cv.oncontextmenu=e=>e.preventDefault()
+let pts=new Map(),span=()=>{let [a,b]=pts.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=e=>pts.delete(e.pointerId)
+cv.onpointermove=e=>{let o=pts.get(e.pointerId);if(!o)return;let multi=pts.size===2,len=multi?span():0;pts.set(e.pointerId,e);if(multi)return scale(span()/Math.max(len,1));let x=e.clientX-o.clientX,y=e.clientY-o.clientY;if(e.buttons===2||e.shiftKey){dx+=x;dy+=y}else{az-=x*.008;el=Math.max(-1.5707,Math.min(1.5707,el+y*.008));mode=-1}draw()}
+let wheelMarks=[]
+for(let [x,z,radius,holder] of [[752.5,-1000,43,body],[752.5,1000,43,body],[-752.5,0,43,body],[752.5,0,33,slide]]){
+ let hub=new T.Group();holder.add(hub);hub.position.set(x,radius,z);wheelMarks.push([hub,radius]);group=hub
+ for(let side of [-1,1])box(side*(radius===33?28:53),radius*.87,0,4,9,6,orange,false)
+}
+group=body
+let pos=0,A=6,L=1200,K=5,playing=false,last=0,basePlot=''
+const bump=x=>Math.abs(x-2500)>=L/2?0:A*(1+Math.cos(2*Math.PI*(x-2500)/L))/2
+const hval=x=>bump(x)-(bump(x+1000)+bump(x-1000))/2
+const fmt=n=>Math.abs(n)<.0005?'0.000':(n>0?'+':'')+n.toFixed(3)
+const X=x=>37+(x+1000)*.041,Y=y=>105-y*6.1,Z=y=>205-y*4.8
+function line(x,y,a,b,c,d='',t=1.3){return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+t+'" stroke-dasharray="'+d+'"/>'}
+function txt(x,y,s,c='#435e71',anchor='middle',size=12){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>'}
+function dot(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'" stroke="white" stroke-width="1.4"/>'}
+function path(f,axis,start,end,c){let d='';for(let i=start;i<=end;i+=10)d+=(i===start?'M':'L')+X(i).toFixed(2)+' '+axis(f(i)).toFixed(2);return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>'}
+function terrain(){
+ A=+amp.value;L=+len.value;K=+gain.value;ampval.value=A.toFixed(1)+' mm';lenval.value=(L/1000).toFixed(1)+' m'
+ for(let [z,g] of sleepers){let elev=K*bump(2500-z);g.position.y=elev/2;g.rotation.z=Math.atan(elev/1505)}
+ for(let [geo,orig] of strips){let p=geo.attributes.position;for(let j=0;j<p.count;j++)p.setY(j,orig[j*3+1]+K*bump(2500-orig[j*3+2]));p.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere()}
+ let attr=highGeo.attributes.position;for(let j=0;j<attr.count;j++){let z=(Math.floor(j/2)/140-.5)*L;attr.setZ(j,z);attr.setY(j,A?K*bump(2500-z)-.94:-120)}attr.needsUpdate=true;highGeo.computeVertexNormals();highGeo.computeBoundingSphere()
+ basePlot=txt(3,16,'右軌縱剖面  (mm)','#183d54','start',14)+txt(330,16,'虛線為 2 m 弦','#00736c','end')+txt(3,143,'高低不整 H  (mm)','#183d54','start',14)+txt(331,143,'中央輪里程 →','#476779','end')
+ for(let v of [0,5,10])basePlot+=line(37,Y(v),324,Y(v),'#dbe6ec')+txt(25,Y(v)+4,v)
+ for(let v of [-10,-5,0,5,10])basePlot+=line(37,Z(v),324,Z(v),v?'#e3ebef':'#91a8b4')+txt(25,Z(v)+4,v)
+ for(let i=0;i<=5;i++){let x=X(i*1000);basePlot+=line(x,36,x,109,'#d8e4e9','3 4')+line(x,154,x,257,'#d8e4e9','3 4')+txt(x,272,i)}
+ basePlot+=txt(320,272,'m')+path(bump,Y,-1000,6000,'#c6580a')+path(hval,Z,0,5000,'#1268af');update()
+}
+function update(){
+ let f=bump(pos+1000),b=bump(pos-1000),m=bump(pos),mid=(f+b)/2,H=m-mid
+ for(let [hub,R] of wheelMarks)hub.rotation.x=-pos/R;let slope=(b-f)*K/2000,roll=mid*K/1505
+ body.position.set(0,mid*K/2,2500-pos)
+ let ez=V(0,slope,1).normalize(),ey=V(-roll,1,-slope).normalize(),ex=ey.clone().cross(ez).normalize()
+ body.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(ex,ey,ez));slide.position.y=K*H;moveSides()
+ readout.textContent=fmt(H);live.textContent='H  '+fmt(H)+' mm　｜　高度 ×'+K;dist.textContent='里程 '+(pos/1000).toFixed(3)+' m';seek.value=pos
+ v1.textContent=f.toFixed(3);v2.textContent=b.toFixed(3);vm.textContent=m.toFixed(3)
+ desc.textContent=A===0?'平直軌道':Math.abs(H)<.0005?'中央輪與弦線等高':(H>0?'中央輪高於弦線':'中央輪低於弦線')+'　｜　弦中點 '+mid.toFixed(3)+' mm'
+ eq.innerHTML='H = M − (P1 + P2) / 2<br>弦中點 = '+mid.toFixed(3)+' mm'
+ let x=X(pos),d=41,g=basePlot+line(x,32,x,111,'#49687a','3 3')+line(x,154,x,256,'#1268af','3 3')+line(x-d,Y(b),x+d,Y(f),'#00766c','5 3',2.2)+line(x,Y(m),x,Y(mid),'#b8490a','',3)+dot(x,Z(H),'#1268af')
+ for(let [dx1,v,n,c] of [[-d,b,'P2','#006b65'],[0,m,'M','#b8490a'],[d,f,'P1','#006b65']])g+=dot(x+dx1,Y(v),c)+txt(x+dx1,Y(v)-9,n,c)
+ graphs.innerHTML=g;draw()
+}
+function toggle(on){playing=on;play.textContent=on?'Ⅱ 暫停':'▶ 播放';last=performance.now()}
+function seekTo(x){toggle(false);pos=x;update()}
+play.onclick=()=>{if(!playing&&pos>=5000)pos=0;toggle(!playing)}
+home.onclick=()=>seekTo(0);seek.oninput=()=>seekTo(+seek.value)
+document.querySelectorAll('[data-x]').forEach(btn=>btn.onclick=()=>seekTo(+btn.dataset.x))
+for(let e of [amp,len,gain])e.oninput=terrain
+follow.onchange=()=>{if(focusMode){view(0);supportMode()}else draw()}
+function step(now){if(playing&&!document.hidden&&!ref.open){let dt=Math.min(.15,Math.max(0,(now-last)/1000));pos+=dt*(+speed.value);if(pos>=5000){if(repeat.checked)pos=pos%5000;else{pos=5000;toggle(false)}}update()}last=now;requestAnimationFrame(step)}
+terrain();supportMode();new ResizeObserver(draw).observe(stage);requestAnimationFrame(step)
+
+</script></html>

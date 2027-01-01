@@ -1,0 +1,1430 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrackMaster 14｜梯形架臨界角與側輪間隙</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193447;background:#edf2f4;font:15px/1.58 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif}header{background:#103247;color:white;padding:17px max(3%,calc((100% - 1300px)/2))}header span{color:#81dfcf;font:bold 12px Arial;letter-spacing:2px}h1{font-size:24px;margin:3px 0}main{max-width:1330px;margin:auto;padding:16px;display:grid;grid-template-columns: minmax(0,1fr) 355px;gap:14px}section,aside,details{background:white;border-radius:13px;padding:17px;border:1px solid #d8e3e7}h2,h3,p{margin:0 0 8px}h2{font-size:18px}h3{font-size:16px;margin-top:15px}small,.muted{color:#536a78;font-size:13px}article{display:flex;flex-direction:column;gap:12px;min-width:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}button,input,select{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid #bbcdd5;border-radius:6px;padding:5px 8px;background:white}button{cursor:pointer;font-size:14px}button:hover,button.primary{background:#006d69;color:white}input[type=number]{width:91px;text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#007a75;cursor:pointer;margin:8px 0}input[type=checkbox]{accent-color:#007a75}select{width:100%;margin:4px 0 10px;font-size:14px}.control{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:8px;font-size:14px}.control label{flex:1}.control small{width:52px}aside hr{border:0;border-top:1px solid #dce6eb;margin:14px 0}svg{display:block;width:100%;max-height:310px}#plot{max-height:215px;cursor:crosshair;touch-action:pan-y}#result{border-left:5px solid #087e76;background:#e7f6f3}#result.bad{background:#fff3e9;border-color:#b34b18}#answer{font-size:clamp(20px,2vw,27px);line-height:1.4;font-weight:bold;margin:3px 0}#reason{font-size:14px}#status{font-weight:bold;color:#a34317}#meter{display:flex;gap:7px}#meter div{flex:1;min-width:0;text-align:center;color:#006e69;background:#e9f6f3;border-radius:8px;padding:7px 1px;font-size:14px}#meter div:nth-child(2){color:#a23e14;background:#fff0e5}#meter b{display:block;font:700 clamp(17px,2vw,23px)/1.4 Calibri,Arial}#setup{background:#f2f6f8;border-radius:8px;padding:9px;font-size:13px;margin:10px 0}#explain{grid-column:1/-1}summary{cursor:pointer;font-weight:bold;color:#075d5b}#explain p{max-width:1050px}math,.eq{font:18px/1.85 "Cambria Math",serif}.eq{background:#f0f6f8;padding:7px 14px;margin:8px 0;overflow-wrap:anywhere}#presets{justify-content:start;margin:7px 0}#presets button{font-size:13px}#warn{color:#9e4416;font-size:13px}#plotkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.key{font-weight:bold;color:#006e69}#chosen{color:#006e69;font-weight:bold}#legend{font-size:13px;color:#4a6374}#info{padding-top:6px}a{color:#006c70}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:9px}section,aside{padding:12px}article{display:contents}#result{order:0}#machine{order:1}aside{order:3}#graphbox{order:2}#explain{order:4}h1{font-size:20px}#meter div{font-size:12px}#diagram{min-height:185px}#plot{min-height:135px}}
+#diagram{max-height:435px;touch-action:pan-x}#theta{margin:12px 0}#machine .row{row-gap:4px}#params{background:#edf6f5;padding:9px;border-radius:8px;font-size:14px;margin-bottom:12px}@media(max-width:560px){#diagram{min-height:230px}}#examples button{padding:6px;font-size:13px}#stats{font-size:14px;line-height:1.9}#stats b{float:right}#diagram{max-height:390px}#params{margin-top:10px}#legend{line-height:1.65}.control small{width:42px}#setup{margin:12px 0}#answer{font-size:22px}#contact{padding:6px;background:#f5f2ea;border-radius:6px}#graphbox h2{font-size:17px}@media(max-width:900px){aside{order:2}#graphbox{order:3}}.views{display:grid;grid-template-columns:21% 79%;align-items:center}.views>div{background:#f1f7f7;padding:6px;border-radius:8px}#diagram{min-height:0}@media(max-width:600px){.views{grid-template-columns:1fr}.views>div{display:flex;align-items:center;justify-content:center}#overview{height:100px;width:150px}}[hidden]{display:none!important}nav{padding:9px max(2%,calc((100% - 1300px)/2));display:flex;gap:7px;flex-wrap:wrap;background:white;border-bottom:1px solid #ccdce3}html{scroll-behavior:smooth}header{padding-block:10px}#three{position:relative;background:linear-gradient(#f3f8fa,#e2edf2);height:clamp(290px,42vh,520px);overflow:hidden;border-radius:9px;margin-top:6px}#three canvas,#lab3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#lab3{pointer-events:none;max-height:none}#three .corner{position:absolute;bottom:7px;left:9px;color:#406375;font-size:12px;pointer-events:none}.switch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0}#railFrame{width:100%;height:calc(100vh - 58px);border:0}#solveBox{grid-column:1/-1}#liveSteps{font-variant-numeric:tabular-nums}#liveSteps p,.mathline{border-left:3px solid #39968f;background:#f2f8f8;padding:7px 10px;margin:5px 0;overflow-wrap:anywhere}#liveSteps p:nth-last-child(2){border-color:#b85324}#liveSteps strong{color:#00605b}#critInfo{color:#8b3919;font-weight:bold}#steps{margin:8px 0}#steps summary{font-size:15px}#calcbar{position:sticky;top:0;background:white;padding:10px 0;z-index:2;border-bottom:1px solid #cadbe3}.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.calcgrid>div{min-width:0}.calcgrid h3{color:#0a6e69}math[display=block]{font-size:1.13em;display:block;overflow-x:auto;padding:10px 5px;background:#f0f6f8;margin:5px 0 12px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dae4e9;padding:4px}th{background:#e9f1f5}#critTable{overflow:auto}#liveSteps{font-size:14px}.tag{font-size:13px;color:#006763;font-weight:bold}#solveBox,#explain{scroll-margin-top:10px}#solveBox{order:5}#explain{order:6}#result{padding-block:10px}#answer{font-size:19px}#machine{padding:12px}#rmin{width:75px}button{touch-action:manipulation}@media(max-width:900px){.calcgrid{grid-template-columns:1fr}#three{height:300px}#machine{min-width:0}#solveBox{min-width:0}#explain{min-width:0}#steps{padding:7px}#three .corner{font-size:10px}h1{font-size:17px}}
+</style>
+<header><span>TRACKMASTER　 /　 KS5745A　 /　梯形架動力學　 /　14</span><h1>梯形架臨界角與 S 彎側輪接觸</h1><div style="font-size:13px;color:#d2e4ec">θ 從跨軌方向量起　·　2 m 實測弦　·　軌頂下 14 mm　·　啟動時顯示角度比較算例，載重與材料採假設值</div></header>
+<nav><a style="font-size:14px;color:#075f59;text-decoration:none;padding:6px 10px" href="../../">← 回教材首頁</a><button class="primary" id="curveTab">3D 過彎</button><button onclick="jump13('events14')">脫離里程</button><button onclick="jump13('sweep14')">角度與反力</button><button onclick="jump13('threshold13')">梯形臨界角</button><button onclick="jump13('full10')">完整力學推導</button><button onclick="jump13('manual13')">手冊核對</button><button id="railTab">原版 3D 儀器</button><button id="analysisTab">單點歷史模型</button><button hidden id="example">驗算舊值</button><button hidden id="toTheory">舊版推導</button></nav><style>
+#compare9 td,#compare9 th{padding:6px;font-size:14px}@media(max-width:540px){#compare9 td,#compare9 th{padding:2px;font-size:11px}}#bar10{display:flex;justify-content:space-between;background:#edf5f5;color:#143748;flex-wrap:wrap;padding:8px 12px;border-radius:7px;font-size:14px;margin:6px 0}#hand10 label{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:14px}#hand10 button{font-size:13px;padding:4px}#hand10 .row{margin:8px 0}#bend #compare9{display:block;overflow:auto}#compare9 tbody{display:table;width:100%}#bend #triPlan{position:absolute;bottom:34px;left:10px;width:min(34%,300px);height:auto;background:#fffffff5;border-radius:9px;border:1px solid #bed2d9;pointer-events:none}#bend #triPlan[hidden]{display:none}@media(max-width:700px){#bend #triPlan{position:static;width:100%;max-height:175px}#bView:has(#triPlan:not([hidden])){height:530px}#bView:has(#triPlan:not([hidden])) #bCanvas,#bView:has(#triPlan:not([hidden])) #bLabels{height:350px}#bend #bView #triPlan{position:absolute;bottom:0;left:0}#bView:has(#triPlan:not([hidden])) #bHint{display:none}}#bend[hidden]{display:none!important}
+#bend{max-width:1460px;margin:auto;padding:13px;display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:12px;font-variant-numeric:tabular-nums}
+#bend>div{min-width:0}#bend section{padding:13px;margin-bottom:10px}#bend select{width:auto;margin:0;font-size:14px}#bend button{padding:6px 10px}#bend svg{max-height:none}#bend .row{gap:6px}#bView{height:clamp(350px,48vh,630px);background:linear-gradient(#f4f9fc,#e4edf4);position:relative;overflow:hidden;border-radius:8px;margin:9px 0}
+#bView canvas,#bLabels{position:absolute;width:100%;height:100%;left:0;top:0;touch-action:none;cursor:grab}#bLabels{pointer-events:none}
+#bMap{position:absolute;left:9px;top:10px;background:#ffffffed;width:132px;height:218px;border:1px solid #cad9e0;border-radius:9px;cursor:pointer}
+#bStage{font-weight:bold;color:#075f59;font-size:17px}#bRead{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#bRead>div{background:#e6f4f2;color:#00645e;border-radius:7px;text-align:center;font-size:13px;padding:6px 1px}
+#bRead b{font:700 20px/1.5 Calibri,Arial;display:block}
+#bRead .lost,.lost{background:#ffebea;color:#b82419}#bend .err{color:#b82419;font-weight:700}#bMsg{background:#143748;color:white;padding:10px 14px;border-radius:8px;font-size:14px}
+#bMsg.alert{background:#9c2f24}#bForm label{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px;margin-top:7px}
+#bend input[type=number]{width:88px}#bForm input[type=range]{flex:1;min-width:60px}#bend h2{margin:0;font-size:17px}#bend #bSeek{margin:8px 0 1px}#bPlot{touch-action:pan-y;cursor:crosshair}#bSummary td,#bSummary th{padding:4px;font-size:13px}
+#bSummary td:first-child,#bSummary th:first-child{text-align:left}#bSummary tr.live td{border-bottom:2px solid #0b8479}#bVerdict{font-size:14px;margin:9px 0}#bValues{border-radius:7px;background:#eff4f7;padding:9px 12px;font-size:14px}
+#bend details{margin:10px 0;padding:12px}#bend .full{grid-column:1/-1}#bGap{max-height:150px!important}#bControls{margin-top:6px}#bend .muted{font-size:13px}#bTime{font-weight:bold;color:#1c435a}#bHint{position:absolute;bottom:6px;left:8px;background:#ffffffd9;font-size:12px;padding:3px 6px;border-radius:5px;pointer-events:none}
+@media(max-width:1020px){#bend{grid-template-columns:1fr}#bend aside{padding:12px}#bView{height:420px}}
+@media(max-width:540px){#bend{padding:6px;font-size:14px}#bend section{padding:8px}#bMap{width:87px;height:144px;top:4px;left:4px}#bView{height:380px}#bend button{font-size:13px;padding:4px 6px}#bRead b{font-size:17px}#bRead>div{font-size:12px}#bend select{font-size:13px}#bend #bStage{font-size:15px}}
+#ref13{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0}#ref13>div{font-size:13px;background:#f0f5f8;border-radius:8px;padding:7px;text-align:center}#ref13 b{display:block;font-size:16px;color:#006f6a}
+#bend [data-thirteen]{color:#066866;font-weight:bold;font-size:15px;padding:3px 6px}#both13 td,#both13 th{font-size:13px;padding:5px 2px}#both13 td:first-child,#ct13 td:first-child,#ct13 th:first-child{text-align:left}
+#bend #reason13{background:#f2f7f9;padding:10px 13px;font-size:14px;border-left:4px solid #0b867c;border-radius:4px;margin:9px 0}
+#bend #bRead{margin:6px 0}#bend #bView{height:clamp(375px,45vh,550px)}#bend #triPlan{max-height:36%;width:min(32%,275px)}
+#bend #threshold13{scroll-margin-top:8px}#bend .calcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}#bend .calcgrid>div{min-width:0}
+#bend .eq{background:#f0f6f7;padding:12px 15px;border-radius:7px;margin:10px 0;font:16px/1.8 Cambria,"Microsoft JhengHei",sans-serif;color:#103e51;overflow-wrap:anywhere}
+#bend #manual13 td{text-align:left;white-space:normal}#manual13 td:first-child{min-width:92px}#bend #full10 p{line-height:1.78}#bend #full10 h3{color:teal;margin-top:18px}
+#bend #bForm details{padding:8px}#bend #bForm select{max-width:72%}#bend #bForm .small13{font-size:13px;color:#566b79}
+#bend #rule13{background:#fff4dc;color:#724513;padding:7px 11px;font-size:13px;border-radius:7px;margin-top:6px}#bend .ex13{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}#bend .ex13 button{flex:auto;padding:6px}
+@media(max-width:980px){#bend .calcgrid{grid-template-columns:1fr}#bend #bView{height:430px}}
+@media(max-width:700px){#bend #bView:has(#triPlan:not([hidden])){height:530px}#bend #bView #triPlan{max-height:175px;width:100%}#ct13 td,#ct13 th{font-size:12px;padding:4px}#bend #bForm input[type=number]{width:78px}#bend section,#bend aside{min-width:0}#bend #compare9{display:block}}
+#bend #lab14{background:linear-gradient(103deg,#ecf7f3,#f8fbfc);border-color:#b9dcd4;padding:10px 14px}
+#lab14 h2{color:#07584d}#spec14{font-size:13px;color:#314f5e;margin:4px 0 7px}
+#bend #lab14 button,#bend #route14 button{padding:4px 8px;font-size:14px}#lab14 .quick14{font-size:14px}#lab14 [data-a14].sel14{background:#164359;color:white;border-color:#164359}
+#bend #ref13>div{color:#144359;background:#eaf1f5}
+#bend .case14{background:#eff5f8;border-radius:8px;padding:9px 12px;margin:7px 0;font-size:14px;line-height:1.7}
+#bend #caps14{border-left:4px solid #06837e}#bend #caps14.open14{border-color:#c42e20;background:#fff3ed}
+#bend .head14{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+#bend #sweep14,#bend #events14{scroll-margin-top:10px}#bend #curve14{cursor:crosshair;width:100%;display:block;margin:8px 0}
+#bend #route14{overflow:auto;margin:10px 0}#route14 td,#route14 th{font-size:13px;padding:5px 6px;text-align:center}
+#bend #route14 button{color:#16629a;border:none;background:#f0f6f9}#bend #route14 button:hover{background:#d9edf1}#bend #route14 tr.current14{background:#fdf2ef}
+#bend #title14{color:#087369;font-size:14px}#bend #force14{width:100%;display:block}
+#bend #ct13 .whole14 td{background:#dcf2eb;font-weight:bold}#bend #ct13{margin:8px 0}
+#bend #cause14{margin:9px 0;display:grid;grid-template-columns:34% 1fr;gap:10px;align-items:center}#bend #tilt14{display:block;width:100%;background:#f5f8f9;border-radius:6px}
+#bend #compact14{display:none}#bend #scans14 button{margin:4px;font-size:14px}
+#refscan14{color:#183544;width:min(960px,96vw);border:none;border-radius:12px;padding:0}#refscan14::backdrop{background:#132b3ab5}#refscan14>div{padding:12px 16px;background:#eaf2f4;position:sticky;top:0}#refscan14 img{width:100%;display:block}
+@media(max-width:1020px){#bend #compact14{display:flex;margin:8px 0;flex-wrap:wrap;gap:6px;align-items:center}#compact14 input{min-width:80px;flex:1;width:auto;margin:0}#compact14 span{font-size:13px}#bend #cause14{grid-template-columns:1fr}#bend #tilt14{max-width:320px;margin:auto}#bend #ct13 td,#bend #ct13 th{white-space:normal}#bend #lab14 button{font-size:13px}}
+@media(max-width:560px){#bHint{display:none}#bend #bView #triPlan{width:205px;max-height:126px;bottom:2px;left:4px}#bend #bView:has(#triPlan:not([hidden])){height:465px}#bend #bView #bMap{height:130px;width:80px}#bend .case14{font-size:13px}#bend #lab14{padding:9px}#bend #ct13 td,#bend #ct13 th{font-size:12px}#bend #bRead b{font-size:17px}}
+#bend #bMap{height:min(48%,218px);width:auto;aspect-ratio:130/216}
+#bend #triPlan{max-height:35%;bottom:32px}
+#bend .iso14{border-top:1px solid #d6e6e8;padding-top:8px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#bend .iso14 button{font-size:13px;padding:5px 7px}
+#bend #warp14{width:100%;display:block;background:#f4f8fa;border-radius:8px}
+@media(max-width:560px){#bend #bView #bMap{height:130px;width:80px}#bend #bView #triPlan{bottom:3px}}
+</style>
+<div id="bend"><div><section id="lab14">
+<div class="row"><h2>過彎時，哪一輪先離開？</h2><button id="restore14">載入角度比較算例</button></div>
+<div id="spec14"></div>
+<div class="row quick14"><div>只改角度　<button data-a14="53.851">53.851°</button> <button id="use14">卸載邊界</button> <button data-a14="72">72°</button></div><div><button id="demoF14" class="primary">▶ 前進重播</button> <button id="demoR14">▶ 後退重播</button></div></div>
+</section>
+
+<section><div class="row"><span id="bStage"></span><span id="bTime"></span><div><button onclick="document.getElementById('full10').scrollIntoView()">過彎推導</button><button class="primary" id="tri11">斜桿透視 ✓</button> <button id="bIso">立體</button> <button id="bTop">俯視</button> <button id="bDetail">領先輪特寫</button></div></div>
+<div id="bView"><canvas id="bCanvas"></canvas><svg id="bLabels"></svg><svg id="triPlan" viewBox="0 0 300 178"></svg><svg id="bMap" viewBox="0 0 130 216" aria-label="由下往上的彎道路線"></svg><div id="bHint">拖曳旋轉 · 滾輪縮放 ｜ 綠色斜桿 · 橘色承載板 · 深藍底梁</div></div>
+<div id="compact14"><span>連桿 θ</span><input type="range" id="short14" aria-label="連桿角度" min="35" max="89.9" step=".001"><span id="mobile14"></span></div><div id="bMsg"></div><div id="bar10"><div id="ver10"></div><div id="m10"></div></div>
+<div class="row" style="margin:5px 0"><button id="goF" class="primary">↑ 前進　P1 領先</button><button id="goR">↓ 反向模擬　P2 領先</button><select id="rate" aria-label="播放倍率"><option value="1">原速</option><option value="10">10 倍</option><option value="50" selected>50 倍</option><option value="100">100 倍</option></select></div>
+<div id="bControls" class="row"><button class="primary" id="bPlay">▶ 播放</button><button id="bHome">回行程起點</button><button id="bWorst">領先輪最大間隙</button><select id="bSpeed" aria-label="行走速度"><option value=".25">0.25 m/s</option><option value=".6">0.6 m/s</option><option value="1" selected>1 m/s</option><option value="1.1111111111111112">4 km/h</option></select><label><input id="bLoop" type="checkbox"> 循環</label></div>
+<input id="bSeek" aria-label="行程" type="range" min="0" max="18" step=".025" value="0">
+<div class="row" id="bStops"></div><div class="row case14"><b id="eTitle14"></b><div><button id="pre14">離開前</button> <button id="first14">初離</button> <button id="peak14">峰值</button> <button id="post14">末點後</button></div></div><div id="rule13">固定右軌連續過彎用來比較機構。手冊要求曲線量內軌、直曲線分段，量測中不可倒退。反向為獨立模擬。</div><div id="cause14"><svg id="tilt14" viewBox="0 0 260 147"></svg><div class="case14" id="caps14"></div></div><details><summary>查看貼軌條件與力矩</summary><div id="reason13"></div></details><div class="row"><h2>斜桿、承載板與側輪</h2><span class="muted">由上方俯視，反力箭頭朝向儀器</span></div><svg id="force14" viewBox="0 0 720 289"></svg><div class="muted">斜桿從 P1、P2 分接 O₁、O₂。深藍色底梁與橘色承載板相接，P1、P2 下方不設彈簧。圖示未變形幾何，箭頭長度供比較。W 和 C 為內力，B 標示軌側反力 Q。</div><div class="row"><h2>軌側與側輪　·　俯視</h2><span class="muted">去除軌道剛體平移與斜率，橫向放大</span></div><svg viewBox="0 0 700 260" id="cg13"></svg></section>
+<section id="events14">
+<div class="row"><h2>從貼軌到離開</h2><span class="muted">依行走順序列出正間隙區間，點里程可回到 3D</span></div>
+<div id="route14"></div>
+<div class="muted">以中央 B 的里程定位，取樣間隔 0.025 m。區間兩端是首、末個有正間隙的取樣點。重播從第一次離開前 8 m 開始，若全程貼軌則從行程起點播放。</div>
+</section>
+<section id="sweep14">
+<div class="row"><h2>角度與反力</h2><select id="slice14" aria-label="取樣位置"><option value="0">直線</option><option value="300">下半 S 中段</option><option value="800" selected>上半 S 中段</option></select><button id="here14">取目前里程</button></div>
+<div class="row"><b id="title14"></b><span class="muted">點圖改角度並移到該里程</span></div>
+<svg id="curve14" viewBox="0 0 740 306" role="img" aria-label="角度對應的三點反力及較小端試算反力"></svg>
+<div id="caption14" class="case14"></div>
+<div class="muted">上圖將車架相對軌道的間隙速度與加速度設為零，保留循軌加速度。下圖試算兩端一直貼軌所需的較小反力，紅色區表示需要拉力。受壓接觸無法提供拉力，實際間隙由逐步動態解求得。灰底區超過此位置的穩定分支。</div>
+</section>
+<section id="threshold13"><div class="row"><h2>臨界角度　·　梯形架</h2><span class="muted">點角度切換到對應方向與里程</span><button id="refTrial" class="primary">重現直線 5 N 算例</button></div>
+<table id="ct13"></table><p class="muted">θ 由 35° 掃至 89.9°，每 0.25° 括根後二分。↓ 表示較小端反力跌破門檻，↑ 表示恢復。「全角域未達」表示所有有效掃描角度都無法滿足該欄的門檻。† 表示部分角度超出穩定分支。只在有效解範圍判讀。全程列檢查所有里程的端輪反力。剛性對稱列用於比較，按鈕會切換至剛性、無偏擺、零安裝間距的直線條件。</p>
+<div id="critNote"></div></section>
+<section><div class="row"><h2>側輪間隙歷程（mm）</h2><b style="color:#006f6a">後輪實線</b><b style="color:#b65a13">B 實線</b><b class="err">領先輪虛線</b></div><svg id="gChart" style="cursor:crosshair" viewBox="0 0 710 140"></svg><div id="interval" class="err"></div><div style="margin-top:14px" class="row"><h2>前進與後退比較</h2><span class="muted">各欄為分段最大值（mm） · 點列查看領先輪峰值 · * 直線已有間隙</span></div><table id="compare9"></table><div class="muted">橫軸為 B 里程（m）。點圖可跳至指定里程，後退時游標由右往左移動。</div></section><section><div class="row"><h2>全程反力與方向不整誤差</h2><button id="save13">匯出兩趟 CSV · 0.125 m</button><span class="muted">點選曲線移動儀器</span></div><svg id="bPlot" viewBox="0 0 710 265"></svg><div class="muted">紅色帶為領先側輪有間隙的區段。區段依 B 的里程劃分，反力以 N 表示，橫軸單位為 m。</div></section></div>
+<aside><div id="bForm"><div class="row"><h2>梯形架與側輪反力</h2><button id="bReset">水平基準</button></div>
+<label>連桿 θ<input type="range" id="bAngle" min="35" max="89.9" step=".001" value="53.851"><input id="bTheta" aria-label="角度" type="number" min="35" max="89.9" step=".001" value="53.851">°</label>
+<div class="row"><label>預壓 F <input id="bF" type="number" min="1" max="1000" value="100"> N</label><label>偏心 e <input id="bE" type="number" min="-50" max="50" step="0.5" value="0"> mm</label></div>
+<label>B 輪模型<select id="bmode"><option value="1">解鎖隨動 · 示例</option><option value="0">剛性對照</option></select></label>
+<div class="ex13"><button id="flex13">隨動基準</button><button id="locked13">剛性過彎</button><button id="high13">高軌卸載</button><button id="front13">前輪卸載</button></div>
+<div class="small13" id="model13"></div><div class="iso14"><button id="moment14">手施力偶歸零</button><button id="flat14">兩軌等高</button><button id="mirror14">對調彎向</button></div><div id="ref13"></div><div id="bRead"></div><table id="both13"></table><div class="small13">同一 B 里程的兩趟間隙及誤差（mm）</div>
+<svg id="bGap" viewBox="0 0 340 119"></svg>
+<label>路線<select id="bRoute"><option value="1">S 彎　先右後左</option><option value="-1">S 彎　先左後右</option><option value="2">內軌單彎 · 右彎</option><option value="-2">外軌對照 · 左彎</option></select></label>
+<label>半徑 R<input type="range" id="bRad" min="6250" max="20000" step="50" value="6250"><input type="number" aria-label="半徑公尺" id="bRadius" min="6250" max="1000000" value="6250">m</label>
+<div class="row" style="margin:6px 0"><button data-rad="6250">6,250 m</button><button data-rad="8000">8,000 m</button><button data-rad="10000">10,000 m</button><button data-rad="20000">20,000 m</button></div><label>外軌升高（mm）<input type="number" id="cross13" min="0" max="180" value="0" step="1"></label>
+<details open><summary>門檻與 B 隨動特性</summary>
+<label>各端最低反力 r（N）<input id="star13" type="number" value="5" min="0" max="500" step=".1"></label>
+<label>B 初始力 Qₚ（N）<input id="qb13" type="number" value="10" min="0" max="200" step=".1"></label>
+<label>B 等效剛度（N/mm）<input id="kb13" type="number" value="1" min=".01" max="50000" step=".1"></label>
+<div class="muted">手冊未列力與行程關係。B 的兩項參數只在隨動模式使用。5 N 是比較門檻。下方及右欄的參數可自訂。角度比較算例另設 kᴮ = 30 N/mm、θ = 72°、前進手施力偶 −1 N·m、外軌升高 180 mm 及 Qₚ = 14 N。右欄四個情境按鈕保留當下梯形與材料設定，重設手施力偶及 B 參數。高軌、前輪示例都設外軌升高 180 mm、Qₚ = 14 N、kᴮ = 1 N/mm，前輪示例另設手施力偶 −1 N·m。其餘兩例採水平軌，手施力偶為零。</div></details>
+<div style="background:#e4f4f0;padding:9px 10px;border-radius:8px"><b>承載板接點　O₂ ━ O₁</b><label>接點間距 w<input id="width12" type="number" min="0" max="850" step="1" value="434">mm</label><div id="geo12" style="font-size:13px"></div><div class="row"><button id="pair12">雙接點示例</button><button id="single12">舊版單點</button></div><div class="muted">w 與高度為模型示例，手冊未標尺寸。</div></div><div class="row" style="margin-top:9px"><button data-e="0">對稱</button><button data-e="3">偏向 P1</button><button data-e="-3">偏向 P2</button></div>
+<p class="muted" style="margin-top:6px">偏心為假設的施力位置，正值偏向 P1。兩趟模擬沿同一股右軌。半徑滑桿採 6,250 至 20,000 m 作比較。</p><details><summary>梁、承載板與材料參數</summary><div id="materials13"></div><div class="muted">本頁參數獨立於單點歷史模型，截面與初彎皆為示例。</div></details></div>
+<details id="hand10"><summary>推把與側輪阻力　<span class="muted">示例參數</span></summary>
+<div class="row"><button id="actual10">原圖握點</button><button id="neutral10">中心施力</button><button id="steer10">反向力矩示例</button></div>
+<div id="fields10"></div>
+<div class="muted">x 朝 P1，y 朝右軌，原圖握點為 (0, −628) mm。三個示例按鈕會重設本區參數。移動握點會連同 3D 推把一起移動。後退時推力、側推與手施力偶一同反向。F 與 e 固定在車架上。</div>
+<details><summary>滾動阻力係數與阻尼</summary><div id="fric10"></div><div class="muted">係數無因次。B 與 P3 各自合併同組側輪。阻尼單位為 N·s/m。</div></details>
+</details>
+<details><summary>動態模型參數（示例）</summary><label>質量 kg <input type="number" id="mass9" value="71" min="1" max="200"></label><br><label>轉動慣量 kg·m² <input type="number" id="inertia9" value="24" min=".1" max="500" step=".1"></label></details><div id="bValues"></div><div class="muted">幾何模擬多保留小數供驗算。手冊方向感測精度欄為 0.01 mm。</div>
+<div style="margin-top:12px" class="row"><h2 id="bSumTitle">上半 S 與下半 S</h2><span class="muted">全程掃描</span></div>
+<div id="bVerdict"></div><table id="bSummary"></table><div class="muted">間隙與誤差單位為 mm，點選各列可查看該段。各點取最大間隙，誤差取絕對值最大值。</div>
+</aside>
+<details id="full10" class="full" open><summary>梯形架材料力學、偏擺與接觸推導</summary>
+<div class="calcgrid">
+<div>
+<h3>1　載重路徑與幾何</h3>
+<p>在軌面內取 x 朝 P1、y 朝本體側鋼軌。P1、P2 為兩端側向接觸，B 為中央方向量測輪組的等效接觸，P3 為對側預壓合力位置。反力均指軌側法向力。軌頂行走輪承擔的垂直反力另計。圖中 P1 等符號為模型代號。</p>
+<div class="eq">P₁ = (a,0)，P₂ = (−a,0)，B = (0,0)<br>O₁ = (w/2,−b)，O₂ = (−w/2,−b)<br>ℓ = a − w/2，tan θ = ℓ/b<br>b = ℓ cot θ，L = √(ℓ² + b²)</div>
+<p>此處以 B 為幾何原點，a = 1,000 mm。θ 從跨軌方向量起，改變角度保持底邊 2a 與上邊 w 固定，改變高度及桿長。兩支斜桿分接 O₁、O₂。上邊沿軌方向視為剛性，兩接點共同平移 z。底梁端距固定，中央橫向位移相對兩端弦線為 δ。車架整體偏擺與結構的對稱變形分開處理，未假設 P1、P2 下方另有彈簧。</p>
+<h3>2　斜桿的軸向縮短與彎曲</h3>
+<p>斜桿兩端設為鉸接，N 以壓縮為正。沿桿軸取 ξ，初始彎曲 v₀ = e₀ sin(πξ/L)，變形後 v = eᵣ sin(πξ/L)。以小斜率梁柱方程與第一模態求解。</p>
+<div class="eq">EIᵣ(v − v₀)″ = −Nv<br>Nᴱ = π²EIᵣ/L²，eᵣ = e₀/(1 − N/Nᴱ)<br>Δ = NL/(EA) + ½∫₀ᴸ [(v′)² − (v₀′)²] dξ<br>　 = NL/(EA) + π²(eᵣ² − e₀²)/(4L)<br>l = L − Δ，b′ = √(l² − ℓ²)，z = b − b′<br>W = 2N b′/l，單端沿軌分力大小 = |N| ℓ/l</div>
+<p>兩桿沿軌的分力互相平衡，由框架閉合。跨軌分力合為 W。最大彎矩大小為 |N eᵣ|，外纖維法向應力為 N/A ± |N eᵣ|c/Iᵣ，其中 c 是中性軸至外纖維距離。Nᴱ 是理想桿的歐拉挫屈力，與輪子失去接觸的角度分開判讀。</p>
+<div class="eq">dΔ/dN = L/(EA) + π²e₀²/[2LNᴱ(1−N/Nᴱ)³]<br>dz/dN = (l/b′) dΔ/dN<br>dW/dz = 2b′/(l dz/dN) − 2Nℓ²/l³</div>
+<p>取 N &lt; Nᴱ、l &gt; ℓ、dW/dz &gt; 0 的初始分支。計算在斜桿達峰值前停止，未追蹤挫屈後的平衡路徑。</p>
+<h3>3　承載板與底梁</h3>
+<p>承載板以跨軌等效軸向剛度 kₛ 表示，承載板傳給底梁的力為 C。P3 預壓 F 作用於上部，手推力、重力分量及偏擺另由整體平衡處理。跨度 2a 的底梁採兩端簡支的相對撓曲模型，中央淨力為 C−Q，Q 指 B 反力。</p>
+<div class="eq">kₛ = EₛAₛ/b，C = kₛ(z − δ) = F − W<br>M(x) = (C−Q)x/2　（左端起至跨中）<br>Uᵦ = 2∫₀ᵃ M(x)²/(2EIᵦ) dx = (C−Q)²a³/(12EIᵦ)<br>δ = ∂Uᵦ/∂(C−Q) = f(C−Q)，f = a³/(6EIᵦ)<br>δ(N) = z − C/kₛ，Q(N) = C − δ/f</div>
+<p>這裡使用完整半弦 a 求底梁柔度，使用 ℓ 求斜桿幾何。兩個長度不可互換。底梁跨中最大彎矩為 |C−Q|a/2。承載板與底梁的這項連接是等效假設，並未由手冊取得接頭的轉動剛度。</p>
+<h3>4　中央量測輪的隨動</h3>
+<p>手冊要求量測前解鎖方向感測器，未提供其力與行程曲線。以等效預壓 Qₚ 和等效剛度 kᴮ 表示 B 輪組，伸向鋼軌為正。剛性對照令相對伸出量 tᴮ = 0。這個對照只用於比較剛度。</p>
+<div class="eq">tᴮ = (Qₚ − Q)/kᴮ　（隨動）<br>χ(Q) = δ(N(Q)) + tᴮ<br>g = g₀ + V，u = (d₁ + d₂)/2<br>χ(Q) + dᴮ = g + u<br>Q ≥ 0，dᴮ ≥ 0，Qdᴮ = 0</div>
+<p>先以指定 Q 反求 N，再得到輪面伸出的相對位置 χ。g₀ 是裝配間距偏差，正值使中央輪較難觸軌。當 g+u 小於 χ(0)，解 χ(Q)=g+u。超過時 Q=0，dᴮ=g+u−χ(0)。在穩定分支，Q 增大會使 χ 減少。當 V 變負，B 受到擠壓，Q 增大。B 可自由隨動時，多數位移可由 tᴮ 吸收，兩端反力的變化就小。感測範圍與機械行程不同。</p>
+<div class="eq" id="inspect13"></div><svg id="warp14" viewBox="0 0 620 179"></svg>
+<p>左圖為斜桿相對初彎新增的變形 (eᵣ−e₀) sin(πξ/L)。右圖以兩端弦為基準，令 η 為至較近端點的距離除以 a，則撓曲線為 δη(3−η²)/2。兩圖各自放大，正值畫向上。</p>
+<p>本模型只保留框架對稱變形。底梁撓度採端點弦線為移動基準，整車的重力、慣性及偏擺作用於整體平衡，未另求接頭扭轉或非對稱撓曲。W、C 是結構內力，受超高影響時，不能用 W/2 直接代替端輪反力。</p>
+</div>
+<div>
+<h3>5　設計曲率如何改變間隙</h3>
+<p>Y₁、Y₂、Yᴮ 為鋼軌內側在三個里程的橫向座標，向右為正。S 彎從下端往上命名，起、終各 50 m 直線，每半彎依序為 150 m 介曲線、200 m 定曲率段及 150 m 介曲線。介曲線曲率採半餘弦過渡，平面近似 Y″ = κ。實機幾何以軌頂下 14 mm 為參考。</p>
+<div class="eq">V = Yᴮ − (Y₁ + Y₂)/2 ≈ −κa²/2<br>右彎 κ &gt; 0，V &lt; 0；左彎則相反<br>圓弧正矢絕對值 = R − √(R² − a²)<br>V̂ = (Yᴮ−dᴮ) − [(Y₁−d₁)+(Y₂−d₂)]/2<br>ΔV = V̂ − V = (d₁+d₂)/2 − dᴮ</div>
+<p>R 與 a 須用同一長度單位。R = 6,250 m 時，2 m 弦的設計正矢絕對值約 0.080 mm。這是曲線幾何。ΔV 只算輪位偏離造成的幾何偏差，任一側輪有正間隙時顯示的讀值失效。若感測器以撓曲底梁為基準，從相對行程回推正矢時還要計入零點與當下的撓度差。此處不把幾何偏差當成完整儀器示值誤差。手冊的倍長換算為 V₂ₙ(s) = Σ(n−|j|)V₂(s+j)，j 由 1−n 至 n−1，間隔 1 m。10、20 m 弦分別取 n = 5、10。單一位置的誤差不可直接乘 25 或 100。</p>
+<h3>6　超高與橫向載重</h3>
+<p>以下平衡式改採 m、N、s。Cₕ 為本體軌高於對側的高度差，正值使重力減少向右的有效壓力。示例以外軌升高量 Cₘ 隨曲率成比例過渡。兩趟使用相同空間線形。3D 依 B 里程的軌面傾角旋轉近處軌道與儀器。力學以軌面內的平面運動為準。</p>
+<div class="eq">Cₕ(s) = −Cₘ R κ(s)，φ = atan(Cₕ/1435)　（高度用 mm）<br>F重 = −mg sin φ，P = F + Yₕ + F重</div>
+<p>F 是對側彈簧所形成的等效預壓，沿線假定不變。取整車等效質量在中線，未計滾轉或軌頂輪提供的額外側力。若 P 不足，對側與整車的受力模型也要重建。手冊的 V–C 歸零補正另將 (水平值/180) × 0.04 加至方向補正量，水平值為歸零時的手測值。本頁只計算受力與輪位，未將儀器補正量換算成力。</p>
+<h3>7　推把位置與側輪滾動阻力</h3>
+<p>假設質心 G 在兩軌中線、與 B 同里程。x 軸朝 P1，y 軸朝右軌，正偏擺會使 P1 朝右軌移動。P1、P2、B 的位置分別為 (a,bᵣ)、(−a,bᵣ)、(0,bᵣ)，P3 為 (e,−bᵣ)。a = 1 m，bᵣ = 0.7175 m。以下力學式用 m、N、s，介面輸入的 mm 先除以 1000。推把高度影響俯仰與側傾，平面偏擺只取水平投影。</p>
+<p>令 σ = +1 表前進，−1 表後退。各側輪的滾動阻力偶為 Nᵢℓᵢ，除以輪半徑 rᵢ 得到等效阻力 Tᵢ。係數 cᵢ = ℓᵢ/rᵢ，忽略軸承啟動阻力及側滑。輪子離開後 Nᵢ = 0，滾動阻力也歸零。</p>
+<div class="eq">T₁ = c₁R₁，T₂ = c₂R₂，Tᴮ = cᴮQ，T₃ = c₃F<br>Tᴿ = T₁ + T₂ + Tᴮ<br>ΣFₓ = X − σ(T₀ + Tᴿ + T₃) = 0<br>X = σ(T₀ + Tᴿ + T₃)，Yₕ = σY₀</div>
+<p>T₀ 為通過中線的軌頂輪合阻力。施力位置 (xₕ,yₕ) 的水平力為 (X,Yₕ)。以 G 為矩心，逐項代入 M = xFᵧ − yFₓ。</p>
+<div class="eq">Mₕ = xₕYₕ − yₕX<br>Mᵣ = σbᵣ(Tᴿ − T₃)<br>Mₑ = eF，M手 = σM₀<br>M外 = Mₕ + Mᵣ + Mₑ + M手<br>ΣMᴳ = M外 − a(R₁ − R₂) − a cₕ ḣ</div>
+<p>純縱推時 xₕ 不產生偏擺力矩。正 M外 傾向增加 P1 反力，負值則傾向增加 P2 反力。兩側滾阻相等時 Mᵣ 為零，但仍會提高 X。反向力矩示例將 M₀ 設為 −1 N·m，用來比較前後輪卸載，為假設值。手施力偶是額外的轉向作用，與握點偏心分開計入。</p>
+<h3>8　橫移與偏擺方程</h3>
+<p>令 y₁、y₂ 為前後軌側橫向座標，Y = (y₁ + y₂)/2，H = (y₁ − y₂)/2。由間隙幾何，質心橫位移去除固定偏置後為 Y − u，偏擺角 ψ = (H − h)/a，其中 h = (d₁ − d₂)/2。阻尼作用於相對運動。取 m 為質量、J 為垂直軸轉動慣量。</p>
+<div class="eq">m(Ÿ − ü) = P − Q − R₁ − R₂ + cᵤu̇<br>J(Ḧ − ḧ)/a = ΣMᴳ<br>mü + cᵤu̇ = mŸ − P + Q + R₁ + R₂<br>jḧ + cₕḣ = jḦ − M外/a + R₁ − R₂，j = J/a²</div>
+<p>以等速 v 行走，ÿᵢ ≈ v²κ(s ± a)。於直線等速平衡時 R₁,₂ = [P − Q ± M外/a]/2。若某一反力降為零，須再檢查間隙是否大於零。</p></div>
+<div><h3>9　條件式臨界角度</h3>
+<p>先假設 P1、P2 都貼軌，此時 u=h=0，兩者的速度與加速度也為零。定義 S 為所需三輪反力總和，Dᵣ 為 R₁−R₂。Dᵣ 與滾動阻力連動，須先解出其對 Q 的關係。</p>
+<div class="eq">S = P − mŸ，Dᵣ = M外/a − jḦ<br>R₁ = (S−Q+Dᵣ)/2，R₂ = (S−Q−Dᵣ)/2<br>c̄ = (c₁+c₂)/2，cΔ = (c₁−c₂)/2<br>Tᴿ = c̄S + (cᴮ−c̄)Q + cΔDᵣ<br>λ = σ(bᵣ−yₕ)/a<br>D₀ = [eF+xₕYₕ+σM₀−σyₕ(T₀+T₃)−σbᵣT₃]/a − jḦ<br>α = (D₀ + λc̄S)/(1−λcΔ)，β = λ(cᴮ−c̄)/(1−λcΔ)<br>Dᵣ = α + βQ</div>
+<p>兩端反力各至少 r 時，令兩不等式同時成立。當 |β| &lt; 1，B 可分得的反力上限為</p>
+<div class="eq">Q* = min{(S+α−2r)/(1−β), (S−α−2r)/(1+β)}<br>裕量 Γ(θ) = g − χθ(Q*)<br>Γ = 0 為門檻，Γ &lt; 0 表示兩端無法同時維持 r</div>
+<p>Q* 若小於零，B 即使完全卸載仍不滿足要求。r = 0 給出貼軌解的端輪卸載邊界。此時間隙仍可為零，真正脫離須由動態解檢查 dᵢ &gt; 0。直線列與定曲率中點列用來比較不同位置。全程列另計入兩端直線、兩個彎與所有介曲線。</p>
+<p>為了與舊版比較，剛性、對稱、無間隙、水平直線時令 Q* = F − 2r，δ = 0，z = Q*/kₛ，N = r l/(b−z)。將這些量代入第 2 節的縮短相容式求 θ。若忽略彎曲、位移極小且 EA = EₛAₛ，則 W/C ≈ 2 cos³θ，cos³θ ≈ r/(F−2r)。這說明相同截面下，梯形接點寬度對該特例的角度影響很小。有限變形解如下。</p>
+<div class="eq" id="eqCrit"></div>
+<h3>9.1　全程端輪卸載邊界</h3>
+<p>同一角度要讓兩端在所有位置都達到門檻，須逐點滿足條件。對每個行走方向 σ 及第 i 個里程，先用該處曲率、超高、握點和滾阻求 S、α、β，然後取</p>
+<div class="eq">Γᵢ = gᵢ − χθ(Q*ᵢ)<br>Γ全程(θ,σ,r) = minᵢ Γᵢ<br>θ臨界 滿足 Γ全程 = 0</div>
+<p>每隔 0.025 m 取一點。穩定分支上 χ 隨 Q 遞減，若某點的 g 與 Q* 皆不小於另一點，該點的 Γ 不會較小。保留可能控制最小裕量的各點，沿 θ 搜尋正負號改變，再二分求根。若 Q* 已為負，該處無法達標。未跨越零的相切根及小於掃描步距的窄區間可能未被取到。這個判據檢查 P1、P2 全程能否保持要求的反力。B 若先離開，改取 Q = 0，B 的間隙另由相容式檢查。</p>
+</div><div><h3>9.2　為什麼在高軌側離開</h3>
+<p>以下固定為「角度比較算例」，可按上方按鈕重現。取右軌為本體側、先右後左，R = 6,250 m，外軌升高 180 mm，速度 1 m/s。令 F = 100 N，Qₚ = 14 N，kᴮ = 30 N/mm，M₀ = −1 N·m，w = 434 mm。這些載重與剛度是比較條件。上半 S 中央的右軌較高，重力分量使本體側合力降低。前進時</p>
+<div class="eq">S = 100 − 71 × 9.80665 × 180 / √(1435²+180²) + 71 / 6250<br>　 = 13.35317 N<br>Dᵣ = −0.84735 N，Q* = S − |Dᵣ| = 12.50582 N<br>g = 0.08000 mm，δ* = g − (14−Q*)/30<br>　 = 0.030194 mm</div>
+<p>把 δ*、Q* 代回第 2、3 節的桿件縮短與底梁相容式，得中段 θ 約 65.42447°。沿全線取最小裕量，端輪卸載角約 65.42410°。θ = 72° 時，若兩端都貼軌，中央需 13.13687 N，P1 須提供 −0.31552 N。鋼軌無法把側輪拉回，因此改解 P1 零反力的運動方程，P2 保留壓力。反向時施力反號，P2 成為卸載端。相對運動穩定且 P2 貼軌時，d₁ = 2[χθ(S + Dᵣ) − g]，在此算例中約為 0.042865 mm。</p>
+<p>若改成零手施力偶，推把與滾阻合成的偏擺力矩會改變，此條件下全程邊界約為 72.421°。曲線與角度不足以單獨決定哪一輪先離開。改為先左後右，間隙移到下半 S。維持原彎向，改成兩軌等高，72° 時兩端全程貼軌。手冊第 20 頁的 V–C 數值是方向歸零補正，未用於反推彈簧力。</p>
+<h3>10　單側接觸與離散動力學</h3>
+<div class="eq">d₁ = u+h，d₂ = u−h，u ≥ |h|<br>Rᵢ ≥ 0，dᵢ ≥ 0，Rᵢdᵢ = 0</div>
+<p>起點以直線靜平衡求解。令 D = M外/a，u = max[0,χ(P−|D|)−g]，h = −sgn(D)u。無偏擺力矩且兩端卸載時，以等間隙為初值。其後每 0.025 m 積分一次，Δt = 0.025/v。用後向歐拉法，u̇⁺ = (u⁺−u)/Δt，ü⁺ = (u̇⁺−u̇)/Δt，h 同理。</p>
+<div class="eq">Aᵤ = m/Δt² + cᵤ/Δt，Aₕ = j/Δt² + cₕ/Δt<br>U = Aᵤu + m(u̇/Δt + Ÿ) − P<br>T = Aₕh + j(ḣ/Δt + Ḧ) − D<br>Aᵤu⁺ = U + Q + R₁ + R₂<br>Aₕh⁺ = T + R₁ − R₂</div>
+<ol><li>令 Φ(B,A) 為 Az=B+Q(g+z) 的單調解。先令 R₁=R₂=0，試算 u⁺=Φ(U,Aᵤ)、h⁺=T/Aₕ。</li><li>若 u⁺ &lt; |h⁺|，沿單端接觸邊界 h⁺ = sgn(T)u⁺ 消去反力，取得 u⁺ = max[0, Φ(U+|T|,Aᵤ+Aₕ)]。</li><li>回算兩端反力和 Aᵤu⁺−U−Q 以及反力差 Aₕh⁺−T，分別相加、相減並除以二。</li><li>重算滾動阻力與偏擺力矩，迭代差小於 10⁻¹⁰ N·m 或達 20 次即停止。超過 10⁻⁷ N·m 或整體平衡殘差超過 10⁻⁵ N 時不採用結果。</li></ol>
+<p>結構內力與變形以 N、mm 求解，代入運動式前統一單位。動態解以 512 個等反力區間對 χ 作分段線性內插，門檻用原非線性式求根。間隙小於 10⁻⁷ mm 依數值零處理。每 1 m 繪一圖點，間隙峰值與區間採積分步距。</p>
+<div class="eq" id="r13"></div><div class="eq" id="live10"></div>
+</div></div></details>
+<details class="full" id="manual13" open><summary>手冊逐章核對與模型適用範圍</summary>
+
+<p>依《TrackMaster 原廠教育中文手冊》共 158 頁的 PDF 頁序整理。第一冊印刷頁碼比 PDF 頁序少 4 頁。儀器為 KS5745A。</p>
+<table><tr><th>PDF 頁</th><th>說明與本頁處理方式</th></tr>
+<tr><td>1–8</td><td>2 m 實測弦，兩端各 1,000 mm。方向感測範圍 ±10 mm，感測精度欄為 0.01 mm。一般移動速度上限 4 km/h，特殊軌況另有降速要求。裝置本體約 63 kg，收集裝置約 8 kg，本頁選用合計約 71 kg。轉動慣量示例為 24 kg·m²，質量與轉動慣量分別設定。輸出小數位供辨識計算差異。</td></tr>
+<tr><td>9–14</td><td>控制與收集裝置、下部界限、道岔導引與量測原理。側面基準在軌頂下 14 mm。平面模型只算本體側方向正矢，未套用對側換算、超高歸零補正或道岔輪緣槽判讀。</td></tr>
+<tr><td>15–19</td><td>倍長計算、前後延伸、方向感測器與輪體行走輪解鎖、動作檢查。解鎖代表機構可動，並未提供 B 壓力曲線。距離感測 0.125 m，與本頁積分及繪圖間距各自獨立。</td></tr>
+<tr><td>20–25</td><td>歸零與 V–C 補正。手冊提及彈簧頂壓、三個壓力點及本體高位時壓力降低，未明定三個點對應本模型哪些節點。曲線應量內軌，直曲線分段作業。S 彎連續固定右軌僅為機構比較。</td></tr>
+<tr><td>26–43</td><td>量測順序、設定、警告及充電。PDF 第 31 頁說明量測時倒退仍會累計距離。後退按鈕重新從另一端進行一趟獨立的力學計算，不代表實機倒推量測。</td></tr>
+<tr><td>44–52</td><td>保養、資料格式與記憶卡。行走輪與量測感測器分列。手冊列出的行走輪本體三個、輪體一個。PDF 第 47 頁要求行走時手壓推行，勿拉行。圖中多個側輪採等效集中反力，不直接按輪數均分。</td></tr>
+<tr><td>53–62</td><td>選購掛線式測定器、行走輪更換與附件。掛線張力僅屬獨立工具，未代入車架預壓。</td></tr>
+<tr><td>63–112</td><td>道岔區間管理與量測圖例，含特定通過方向。此頁使用連續平順軌側，未模擬道岔缺口、尖軌與岔心。</td></tr>
+<tr><td>113–158</td><td>電腦資料處理、基準線與報表、道岔處理及補正設定。PDF 第 156 頁的補正係數為軟體參數，不代表框架或量測輪剛度。</td></tr></table>
+<p>手冊的本體照片及原理圖沒有提供完整接頭工程圖。模型以 O₁、O₂ 表示兩個承載板接點。434 mm、初始高約 572 mm、剛度、預壓、握點與阻尼均為可調示例。所示間隙屬側輪與軌頭內側的分離，不推論軌頂行走輪脫軌。</p>
+</details></div>
+<iframe id="railFrame" hidden title="TrackMaster 軌道儀器與高低不整"></iframe><main id="main" hidden><article><section><b>歷史對照 · 單一接點、剛性 B、對稱直線</b>　此頁的 67.315° 僅適用於舊設定。請切回「3D 過彎」使用雙接點模型。</section>
+<section id="result" aria-live="polite"><div class="row"><strong id="goalTitle"></strong><span id="status"></span></div><div id="answer"></div><div id="reason"></div></section>
+<section id="machine"><div class="row"><h2>固定 P₁、P₂ ｜ 俯視圖</h2><div><button id="run" class="primary">▶ 逐步施力</button> <button id="reset">重設</button></div></div>
+<div class="switch"><button id="dim3" class="primary">3D 連桿</button><button id="dim2">俯視受力圖</button><button id="back3">重設視角</button><span class="tag" id="angTop"></span></div>
+<div id="three"><svg id="lab3"></svg><div class="corner">拖曳旋轉 · 滾輪縮放 ｜ 橘色為儀器承載板，彎曲放大顯示</div></div><div class="views" hidden><div><div style="text-align:center;color:#21556a;font-size:13px">等比例全景</div><svg id="overview" viewBox="0 0 180 180"></svg></div><svg id="diagram" viewBox="0 0 680 350" role="img" aria-label="P3 施力與 P1 P2 B 三點反力"></svg>
+</div><div id="contact" style="font-size:14px;color:#8b3a11;text-align:center;margin-bottom:8px"></div><div id="meter"></div><div class="row muted" id="info"><span id="balance"></span><span id="move"></span></div>
+<div class="row"><label for="theta"><b>斜桿與 OB 夾角 θ</b>　<span id="chosen"></span></label><span id="geom" class="muted"></span></div><input type="range" id="theta" min="30" max="89.9" step="any" value="87.9">
+<div class="row"><button data-t="63.43495">原圖高度</button><button data-t="85">85°</button><button data-t="87.9">87.9°</button><button data-t="89.9">89.9°</button><button id="sweep">▶ 逐漸壓平</button></div>
+<details id="steps" open><summary>即時代入計算　P₁、P₂、B</summary><div id="liveSteps"></div></details><p id="scaleNote" hidden class="muted" style="margin:8px 0 0"></p></section>
+<section id="graphbox"><div class="row"><h2>承載板與兩端的傳力變化</h2><select id="domain" style="width:auto"><option value="80">80° 至 89.9°</option><option value="30">30° 至 89.9°</option><option value="87">87° 至 89.9°</option></select></div><div class="row" style="margin-bottom:8px"><label for="rmin">每端最低頂力（N）</label><input id="rmin" type="number" min="0" max="1000" step="any" value="5"></div><div id="plotkey"><span class="key">━ 每端 R</span><span style="color:#b14b15">━ B 反力 Q</span><span style="color:#6350a7">┄ 直接接觸力 C</span></div><svg id="plot" viewBox="0 0 680 210"></svg><div id="threshold" style="font-weight:bold;color:#8d3611"></div><div id="legend" class="muted"></div></section></article>
+<aside><h2>儀器承載板與側輪</h2>
+<div class="row" id="examples"><button data-p="0">三輪齊平</button><button data-p="1">B 輪突出</button><button data-p="2">B 輪退縮</button></div>
+<div id="setup">B 到 O 之間為放置儀器的承載板。模型以板沿 OB 方向的等效軸向剛性計算傳力。</div>
+<div id="inputs"></div><p class="muted">g 只表示 B 側輪相對鋼軌的間隙。負值為突出，正值為退縮。承載板與 O 始終接觸。</p><hr>
+<h2>連桿與底梁</h2><div id="stiff"></div>
+<div id="warn"></div><hr><div id="stats"></div><p class="muted">兩支斜桿以相同截面計算。θ 改變時，斜桿原長隨之變化，兩端間距不變。設定值為示例，未由實機照片反推。</p>
+</aside>
+<section id="solveBox"><h2>角度上限怎麼算？</h2><div id="calcbar"><div class="row"><b id="ct"></b><button id="jump">代入目前上限</button><button id="orig">還原 100 N、每端 5 N</button></div><input id="sync" type="range" min="30" max="89.9" step="any" aria-label="同步斜桿角度"></div><div class="calcgrid"><div><h3>目前角度的位移與內力</h3><div id="longCalc"></div></div><div><h3>二分法求每端最低頂力的交點</h3><div id="critInfo"></div><p id="critical"></p><div id="critTable"></div></div></div></section>
+<details id="explain" open><summary>計算原理與傳力條件</summary>
+<p>在手機上可左右滑動較長的公式。</p>
+<h3 id="固定底邊與變形後的幾何">1　固定底邊與變形後的幾何</h3>
+<p>P₁、P₂ 相距 2a。輸入角 θ 從跨軌中心線量起，兩斜桿頂角為 2θ。每一個 θ
+代表一組起始尺寸，儀器承載板初長等於 b，沒有初始間隙或預壓。長度以
+mm、力以 N、彈性模數以 N/mm² 計，1 GPa = 1,000 N/mm²。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>a</mi><mo>cot</mo><mi>θ</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>L</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt><mo>,</mo><mspace width="1.0em"></mspace><mi>h</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>ℓ</mo><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">b=a\cot\theta,\quad L=\sqrt{a^2+b^2},\quad h=b-u,\quad \ell=\sqrt{a^2+h^2}</annotation></semantics></math></p>
+<p>u 為頂點 O 向 B 移動的距離。斜桿變形後的弦長為
+ℓ，為避免兩個接近的數相減，計算時用</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mi>L</mi><mo>−</mo><mo>ℓ</mo><mo>=</mo><mfrac><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>b</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mo>+</mo><mo>ℓ</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta L=L-\ell=\frac{u(2b-u)}{L+\ell}.</annotation></semantics></math></p>
+<h3 id="斜桿受壓初始彎曲與軸向縮短">2　斜桿受壓、初始彎曲與軸向縮短</h3>
+<p>兩端為鉸接，單桿壓力 N 取正。以正弦函數近似無載及受載的彎曲形狀，x
+沿桿弦量起。彎矩大小近似為
+Nw。以初始形狀為無應力基準，代入彎矩與曲率關係。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>=</mo><msub><mi>e</mi><mn>0</mn></msub><mo>sin</mo><mfrac><mrow><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>w</mi><mo>=</mo><mi>e</mi><mo>sin</mo><mfrac><mrow><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>E</mi><msub><mi>I</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>″</mi><mo>−</mo><msub><mi>w</mi><mn>0</mn></msub><mi>″</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>N</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">w_0=e_0\sin\frac{\pi x}{L},\quad w=e\sin\frac{\pi x}{L},\quad EI_r(w&#39;&#39;-w_0&#39;&#39;)=-Nw</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup><mi>E</mi><msub><mi>I</mi><mi>r</mi></msub></mrow><msup><mi>L</mi><mn>2</mn></msup></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>−</mo><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>N</mi><mi>e</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>N</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup><mi>E</mi><msub><mi>I</mi><mi>r</mi></msub></mrow><msup><mi>L</mi><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>e</mi><mo>=</mo><mfrac><msub><mi>e</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><msub><mi>N</mi><mi>e</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\pi^2EI_r}{L^2}(e-e_0)=Ne,\quad N_e=\frac{\pi^2 EI_r}{L^2},\quad e=\frac{e_0}{1-N/N_e}.</annotation></semantics></math></p>
+<p>小斜率下，弧長相對弦長的增加量約為斜率平方積分的一半。因彎曲增加而造成的弦長縮短為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>b</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>0</mn></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>e</mi><mn>0</mn><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>4</mn><mi>L</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta_b=\frac{1}{2}\int_0^L[(w&#39;)^2-(w_0&#39;)^2]dx=\frac{\pi^2(e^2-e_0^2)}{4L}.</annotation></semantics></math></p>
+<p>加上材料受壓的軸向縮短，得到第一條位移相容方程式。給定 u，在 0 ≤ N
+&lt; Nₑ 內用二分法求 N。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mo>ℓ</mo><mo>=</mo><munder><munder><mfrac><mrow><mi>N</mi><mi>L</mi></mrow><mrow><mi>E</mi><mi>A</mi></mrow></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">axial</mtext></munder><mo>+</mo><munder><munder><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>e</mi><mn>0</mn><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>4</mn><mi>L</mi></mrow></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">bending</mtext></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">L-\ell=\underbrace{\frac{NL}{EA}}_{\text{axial}}+\underbrace{\frac{\pi^2(e^2-e_0^2)}{4L}}_{\text{bending}}.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mo>max</mo></msub><mo>≈</mo><mi>N</mi><mi>e</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>σ</mi><mo>±</mo></msub><mo>=</mo><mi>−</mi><mfrac><mi>N</mi><mi>A</mi></mfrac><mo>±</mo><mfrac><mrow><msub><mi>M</mi><mo>max</mo></msub><msub><mi>y</mi><mo>max</mo></msub></mrow><msub><mi>I</mi><mi>r</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">M_{\max}\approx Ne,\qquad \sigma_{\pm}=-\frac{N}{A}\pm\frac{M_{\max}y_{\max}}{I_r}.</annotation></semantics></math></p>
+<p>此處 yₘₐₓ
+為截面中性軸至最外纖維的距離。若初始彎曲量為零，直桿解只追蹤到歐拉挫屈力或更早的幾何極限。</p>
+<h3 id="o-點平衡與儀器承載板壓縮">3　O 點平衡與儀器承載板壓縮</h3>
+<p>兩斜桿沿軌方向的分力互相抵消。變形後，單支朝跨軌方向傳遞的力量為
+Nh/ℓ。W 為兩桿跨軌合力，C 為儀器承載板壓力。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>2</mn><mi>N</mi><mfrac><mi>h</mi><mo>ℓ</mo></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><mi>W</mi><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W=2N\frac{h}{\ell},\qquad F=W+C.</annotation></semantics></math></p>
+<p>令底梁中點朝鋼軌的相對撓度為 δ。O、B
+始終接觸，所以承載板縮短量是兩端位移之差。本算例將儀器承載板簡化為沿 OB 方向受壓的等效構件，未計入板的彎曲與安裝接頭變形。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mi>s</mi></msub><msub><mi>A</mi><mi>s</mi></msub></mrow><mi>b</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>C</mi><mo>=</mo><msub><mi>k</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">k_s=\frac{E_s A_s}{b},\quad C=k_s(u-\delta).</annotation></semantics></math></p>
+<h3 id="底梁彎曲側輪間隙與反力">4　底梁彎曲、側輪間隙與反力</h3>
+<p>B 側輪的軌道反力為 Q。底梁中央淨力為 C − Q。取左半梁，x 從 P₂
+起算。用單位力法求中點相對兩端的撓度，兩半對稱。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>C</mi><mo>−</mo><mi>Q</mi></mrow><mn>2</mn></mfrac><mi>x</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>δ</mi><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mfrac><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>E</mi><msub><mi>I</mi><mi>b</mi></msub></mrow></mfrac><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>a</mi><mn>3</mn></msup><mrow><mn>6</mn><mi>E</mi><msub><mi>I</mi><mi>b</mi></msub></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo>−</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M(x)=\frac{C-Q}{2}x,\quad m(x)=\frac{x}{2},\quad \delta=2\int_0^a\frac{M(x)m(x)}{EI_b}dx=\frac{a^3}{6EI_b}(C-Q).</annotation></semantics></math></p>
+<p>記 f = a³/(6EIᵦ)。g 為 B
+側輪對軌面的初始間隙，突出為負、退縮為正。三點均承力時 δ =
+g。接觸力只能為正或零。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>F</mi><mo>,</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>C</mi><mo>−</mo><mi>g</mi><mi>/</mi><mi>f</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Q=\min\{F,\max[0,C-g/f]\}.</annotation></semantics></math></p>
+<p>給定 u 與 W，依序檢查三種狀態。B 單獨承力時 Q = W + C，因此 δ =
+−fW。B 未承力時 Q = 0，因此 δ = fC。三點接觸取兩者之間的 g。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>u</mi><mi>f</mi><msub><mi>k</mi><mi>s</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><mi>f</mi><msub><mi>k</mi><mi>s</mi></msub></mrow></mfrac><mo>,</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>,</mo><mi>−</mi><mi>f</mi><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\delta=\min\left[\frac{ufk_s}{1+fk_s},\max(g,-fW)\right].</annotation></semantics></math></p>
+<p>計算 C 後，再以二分法調整 u，使 W + C − F = 0。由整機平衡與對 B
+點取力矩得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mi>Q</mi><mo>=</mo><mi>F</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><msub><mi>R</mi><mn>1</mn></msub><mo>−</mo><mi>a</mi><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">R_1+R_2+Q=F,\qquad aR_1-aR_2=0.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>Q</mi></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">R_1=R_2=\frac{F-Q}{2}.</annotation></semantics></math></p>
+<p>只有三輪齊平時，才可直接代入 Q = C、R₁ = R₂ = W/2。B
+側輪是否貼軌與儀器承載板是否頂住 O 是兩個不同條件。</p>
+<h3 id="為什麼得到-67.315">5　為什麼得到 67.315°？</h3>
+<p>第五版預設 F = 100 N、最低單端反力 r = 5 N、g = 0、a = 1,000 mm。E 與
+Eₛ 均為 70 GPa，A 與 Aₛ 均為 100 mm²，Iᵣ = 3,500 mm⁴，e₀ = 1.5 mm，Iᵦ =
+250,000 mm⁴。先由目標反力反推傳力分配。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>C</mi><mo>=</mo><mn>100</mn><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>90</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">N</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>W</mi><mo>=</mo><mn>10</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">N</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>δ</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">Q=C=100-2(5)=90\ \mathrm{N},\quad W=10\ \mathrm{N},\quad \delta=0.</annotation></semantics></math></p>
+<p>可直接把角度當成唯一未知數。每試一個 θ，先求 b、L，再代入下式。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mrow><mn>90</mn><mi>b</mi></mrow><mrow><msub><mi>E</mi><mi>s</mi></msub><msub><mi>A</mi><mi>s</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>h</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>ℓ</mo><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt><mo>,</mo><mspace width="1.0em"></mspace><mi>N</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mo>ℓ</mo></mrow><mi>h</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">u=\frac{90b}{E_sA_s},\quad h=b-u,\quad \ell=\sqrt{a^2+h^2},\quad N=\frac{5\ell}{h}.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mo>−</mo><mo>ℓ</mo><mo>−</mo><mfrac><mrow><mi>N</mi><mi>L</mi></mrow><mrow><mi>E</mi><mi>A</mi></mrow></mfrac><mo>−</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mrow><mn>4</mn><mi>L</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msubsup><mi>e</mi><mn>0</mn><mn>2</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><msub><mi>N</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>−</mo><msubsup><mi>e</mi><mn>0</mn><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Phi(\theta)=L-\ell-\frac{NL}{EA}-\frac{\pi^2}{4L}\left[\frac{e_0^2}{(1-N/N_e)^2}-e_0^2\right]=0.</annotation></semantics></math></p>
+<p>在 67° 與 68° 間求根，得到 67.315473°，取至小數第三位為
+67.315°。上方互動表格另用反力殘差 R₁ − r 求解，兩種方法可相互核對。當 g
+或其他參數改變時，以即時結果為準。</p>
+<h3 id="適用條件">6　適用條件</h3>
+<p>本頁為對稱、鉸接、小斜率的準靜態近似，保留斜桿初始彎曲及高度變化。忽略摩擦、偏心、承載板挫屈、底梁軸力造成的二階效應及接頭彎矩。遇到載重極限時只顯示停止前的計算值。67.315°
+是這組算例的反力門檻，實機的接觸力與結構安全須另外驗證。</p>
+<p class="muted">理論參考　<a href="https://vtechworks.lib.vt.edu/bitstream/handle/10919/102306/Ch11_Buckling_Columns_Plates.pdf">Virginia Tech，Aerospace Structures，第 11 章</a>，雙桿桁架與初始彎曲柱。</p></details></main>
+<script src="./three.min.js"></script><script>
+const $=id=>document.getElementById(id),rad=Math.PI/180,teal='#006f6a',rust='#b44c18',ink='#193447'
+const text=(x,y,s,c=ink,f=15,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+f+'" font-weight="550" text-anchor="'+a+'">'+s+'</text>'
+const line=(x,y,X,Y,c,w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+const dot=(x,y,c,r=7)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="2"/>'
+function arrow(x,y,Y,c){if(Math.abs(y-Y)<.001)return '';let d=Math.sign(y-Y);return line(x,y,x,Y+d*6,c,4)+'<path d="M'+x+' '+Y+'l-7 '+d*12+'h14Z" fill="'+c+'"/>'}
+let defs=[['force','設定推力 F',100,1,2000,'N'],['As','承載板有效截面積 Aₛ',100,1,5000,'mm²'],['Es','承載板楊氏係數 Eₛ',70,1,300,'GPa'],['gap','B 安裝間距偏差 g₀',0,-1,1,'mm'],['a','底邊半長 a',1000,300,3000,'mm'],['E','楊氏係數 E',70,10,300,'GPa'],['A','單桿截面積 A',100,10,5000,'mm²'],['Ir','斜桿截面二次矩 Iᵣ',3500,100,1e7,'mm⁴'],['e0','初始彎曲量 e₀',1.5,0,10,'mm'],['Ib','底梁截面二次矩 Iᵦ',250000,1000,1e8,'mm⁴']]
+const fmt=(x,d=2)=>x.toFixed(d),clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
+defs.forEach(([id,n,v,m,M,u],i)=>$(i<4?'inputs':'stiff').insertAdjacentHTML('beforeend','<div class="control"><label for="'+id+'">'+n+'</label><input id="'+id+'" type="number" step="any" min="'+m+'" max="'+M+'" value="'+v+'"><small>'+u+'</small></div>'))
+let threshold='',cfg,part=1,anim=0,key='',curve=[]
+function read(){let p={};for(let [id,n,v,m,M] of defs)p[id]=clamp(+$(id).value,m,M)
+p.F=p.force*part;p.E*=1000;p.f=p.a**3/(6*p.E*p.Ib);p.Es*=1000;return p}
+function bis(l,r,fn){for(let i=0;i<39;i++){let m=(l+r)/2;if(fn(m))r=m;else l=m}return (l+r)/2}
+function solve(t,p=cfg){
+let {F,a,E,A,Ir,e0,f,gap:g}=p,b=a/Math.tan(t*rad),L=Math.hypot(a,b),Ne=Math.PI**2*E*Ir/L**2
+let base={b,L,Ne,t}
+const ks=p.Es*p.As/b
+function at(h){
+let l=Math.hypot(a,h),short=(b-h)*(b+h)/(L+l),coef=Math.PI**2/(4*L),N=0,e=e0
+if(short>0){
+if(e0===0)N=Math.min(Ne,short*E*A/L)
+else{let hi=Math.min(Ne,short*E*A/L);N=bis(0,hi,n=>n*L/(E*A)+coef*e0**2*((1-n/Ne)**-2-1)>=short);e=e0/(1-N/Ne)}
+}return {h,N,e,W:2*N*h/l}}
+function state(u){
+ let h=b-u,z=at(h),delta=clamp(g,-f*z.W,u*f*ks/(1+f*ks))
+ let C=g>=u*f*ks/(1+f*ks)?u/(f+1/ks):ks*(u-delta)
+ let load=z.W+C,Q=clamp(C-g/f,0,load)
+ return {...base,...z,C,load,Q,R:(load-Q)/2,delta,ks,u,limit:false}
+}
+if(!F)return state(0)
+let last=0,limit=b
+if(!e0){let shorten=Ne*L/(E*A);if(shorten<L-a)limit=b-Math.sqrt(Math.max(0,(L-shorten)**2-a*a))}
+let prev=state(0)
+for(let u=Math.min(limit,Math.max(1e-10,F/(ks+2*E*A/L))),i=0;i<800;i++){
+ let z=state(u)
+ if(z.load>=F)return state(bis(last,u,x=>state(x).load>=F))
+ if(z.load<prev.load-1e-9||u>=limit)return {...(u>=limit?z:prev),limit:true}
+ prev=z;last=u;u=Math.min(limit,u*1.09)
+}
+return {...prev,limit:true}
+}
+function draw(z){
+const {a,s,gap:g}=cfg,{b,h,e,t,C,delta,j,load,limit}=z
+let X=340,A=232,y=240,scale=175/Math.max(b,a*.09),Y=y-h*scale,Y0=y-b*scale,YB=y+delta*scale
+let v=line(27,298,653,298,'#c8d6de',12)+line(27,292,653,292,'#697d8c',1)+line(35,32,645,32,'#c8d6de',9)
+v+=line(X,32,X,Y,teal,5)+line(X,Y,X,YB,'#93a8af',1.5,'4 3')+text(370,24,'P₃')+text(310,22,(limit?'極限 ':'F = ')+fmt(load,1)+' N',rust,16,'end')+arrow(X,2,29,rust)
+v+=text(30,60,'θ = '+fmt(t,3)+'°',ink,17,'start')+text(30,84,'b = '+fmt(b)+' mm',ink,15,'start')+text(650,60,'受力後 h = '+fmt(h)+' mm',ink,16,'end')+text(650,84,'O 下移 '+fmt(b-h,6)+' mm',teal,15,'end')
+let amp=Math.min(14,40/Math.max(1,e)),m=amp*e
+for(let side of [-1,1]){
+let x=X+side*A
+v+=line(x,y,X,Y0,'#8c9fa8',2,'6 5')
+let d='';for(let i=0;i<=45;i++){let u=i/45;d+=(i?'L':'M')+(x+(X-x)*u)+' '+(y+(Y-y)*u-m*Math.sin(Math.PI*u))}
+v+='<path d="'+d+'" stroke="'+teal+'" fill="none" stroke-width="6"/>'
+}
+let d='';for(let i=0;i<=100;i++){let u=1-Math.abs(i-50)/50;d+=(i?'L':'M')+(X-A+2*A*i/100)+' '+(y+delta*scale*u*(3-u*u)/2)}
+v+='<path d="'+d+'" stroke="'+ink+'" fill="none" stroke-width="7"/>'
+let top=Y
+v+='<rect x="291" y="'+top+'" width="98" height="'+Math.max(0,YB-Y)+'" fill="#f2a065" stroke="#ad501d"/>'
+v+=line(291,top,389,top,rust,3)+line(291,YB,389,YB,rust,3)
+v+=line(340,(Y+YB)/2,421,174,rust,1.3)+text(427,179,'B–O 儀器承載板',rust,15,'start')
+if(C>1e-6)v+=arrow(X+26,top-25,top+2,rust)
+v+=dot(X,Y,C>1e-6?rust:teal,7)+text(X-19,Y-10,'O',ink,17)
+for(let [i,n,R] of [[-1,'P₂',z.R],[0,'B',z.Q],[1,'P₁',z.R]]){
+let x=X+i*A,top=i?y:YB,clear=i?Math.max(0,delta-g):Math.max(0,g-delta),end=284-Math.min(23,clear*75)
+v+=line(x,top,x,end,ink,3)+dot(x,top,i?teal:ink,5)+dot(x,end,R>1e-6?i?teal:rust:'#92a3ac',8)+text(x-24,280,n,ink,17)
+if(R>1e-6)v+=arrow(x,318+15*R/load,304,i?teal:rust)
+v+=text(x,347,fmt(R)+' N',i?teal:rust,16)}
+$('diagram').innerHTML=v
+$('scaleNote').textContent='左圖為初始幾何，水平與垂直採相同比例。右圖放大高度與彎曲，灰虛線為未受力弦線，橘色為始終貼合的儀器承載板。'
+}
+function graph(){
+let l=+$('domain').value,K=JSON.stringify([cfg,l,$('rmin').value])
+if(K!==key){key=K;curve=Array.from({length:161},(_,i)=>solve(l+(89.9-l)*i/160))
+let floor=Math.max(0,+$('rmin').value),ok=z=>!z.limit&&(floor===0?z.R>1e-9:z.R>=floor)
+let ranges=[],start=null
+for(let i=0;i<curve.length;i++){
+let y=curve[i],curr=ok(y)
+if(i===0&&curr)start=y.t
+if(i>0&&curr!==ok(curve[i-1])){
+let boundary=bis(curve[i-1].t,y.t,x=>ok(solve(x))===curr)
+if(curr)start=boundary;else{ranges.push([start,boundary]);start=null}}
+}
+if(start!==null)ranges.push([start,89.9])
+threshold=cfg.F===0?'尚未施力':ranges.length?'圖示範圍內達標角度約為 '+ranges.map(([a,b])=>fmt(a,3)+'° 至 '+fmt(b,3)+'°').join('、'):'圖示範圍內兩端頂力未達標'
+}
+let X=t=>51+600*(t-l)/(89.9-l),Y=v=>172-140*v/Math.max(.01,cfg.F),v=''
+for(let i=0;i<160;i++){let z=curve[i];if(z.bad||z.limit)v+='<rect x="'+X(z.t)+'" y="30" width="4" height="142" fill="'+(z.bad?'#dbe2e7':'#fce2bb')+'"/>'}
+for(let i=0;i<5;i++)v+=line(51,172-i*35,651,172-i*35,'#ccdade',1)+text(45,177-i*35,fmt(cfg.F*i/4,1),ink,12,'end')
+for(let i=0;i<6;i++)v+=text(51+120*i,195,fmt(l+(89.9-l)*i/5,1)+'°',ink,14)
+for(let [n,c] of [['R',teal],['Q',rust],['C','#6350a7']]){let d='',move=true;for(let z of curve){if(z.bad||z.limit){move=true;continue}d+=(move?'M':'L')+X(z.t)+' '+Y(z[n]);move=false}v+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(n==='C'?2:3.5)+'" stroke-dasharray="'+(n==='C'?'6 5':'none')+'"/>'}
+if(+$('rmin').value<=cfg.F)v+=line(51,Y(Math.max(0,+$('rmin').value)),651,Y(Math.max(0,+$('rmin').value)),ink,1.2,'4 4')
+let t=+$('theta').value
+if(t>=l)v+=line(X(t),24,X(t),175,ink,1.4,'4 4')+text(X(t),18,fmt(t,2)+'°')
+$('plot').innerHTML=v+text(22,19,'N')
+$('threshold').textContent=threshold;$('legend').textContent='角度依取樣及二分法估算。設定 0 N 時判斷是否有正壓力。淡橘區表示達計算極限。當 g = 0，Q 和 C 重合。'+(t<l?'目前角度在圖的左側。':'')
+}
+function overview(z){
+let y=155-81*z.b/cfg.a
+$('overview').innerHTML=line(9,155,171,155,ink,3)+line(9,155,90,y,teal,2.5)+line(90,y,171,155,teal,2.5)+line(90,y,90,155,rust,4)+dot(90,y,rust,4)+text(90,y-6,'O',ink,12)+text(10,171,'P₂',ink,12)+text(170,171,'P₁',ink,12)+text(90,171,'B',ink,12)
+}
+function render(){
+cfg=read();let t=+$('theta').value,z=solve(t),{a,s,F,gap:g,f}=cfg
+$('chosen').textContent=fmt(t,3)+'°';$('geom').textContent='初高 '+fmt(z.b)+' mm　底邊 '+fmt(2*a,0)+' mm'
+$('goalTitle').textContent='儀器承載板（B–O）'
+$('status').textContent='設定推力 '+fmt(F,1)+' N'
+$('result').className=z.bad||z.limit?'bad':''
+$('warn').textContent='';$('stats').innerHTML=''
+overview(z);graph()
+let {Q,R,W,C,h,e,N,Ne,limit,load}=z
+$('answer').textContent=limit?'達計算極限，停止外推':!F?'承載板貼合，尚未施力':'B 側輪分擔 '+fmt(100*Q/load,3)+'%　｜　每端 '+fmt(R,4)+' N'
+$('reason').textContent='承載板傳力 C = '+fmt(C,4)+' N，兩斜桿合力 W = '+fmt(W,4)+' N。'+(g===0?'三輪齊平，B 側輪反力 Q 等於承載板傳力 C。':'B 側輪與鋼軌的間隙會影響 Q，承載板始終貼合。')
+$('meter').innerHTML=['P₂ 左端','B 中央','P₁ 右端'].map((n,i)=>'<div>'+n+'<b>'+(R>0&&R<.00005&&i!==1?'&lt;0.0001':fmt(i===1?Q:R,4))+' N</b></div>').join('')
+$('balance').textContent='反力總和 '+fmt(2*R+Q)+' N　｜　B 分擔 '+fmt(load?100*Q/load:0,1)+'%'
+$('move').textContent='底梁相對撓度 '+fmt(z.delta,4)+' mm'
+$('contact').textContent='承載板與 O 間隙 0 mm　｜　承載板縮短 '+fmt(C/z.ks,6)+' mm　｜　斜桿新增彎曲 '+fmt(e-cfg.e0,6)+' mm'
+$('stats').innerHTML='<strong>受力後的斜桿</strong>'+[['單桿軸力',N,'N'],['歐拉挫屈力',Ne,'N'],['跨中彎曲量',e,'mm'],['跨中彎矩',N*e/1000,'N·m'],['斜桿跨軌合力 W',W,'N'],['承載板傳力 C',C,'N'],['承載板剛性',z.ks,'N/mm']].map(([n,x,u])=>'<div>'+n+'<b>'+fmt(x,3)+' '+u+'</b></div>').join('')
+$('warn').textContent=e/z.L>.04?'彎曲量較大，小斜率近似精度降低。':''
+draw(z);syncAll(z)}
+function stop(){cancelAnimationFrame(anim);anim=0;part=1;$('run').textContent='▶ 逐步施力';$('sweep').textContent='▶ 逐漸壓平'}
+function angle(t){stop();$('theta').value=t;if(t<+$('domain').value)$('domain').value=30;render()}
+for(let el of document.querySelectorAll('#main input:not(#sync),#main select'))el.oninput=()=>{stop();if(el.id==='theta'&&+el.value<+$('domain').value)$('domain').value=30;render()}
+for(let [id,n,v,m,M] of defs)$(id).onchange=()=>{$(id).value=clamp(+$(id).value,m,M);render()}
+function preset(i){$('rmin').value=5;for(let [id,n,v] of defs)$(id).value=v;$('gap').value=[0,-.15,.15][i];$('domain').value='30';angle(Math.atan(2)/rad)}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>preset(+b.dataset.p))
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>angle(+b.dataset.t))
+$('plot').onclick=e=>{let m=+$('domain').value;angle(m+clamp((new DOMPoint(e.clientX,e.clientY).matrixTransform($('plot').getScreenCTM().inverse()).x-51)/600,0,1)*(89.9-m))}
+$('reset').onclick=()=>preset(0)
+function play(sweep){if(anim){stop();render();return}let start=performance.now();$(sweep?'sweep':'run').textContent='■ 停止';if(sweep)$('domain').value='30'
+let last=-100
+function step(now){if(now-last<55){anim=requestAnimationFrame(step);return}last=now;let u=clamp((now-start)/(sweep?8500:4800),0,1)
+if(sweep){$('theta').value=30+59.9*u}else part=u
+render();if(u<1)anim=requestAnimationFrame(step);else stop()}
+anim=requestAnimationFrame(step)}
+$('run').onclick=()=>play(false);$('sweep').onclick=()=>play(true);let current=null,boundary=null,lastParams='',gpu
+function build3(){
+const T=THREE,scene=new T.Scene(),view=$('three'),cam=new T.OrthographicCamera(-1,1,1,-1,.01,100),web=new T.WebGLRenderer({alpha:true,antialias:true}),V=(...x)=>new T.Vector3(...x)
+view.prepend(web.domElement);web.setPixelRatio(Math.min(devicePixelRatio,2));scene.add(new T.HemisphereLight(0xffffff,0xc0cdda,2.0));let sun=new T.DirectionalLight(0xfff7ea,2.1);sun.position.set(3,6,5);scene.add(sun)
+let model=new T.Group();scene.add(model)
+let az=.22,el=1.04,zoom=1
+function mesh(geom,col,x,y,z){let m=new T.Mesh(geom,new T.MeshStandardMaterial({color:col,metalness:.22,roughness:.45}));m.position.set(x,y,z);model.add(m);return m}
+function box(x,y,z,w,h,d,col){return mesh(new T.BoxGeometry(w,h,d),col,x,y,z)}
+function rod(a,b,r,c){let u=V(...a),v=V(...b),p=u.clone().lerp(v,.5),m=mesh(new T.CylinderGeometry(r,r,u.distanceTo(v),28),c,...p.toArray());m.quaternion.setFromUnitVectors(V(0,1,0),v.sub(u).normalize());return m}
+let marks=[]
+function draw3(){
+let w=view.clientWidth,h=view.clientHeight;if(!w||!h)return
+let R=Math.max(1.42,1.67*h/w)/zoom;web.setSize(w,h,false);cam.top=R;cam.bottom=-R;cam.left=-R*w/h;cam.right=-cam.left;cam.updateProjectionMatrix()
+cam.position.set(9*Math.sin(az)*Math.cos(el),9*Math.sin(el),9*Math.cos(az));cam.lookAt(0,0,0);web.render(scene,cam)
+$('lab3').innerHTML=marks.map(([p,n,c,dy])=>{let q=p.clone().project(cam),x=clamp((1+q.x)*w/2,46,w-46),y=clamp((1-q.y)*h/2+dy,13,h-16),W=n.length>5?Math.min(116,n.length*7+13):42;return '<rect x="'+(x-W/2)+'" y="'+(y-12)+'" width="'+W+'" height="24" rx="5" fill="'+c+'"/>'+text(x,y+5,n,'white',13)}).join('')
+}
+function make(z){
+while(model.children.length){let m=model.children[0];model.remove(m);m.geometry.dispose();m.material.dispose()}
+let b=z.h/cfg.a,d=z.delta/cfg.a,base=.97,top=base-b,orange=0xf69735,sea=0x068b86,steel=0x8699a8,navy=0x28465a
+marks=[]
+for(let k of [-1,1]){let rail=1.1*k
+box(0,-.12,rail,3.24,.035,.18,steel);box(0,-.05,rail,3.23,.12,.03,steel);box(0,.03,rail,3.24,.055,.11,0xc2ced8)}
+for(let x=-1.44;x<=1.46;x+=.36)box(x,-.19,0,.15,.10,2.7,0xbac6ca)
+box(0,.125,base,2.22,.086,.087,navy)
+for(let x of [-1,0,1]){
+rod([x,-.008,base],[x,.068,base],.074,steel);rod([x,.04,base],[x,.252,base],.031,navy)
+rod([x,.18,base],[x,.243,base],.062,x===0?orange:0x96afbb)
+rod([x,.243,base],[x,.268,base],.031,0xe3ebed)
+marks.push([V(x,.10,base),[ 'P₂ ','B ','P₁ '][x+1]+(x&&z.R>0&&z.R<.005?'＜.005':fmt(x?z.R:z.Q,2))+' N',x?teal:rust,x?21:45])
+}
+for(let n of [-1,1]){
+let pts=[];for(let i=0;i<=24;i++){let t=i/24;pts.push(V(n*(1-t),.189,base-b*t-Math.min(.12,z.e/cfg.a*16)*Math.sin(Math.PI*t)))}
+mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),32,.032,14),sea,0,0,0)}
+box(0,.156,(top+base+d)/2,.48,.032,Math.max(.001,b+d),orange)
+rod([0,.186,-.97],[0,.186,top],.038,navy)
+rod([0,-.005,-.97],[0,.07,-.97],.074,steel);rod([0,.05,-.97],[0,.22,-.97],.037,steel)
+rod([0,.155,top],[0,.247,top],.068,orange);rod([0,.245,top],[0,.268,top],.034,navy)
+marks.push([V(0,.23,top),'O',teal,-14],[V(0,.12,-1.04),'F '+fmt(z.load,1)+' N',rust,-19])
+draw3()}
+let last
+web.domElement.onpointerdown=e=>{web.domElement.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]}
+web.domElement.onpointermove=e=>{if(!last)return;az-=(e.clientX-last[0])*.008;el=clamp(el+(e.clientY-last[1])*.008,.08,1.569);last=[e.clientX,e.clientY];draw3()}
+web.domElement.onpointerup=web.domElement.onpointercancel=()=>last=null
+web.domElement.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.5,3);draw3()}
+$('back3').onclick=()=>{az=.22;el=1.04;zoom=1;draw3()}
+new ResizeObserver(draw3).observe(view);return make}
+function mode(three){$('three').hidden=!three;document.querySelector('.views').hidden=three;$('scaleNote').hidden=three;$('dim3').classList.toggle('primary',three);$('dim2').classList.toggle('primary',!three);$('back3').hidden=!three;if(three&&gpu&&current)gpu(current)}
+$('dim3').onclick=()=>mode(true);$('dim2').onclick=()=>mode(false)
+try{gpu=build3()}catch(err){mode(false);$('dim3').disabled=true;$('dim3').textContent='3D 需 WebGL'}
+function tab(rail){leaveBend();$('railFrame').hidden=!rail;$('main').hidden=rail;$('analysisTab').classList.toggle('primary',!rail);$('railTab').classList.toggle('primary',rail)
+if(rail&&!$('railFrame').getAttribute('src'))$('railFrame').src='./instrument.html'
+if(!rail&&gpu&&current)gpu(current)}
+$('railTab').onclick=()=>tab(true);$('analysisTab').onclick=()=>tab(false)
+$('toTheory').onclick=()=>{tab(false);$('explain').open=true;$('explain').scrollIntoView()}
+$('sync').oninput=()=>angle(+$('sync').value)
+$('jump').onclick=()=>{if(boundary!==null)angle(boundary)}
+function orig(){tab(false);preset(0);angle(67.31547325605);$('solveBox').scrollIntoView()}
+$('orig').onclick=$('example').onclick=orig
+const f6=x=>Math.abs(x)<1e-7&&x!==0?x.toExponential(4):fmt(x,6)
+function calcCritical(){
+let r=Math.max(0,+$('rmin').value),m=JSON.stringify([cfg,r]);if(m===lastParams)return;lastParams=m
+boundary=null;$('jump').disabled=true;$('critTable').innerHTML='';$('critical').textContent=''
+let f=t=>{let z=solve(t);return z.limit?NaN:z.R-r}
+if(r<=0||cfg.F===0){$('critInfo').textContent='請設定正的每端最低頂力及推力。';return}
+let L,H,prev=f(30)
+for(let i=31;i<=90;i++){let t=Math.min(i,89.9),v=f(t);if(prev>=0&&v<0){H=t;L=i-1;break}prev=v}
+if(!H){$('critInfo').textContent='在 30° 至 89.9° 未找到由達標轉為未達標的交點。請查看反力曲線。';return}
+let rows='',first=L,end=H
+for(let i=1;i<=34;i++){
+let t=(L+H)/2,v=f(t)
+if(!Number.isFinite(v)){$('critInfo').textContent='此區間先達計算極限，無法判定頂力交點。';return}
+if(i<=5||[10,15,20,25,30].includes(i))rows+='<tr><td>'+i+'</td><td>'+fmt(t,8)+'</td><td>'+fmt(v+r,8)+'</td><td>'+v.toExponential(2)+'</td></tr>'
+if(v>=0)L=t;else H=t
+}
+boundary=(L+H)/2;let z=solve(boundary)
+$('jump').disabled=false;$('critInfo').textContent='目前算例的上限 θ ≈ '+fmt(boundary,6)+'°'
+$('critical').innerHTML='以 R₁ − '+r+' N 為殘差。'+first+'° 時 R₁ = '+fmt(f(first)+r,6)+' N，'+end+'° 時 R₁ = '+fmt(f(end)+r,6)+' N。取中點後，若反力足夠就提高下界，否則降低上界。下表節錄 34 次迭代中的 10 次。'
+$('critTable').innerHTML='<table><tr><th>次數</th><th>中點 θ (°)</th><th>R₁ (N)</th><th>殘差 (N)</th></tr>'+rows+'</table><div class="mathline">臨界點　P₁ = P₂ = '+f6(z.R)+' N<br>B = '+f6(z.Q)+' N　｜　b = '+fmt(z.b,4)+' mm<br>單桿 N = '+f6(z.N)+' N　｜　u = '+f6(z.u)+' mm</div>'
+}
+function syncAll(z){
+current=z;if(gpu&&!$('three').hidden&&!$('main').hidden)gpu(z)
+let {a,gap:g,f,F,E,A,Es,As,Ir,e0,Ib}=cfg,{t,b,h,L,ks,N,Ne,e,W,C,R,Q,delta,u,load}=z,l=Math.hypot(a,h),ax=N*L/(E*A),bend=Math.PI**2*(e*e-e0*e0)/(4*L),rmin=Math.max(0,+$('rmin').value)
+$('sync').value=t;$('angTop').textContent='θ '+fmt(t,4)+'°　｜　b '+fmt(b,2)+' mm'
+$('ct').textContent='目前 θ = '+fmt(t,6)+'°　｜　每端 '+f6(R)+' N　｜　B '+f6(Q)+' N'
+let html='<p><strong>① 兩斜桿</strong>　W = 2Nh/ℓ = 2 × '+f6(N)+' × '+f6(h)+' / '+f6(l)+' = '+f6(W)+' N</p>'+
+'<p><strong>② 儀器承載板</strong>　C = kₛ(u − δ) = '+fmt(ks,3)+' × ('+fmt(u,9)+' − ('+fmt(delta,9)+')) = '+f6(C)+' N</p>'+
+'<p><strong>③ B 點</strong>　Q = min(F, max(0, C − g/f))<br>= min('+f6(load)+', max(0, '+f6(C)+' − ('+g+') / '+f6(f)+')) = <b>'+f6(Q)+' N</b></p>'+
+'<p><strong>④ P₁、P₂</strong>　R₁ = ('+f6(load)+' − '+f6(Q)+') / 2 = <b>'+f6(R)+' N</b><br>R₂ = '+f6(load)+' − '+f6(Q)+' − '+f6(R)+' = <b>'+f6(R)+' N</b></p>'+
+'<small>平衡核對　R₁ + R₂ + Q = '+f6(2*R+Q)+' N。'+(z.limit?'已達載重極限，顯示極限值。':R+1e-9>=rmin?'每端達到設定值。':'每端低於設定值。')+'</small>'
+$('liveSteps').innerHTML=html
+$('longCalc').innerHTML='<div class="mathline">b = '+a+' cot('+f6(t)+'°) = '+f6(b)+' mm<br>L = √(a² + b²) = '+f6(L)+' mm<br>kₛ = '+Es+' × '+As+' / '+f6(b)+' = '+f6(ks)+' N/mm<br>f = '+a+'³ / (6 × '+E+' × '+Ib+') = '+fmt(f,10)+' mm/N</div>'+
+'<div class="mathline">Nₑ = π² × '+E+' × '+Ir+' / '+f6(L)+'² = '+f6(Ne)+' N<br>數值解 u = '+fmt(u,10)+' mm，N = '+f6(N)+' N<br>h = b − u = '+f6(h)+' mm<br>ℓ = √(a² + h²) = '+f6(l)+' mm<br>e = '+e0+' / (1 − '+f6(N)+' / '+f6(Ne)+') = '+f6(e)+' mm</div>'+
+'<div class="mathline">軸向縮短 NL/(EA) = '+fmt(ax,10)+' mm<br>彎曲縮短 π²(e² − e₀²)/(4L) = '+fmt(bend,10)+' mm<br>相容殘差 L − ℓ − Δ軸 − Δ彎 = '+(L-l-ax-bend).toExponential(2)+' mm<br>δ = f(C − Q) = '+fmt(delta,9)+' mm</div>'+html+'<p class="muted">算式顯示四捨五入值，程式以未捨入的數值運算。</p>'
+calcCritical()
+}
+
+preset(0)
+
+function jump13(id){if($('bend').hidden)$('curveTab').click();let a=$(id);if(a.tagName==='DETAILS')a.open=true;a.scrollIntoView()}
+let leaveBend=()=>{}
+;(()=>{
+const el=$,red='#c22219',gold='#b65a13',blue='#275daf',eps=1e-7
+let s=0,end=18,second=true,turn=1,radM=500,theta=81.347,F=100,off=0,P,series=[],half=[],sample,stage3,play=false,time=0,baseMap='',basePlot='',loopId
+let dir=1,vel=1,rate=50,M=24,J=8,kslope,q0,grid=[],step=.025,linear
+const L=150,span=500,lead=50,mid=550
+function ramp(t){
+ if(t<=0)return 0
+ if(t>L)return t*t/2-L*t/2+L*L*(.25-1/Math.PI**2)
+ return t*t/4+(Math.cos(Math.PI*t/L)-1)*L*L/(2*Math.PI**2)
+}
+function bend(t){return ramp(t)-ramp(t-350)}
+function y(x){return turn*1000/radM*(bend(x-50)-(second?bend(x-550):0))}
+function cur(x){
+ function h(t){return t<=0?0:t>=150?1:.5-.5*Math.cos(Math.PI*t/150)}
+ function k(t){return h(t)-h(t-350)}
+ return turn*1000/radM*(k(x-50)-(second?k(x-550):0))
+}
+let half12=217,run12=783;let hp={},leadKey='d1',leadName='P1',bad=false,res=0
+let geoCache14=null,gridCache14={};let law,soft,kb,qb,cross,rStar,both={},key13='',cache13=[],fault='',maxRes=0
+const grav=9.80665
+// All structural lengths are in mm. N is positive in compression.
+function frame(t,ell=run12){
+ const b=ell/Math.tan(t*rad),L=Math.hypot(ell,b),Ne=Math.PI**2*P.E*P.Ir/L**2,ks=P.Es*P.As/b,
+ k1=L/(P.E*P.A),k2=Math.PI**2*P.e0**2/(4*L),f=P.f
+ function state(n){
+  if(n>=Ne)return null
+  let ratio=1/(1-n/Ne),short=k1*n+k2*(ratio*ratio-1),l=L-short
+  if(l<=ell)return null
+  let h=Math.sqrt((l-ell)*(l+ell)),z=short*(L+l)/(b+h),W=2*n*h/l,C=F-W,delta=z-C/ks,Q=C-delta/f
+  let dz=(k1+2*k2*ratio**3/Ne)*l/h,kt=2*h/(l*dz)-2*n*ell**2/l**3
+  if(!(kt>0&&Number.isFinite(Q)))return null
+  return {n,b,L,Ne,ks,h,z,W,C,delta,Q,kt,e:P.e0*ratio,short,ax:k1*n}
+ }
+ function given(q){
+  let a=0,c=0,m=state(0),sgn=m.Q>q?1:-1
+  if(m.Q===q)return m
+  let jump=Math.max(.01,Math.abs(m.Q-q)*L/(2*b)),v=jump*sgn
+  for(let i=0;i<48;i++){
+   let p=state(v)
+   if(!p||sgn*(p.Q-q)<=0){c=v;break}
+   a=v;v*=2
+  }
+  for(let i=0;i<47;i++){
+   let v=(a+c)/2,p=state(v)
+   if(!p||sgn*(p.Q-q)<=0)c=v
+   else a=v
+  }
+  let p=state(a)
+  return p&&Math.abs(p.Q-q)<1e-6?p:null
+ }
+ return {b,L,Ne,ks,given,state}
+}
+function makeLaw(){
+ let mech=frame(theta),stepQ=(F+Math.abs(hp.hy)+M*grav*Math.abs(cross)/1435+20)*1.3/512
+ let g=[],q=[]
+ for(let i=0;i<=512;i++){
+  let v=i*stepQ,z=mech.given(v);if(!z)continue
+  let a=z.delta+(soft?(qb-v)/kb:0)
+  if(g.length&&a>=g[g.length-1])continue
+  g.push(a);q.push(v)
+ }
+ if(g.length<2){fault='此角度的桿件已超出穩定分支';bad=true;g=[1,0];q=[0,F]}
+ let last=g.length-1
+ function reach(v){let j=clamp(Math.floor((v-q[0])/stepQ),0,last-1);return g[j]+(v-q[j])*(g[j+1]-g[j])/(q[j+1]-q[j])}
+ // Invert g(Q)=g0+u, lambda*u=B+Q. Only the final contact branch is accepted.
+ function inv(g0,lambda=1,B=0,move=false){
+  let a=0,c=last
+  if(g0+(move?(B+q[0])/lambda:0)>=g[0])return move?(B+q[0])/lambda:q[0]
+  while(c-a>1){let j=(a+c)>>1;if(g[j]>g0+(move?(B+q[j])/lambda:0))a=j;else c=j}
+  let K=(q[c]-q[a])/(g[a]-g[c]),C=q[a]+K*(g[a]-g0)
+  return move?(C+B)/(lambda+K):C
+ }
+ return {...mech,reach,inv,min:q[0],max:q[last],free:g[0]}
+}
+function slope(x){
+ let C=-cross*cur(x)*radM/1000
+ return -M*grav*C/Math.hypot(1435,C)
+}
+function runTravel(){
+ linear={limit:false}
+ const dt=step/vel,mu=M/1000,mj=J/1000,cu=hp.cu/1000,cj=hp.ch/1000,A=mu/dt**2+cu/dt,H=mj/dt**2+cj/dt
+ const Yh=dir*hp.hy,rr3=hp.c3*F,base=F*off/1000+hp.xh*Yh/1000+dir*hp.tau
+ let u=0,h=0,du=0,dh=0,D=base
+ let num14=Math.round(end/step)+1
+ if(gridCache14[dir]?.length!==num14)gridCache14[dir]=new Array(num14)
+ grid=gridCache14[dir];series=[]
+ let geoKey14=[end,step,turn,radM,cross,vel,M].join()
+ if(geoCache14?.key!==geoKey14){
+   let g=new Float64Array(num14*6)
+   geoCache14={key:geoKey14,g}
+   for(let i=0;i<num14;i++){
+    let x=i*step,j=i*6
+    g[j]=y(x+1);g[j+1]=y(x-1);g[j+2]=y(x);g[j+3]=slope(x);g[j+4]=vel**2*cur(x+1);g[j+5]=vel**2*cur(x-1)
+   }
+ }
+ let gc14=geoCache14.g
+ for(let n=0;n<grid.length;n++){
+ let i=dir>0?n:grid.length-1-n,x=i*step,kk=i*6,y1=gc14[kk],y2=gc14[kk+1],yb=gc14[kk+2],V=yb-(y1+y2)/2,g=P.gap+V,weight=gc14[kk+3],ft=F+Yh+weight
+ let a1=gc14[kk+4],a2=gc14[kk+5]
+ let U=A*u+mu*(du/dt+(a1+a2)/2)-ft,T0=H*h+mj*(dh/dt+(a1-a2)/2)
+ let un,hn,Q,r1,r2,rr,th,mr,mh,err
+ for(let iter=0;iter<20;iter++){
+ let T=T0-D
+ if(!n){
+ un=Math.max(0,law.reach(ft-Math.abs(D))-g);hn=-Math.sign(D)*un
+ Q=un?ft-Math.abs(D):law.inv(g);r1=Math.max(0,(ft-Q+D)/2);r2=Math.max(0,(ft-Q-D)/2)
+ }else{
+ un=law.inv(g,A,U,true);hn=T/H
+ if(un<Math.abs(hn)){un=Math.max(0,law.inv(g,A+H,U+Math.abs(T),true));hn=Math.sign(T)*un}
+ Q=law.inv(g+un)
+ let rs=A*un-U-Q,rd=H*hn-T
+ r1=Math.max(0,(rs+rd)/2);r2=Math.max(0,(rs-rd)/2)
+ }
+ rr=hp.c1*r1+hp.c2*r2+hp.cb*Q
+ th=dir*(hp.drag+rr+rr3)
+ mr=dir*.7175*(rr-rr3);mh=hp.xh*Yh/1000-hp.yh*th/1000
+ let next=base-hp.yh*th/1000+mr
+ err=Math.abs(next-D);D=next;if(err<1e-10)break
+ }
+ res=Math.max(res,err)
+ let balance=Math.max(Math.abs((n?A*un-U:ft)-Q-r1-r2),Math.abs((n?H*hn-T0:0)+D-r1+r2))
+ maxRes=Math.max(maxRes,balance)
+ if(!fault){
+ if(ft<=Math.abs(D))fault='側向可用壓力小於偏擺所需反力差'
+ else if(Q>law.max+1e-6||law.min>0&&g+un>=law.free-1e-10)fault='已達斜桿穩定分支或反力表的界限'
+ else if(err>1e-7||!Number.isFinite(D)||balance>1e-5)fault='動態平衡未收斂'
+ else if(un>10||Math.abs(V+un)>10)fault='超出小位移或方向感測範圍'
+ if(fault)fault+=(dir>0?' · 前進 ':' · 後退 ')+fmt(x,2)+' m'
+ }
+ if(fault)bad=true
+ let d1=un+hn,d2=un-hn,dB=Q>1e-8?0:Math.max(0,un+g-law.free)
+ if(d1<eps)d1=0;if(d2<eps)d2=0;if(dB<eps)dB=0
+ let error=(d1+d2)/2-dB
+ let item=grid[i]
+ if(!item)grid[i]={x,y1,y2,yb,V,Q,r1,r2,d1,d2,dB,error,read:V+error,z:linear,D,rr,th,mr,mh,Yh,weight,du:n?(un-u)/dt:0,dh:n?(hn-h)/dt:0}
+ else{
+   item.x=x;item.y1=y1;item.y2=y2;item.yb=yb;item.V=V;item.Q=Q;item.r1=r1;item.r2=r2;item.d1=d1;item.d2=d2
+   item.dB=dB;item.error=error;item.read=V+error;item.z=linear;item.D=D;item.rr=rr;item.th=th;item.mr=mr;item.mh=mh;item.Yh=Yh;item.weight=weight
+   item.du=n?(un-u)/dt:0;item.dh=n?(hn-h)/dt:0
+ }
+ du=n?(un-u)/dt:0;dh=n?(hn-h)/dt:0;u=un;h=hn
+ }
+ series=grid.filter((p,i)=>i%40===0)
+ both[dir]=grid
+}
+// All-contact trial in SI units; a = 1 m and j=J/a².
+function trial13(x,d){
+ const Y=d*hp.hy,yh=hp.yh/1000,T3=hp.c3*F,cr=(hp.c1+hp.c2)/2,cd=(hp.c1-hp.c2)/2
+ let a1=vel*vel*cur(x+1)/1000,a2=vel*vel*cur(x-1)/1000,S=F+Y+slope(x)-M*(a1+a2)/2
+ let L=d*(.7175-yh),den=1-L*cd
+ let alpha=(F*off/1000+hp.xh*Y/1000+d*(hp.tau-yh*(hp.drag+T3)-.7175*T3)+L*cr*S-J*(a1-a2)/2)/den
+ let beta=L*(hp.cb-cr)/den
+ let g=P.gap+(y(x)-(y(x+1)+y(x-1))/2)
+ function at(r){return Math.min((S+alpha-2*r)/(1-beta),(S-alpha-2*r)/(1+beta))}
+ return {S,alpha,beta,g,q:at(0),qr:at(rStar),x,d}
+}
+function reach13(z,q,isSoft){return z?z.delta+(isSoft?(qb-q)/kb:0):NaN}
+function boundary13(t,g,q,isSoft){
+ if(q<0)return -1
+ let fr=frame(t),target=fr.given(q)
+ if(!target)return NaN
+ if(isSoft||g>0){
+ let low=fr.given(0)
+ if(!low){
+ let a=0,c=q,v=target
+ for(let i=0;i<20;i++){let m=(a+c)/2,z=fr.given(m);if(z){v=z;c=m}else a=m}
+ if(reach13(v,c,isSoft)<g)return NaN
+ }}
+ return g-reach13(target,q,isSoft)
+}
+function roots13(fn){
+ let last=NaN,lo=0,roots=[],pos=false,neg=false,missing=false
+ for(let j=0;j<=220;j++){
+ let t=Math.min(89.9,35+j*.25),r=fn(t)
+ if(!Number.isFinite(r)){missing=true;last=NaN;continue}
+ if(r>=0)pos=true;else neg=true
+ if(Number.isFinite(last)&&(last>=0)!=(r>=0)){
+ let a=lo,b=t;for(let i=0;i<25;i++){let m=(a+b)/2;if((fn(m)>=0)===(last>=0))a=m;else b=m}
+ roots.push({t:(a+b)/2,down:last>=0})
+ }
+ lo=t;last=r
+ }
+ return {roots,pos,neg,missing}
+}
+function label13(obj){
+ let a=obj.roots.map(r=>'<button data-thirteen="'+r.t.toFixed(3)+'">'+fmt(r.t,3)+'° '+(r.down?'↓':'↑')+'</button>').join(' ')
+ return (a||(obj.pos&&!obj.neg?'未跌破':obj.neg&&!obj.pos?'全角域未達':'無有效解'))+(obj.missing?' †':'')
+}
+// The all-contact test is monotone in (Q*,g) on the stable branch.
+let limits14={},events14={},focus14=800,sweepKey14='',root14={},demoStop14=null
+function border14(d){
+ let data=[],gmax=-Infinity
+ for(let i=0;i<=Math.round(end/step);i++){
+  let z=trial13(i*step,d)
+  data.push(z);gmax=Math.max(gmax,z.g)
+ }
+ function make(k){
+  data.sort((a,b)=>a[k]-b[k]||a.g-b.g)
+  let frontier=[],v=Infinity
+  for(let t of data)if(t.g<v){v=t.g;frontier.push({g:v,q:t[k],x:t.x})}
+  const n=frontier.length
+  function check(t){
+   let fr=frame(t),p=frontier[0]
+   if(p.q<0)return -1
+   let z=fr.given(p.q)
+   if(!z)return NaN
+   let v=reach13(z,p.q,soft)
+   if(v<p.g&&v<gmax&&!fr.given(0)){
+     let low=0,high=p.q
+     for(let j=0;j<22;j++){
+       let q=(low+high)/2,a=fr.given(q)
+       if(!a){low=q;continue}
+       high=q;v=reach13(a,q,soft)
+     }
+     if(v<gmax)return NaN
+   }
+   // Each subrange is safe when its smallest g exceeds its biggest reach.
+   function passes(i,j){
+    let p=frontier[i],v=reach13(fr.given(p.q),p.q,soft)
+    if(!Number.isFinite(v))return NaN
+    if(v>p.g)return -1
+    if(v<=frontier[j].g||i===j)return 1
+    let m=(i+j)>>1,t=passes(i,m)
+    return t===1?passes(m+1,j):t
+   }
+   return passes(0,n-1)
+  }
+  function criticalPoint(t){
+   let fr=frame(t),best=Infinity,win=null
+   function find(i,j){
+    let p=frontier[i],v=reach13(fr.given(p.q),p.q,soft)
+    if(!Number.isFinite(v)||frontier[j].g-v>=best)return
+    if(p.g-v<best){best=p.g-v;win=p}
+    if(i<j){let m=(i+j)>>1;find(i,m);find(m+1,j)}
+   }
+   find(0,n-1);return win
+  }
+  let results=roots13(check)
+  for(let root of results.roots)root.x=criticalPoint(root.t)?.x
+  return results
+ }
+ let q=make('q')
+ return {q,qr:rStar===0?q:make('qr')}
+}
+// Inverse of the stable symmetric frame, before imposing unilaterality at P1 and P2.
+function demand14(t,g){
+ let z=frame(t),zero=z.given(0)
+ if(zero&&reach13(zero,0,soft)<=g)return 0
+ let r=z.state(0),sign=reach13(r,r.Q,soft)<g?1:-1
+ let a=0,b=sign*Math.max(1,F*z.L/(2*z.b))
+ function past(p){return !p||sign*(reach13(p,p.Q,soft)-g)>=0}
+ for(let i=0;i<35&&!past(z.state(b));i++){a=b;b*=2}
+ for(let i=0;i<42;i++){let m=(a+b)/2;if(past(z.state(m)))b=m;else a=m}
+ let p=z.state(a)
+ return p&&Math.abs(reach13(p,p.Q,soft)-g)<1e-6?Math.max(0,p.Q):NaN
+}
+function reaction14(t,trial){
+ const {S,alpha,beta,g,q}=trial
+ let q0=demand14(t,g),D0=alpha+beta*q0
+ if(!Number.isFinite(q0)||q<0)return null
+ let Q=Math.min(q,q0),D=alpha+beta*Q
+ let bound=frame(t).given(Q)
+ if(!bound)return null
+ let U=Math.max(0,reach13(bound,Q,soft)-g)
+ return {t,r1:Math.max(0,(S-Q+D)/2),r2:Math.max(0,(S-Q-D)/2),Q,Q0:q0,R10:(S-q0+D0)/2,R20:(S-q0-D0)/2,dx:U*(Math.abs(D)>1e-9?2:1)}
+}
+
+function critical13(){
+ let key=JSON.stringify([P,F,off,run12,radM,turn,second,vel,M,J,hp,soft,kb,qb,cross,rStar])
+ if(key===key13)return
+ key13=key
+ limits14={1:border14(1),[-1]:border14(-1)}
+ let pair=[1,-1].map(d=>[trial13(0,d),trial13(300,d),...(second?[trial13(800,d)]:[])])
+ let target=F-2*rStar,base=roots13(t=>boundary13(t,0,target,false))
+ let rows=[]
+ for(let [i,list] of pair.entries()){
+  let d=i===0?1:-1,head=d===1?'前進':'後退'
+  let lim=limits14[d]
+  rows.push([head+' · 全程',chosen14(d,lim.qr),chosen14(d,lim.q)])
+  for(let t of list){
+   let title=head+' · '+(t.x===0?'直線':(second?(t.x===300?'下半 S':'上半 S'):'單彎')+'中段')
+   let local=k=>{let ans=roots13(a=>boundary13(a,t.g,t[k],soft));for(let r of ans.roots)r.x=t.x;return chosen14(d,ans)}
+   rows.push([title,local('qr'),local('q')])
+  }
+ }
+ rows.push(['剛性對稱 · 直線',chosen14(0,base),'無偏擺，兩端等載'])
+ el('ct13').innerHTML='<tr><th>較小端反力</th><th>降至 '+fmt(rStar,2)+' N</th><th>端輪卸載邊界 0 N</th></tr>'+rows.map(row=>'<tr class="'+(row[0].includes('全程')?'whole14':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+ el('ref13').innerHTML=[1,-1].map(d=>'<div>'+(d===1?'前進':'後退')+'全程 · 端輪 0 N<b>'+chosen14(d,limits14[d].q)+'</b></div>').join('')
+ let a=base.roots[0]?.t,z=a?frame(a).given(target):null
+ el('eqCrit').innerHTML=z?'W = 2r = '+fmt(2*rStar,4)+' N　C = Q = '+fmt(target,4)+' N<br>θ = '+fmt(a,6)+'°　b = '+fmt(z.b,5)+' mm　L = '+fmt(z.L,5)+' mm<br>z = C/kₛ = '+fmt(z.z,8)+' mm　N = '+fmt(z.n,6)+' N<br>軸向縮短 '+fmt(z.ax,9)+' + 彎曲項 '+fmt(z.short-z.ax,9)+' = '+fmt(z.short,9)+' mm<br>檢核 δ = z − C/kₛ = '+fmt(Math.abs(z.delta),10)+' mm':'在本次掃描範圍未找到指定門檻的交點。'
+ document.querySelectorAll('[data-thirteen]').forEach(b=>b.onclick=()=>{
+ let d=+b.dataset.direction,x=+b.dataset.x14
+ if(!d){set10(1);el('bmode').value=0;el('mat13gap').value=0;el('bE').value=0;el('cross13').value=0;d=1;x=0}
+ dir=d;el('goF').classList.toggle('primary',d>0);el('goR').classList.toggle('primary',d<0)
+ setAngle14(+b.dataset.thirteen,x);el('bStage').scrollIntoView({block:'start'})
+ })
+}
+function clearance13(p){
+ let range=Math.max(.085,Math.abs(p.V)+p.dB,p.d1,p.d2),scale=67/range
+ let py=v=>145+scale*v,top=py(0)
+ let chart='<rect x="8" y="7" width="684" height="218" rx="10" fill="#f2f7f9"/>'
+ let track='',pts=[]
+ for(let j=0;j<=64;j++){let t=j/64,rail=y(p.x+2*t-1)-p.y2-(p.y1-p.y2)*t
+ track+=(j?'L':'M')+(80+540*t)+' '+py(rail).toFixed(3)}
+ chart+='<path d="'+track+' L620 224 L80 224 Z" fill="#d1dfe5"/><path d="'+track+'" fill="none" stroke="#4c6978" stroke-width="4"/>'+line(57,145,645,145,blue,1.5,'6 4')
+ for(let [x,r,d,n,f] of [[80,0,p.d2,'P2',p.r2],[350,p.V,p.dB,'B',p.Q],[620,0,p.d1,'P1',p.r1]]){
+ let c=d?red:teal,Y=py(r),Z=py(r-d),cy=Z-14
+ pts.push([x,cy]);chart+='<circle cx="'+x+'" cy="'+cy+'" r="13" fill="white" stroke="'+c+'" stroke-width="2.5"/>'+text(x,cy+5,n,c,13)
+ chart+=text(x,26,n+'　'+fmt(f,3)+' N',c,14)+text(x,46,d?small14(d,5)+' mm':'無間隙',c,13)
+ if(d)chart+=line(x,Z,x,Y,red,4)+line(x-9,Z,x+9,Z,red,2)+line(x-9,Y,x+9,Y,red,2)
+ }
+ chart+=line(95,pts[0][1],605,pts[2][1],gold,1.5,'5 5')+text(350,249,'藍虛線為軌側端點弦　·　橘虛線為兩端輪心連線　·　紅色為間隙',ink,13)
+ el('cg13').innerHTML=chart
+}
+function export13(){
+ if(bad)return
+ let lines=['行走方向,B里程_m,角度_deg,半徑_m,右軌高差_mm,P1_N,P2_N,B_N,P1間隙_mm,P2間隙_mm,B間隙_mm,軌側正矢_mm,輪位幾何偏差_mm,偏擺力矩_Nm,接觸有效']
+ for(let d of [1,-1])for(let i=0;i<both[d].length;i+=5){
+ let p=both[d][d>0?i:both[d].length-i-1]
+ lines.push([d===1?'前進':'反向',p.x,theta,radM,...[-cross*cur(p.x)*radM/1000,p.r1,p.r2,p.Q,p.d1,p.d2,p.dB,p.V,p.error,p.D].map(x=>fmt(x,7)),p.d1||p.d2||p.dB?'否':'是'].join(','))
+ }
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='TrackMaster_'+theta+'deg_'+(soft?'follower':'rigid')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+el('save13').onclick=export13
+function live13(p){
+ el('save13').disabled=bad
+ el('model13').textContent=(soft?'隨動 · Qₚ '+qb+' N · kᴮ '+kb+' N/mm':'剛性對照')+'　｜　外軌升高 '+cross+' mm　｜　手施力偶 '+fmt(dir*hp.tau,2)+' N·m'
+ if(!bad)clearance13(p);else el('cg13').innerHTML='' 
+ const alt=both[-dir][Math.round(p.x/step)],a=dir>0?p:alt,b=dir>0?alt:p
+ let row=(s,v)=>'<tr><td>'+s+'</td>'+[v.d1,v.d2,v.dB].map(c=>'<td class="'+(c>0?'err':'')+'">'+small14(c,5)+'</td>').join('')+'<td>'+fmt(v.error,5)+'</td></tr>'
+ el('both13').innerHTML='<tr><th>行走</th><th>P1</th><th>P2</th><th>B</th><th>ΔV</th></tr>'+row('↑ 前進',a)+row('↓ 後退',b)
+ let t=trial13(p.x,dir),at=law.given(p.Q),u=(p.d1+p.d2)/2,limit=reach13(law.given(t.q),t.q,soft)
+ let rel=Number.isFinite(limit)?'所需間距 '+fmt(limit,5)+' mm，現有 '+fmt(t.g,5)+' mm。':''
+ let loss=p.d1||p.d2||p.dB
+ let G=p.V>1e-7?'B 相對兩端退縮':p.V< -1e-7?'B 相對兩端突出':'三點軌側近乎共線'
+ el('reason13').innerHTML='<b>'+G+'　'+fmt(p.V,5)+' mm</b>　'+
+ (p.d1||p.d2?'端輪卸載。'+(p.d1&&p.d2?'兩端都離開。':('車架偏擺後 '+(p.d1?'P1':'P2')+' 出現間隙。')):p.dB?'中央輪伸出量不足，B 失去接觸。':'三個位置目前都沒有正間隙。')+
+ '<br>假設兩端都貼軌，B 的容許反力上限為 '+fmt(t.q,4)+' N。'+(t.q<0?'外力矩或側向力已超出兩端可承受範圍。':rel)+
+ '<br>橫向重力分量 '+fmt(p.weight,3)+' N　·　偏擺力矩 '+fmt(p.D,5)+' N·m　·　'+(soft?'B 隨動':'剛性對照')
+ el('inspect13').innerHTML=at?'<b>梯形架 · 當前受力</b><br>ℓ = '+fmt(run12,2)+' mm　b = '+fmt(at.b,3)+' mm　L = '+fmt(at.L,3)+' mm<br>每桿 N = '+fmt(at.n,5)+' N　Nᴱ = '+fmt(at.Ne,2)+' N　eᵣ = '+fmt(at.e,5)+' mm<br>平均軸向應力 N/A = '+fmt(at.n/P.A,5)+' MPa　最大彎矩絕對值 |Neᵣ| = '+fmt(Math.abs(at.n*at.e),4)+' N·mm<br>承載板 z = '+fmt(at.z,7)+' mm，底梁 δ = '+fmt(at.delta,7)+' mm<br>F = W + C = '+fmt(at.W,5)+' + ('+fmt(at.C,5)+') = '+fmt(F,5)+' N<br>Q = C − δ/f = '+fmt(p.Q,6)+' N　B 相對伸出 '+fmt(soft?(qb-p.Q)/kb:0,6)+' mm<br>u = '+fmt(u,6)+' mm　h = '+fmt((p.d1-p.d2)/2,6)+' mm<br>兩趟最大平衡殘差 '+maxRes.toExponential(2)+' N　·　接觸相容殘差 '+fmt(reach13(at,p.Q,soft)+p.dB-t.g-u,9)+' mm':'此位置無穩定結構解。'
+ el('r13').innerHTML='<b>輪側合力與反力差</b><br>S = F + Yₕ + F重 − m(Ÿ − ü) + cᵤu̇ = '+fmt(p.r1+p.r2+p.Q,6)+' N<br>Dᵣ = [M外 − Jψ̈ − a cₕḣ]/a = '+fmt(p.r1-p.r2,6)+' N<br>R₁ = (S − Q + Dᵣ)/2 = '+fmt(p.r1,6)+' N<br>R₂ = (S − Q − Dᵣ)/2 = '+fmt(p.r2,6)+' N'
+ if(bad){for(let id of ['r13','inspect13','reason13','both13','ver10','bMsg'])el(id).textContent=fault+'。不採用本次數值。'}
+}
+function calc(x){return grid[Math.round(x/step)]}
+function segment(x){
+ let sign=turn*(x<mid?1:-1)
+ return (dir>0?'↑ 前進 · ':'↓ 後退 · ')+(x<50||x>=end-50?((x<50)===(dir>0)?'進彎前直線':'出彎後直線'):(second?(x<mid?'下半 S':'上半 S'):'單彎')+' · '+(sign>0?'右彎':'左彎'))
+}
+function compare(){
+ let first=dir,rows=[]
+ for(let d of [-first,first]){
+ dir=d;runTravel()
+ for(let l of second?[50,550]:[50]){
+ let k=d>0?'d1':'d2',p=grid[l/step],err=0,rear=0,init=grid[d>0?0:grid.length-1][k]
+ for(let i=l/step;i<=(l+500)/step;i++){
+ let a=grid[i];if(a[k]>p[k])p=a;err=Math.max(err,Math.abs(a.error));rear=Math.max(rear,a[d>0?'d2':'d1'])
+ }
+ rows.push({d,l,p,k,err,rear,init})
+ }}
+ el('compare9').innerHTML='<tr><th>領先輪</th><th>彎段</th><th>領先輪間隙</th><th>B 里程 (m)</th><th>後輪間隙</th><th>|ΔV|</th></tr>'+rows.sort((a,b)=>b.d-a.d||a.d*(a.l-b.l)).map(({d,l,p,k,err,rear,init})=>'<tr style="cursor:pointer;background:'+(d===first?'#edf7f6':'white')+'" data-d="'+d+'" data-s="'+(p[k]?p.x:l+250)+'"><td>'+(d===1?'↑ P1':'↓ P2')+(init?' *':'')+'</td><td>'+(second?(l===50?'下半 S':'上半 S'):'單彎')+'</td><td class="'+(p[k]?'err':'')+'">'+fmt(p[k],5)+'</td><td>'+(p[k]?fmt(p.x,2):'—')+'</td><td>'+fmt(rear,5)+'</td><td>'+fmt(err,5)+'</td></tr>').join('')
+ el('compare9').querySelectorAll('tr[data-d]').forEach(row=>row.onclick=()=>{let d=+row.dataset.d,x=+row.dataset.s;if(d!==dir)direction(d);seek(x);el('bStage').scrollIntoView({block:'center'})})
+ el('ver10').innerHTML=bad||linear.limit?'計算超出適用條件，請降低力矩、側推或調整橫向預壓。':[1,-1].map(d=>{let a=rows.filter(r=>r.d===d),b=a.filter(r=>r.p[r.k]>0);return '<b>'+(d>0?'前進 P1':'後退 P2')+'</b>　'+(b.length?'<span class="err">'+b.map(r=>second?(r.l===50?'下半 S':'上半 S'):'彎道').join('、')+' 有間隙</span>':'彎道內無間隙')+(a[0].init?'（直線已有間隙）':'')}).join('<br>')
+}
+function gapChart(){
+ let max=Math.max(.001,...series.map(p=>Math.max(p.d1,p.d2,p.dB))),X=x=>55+639*x/end,Y=a=>112-82*a/max,t=''
+ for(let j of [0,.5,1])t+=line(55,Y(max*j),694,Y(max*j),'#c7d5de',1)+text(48,Y(max*j)+4,fmt(max*j,4),ink,12,'end')
+ for(let a of half)t+=text(X(a.l+250),16,a.name+' · '+a.dir,ink,13)
+ for(let x=0;x<=end;x+=100)t+=text(X(x),130,x,ink,12)
+ for(let [key,c,ds] of [[dir>0?'d2':'d1',teal,''],['dB',gold,''],[leadKey,red,'6 3']])t+='<polyline fill="none" stroke="'+c+'" stroke-width="2.4" stroke-dasharray="'+ds+'" points="'+series.map(p=>X(p.x).toFixed(2)+','+Y(p[key]).toFixed(2)).join(' ')+'"/>'
+ el('gChart').innerHTML=t+line(0,22,0,112,ink,1.6)
+ let events=[],start=null
+ for(let p of grid){if(p[leadKey]>0&&start===null)start=p.x;if(!p[leadKey]&&start!==null){events.push([start,p.x-step]);start=null}}
+ if(start!==null)events.push([start,end])
+ if(dir<0)events.reverse()
+ el('interval').textContent=leadName+' 間隙區間（B 里程）　'+(events.map(a=>(dir>0?a:a.reverse()).map(x=>fmt(x,2)).join(' → ')+' m').join('、')||'全程貼軌')
+}
+function paths(){
+let ymax=Math.max(F,...series.map(p=>Math.max(p.r1,p.r2,p.Q))),left=55,right=694,X=x=>left+(right-left)*x/end,N=v=>111-v*87/ymax,scale=Math.max(.01,...series.map(p=>Math.abs(p.error))),Y=v=>196-v*35/scale
+basePlot=''
+for(let a of half)basePlot+='<rect x="'+X(a.l)+'" y="16" width="'+(X(a.h)-X(a.l))+'" height="216" fill="#edf4f6"/>'+text(X((a.l+a.h)/2),14,a.name+' '+a.dir,ink,13)
+for(let p of series)if(p[leadKey]>0)basePlot+='<rect x="'+X(p.x)+'" y="117" width="2" height="6" fill="'+red+'"/>'
+for(let i of [0,.5,1])basePlot+=line(left,N(ymax*i),right,N(ymax*i),'#bbcdd6',1)+text(48,N(ymax*i)+4,fmt(ymax*i,1),ink,12,'end')
+for(let i of [-1,0,1])basePlot+=line(left,Y(scale*i),right,Y(scale*i),'#bbcdd6',1)+text(48,Y(scale*i)+4,fmt(scale*i,3),ink,12,'end')
+for(let i=0;i<=end;i+=100)basePlot+=line(X(i),22,X(i),232,'#b3c7d2',1,'3 4')+text(X(i),250,i+'',ink,13)
+for(let [name,color,k] of [['r1',teal,0],['r2',blue,1],['Q',gold,2],['error',red,3]]){
+let d=series.map((p,j)=>(j?'L':'M')+X(p.x).toFixed(2)+' '+(name==='error'?Y:N)(p[name]).toFixed(3)).join('')
+basePlot+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.6" '+(k===1?'stroke-dasharray="5 4"':'')+'/>'+text(102+k*146,143,['P1 反力','P2 反力','B 反力','ΔV (mm)'][k],color,14)}
+let max=Math.max(1,...series.map(p=>Math.abs(p.yb)))
+let linePts=series.map(p=>[65+37*p.yb/max,191-165*p.x/end])
+baseMap='<polyline points="'+linePts.join(' ')+'" stroke="#607e8d" stroke-width="10" stroke-linejoin="round" fill="none"/><polyline points="'+linePts.join(' ')+'" stroke="white" stroke-width="3" fill="none"/>'+text(65,15,end+' m',ink,12)+text(65,209,dir>0?'0 m ↑':'0 m ↓',ink,12)
+for(let a of half){let yy=191-165*(a.l+a.h)/2/end;baseMap+=text(turn===1?29:101,yy,a.name,ink,12)+text(turn===1?29:101,yy+16,a.dir,teal,12)}
+for(let p of series)if(p[leadKey]>0)baseMap+=dot(65+37*p.yb/max,191-165*p.x/end,red,1.9).replace('stroke-width="2"','stroke-width="0"')
+el('bMap').dataset.scale=max
+}
+function rebuild(){
+let route=+el('bRoute').value;second=Math.abs(route)===1;turn=Math.sign(route);end=second?1100:600;s=Math.min(s,end)
+radM=clamp(+el('bRadius').value,6250,1000000);theta=clamp(+el('bTheta').value,35,89.9);F=clamp(+el('bF').value,1,1000);off=clamp(+el('bE').value,-50,50)
+el('bRad').value=radM;el('bAngle').value=theta;el('bSeek').max=end
+P={a:1000,F};for(let [k,n,v,l,h] of mat13)P[k]=clamp(+el('mat13'+k).value,l,h);P.E*=1000;P.Es*=1000;P.f=P.a**3/(6*P.E*P.Ib)
+M=clamp(+el('mass9').value,1,200);J=clamp(+el('inertia9').value,.1,500);vel=+el('bSpeed').value
+for(let [k,,v,lo,hi] of inputs10)hp[k]=clamp(+el('v10'+k).value,lo,hi)
+half12=clamp(+el('width12').value,0,850)/2;run12=1000-half12
+el('geo12').textContent='單側投影 '+fmt(run12,1)+' mm　高 '+fmt(run12/Math.tan(theta*rad),1)+' mm'
+leadKey=dir>0?'d1':'d2';leadName=dir>0?'P1':'P2';bad=false;res=0
+fault='';maxRes=0;soft=el('bmode').value==='1';for(let k of ['kb13','qb13'])el(k).disabled=!soft
+kb=clamp(+el('kb13').value,.01,50000);qb=clamp(+el('qb13').value,0,200);rStar=clamp(+el('star13').value,0,500);cross=clamp(+el('cross13').value,0,180)
+law=makeLaw();critical13();both={};compare();route14();drawSweep14()
+el('critNote').textContent=bad?fault+'。請改變角度或預壓。':(soft?'隨動模式允許 B 輪相對底梁伸縮。':'剛性對照假設 B 輪與底梁間沒有相對位移。')+' 本頁前進與後退固定在同一股軌，表中「中段」依 B 所在里程判斷。'
+
+half=(second?[50,550]:[50]).map((l,i)=>{
+let data=grid.filter(p=>p.x>=l&&p.x<=l+500),mx=n=>data.reduce((a,b)=>Math.abs(a[n])<Math.abs(b[n])?b:a)
+return {l,h:l+500,name:second?(i?'上半 S':'下半 S'):'單彎',dir:turn*(i?-1:1)>0?'右彎':'左彎',p:mx('d2'),front:mx('d1'),err:mx('error'),middle:mx('dB')}
+})
+gapChart()
+let worst=grid.reduce((a,b)=>b[leadKey]>a[leadKey]?b:a)
+el('bWorst').textContent=leadName+' 最大間隙';el('bDetail').textContent=leadName+' 特寫'
+let gapMax=grid.reduce((a,b)=>Math.max(b.d1,b.d2,b.dB)>Math.max(a.d1,a.d2,a.dB)?b:a)
+if(!worst[leadKey]){worst=gapMax;el('bWorst').textContent='全輪最大間隙'}
+el('bWorst').disabled=!Math.max(worst.d1,worst.d2,worst.dB);el('bWorst').onclick=()=>seek(worst.x)
+el('bSumTitle').textContent=second?'下半 S 與上半 S':'單彎結果'
+el('bVerdict').textContent='全程最大間隙 '+fmt(Math.max(gapMax.d1,gapMax.d2,gapMax.dB),5)+' mm'+(Math.max(gapMax.d1,gapMax.d2,gapMax.dB)>0?'，B 里程 '+fmt(gapMax.x,2)+' m':'')
+el('bSummary').innerHTML='<tr><th>路段</th><th>P1</th><th>P2</th><th>B</th><th>|ΔV|</th></tr>'+half.map((a,i)=>'<tr data-i="'+i+'" style="cursor:pointer"><td>'+a.name+'</td>'+[a.front.d1,a.p.d2,a.middle.dB,Math.abs(a.err.error)].map(v=>'<td class="'+(v>0?'err':'')+'">'+fmt(v,3)+'</td>').join('')+'</tr>').join('')
+let invalid=bad||linear.limit
+for(let id of ['bSummary','bVerdict','interval','compare9','bPlot','gChart','bMap'])el(id).style.visibility=invalid?'hidden':'visible'
+el('gChart').style.display=el('interval').style.display=invalid?'none':'';el('bSummary').hidden=el('bPlot').hidden=invalid
+el('bPlot').style.display=invalid?'none':'block'
+if(invalid)el('bWorst').disabled=true
+el('bSummary').querySelectorAll('[data-i]').forEach(row=>row.onclick=()=>{let a=half[+row.dataset.i];let b=[a.front,a.middle,a.p].sort((u,v)=>Math.max(v.d1,v.d2,v.dB)-Math.max(u.d1,u.d2,u.dB))[0];seek(Math.max(b.d1,b.d2,b.dB)?b.x:a.l+250)})
+el('bStops').innerHTML=[[0,'下端'],[50,'彎道起點'],[300,second?'下半 S':'彎道中段'],...(second?[[550,'反向點'],[800,'上半 S']]:[]),[end-50,'彎道終點'],[end,'上端']].map(([v,l])=>'<button data-pos="'+v+'">'+l+'</button>').join('')
+el('bStops').querySelectorAll('button').forEach(b=>b.onclick=()=>seek(+b.dataset.pos))
+paths()
+el('bPlot').innerHTML=basePlot+line(0,19,0,232,ink,1.8)
+el('bMap').innerHTML=baseMap+dot(0,0,'#003749',6)
+if(stage3)stage3.reset();update()
+}
+function update(){
+let p=sample=calc(s),{d1,d2,dB,Q,r1,r2,V,error}=p
+el('bSeek').value=s;el('bStage').textContent=segment(s);el('bTime').textContent='B 里程 '+fmt(p.x,3)+' m · '+fmt((dir>0?s:end-s)/vel,1)+' s'
+let X=55+639*s/end;el('gChart').lastElementChild.setAttribute('transform','translate('+X+' 0)')
+el('bPlot').lastElementChild.setAttribute('transform','translate('+X+' 0)')
+el('bMap').lastElementChild.setAttribute('transform','translate('+(65+37*p.yb/+el('bMap').dataset.scale)+' '+(191-165*s/end)+')')
+let lost=[]
+el('bRead').innerHTML=[[dir>0?'P1 前輪':'P1 後輪',r1,d1],['B 中央',Q,dB],[dir>0?'P2 後輪':'P2 前輪',r2,d2]].map(([n,f,d])=>{
+if(d>0)lost.push(n.split(' ')[0])
+return '<div class="'+(d?'lost':'')+'">'+n+'<b>'+small14(f,3)+' N</b>'+small14(d,4)+' mm</div>'}).join('')
+let dg=p[leadKey]
+el('m10').innerHTML='推把縱力 '+fmt(p.th,4)+' N　外加偏擺力矩 <b>'+fmt(p.D,5)+' N·m</b><br>握點 '+fmt(p.mh,4)+'　滾阻 '+fmt(p.mr,5)+'　手施 '+fmt(dir*hp.tau,3)+'　偏心 '+fmt(F*off/1000,3)
+el('live10').innerHTML='<b>即時代入　B 里程 '+fmt(p.x,2)+' m</b><br>滾阻 T₁、T₂、Tᴮ、T₃（N）<br>'+[hp.c1*r1,hp.c2*r2,hp.cb*Q,hp.c3*F].map(a=>fmt(a,6)).join('，')+'<br>X = '+dir+' × ('+hp.drag+' + '+fmt(p.rr,6)+' + '+fmt(hp.c3*F,6)+') = '+fmt(p.th,6)+' N<br>Mₕ = '+hp.xh/1000+' × '+p.Yh+' − ('+hp.yh/1000+') × '+fmt(p.th,6)+' = '+fmt(p.mh,6)+' N·m<br>Mᵣ = '+dir+' × 0.7175 × ('+fmt(p.rr,6)+' − '+fmt(hp.c3*F,6)+') = '+fmt(p.mr,6)+' N·m<br>M外 = '+fmt(p.D,6)+' N·m<br>三點反力和 = '+fmt(r1+r2+Q,6)+' N<br>ΣMᴳ = '+fmt(p.D-r1+r2-hp.ch*p.dh/1000,7)+' N·m<br>最大迭代殘差 '+res.toExponential(2)+' N·m'
+el('bMsg').className=lost.length?'alert':''
+el('bMsg').textContent=p.z.limit?'超出計算極限，反力與間隙不可用。':(lost.length?lost.join('、')+' 側輪離開鋼軌內側。':Math.min(r1,r2,Q)<eps?'有側輪剛好接觸，反力為零。':'三點均貼軌。')+'　'+leadName+' 間隙 '+fmt(dg,4)+' mm　｜　ΔV '+fmt(error,4)+' mm'
+el('bGap').innerHTML=[['P1',d1],['B',dB],['P2',d2]].map(([k,g],i)=>{
+let X=57+i*113,c=g?red:teal,z=g?clamp(g*155,8,32):0
+return '<rect x="'+(X-46)+'" y="76" width="92" height="10" fill="#90a8b8"/><circle cx="'+X+'" cy="'+(61-z)+'" r="15" fill="#edf4f6" stroke="'+c+'" stroke-width="2"/>'+text(X,65-z,k,c,12)+(g?line(X,76-z,X,76,red,3)+line(X-6,76-z,X+6,76-z,red)+line(X-6,76,X+6,76,red):'')+text(X,103,small14(g,5),c,13)
+}).join('')+text(170,118,'軌頂下 14 mm · 間隙放大示意（mm）',ink,11)
+if(lost.length)el('bMsg').textContent=[['P1',d1],['B',dB],['P2',d2]].filter(([k,g])=>g>0).map(([k,g])=>k+' 間隙 '+small14(g,5)+' mm').join('　')+'　｜　ΔV '+fmt(error,5)+' mm　讀值失效'
+el('bValues').innerHTML='軌側正矢 V　<b>'+fmt(V,5)+' mm</b><br>輪位推算 V̂　<b>'+fmt(p.read,5)+' mm</b><br>ΔV = ('+fmt(d1,4)+' + '+fmt(d2,4)+') / 2 − '+fmt(dB,4)+'<br><strong style="color:'+ (lost.length?red:teal)+'">方向不整誤差　'+fmt(error,5)+' mm</strong>'+(lost.length?'<br>失去接觸，讀值失效。':'')
+el('bSummary').querySelectorAll('[data-i]').forEach(r=>{let a=half[r.dataset.i];r.classList.toggle('live',s>=a.l&&s<a.h)})
+if(bad||p.z.limit){for(let id of ['m10','live10','bMsg'])el(id).textContent='超出模型範圍，請調整預壓或力矩。';el('bRead').textContent='無平衡解';el('bGap').innerHTML='';el('bValues').innerHTML='本位置超出模型範圍。'}
+live13(p);actual14(p);if(stage3)stage3.draw()
+}
+function buildBend3(){
+const T=THREE,V=(...a)=>new T.Vector3(...a),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,90000),canvas=el('bCanvas'),r=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+r.setPixelRatio(Math.min(devicePixelRatio,1.6))
+let track=new T.Group(),body=new T.Group(),group=track,sun=new T.DirectionalLight(0xfffaf3,2.2)
+sun.position.set(-3,7,4);scene.add(track,body,new T.HemisphereLight(0xffffff,0xcad7de,1.95),sun)
+const metal=0xb3c2cb,steel=0x728698,dark=0x253d50,black=0x14232f,light=0xe4eaed,orange=0xf79532,up=V(0,1,0)
+function mesh(geo,c,p,edge=false){let m=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,roughness:.56,metalness:.18}));m.position.copy(p);group.add(m);if(edge)m.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:0x223a49,transparent:true,opacity:.36})));return m}
+function box(x,y,z,w,h,l,c,e=true){return mesh(new T.BoxGeometry(w,h,l),c,V(x,y,z),e)}
+function rod(a,b,d,c,n=20){let A=V(...a),B=V(...b),m=mesh(new T.CylinderGeometry(d,d,A.distanceTo(B),n),c,A.clone().lerp(B,.5));m.quaternion.setFromUnitVectors(up,B.sub(A).normalize());return m}
+function wire(p,d=5,c=black){mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(a=>V(...a))),36,d,8),c,V())}
+group=body
+const drums=[],bottomRow=[],sideRolls=[],depthMM=14
+function sideRoll(sign,z,R,center=false){
+ const prev=group,unit=new T.Group(),spin=new T.Group(),x=sign*(717.5-R)
+ scene.add(unit);unit.add(spin);group=spin
+ const roll=drum([0,-14,0],[0,14,0],R)
+ roll.material.color.setHex(center?0x77afcb:0xb0c1c9)
+ rod([0,-17,0],[0,-14,0],R*.62,steel,32)
+ rod([0,-19,0],[0,-17,0],5,dark,6)
+ box(0,0,R-.4,3,25,1.1,center?0x11508d:0x475967,false)
+ group=unit
+ rod([0,14,0],[0,39,0],R*.52,steel,24)
+ const shaft=rod([0,0,0],[0,1,0],6,metal,24)
+ group=prev
+ sideRolls.push({sign,z,R,x,spin,unit,shaft,center})
+ if(center)bottomRow.push(unit)
+ return unit
+}
+function drum(a,b,radius){
+ const m=rod(a,b,radius,0xb8c3ca,64)
+ m.material.roughness=.32;m.material.metalness=.32
+ return m
+}
+function wheel(x,z,R){
+ drums.push(drum([x-52,R,z],[x+52,R,z],R))
+ rod([x-73,R,z],[x+73,R,z],10,steel,32)
+ for(let a of [-1,1]){
+ box(x+a*61,84,z,10,99,31,light)
+ box(x+a*44,122,z,44,23,35,light)
+ rod([x+a*65,R,z],[x+a*73,R,z],12,steel,6)
+ }
+let q=Math.sign(x)*696.5;sideRoll(Math.sign(x),z,21);box(q,83,z,39,18,37,steel)}
+for(let z of [-1000,1000])wheel(752.5,z,43);wheel(-752.5,0,43)
+let slide=new T.Group();body.add(slide);group=slide;for(let [w,d,c] of [[54,33,metal],[57,28,steel],[61,17,dark],[130,8,steel]])rod([752.5-w/2,33,0],[752.5+w/2,33,0],d,c)
+for(let x of [717,788]){box(x,48,0,12,58,35,orange);rod([x,67,0],[x,142,0],8,metal)}
+group=body;for(let x of [717,788])box(x,124,0,21,38,40,dark);
+function beam(x,L,h){box(x,144,0,66,h,L,metal);for(let a of [-1,1]){box(x+a*34,144,0,3,8,L,steel,false);box(x,144,a*(L/2-8),75,h+9,16,dark);for(let z of [-L*.44,0,L*.44])rod([x+a*32,144,z],[x+a*43,144,z],10,light,6)}box(x,144+h/2,0,24,3,L,light,false)}
+beam(752.5,2280,99);beam(-752.5,590,64)
+for(let z of [-1000,1000,-510,510,0]){box(752,146,z,91,120,68,steel);for(let a of [-1,1])rod([752+a*25,207,z],[752+a*25,217,z],9,light,6)}
+for(let s of [-1,1]){let z=s*245;box(-715,88,z,120,23,40,steel);sideRoll(-1,z,21);box(745,75,s*1085,44,55,36,dark)}
+const ivory=0xe9e6db,chrome=0x9eabb5
+box(-300,142,0,861,74,90,0x79879f)
+box(-603,144,0,208,81,100,ivory)
+box(129,145,0,45,100,362,ivory)
+box(690,145,0,52,111,373,ivory)
+for(let a of [-1,1]){
+ let z=a*105
+ rod([145,144,z],[686,144,z],14,chrome,36)
+ rod([146,144,z],[395,144,z],32,ivory,32)
+ rod([388,144,z],[410,144,z],33,dark)
+ rod([410,144,z],[416,144,z],21,steel)
+ box(647,144,z,30,75,86,ivory)
+ rod([613,144,z],[648,144,z],26,ivory)
+ rod([608,144,z],[615,144,z],20,dark)
+ for(let b of [-1,1])for(let c of [-1,1]){
+ let y=144+b*25,q=z+c*29
+ rod([622,y,q],[636,y,q],8,steel,16)
+ rod([620,y,q],[624,y,q],4,black,6)}
+ for(let i=0;i<3;i++)rod([350-37*i,174,z],[350-37*i,179,z],6,steel,6)
+}
+box(235,142,0,49,45,180,ivory)
+rod([235,162,0],[235,193,0],11,steel)
+rod([235,189,-39],[235,189,39],4,chrome)
+for(let a of [-1,1]){
+let q=a*191
+box(139,145,q,104,22,17,orange).rotation.z=.14
+rod([171,148,q-12],[171,148,q+12],10,steel)
+let helix=[];for(let i=0;i<=160;i++){let t=i/160;helix.push(V(106+62*t,166+5*Math.sin(t*24*Math.PI),q+5*Math.cos(t*24*Math.PI)))}
+mesh(new T.TubeGeometry(new T.CatmullRomCurve3(helix),170,1.35,6),steel,V())}
+for(let s of [-1,1]){box(455,158,s*217,585,51,47,metal);rod([165,143,s*188],[165,143,0],18,steel);box(-622,132,s*33,210,14,14,dark)}
+for(let x of [-703,-457,138]){box(x,144,0,55,89,104,steel);rod([x,189,0],[x,204,0],13,light,6)}
+const mast=rod([0,0,0],[0,1,0],23,chrome),grip=new T.Group();body.add(grip);group=grip
+rod([-162,0,0],[162,0,0],30,black);rod([-151,0,0],[151,0,0],32,orange)
+group=body;box(-446,206,0,73,53,80,dark)
+const pushArrow=new T.ArrowHelper(V(0,0,-1),V(),420,0x185abc,93,66);body.add(pushArrow)
+for(let x of [-487,-405])rod([x-6,203,0],[x+6,203,0],31,ivory)
+for(let [x,z,y] of [[752,1000,210],[752,-1000,210],[-752,0,178]])wire([[x,y,z-67],[x,y+62,z-62],[x,y+66,z+62],[x,y,z+67]],11,orange)
+
+for(let a of [-1,1])rod([-446,203,a*34],[-446,203,a*52],17,orange)
+const upper=new T.Group();body.add(upper);group=upper;box(364,207,0,381,20,443,steel);box(364,265,0,340,102,375,0xe59927);box(364,318,0,357,15,387,dark)
+for(let s of [-1,1]){box(364,270,s*191,136,43,10,steel);for(let x of [206,522]){rod([x,211,184*s],[x,457,184*s],9,steel);rod([x,458,184*s],[x,482,184*s],13,orange)}rod([200,460,184*s],[530,460,184*s],10,metal);rod([200,460,-184],[200,460,184],10,steel)}
+box(362,395,0,285,135,235,dark);box(362,470,0,267,12,176,steel);box(362,555,-84,279,173,19,black);box(362,555,-73,254,150,5,0x1a3247);box(362,481,12,233,9,113,dark);box(362,396,120,232,94,8,0x73bac7)
+for(let j=0;j<4;j++){wire([[210,268,90-j*30],[100,267,132-j*26],[96,370,155-j*22],[207,418,74-j*34]],5,j==1?orange:black);wire([[250,267,-185],[220,223,-255],[497,201,-245-j*15],[674,162,-143-j*21]],4)}
+wire([[-725,170,0],[-605,204,38],[-180,195,30],[110,210,43],[197,265,57]])
+group=body
+const lower=new T.Group();body.add(lower);group=lower
+box(661,85,0,87,15,217,0xe9e6db)
+for(let z of [-68,0,68]){
+ sideRoll(1,z,24,true)
+ rod([619,85,z],[612,85,z],6,steel,6)
+}
+
+group=body
+const arms=[-1,1].map(()=>rod([0,0,0],[0,1,0],17,0x007c77)),plate=box(0,216,0,1,23,85,orange,false)
+let see=true;el('tri11').onclick=()=>{if(detail){el('bIso').click();see=true}else see=!see; el('tri11').classList.toggle('primary',see);el('tri11').textContent=see?'斜桿透視 ✓':'斜桿透視';draw()}
+const edge12=box(0,226,0,38,32,1,orange,false);let az=-.58,alt=1.04,zoom=1,detail=false,w,h,drag,key=''
+function reset(){
+let b=run12/Math.tan(theta*rad)
+let a0=V(-446,180,0),a1=V(hp.yh,838,-hp.xh);grip.position.copy(a1);mast.position.copy(a0.clone().lerp(a1,.5));mast.scale.y=a0.distanceTo(a1);mast.quaternion.setFromUnitVectors(up,a1.clone().sub(a0).normalize())
+pushArrow.position.copy(a1);edge12.scale.z=Math.max(1,2*half12);edge12.position.x=752-b;plate.scale.z=Math.max(85,2*half12)/85;plate.scale.x=b;plate.position.x=752-b/2
+arms.forEach((m,i)=>{let a=V(752-b,226,i?half12:-half12),c=V(752,226,i?1000:-1000);m.scale.y=a.distanceTo(c);m.position.copy(a.clone().lerp(c,.5));m.quaternion.setFromUnitVectors(up,c.sub(a).normalize())})
+let k=[end,turn,radM].join();if(k===key)return;key=k
+track.traverse(o=>{if(o.geometry){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.dispose()}});track.clear();group=track
+for(let sign of [-1,1])for(let [H,W,Y,col] of [[46,70,-23,steel],[100,18,-96,0x546976],[16,145,-154,steel],[2,53,-1,light]]){
+ let g=new T.BoxGeometry(W,H,(end+8)*1000,1,1,(end+8)*2),p=g.attributes.position
+ for(let j=0;j<p.count;j++)p.setX(j,p.getX(j)+y(end/2-p.getZ(j)/1000))
+ g.computeVertexNormals();mesh(g,col,V(sign*752.5,Y,-end*500))}
+let ties=new T.InstancedMesh(new T.BoxGeometry(2510,130,218),new T.MeshStandardMaterial({color:0xbac5ca}),60),mat=new T.Matrix4()
+track.userData.section=null;track.add(ties)
+}
+function draw(){
+if(!sample||el('bend').hidden)return
+el('triPlan').toggleAttribute('hidden',!see||detail);let W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return
+if(w!==W||h!==H){w=W;h=H;r.setSize(w,h,false);el('bLabels').setAttribute('viewBox','0 0 '+w+' '+h)}
+let p=sample,A=y(s+1)-p.d1,B=y(s-1)-p.d2
+let phi14=Math.atan(-cross*cur(p.x)*radM/1435000)
+let section=Math.floor(s/5)
+if(section!==track.userData.section){
+track.userData.section=section
+for(let part of track.children)if(part.isInstancedMesh){
+ let mat=new T.Matrix4(),start=section*5-12
+ for(let j=0;j<60;j++){let q=start+j*.5;mat.makeRotationY(-Math.atan((y(q+.1)-y(q-.1))/200));mat.setPosition(y(q),-227,-1000*q);part.setMatrixAt(j,mat)}
+ part.instanceMatrix.needsUpdate=true;part.frustumCulled=false
+}
+}
+body.position.set((A+B)/2,0,-s*1000);body.rotation.y=-Math.atan((A-B)/2000)
+sideRolls.forEach((a,i)=>{
+ let gap=i===0?p.d1:i===1?p.d2:a.center?p.dB:0
+ a.unit.position.set(a.x+y(s-a.z/1000)-gap,-14,-s*1000+a.z)
+ a.shaft.scale.y=58;a.shaft.position.y=50;a.spin.rotation.y=-a.sign*s*1000/a.R
+ a.spin.children[0].material.color.setHex(gap?0xef3028:a.center?0x77afcb:0xb0c1c9)
+})
+let target=detail?sideRolls[dir>0?0:1].unit.position.clone().add(V(21,12,0)):body.position.clone().add(V(0,145,0))
+let sc=zoom*(detail?Math.min(w/350,h/225):Math.min(w/3230,h/2870))
+cam.left=-w/(2*sc);cam.right=-cam.left;cam.top=h/(2*sc);cam.bottom=-cam.top
+cam.position.copy(target).addScaledVector(V(Math.sin(az)*Math.cos(alt),Math.sin(alt),Math.cos(az)*Math.cos(alt)),10000)
+let axis14=V(0,0,1)
+cam.position.sub(target).applyAxisAngle(axis14,-phi14).add(target)
+cam.up.set(0,1,0).applyAxisAngle(axis14,-phi14)
+pushArrow.visible=!detail&&Math.hypot(p.Yh,p.th)>1e-8
+if(pushArrow.visible)pushArrow.setDirection(V(p.Yh,0,-p.th).normalize())
+cam.lookAt(target);cam.updateProjectionMatrix();r.render(scene,cam)
+let html=''
+if(see&&!detail){
+ let b=run12/Math.tan(theta*rad),point=(x,z)=>{let q=body.localToWorld(V(x,226,z)).project(cam);return [(q.x+1)*w/2,(1-q.y)*h/2]}
+ let A1=point(752,-1000),A2=point(752,1000),O=point(752-b,0),midB=point(752,0)
+ function bar(a,b,c,t){return line(...a,...b,'#fff',t+2.5)+line(...a,...b,c,t)}
+ let o1=point(752-b,-half12),o2=point(752-b,half12)
+ html+='<polygon points="'+[A1,o1,o2,A2].join(' ')+'" fill="#00c9ae" opacity=".14"/>'+bar(A1,A2,ink,3)+line(...midB,...O,gold,2,'5 4')+bar(o1,o2,'#ef8b28',6)+bar(A1,o1,teal,5)+bar(A2,o2,teal,5)
+ for(let [pt,c] of [[A1,p.d1?red:teal],[A2,p.d2?red:teal],[midB,p.dB?red:gold],[o1,teal],[o2,teal]])html+=dot(...pt,c,5)
+ function vec14(a,b,c,length){
+ let d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<.1||length<1)return ''
+ let ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,x=a[0]+length*ux,y=a[1]+length*uy
+ return bar(a,[x,y],c,2.8)+'<polygon fill="'+c+'" points="'+[[x,y],[x-8*ux+4*uy,y-8*uy-4*ux],[x-8*ux-4*uy,y-8*uy+4*ux]].join(' ')+'"/>'
+}
+for(let [m,z,f,c] of [[A1,-1000,p.r1,teal],[A2,1000,p.r2,blue],[midB,0,p.Q,gold]])
+ if(f>1e-6)html+=vec14(m,point(602,z),c,12+31*f/Math.max(p.r1,p.r2,p.Q))
+html+=vec14(point(752-b-285,0),O,'#a84215',31)
+for(let [pt,tag,dy] of half12?[[o1,'O₁',-26],[o2,'O₂',26]]:[[O,'O',-26]]){
+ let lx=pt[0]+(O[0]>midB[0]?45:-45),ly=pt[1]+dy
+ html+=line(...pt,lx,ly,teal,2)+dot(lx,ly,teal,14)+text(lx,ly+5,tag,'white',14)}
+ let k=Math.min(.121,62/b),yh=118-b*k,cc=p.d1?red:teal,dd=p.d2?red:teal,l=150-1000*k,r=150+1000*k,i=150-half12*k,j=150+half12*k
+ el('triPlan').innerHTML=text(13,21,'連桿俯視 · 等比例',ink,14,'start')+text(287,21,'θ '+fmt(theta,3)+'°',teal,14,'end')+line(12,31,288,31,'#d2e0e6',1)+
+ '<polygon points="'+[[l,118],[i,yh],[j,yh],[r,118]].join(' ')+'" fill="#e3f5ef"/>'+line(l,118,r,118,ink,4)+line(150,yh,150,118,gold,1.5,'4 3')+line(l,118,i,yh,teal,4)+line(r,118,j,yh,teal,4)+line(i,yh,j,yh,'#f18b25',6)+dot(i,yh,teal,5)+dot(j,yh,teal,5)+dot(150,118,gold,5)+dot(l,118,dd,6)+dot(r,118,cc,6)+text(l,139,'P2',dd,14)+text(r,139,'P1',cc,14)+text(150,139,'B',gold,14)+(half12?text(i-10,yh-8,'O₂',ink,14)+text(j+10,yh-8,'O₁',ink,14):text(150,yh-8,'O',ink,14))+text(150,162,'高 '+fmt(b,1)+' mm　·　接點距 '+fmt(half12*2,0)+' mm',ink,13)
+}
+if(!detail){let q=grip.getWorldPosition(V()).project(cam),x=(1+q.x)*w/2,v=(1-q.y)*h/2
+html+=dot(x,v,blue,6)+text(x,v-13,'握點',blue,14)}
+for(let [i,name,f,d,dy,color] of [[0,'P1',p.r1,p.d1,-62,teal],[sideRolls.length-2,'B',p.Q,p.dB,-13,gold],[1,'P2',p.r2,p.d2,53,blue]]){
+ if(detail&&i!==(dir>0?0:1))continue
+ let a=sideRolls[i],q=a.unit.position.clone().add(V(a.R,0,0)).project(cam),x=(1+q.x)*w/2,v=(1-q.y)*h/2,c=d?red:color
+ if(x<0||x>w||v<0||v>h)continue
+ if(see&&!detail){let t=body.localToWorld(V(752,226,a.z)).project(cam);html+=line((t.x+1)*w/2,(1-t.y)*h/2,x,v,c,2,'3 3')}
+ let j=clamp(x+(x>w*.83?-77:77),54,w-54),k=clamp(v+dy,18,h-32)
+ html+=line(x,v,j,k,c,1.8)+dot(x,v,c,5)+'<rect x="'+(j-51)+'" y="'+(k-13)+'" rx="5" width="102" height="26" fill="'+c+'"/>'+text(j,k+5,name+'  '+(d?small14(d,4)+' mm':small14(f,2)+' N'),'white',13)
+ if(d)html+='<circle cx="'+x+'" cy="'+v+'" r="10" fill="none" stroke="'+red+'" stroke-width="2"/>'
+ if(detail&&d){let b=a.unit.position.clone().add(V(a.R+d,0,0)).project(cam);html+=line(x,v,(1+b.x)*w/2,(1-b.y)*h/2,red,3)+'<rect x="'+(w*.64-90)+'" y="'+(h-60)+'" width="180" height="28" rx="5" fill="white"/>'+text(w*.64,h-40,'間隙 '+fmt(d,4)+' mm',red,16)}
+}
+el('bLabels').innerHTML=bad||p.z.limit?'':html
+}
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,alt];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag){az=drag[2]-(e.clientX-drag[0])*.008;alt=clamp(drag[3]+(e.clientY-drag[1])*.008,-1.45,1.57);draw()}}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.4,6);draw()}
+for(let [id,a,u] of [['bIso',-.58,1.04],['bTop',0,1.57],['bDetail',-.78,.24]])el(id).onclick=()=>{detail=id==='bDetail';az=a;alt=u;zoom=1;draw()}
+new ResizeObserver(draw).observe(canvas)
+return {reset,draw}
+}
+function pause(){demoStop14=null;play=false;cancelAnimationFrame(loopId);el('bPlay').textContent='▶ 播放'}
+function seek(x){pause();s=clamp(x,0,end);update()}
+function startAt(){return dir>0?0:end}
+function direction(d){pause();dir=d;el('goF').classList.toggle('primary',d>0);el('goR').classList.toggle('primary',d<0);s=startAt();rebuild()}
+el('goF').onclick=()=>direction(1);el('goR').onclick=()=>direction(-1)
+el('bSpeed').onchange=rebuild
+document.querySelectorAll('[data-rad]').forEach(b=>b.onclick=()=>{el('bRadius').value=b.dataset.rad;rebuild()})
+function loop(t){s+=dir*Math.min(.25,(t-time)/1000)*vel*+el('rate').value;time=t
+if(demoStop14!==null&&dir*(s-demoStop14)>=0)return seek(demoStop14)
+if(dir>0?s>=end:s<=0){if(el('bLoop').checked)s=startAt();else return seek(dir>0?end:0)}
+update();loopId=requestAnimationFrame(loop)}
+el('bPlay').onclick=()=>{if(play)return pause();if(dir>0?s>=end:s<=0)s=startAt();play=true;time=performance.now();el('bPlay').textContent='Ⅱ 暫停';loopId=requestAnimationFrame(loop)}
+el('bHome').onclick=()=>seek(startAt());el('bSeek').oninput=e=>seek(+e.target.value)
+el('bRoute').onchange=()=>{s=dir>0?0:1100;pause();rebuild()}
+for(let [slider,n] of [['bRad','bRadius'],['bAngle','bTheta']])el(slider).oninput=e=>{el(n).value=e.target.value;rebuild()}
+for(let id of ['bRadius','bTheta','bF','bE','mass9','inertia9']){let a=el(id);a.oninput=()=>{if(a.value&&+a.value>=+a.min&&+a.value<=+a.max)rebuild()};a.onchange=()=>{if(!a.value||+a.value<+a.min||+a.value>+a.max){a.value=clamp(+a.value,+a.min,+a.max);rebuild()}}}
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{el('bE').value=b.dataset.e;rebuild()})
+const inputs10=[
+ ['xh','握點 x（mm）',0,-450,450,5],['yh','握點 y（mm）',-628,-770,720,1],
+ ['hy','前進側推 Y₀（N）',0,-10,10,.1],['tau','前進手施力偶 M₀（N·m）',0,-5,5,.01],
+ ['drag','軌頂輪合阻力 T₀（N）',.2,0,10,.01],
+ ['c1','P1 滾動阻力係數',.003,0,.05,.0001],['c2','P2 滾動阻力係數',.003,0,.05,.0001],['cb','B 滾動阻力係數',.003,0,.05,.0001],['c3','P3 滾動阻力係數',.003,0,.05,.0001],
+ ['cu','橫移阻尼 cᵤ',30,0,200,1],['ch','偏擺等效阻尼 cₕ',8,0,200,1]]
+inputs10.forEach(([k,label,v,min,max,step],i)=>{
+ let l=document.createElement('label');l.innerHTML=label+'<input type="number" id="v10'+k+'" value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'">'
+ el(i<5?'fields10':'fric10').append(l)
+ let a=l.lastChild
+ a.oninput=()=>{if(a.value!==''&&+a.value>=min&&+a.value<=max)rebuild()}
+ a.onchange=()=>{a.value=clamp(+a.value,min,max);rebuild()}
+})
+function set10(mode){for(let [k,,v] of inputs10)el('v10'+k).value=k==='tau'&&mode===2?-1:k==='yh'&&mode===1?0:v}
+;['actual10','neutral10','steer10'].forEach((id,i)=>el(id).onclick=()=>{set10(i);rebuild()})
+el('width12').oninput=e=>{if(e.target.value&&e.target.validity.valid)rebuild()}
+el('width12').onchange=e=>{e.target.value=Math.round(clamp(+e.target.value,0,850));rebuild()}
+el('pair12').onclick=()=>{el('width12').value=434;el('bTheta').value=53.851;rebuild()}
+el('single12').onclick=()=>{el('width12').value=0;el('bTheta').value=81.347;rebuild()}
+const mat13=defs.filter(x=>!['force','a'].includes(x[0]))
+for(let [k,n,v,l,h,un] of mat13)el('materials13').insertAdjacentHTML('beforeend','<label>'+n+' ('+un+')<input type="number" id="mat13'+k+'" min="'+l+'" max="'+h+'" value="'+v+'" step="any"></label>')
+for(let k of ['star13','qb13','kb13','cross13',...mat13.map(x=>'mat13'+x[0])]){
+ let a=el(k);a.onchange=()=>{a.value=clamp(+a.value,+a.min,+a.max);rebuild()}
+}
+el('bmode').onchange=rebuild
+function reset13(){
+ for(let [k,n,v] of mat13)el('mat13'+k).value=v
+ for(let [k,v] of Object.entries({bmode:1,kb13:1,qb13:10,cross13:0,star13:5}))el(k).value=v
+}
+for(let k of ['flex13','locked13','high13','front13'])el(k).onclick=()=>{
+ pause();let high=k==='high13'||k==='front13'
+ el('v10tau').value=k==='front13'?-1:0
+ if(high&&!second&&turn===1)el('bRoute').value=-2
+ if(!high&&!second&&turn===-1)el('bRoute').value=2
+ el('bmode').value=k==='locked13'?0:1;el('kb13').value=1;el('qb13').value=high?14:10;el('cross13').value=high?180:0
+ s=(turn>0)===high&&second?800:300;rebuild()
+}
+el('bReset').onclick=()=>{reset13();set10(0);pause();s=0;for(let [k,v] of Object.entries({bRoute:1,bRadius:6250,mass9:71,inertia9:24,bSpeed:1,rate:50,bTheta:53.851,width12:434,bF:100,bE:0}))el(k).value=v;direction(1);el('bIso').click()}
+for(let id of ['bPlot','bMap','gChart'])el(id).onclick=e=>{let q=new DOMPoint(e.clientX,e.clientY).matrixTransform(el(id).getScreenCTM().inverse());seek(end*(id==='bMap'?(191-q.y)/165:(q.x-55)/639))}
+leaveBend=()=>{pause();el('bend').hidden=true;el('curveTab').classList.remove('primary')}
+function openB(){stop();el('main').hidden=el('railFrame').hidden=true;el('bend').hidden=false;for(let n of ['analysisTab','railTab'])el(n).classList.remove('primary');el('curveTab').classList.add('primary');if(!stage3)try{stage3=buildBend3()}catch(e){el('bHint').textContent='3D 需要 WebGL，請用瀏覽器開啟。反力表及圖表仍可使用。'}rebuild()}
+el('refTrial').onclick=()=>{
+ pause();reset13();set10(1);dir=1;s=0
+ for(let [k,v] of Object.entries({bRoute:1,bRadius:6250,mass9:71,inertia9:24,bSpeed:1,bTheta:67.316,width12:434,bF:100,bE:0,bmode:0}))el(k).value=v
+ direction(1);el('bStage').scrollIntoView({block:'center'})
+}
+function chosen14(d,ans){
+ let str=label13(ans).replaceAll('data-thirteen','data-direction="'+d+'" data-thirteen')
+ let cnt=0
+ return str.replace(/<button /g,()=>'<button data-x14="'+(ans.roots[cnt++]?.x??(d===1?0:end))+'" ')
+}
+function setAngle14(a,x=s){
+ pause();s=x;el('bTheta').value=clamp(a,35,89.9).toFixed(3);rebuild()
+}
+function jump14(d,x){
+ if(dir!==d)direction(d)
+ seek(x)
+ el('bStage').scrollIntoView({block:'start'})
+}
+function drawSweep14(){
+ if(!second&&focus14>end){focus14=300;el('slice14').value=300}
+ let o=el('slice14').options;o[2].disabled=!second;o[1].textContent=second?'下半 S 中段':'單彎中段'
+ let key=key13+':'+dir+':'+focus14,trial=trial13(focus14,dir)
+ let pos=a=>62+657*(a-35)/54.9
+ if(key!==sweepKey14){
+  sweepKey14=key
+  let data=Array.from({length:221},(_,i)=>reaction14(Math.min(35+.25*i,89.9),trial))
+  let valid=data.filter(Boolean),H=Math.max(1,...valid.flatMap(m=>[m.r1,m.r2,m.Q]))*1.05
+  let scale=Math.max(.2,Math.min(20,Math.max(1,Math.abs(trial.S))*.06))
+  let fy=v=>151-v*116/H,ry=v=>227-clamp(v/scale,-1,1)*39
+  let labels=text(15,19,'N',ink,13)+text(62,18,'P1',teal,14,'start')+text(117,18,'P2',blue,14,'start')+text(166,18,'B',gold,14,'start')+text(715,18,'反力  /  N',ink,13,'end')
+  labels+='<rect x="62" y="227" width="657" height="39" fill="#fff0eb"/>'
+  labels+=text(62,176,'較小端貼軌試算  /  N',ink,13,'start')+text(714,176,'超過縱軸範圍時沿邊界顯示',ink,12,'end')
+  for(let a of [35,40,45,50,55,60,65,70,75,80,85,89.9])labels+=line(pos(a),30,pos(a),151,'#dbe5ea',1)+line(pos(a),187,pos(a),266,'#dbe5ea',1)+text(pos(a),289,a+'°',ink,12)
+  for(let i of [0,.5,1])labels+=line(62,fy(i*H),719,fy(i*H),'#d1dfe5',1)+text(53,fy(i*H)+4,fmt(i*H,1),ink,12,'end')
+  for(let i of [-1,0,1])labels+=line(62,ry(i*scale),719,ry(i*scale),i?'#d1dfe5':'#839ca6',i?1:1.6)+text(53,ry(i*scale)+4,fmt(i*scale,2),ink,12,'end')
+  for(let i=0;i<data.length;i++)if(!data[i])for(let [y,h] of [[30,121],[187,79]])labels+='<rect x="'+(pos(35+.25*i)-1.5)+'" y="'+y+'" width="3.2" height="'+h+'" fill="#dae2e7"/>'
+  for(let [id,c,ds] of [['Q',gold,''],['r1',teal,''],['r2',blue,'5 3'],['trial','#1e4157','']]){
+   let a='',on=false
+   for(let z of data){if(!z){on=false;continue}
+    let y=id==='trial'?ry(Math.min(z.R10,z.R20)):fy(z[id])
+    a+=(on?'L':'M')+pos(z.t).toFixed(2)+' '+y.toFixed(3);on=true
+   }
+   labels+='<path d="'+a+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="'+ds+'"/>'
+  }
+  let thresholds=roots13(t=>boundary13(t,trial.g,trial.q,soft))
+  for(let a of thresholds.roots)labels+=line(pos(a.t),27,pos(a.t),268,red,1.4,'4 4')+text(clamp(pos(a.t),110,620),18,fmt(a.t,3)+'°',red,12)
+  el('curve14').innerHTML=labels+line(0,27,0,268,'#10384d',2)
+  el('title14').textContent=(dir===1?'前進':'反向')+'　B '+fmt(focus14,3)+' m　'+(soft?'B 隨動':'剛性 B')+'　·　局部平衡'
+ }
+ el('curve14').lastElementChild.setAttribute('transform','translate('+pos(theta)+' 0)')
+ let z=reaction14(theta,trial)
+ el('caption14').innerHTML=z?'<b>θ = '+fmt(theta,3)+'°</b>　P1 '+fmt(z.r1,5)+' N　P2 '+fmt(z.r2,5)+' N　B '+fmt(z.Q,5)+' N<br>強制貼軌時較小端需 '+fmt(Math.min(z.R10,z.R20),5)+' N。'+(z.dx>1e-7?'局部平衡的最大端輪間隙為 '+fmt(z.dx,6)+' mm。':'兩端無正間隙。'):'此角度沒有可採用的局部平衡解。'
+}
+function route14(){
+ let rows='',any=false
+ events14={}
+ for(let d of [1,-1]){
+  let g=both[d],all=[]
+  for(let [name,key] of [['P1','d1'],['P2','d2'],['B','dB']]){
+   let event=null
+   for(let i=d>0?0:g.length-1;i>=0&&i<g.length;i+=d){
+    let p=g[i]
+    if(p[key]<=eps){event=null;continue}
+    if(!event){event={d,name,key,begin:p.x,peak:p.x,max:p[key]};all.push(event)}
+    event.last=p.x
+    if(p[key]>event.max){event.max=p[key];event.peak=p.x}
+   }
+  }
+  all.sort((a,b)=>d*(a.begin-b.begin))
+  events14[d]=all
+  let heading=d===1?'前進':'後退'
+  let link=x=>'<button data-d14="'+d+'" data-loc14="'+x+'">'+fmt(x,3)+'</button>'
+  if(!all.length)rows+='<tr><td>'+heading+'</td><td colspan="6">P1、P2、B 全程無正間隙</td></tr>'
+  for(let a of all.slice(0,40)){
+   let n=a.peak,l=n<50||n>end-50?'直線':second?(n<550?'下半 S':'上半 S'):'單彎'
+   rows+='<tr data-e14="'+d+'" data-start14="'+a.begin+'" data-end14="'+a.last+'"><td>'+heading+'</td><td>'+a.name+'</td><td>'+l+'</td><td>'+link(a.begin)+'</td><td>'+link(a.peak)+'</td><td>'+link(a.last)+'</td><td class="err">'+fmt(a.max,6)+'</td></tr>'
+  }
+  if(all.length>40)rows+='<tr><td colspan="7">共 '+all.length+' 段，表內列前 40 段。</td></tr>'
+ }
+ el('route14').innerHTML=bad?fault:'<table><tr><th>行走</th><th>輪位</th><th>峰值段</th><th>初離 m</th><th>峰值 m</th><th>末點 m</th><th>最大 mm</th></tr>'+rows+'</table>'
+ for(let r of el('route14').querySelectorAll('[data-loc14]'))r.onclick=()=>jump14(+r.dataset.d14,+r.dataset.loc14)
+ let cap=limits14[dir].q.roots.find(q=>q.down)??limits14[dir].q.roots[0]
+ el('use14').disabled=!cap
+ el('use14').textContent=cap?'全程臨界 '+fmt(cap.t,3)+'°':'無角度交點'
+ el('use14').onclick=()=>{if(cap)setAngle14(cap.t,cap.x)}
+ el('spec14').innerHTML=(second?(turn===1?'先右後左':'先左後右'):(turn===1?'右彎':'左彎'))+'　R '+radM.toLocaleString('en-US')+' m　·　外軌升高 '+cross+' mm　·　'+(soft?'B 預壓 '+qb+' N，剛度 '+kb+' N/mm':'剛性 B')+'　·　前進手施力偶 '+hp.tau+' N·m'
+ el('short14').value=theta
+ el('moment14').textContent=hp.tau===0?'手施 −1 N·m':'手施力偶歸零'
+ el('flat14').textContent=cross===0?'升高 180 mm':'兩軌等高'
+ el('mirror14').textContent=second?'對調 S 彎':'對調彎向'
+ document.querySelectorAll('[data-a14]').forEach(b=>b.classList.toggle('sel14',+b.dataset.a14===theta))
+ for(let id of ['demoF14','demoR14'])el(id).disabled=bad
+ const evt=events14[dir][0]
+ for(let [id,x] of [['pre14',evt?.begin-dir*3],['first14',evt?.begin],['peak14',evt?.peak],['post14',evt?.last+dir*3]]){
+  el(id).disabled=!evt||bad
+  el(id).onclick=()=>seek(x)
+ }
+ el('eTitle14').textContent=bad?'此組設定無有效結果':evt?evt.name+' 首段間隙　'+fmt(evt.begin,3)+' → '+fmt(evt.last,3)+' m':'全程無正間隙'
+}
+function warp14(z){
+ if(!z){el('warp14').innerHTML='';return}
+ let d=z.e-P.e0,dc=z.delta
+ let t=''
+ for(let [i,a,title,c] of [[0,d,'斜桿新增彎曲',teal],[1,dc,'底梁跨中撓度',gold]]){
+  let x=30+i*310,y=104
+  let f=Math.abs(a)>1e-12?Math.min(50000,36/Math.abs(a)):1
+  t+=text(x,23,title,c,15,'start')+text(x,45,fmt(a,7)+' mm',ink,15,'start')+line(x,y,x+250,y,'#849aaa',1.6,'4 4')
+  let curve=''
+  for(let j=0;j<=80;j++){
+   let u=j/80,m=2*Math.min(u,1-u)
+   let shift=a*(i===0?Math.sin(Math.PI*u):m*(3-m*m)/2)
+   curve+=(j?' L':'M')+(x+250*u)+' '+(y-f*shift)
+  }
+  t+='<path d="'+curve+'" stroke="'+c+'" stroke-width="3" fill="none"/>'+dot(x,y,c,4)+dot(x+250,y,c,4)+text(x+125,161,'縱向比例 '+fmt(f,1)+' px／mm',ink,12)
+ }
+ el('warp14').innerHTML=t
+}
+
+function small14(x,n=4){return Math.abs(x)>1e-9&&Math.abs(x)<.5*10**(-n)?x.toExponential(1):fmt(x,n)}
+function actual14(p){
+ warp14(bad?null:law.given(p.Q))
+ el('mobile14').textContent=bad?fault:'θ '+fmt(theta,3)+'°　P1 '+fmt(p.r1,3)+'　P2 '+fmt(p.r2,3)+'　B '+fmt(p.Q,3)+' N'
+ for(let r of el('route14').querySelectorAll('[data-e14]'))r.classList.toggle('current14',+r.dataset.e14===dir&&dir*(p.x-r.dataset.start14)>=0&&dir*(p.x-r.dataset.end14)<=0)
+ if(bad){el('caps14').textContent=fault;el('tilt14').innerHTML=el('force14').innerHTML='';return}
+ let ch=-cross*cur(p.x)*radM/1000,chg=ch/1435*196,ct=ch>1e-6?'右軌較高':ch< -1e-6?'右軌較低':'兩軌等高'
+ let y1=65+chg/2,y2=65-chg/2
+ let svg=text(130,21,ct+'　'+fmt(Math.abs(ch),1)+' mm',ink,14)+line(21,65,239,65,'#aabfcc',1.5,'3 4')+line(32,y1,228,y2,ink,4)
+ for(let [x,v,col] of [[32,y1,'#677e91'],[228,y2,teal]])svg+=line(x,v,x,v+17,col,5)+line(x-10,v+17,x+10,v+17,col,4)+dot(x,v,col,5)
+ let y0=37,dx=clamp(p.weight*.95,-94,94)
+ if(Math.abs(dx)>1)svg+=line(130,y0,130+dx,y0,red,2.6)+'<path fill="'+red+'" d="M'+(130+dx)+' 37 l'+(-7*Math.sign(dx))+' -4 v8 Z"/>'
+ el('tilt14').innerHTML=svg+text(130,113,'橫向重力 '+fmt(p.weight,3)+' N',ink,13)+text(130,135,'左軌　　　    　　本體右軌',teal,12)
+ let tr=trial13(p.x,dir),r=reaction14(theta,tr),loss=p.d1||p.d2||p.dB
+ let msg='<div class="head14"><b>假設 P1、P2 都貼軌</b><span>B 里程 '+fmt(p.x,3)+' m</span></div>'
+ if(r){
+  let k=r.R10<r.R20?'P1':'P2',m=Math.min(r.R10,r.R20),D=tr.alpha+tr.beta*r.Q0
+  msg+='S = '+fmt(tr.S,4)+' N　Q試 = '+fmt(r.Q0,4)+' N　D試 = '+fmt(D,4)+' N<br>較小端 = ('+fmt(tr.S,4)+' − '+fmt(r.Q0,4)+' − '+fmt(Math.abs(D),4)+') / 2 = <b>'+fmt(m,5)+' N</b><br>'
+  msg+=m< -1e-7?'<b class="err">'+(Math.abs(D)<1e-8?'兩端':k)+' 需要拉力才能貼軌。</b>':'兩端不需拉力。'
+ }else msg+='貼軌試算超出有效範圍。'
+ msg+='動態解'+(loss?'顯示 '+[['P1',p.d1],['P2',p.d2],['B',p.dB]].filter(a=>a[1]>0).map(a=>a[0]+' 間隙 '+fmt(a[1],6)+' mm').join('、')+'。':'目前無間隙。')
+ el('caps14').classList.toggle('open14',!!loss)
+ el('caps14').innerHTML=msg
+ let z=law.given(p.Q)
+ if(!z){el('force14').innerHTML='';return}
+ let q= Math.min(.25,142/z.b),A=360-1000*q,B=360+1000*q,L=360-half12*q,R=360+half12*q,top=206-z.b*q
+ let diagram='<rect width="720" height="289" rx="9" fill="#f4f8fa"/>'
+ function arrow14(x,y,e,c){
+  if(Math.abs(e)<1)return ''
+  return line(x,y,x,y+e,c,3)+'<path fill="'+c+'" d="M'+x+' '+(y+e)+' l-5 '+(-Math.sign(e)*9)+' h10 Z"/>'
+ }
+ diagram+='<path fill="#e1f2ed" d="M'+A+' 206 L'+L+' '+top+' H'+R+' L'+B+' 206 Z"/>'
+ diagram+=line(A,206,L,top,teal,5)+line(B,206,R,top,teal,5)+line(L,top,R,top,gold,7)+line(360,top,360,206,gold,5,'6 4')+line(A,206,B,206,ink,5)
+ diagram+=line(R,top,R,206,'#819ba7',1.5,'6 3')
+ let radius=Math.min(39,Math.max(1,206-top)),rX=R+radius*Math.sin(theta*rad),rY=top+radius*Math.cos(theta*rad)
+ diagram+='<path d="M'+R+' '+(top+radius)+' A'+radius+' '+radius+' 0 0 0 '+rX+' '+rY+'" stroke="'+teal+'" stroke-width="2" fill="none"/>'
+ diagram+=text(18,22,'梯形架　θ = '+fmt(theta,3)+'°',teal,15,'start')+text(18,46,'高 b = '+fmt(z.b,2)+' mm',ink,13,'start')+text(702,22,'兩斜桿合力 W = '+fmt(z.W,3)+' N',ink,14,'end')+text(702,46,'承載板 C = '+fmt(z.C,3)+' N',gold,14,'end')
+ diagram+=arrow14(360,top-30,27,gold)+text(360,top-35,'F = '+fmt(F,2)+' N',gold,14)
+ diagram+=dot(L,top,teal,5)+dot(R,top,teal,5)+(half12?text(L-16,top-7,'O₂',ink,14)+text(R+16,top-7,'O₁',ink,14):text(385,top-7,'O',ink,14))
+ let mx=Math.max(p.r1,p.Q,p.r2,1)
+ for(let [x,n,f,g,c] of [[A,'P2',p.r2,p.d2,blue],[360,'B',p.Q,p.dB,gold],[B,'P1',p.r1,p.d1,teal]]){
+  if(g>0)c=red
+  let h=f>1e-7?13+24*f/mx:0
+  diagram+=dot(x,206,c,6)+arrow14(x,211+h,-h,c)+text(x,265,n+'　'+fmt(f,4)+' N',c,15)
+  if(g>0)diagram+=line(x,215,x,242,c,2,'4 2')+text(x,283,fmt(g,6)+' mm',c,13)
+ }
+ el('force14').innerHTML=diagram
+}
+function preset14(){
+ pause();reset13();set10(2)
+ for(let [k,v] of Object.entries({bRoute:1,bRadius:6250,mass9:71,inertia9:24,bSpeed:1,rate:10,bTheta:72,width12:434,bF:100,bE:0,bmode:1,kb13:30,qb13:14,cross13:180}))el(k).value=v
+ dir=1;focus14=800;el('slice14').value=800;el('goF').classList.add('primary');el('goR').classList.remove('primary');s=800
+}
+function watch14(d){
+ if(dir!==d)direction(d)
+ if(bad)return
+ let e=events14[d][0],speed=e?10:50
+ el('rate').value=speed
+ seek(e?e.begin-d*8:startAt())
+ el('bStage').scrollIntoView({block:'start'})
+ el('bPlay').click()
+ if(e&&e.peak!==startAt())demoStop14=e.peak
+}
+el('moment14').onclick=()=>{pause();el('v10tau').value=hp.tau===0?-1:0;rebuild()}
+el('flat14').onclick=()=>{pause();el('cross13').value=cross===0?180:0;rebuild()}
+el('mirror14').onclick=()=>{
+ pause();el('bRoute').value=-Number(el('bRoute').value)
+ if(second){s=end-s;if([300,800].includes(focus14)){focus14=end-focus14;el('slice14').value=focus14}}
+ rebuild()
+}
+el('demoF14').onclick=()=>watch14(1)
+el('demoR14').onclick=()=>watch14(-1)
+el('restore14').onclick=()=>{preset14();rebuild();el('bIso').click()}
+el('slice14').onchange=()=>{let v=+el('slice14').value;if(v>=0){focus14=v;seek(v);drawSweep14()}}
+el('here14').onclick=()=>{pause();focus14=sample.x;let sel=el('slice14');sel.options[3]=new Option('指定里程',-1);sel.value=-1;drawSweep14()}
+for(let b of document.querySelectorAll('[data-a14]'))b.onclick=()=>setAngle14(+b.dataset.a14)
+el('short14').oninput=e=>setAngle14(+e.target.value)
+el('curve14').onclick=e=>{let q=new DOMPoint(e.clientX,e.clientY).matrixTransform(el('curve14').getScreenCTM().inverse());setAngle14(35+54.9*(q.x-62)/657,focus14)}
+
+el('curveTab').onclick=openB;preset14();openB()
+})();
+
+</script>
+</html>
