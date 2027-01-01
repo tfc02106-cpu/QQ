@@ -9,7 +9,7 @@
 .bar a.home{font-size:15px;font-weight:650;text-decoration:none;color:#00685f}.bar a.home:hover{text-decoration:underline}@media(max-width:420px){.bar a.home{font-size:13px}.intro h1{font-size:21px}}</style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
-<div class="intro"><div><h1>台灣銀色機與日本乳白色機｜S 彎側輪接觸分析</h1><p>固定右軌，兩機共用線形、載重與推把條件。試算值用於比較橫桿配置，未經實機校正。</p></div><div class="row examples"><button id="mid">比較 68°</button><button id="twin">相同桿數</button><button id="reset">重設算例</button></div></div>
+<div class="intro"><div><h1>台灣銀色機與日本乳白色機｜S 彎側輪接觸分析</h1><p>固定右軌，臺灣機的直立推桿設於兩軌中央。兩機試算共用等效握點，調整握點只改變力矩，不移動模型。試算值用於比較橫桿配置，未經實機校正。</p></div><div class="row examples"><button id="mid">比較 68°</button><button id="twin">相同桿數</button><button id="reset">重設算例</button></div></div>
 <section class="controls card">
 <div class="inputs">
 <div class="angle"><div class="row"><label for="theta">連桿角 θ</label><input type="number" min="40" max="85" step=".001" id="theta"> ° <span class="small">從跨軌方向量起</span></div><input aria-label="角度" type="range" id="slider" min="40" max="85" step=".01"></div>
@@ -252,7 +252,7 @@ mm，先右後左時均在上半 S。反轉彎道順序，位置改為下半 S�
 時兩台都貼軌。兩機相差的角度取決於共同設定，無法由橫桿支數直接推定實機優劣。</p>
 </article></details>
 <details id="modelsInfo" class="card"><summary>機型與手冊對照<span>實機外形與模型假設</span></summary><div class="inside">
-<div class="cols"><div><h3>台灣銀色機</h3><p>銀色方梁搭配直立推把，儀器箱上方裝有顯示器。依現場照片可辨識的細桿，預設每側配置 3 支橫桿。</p></div>
+<div class="cols"><div><h3>台灣銀色機</h3><p>直立推把設於兩軌中央的銀色方梁上，連桿角縮小時隨可用空間避開儀器箱，儀器箱上方裝有顯示器。依現場照片可辨識的細桿，預設每側配置 3 支橫桿。</p></div>
 <div><h3>日本乳白色機</h3><p>乳白色架體以雙圓管橫跨兩軌，搭配斜把、藍色儀器箱與橘色接頭。依現場照片可辨識的細桿，預設每側配置 6 支橫桿。</p></div></div>
 <p>前後半架以鏡像配置，等距分桿。可在「桿件與施力」改變每側桿數，或選「相同桿數」檢查兩組解。兩側的控制箱、握把及跨軌梁按照片區分，力學上共用等效施力點與截面，便於單獨比較橫桿的影響。</p>
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。此處固定右軌跨過兩段反向曲線，前後行走是獨立的力學試算。</p>
@@ -592,11 +592,11 @@ class Model{
    for(let k=0;k<3;k++)box(tablet,0x699ea8,-14,3-15*k,15,116,5,2);
    wire(unit,ink3,6,[[-197,666,mid],[-205,509,mid+30],[-160,414,mid+20]]);
    wire(unit,ink3,7,[[L*.42,266,mid],[L*.53,210,mid],[L*.44,174,zm-60],[45,161,zm-95]]);
-   let hz=clamp(p.yh,-610,zm-25),xx=clamp(p.xh,-300,300);
+   const hz=Math.min(0,zm-72),xx=0; // Keep the upright on the bridge, clear of the case at acute angles.
    box(unit,ink3,0,184,hz,74,44,68);
-   pipe(unit,shell,19,[0,183,hz],[xx,837,hz+77]);pipe(unit,steel3,24,[0,184,hz],[xx*.34,402,hz+25]);
-   cyl(unit,shell,xx,837,hz+77,23,397,'x');
-   for(let s of [-1,1])cyl(unit,black,xx+s*134,837,hz+77,27,158,'x')
+   pipe(unit,shell,19,[0,183,hz],[xx,837,hz]);pipe(unit,steel3,24,[0,184,hz],[xx*.34,402,hz]);
+   cyl(unit,shell,xx,837,hz,23,397,'x');
+   for(let s of [-1,1])cyl(unit,black,xx+s*134,837,hz,27,158,'x')
   }
   this.flex=group(this.g);
   this.fparts=f.bars.map(e=>{
@@ -691,7 +691,7 @@ const groups=[
  ['中央輪組、質量與行走條件',[
  ['q','B 初始力 N',0,60,.01],['k','B 等效剛度 N/mm',1,500,.1],['gg','裝配偏差 mm',-.5,.5,.001],['m','質量 kg',20,130,.1],['J','偏擺慣量 kg·m²',5,120,.1],['rho','上接點載重占比 ρ',0,1,.01],['v','行走速率 m/s',.2,1.11,.01]]],
  ['推把與滾動阻力 · 握點以質心為原點',[
- ['xh','握點沿軌 xₕ mm',-1000,1000,1],['yh','握點跨軌 yₕ mm',-717,717,1],['hy','前進橫向推力 N',-30,30,.1],['e','對軌預壓偏距 mm',-120,120,.1],['M','前進附加力偶 N·m',-6,6,.01],['mu','本體三輪滾阻係數',0,.08,.001],['mu3','對側輪滾阻係數',0,.08,.001],['T','軌頂總滾阻 N',0,10,.1],['cu','橫移阻尼 N·s/m',0,200,1],['ch','偏擺等效阻尼 N·s/m',0,200,1]]]
+ ['xh','握點沿軌 xₕ mm',-1000,1000,1],['yh','等效握點跨軌 yₕ mm',-717,717,1],['hy','前進橫向推力 N',-30,30,.1],['e','對軌預壓偏距 mm',-120,120,.1],['M','前進附加力偶 N·m',-6,6,.01],['mu','本體三輪滾阻係數',0,.08,.001],['mu3','對側輪滾阻係數',0,.08,.001],['T','軌頂總滾阻 N',0,10,.1],['cu','橫移阻尼 N·s/m',0,200,1],['ch','偏擺等效阻尼 N·s/m',0,200,1]]]
 ];
 $('advanced').innerHTML=groups.map(([title,fields])=>`<h3>${title}</h3><div class="grid">${fields.map(([key,lab,min,max,step])=>`<label>${lab}<input type="number" id="${key}" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div>`).join('')+'<p class="small" style="margin-top:12px">各項為共同試算條件。改變桿數或截面時，總質量與偏擺慣量維持指定值。握點為力學等效位置，照片中的把手用於辨識外形。</p>';
 $('models').innerHTML=each.map(j=>`<section class="card ${j?'jp':''}"><div class="modeltop"><span class="tag">${j?'JP':'TW'}</span><h2>${names[j]}</h2><span id="count${j}" class="small"></span><span class="grow"></span><span class="status" id="status${j}"></span></div>
