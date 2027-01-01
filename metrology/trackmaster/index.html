@@ -15,7 +15,7 @@
 .torque b small{font-size:12px;font-weight:500}.torque>div:last-child b{color:#134d65}.torque>div:nth-child(2) b{color:#6f2f9e}
 .torque .arm{grid-column:1/-1;font-size:13px;line-height:1.45;color:#46596a}.loadflag{color:#7638a2}
 @media(max-width:760px){.gripInputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gripSettings{gap:9px}.gripInputs label{font-size:12px}.torque{padding:9px;gap:4px}.torque b{font-size:15px}.torque span,.torque .arm{font-size:12px}.torque b small{font-size:10px}.presets button{font-size:13px}.toolbar .switch button{padding:5px 6px}.toolbar .row{gap:5px}}
-@media(max-width:420px){.gripInputs label{font-size:11px}.torque b small{display:block}.toolbar .switch{order:-1;width:100%}.toolbar .switch button{flex:1;white-space:nowrap}}
+@media(max-width:420px){.toolbar .switch button{padding-inline:3px;font-size:12px}.gripInputs label{font-size:11px}.torque b small{display:block}.toolbar .switch{order:-1;width:100%}.toolbar .switch button{flex:1;white-space:nowrap}}
 </style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
@@ -38,7 +38,7 @@
  </div>
  <div class="row presets"><button id="mounted">預設握點</button><button id="centered">兩機置中</button><button id="pure">取消力偶</button></div>
 </div>
-<p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝三角架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。附加力偶與握點偏心力矩分開計算。</p>
+<p class="gripHelp">假設質心在兩軌中央，x 朝 P1，y 朝三角架。臺灣握點可在把手上移動，xₕ 固定為 0。日本握點 −628 mm 沿用原算例，未經實機量測。附加力偶 −1 N·m 為比較用假設，可按「取消力偶」歸零。</p>
 <div id="advanced" hidden></div>
 <div class="transit">
 <div class="row"><button id="play" class="dark">▶　播放</button><div class="switch"><button id="fw" class="sel">前進 →</button><button id="rv">← 後退</button></div><button id="start" title="回到行走起點">↺ 起點</button>
@@ -46,7 +46,7 @@
 <div class="position"><input type="number" id="s" value="800" min="0" max="1100" step=".025" aria-label="里程"> m</div><b id="at"></b><span class="grow"></span><button data-to="300" id="s1">下半 S</button><button data-to="800" id="s2">上半 S</button></div>
 <div class="timeline"><div class="trackbg"><span>直</span><span id="l1"></span><span id="l2"></span><span>直</span></div><svg id="map" aria-hidden="true"></svg><div id="cursor"></div><input id="station" type="range" min="0" max="1100" step=".025" value="800" aria-label="沿線里程"></div>
 </div></section>
-<div class="toolbar"><div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力</label></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
+<div class="toolbar"><div class="row"><b>同步視角</b><div class="switch"><button data-mode="iso" class="sel">立體</button><button data-mode="top">俯視</button><button data-mode="along">沿軌看</button><button data-mode="joint" title="放大比較推桿底座">接頭</button><button data-mode="low">輪組</button><button data-mode="flex">橫桿受力</button></div><button id="smaller" aria-label="縮小">−</button><button id="bigger" aria-label="放大">＋</button><label class="row"><input id="labels" type="checkbox" checked>輪位</label><label class="row loadflag"><input id="loadMark" type="checkbox" checked>施力</label></div><span id="guide">拖曳旋轉，滾輪縮放，雙擊復位</span></div>
 <div id="warn" hidden></div>
 <div class="cols" id="models"></div>
 <div class="caption" id="caption"></div>
@@ -172,7 +172,7 @@ mm，右軌升高使重力分量指向左側。Y₀ 是前進時推把橫向分�
 為維持等速所需的推力。以下力臂用 m，正力矩由 x 轉向 y。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>R</mi></msub><mo>=</mo><mi>μ</mi><mi>T</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>T</mi><mn>3</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>3</mn></msub><mi>F</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>X</mi><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>0</mn></msub><mo>+</mo><msub><mi>T</mi><mi>R</mi></msub><mo>+</mo><msub><mi>T</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_R=\mu T,\quad T_3=\mu_3F,\quad X=\sigma(T_0+T_R+T_3)</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>e</mi><mi>F</mi><mo>+</mo><msub><mi>x</mi><mi>h</mi></msub><mi>σ</mi><msub><mi>Y</mi><mn>0</mn></msub><mo>−</mo><msub><mi>y</mi><mi>h</mi></msub><mi>X</mi><mo>+</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.7175</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>R</mi></msub><mo>−</mo><msub><mi>T</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>M</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">M=eF+x_h\sigma Y_0-y_hX+\sigma[0.7175(T_R-T_3)+M_0]</annotation></semantics></math></p>
-<p>兩機分開代入握點座標。介面用 mm，故握點力矩 Mₕ = (xₕY − yₕX) / 1000，單位為 N·m。Y = σY₀。臺灣機的推桿固定在中線，若雙手施力不均，可調整合力作用點 yₕ。日本機的斜桿下端固定於圓管接頭，施力點取上端握把中心。兩機都由握點直接計算對質心的力矩，不再加一次接頭力矩。</p>
+<p>兩機分開代入握點座標。介面用 mm，故握點力矩 Mₕ = (xₕY − yₕX) / 1000，單位為 N·m。Y = σY₀。臺灣機的推桿固定在中線，若雙手施力不均，可調整合力作用點 yₕ。日本機的斜桿下端裝在兩支圓管之間的橫板上，施力點取上端握把中心。兩機都由握點直接計算對質心的力矩，不再加一次接頭力矩。</p>
 <p>推力方向在軌面內，握把高度不進入偏擺方程。前進與後退共用固定的機身座標，反向時改變推力、滾阻與附加力偶的方向，預壓偏距 e 維持原值。M₀ 代表手另施的力偶，可按「取消力偶」將它歸零。此時仍保留滾阻及預壓的力矩。臨界角先用 T = S 試算，出現間隙後再用動態反力 T 更新力矩。</p>
 <h1 id="側輪離軌的動態解">06　側輪離軌的動態解</h1>
 <h2 id="橫移與偏擺">橫移與偏擺</h2>
@@ -270,12 +270,12 @@ mm，重力沿軌面分量抵銷部分預壓。動態解在等曲率段內回到
 </article></details>
 <details id="modelsInfo" class="card"><summary>機型與手冊對照<span>實機外形與模型假設</span></summary><div class="inside">
 <div class="cols"><div><h3>台灣銀色機</h3><p>推桿底座固定在兩軌中央的銀色方梁上，頂端的黑色握把與方梁平行。從「沿軌看」可對照握把與儀器箱上方顯示器的位置。依現場照片可辨識的細桿，預設每側配置 3 支橫桿。</p></div>
-<div><h3>日本乳白色機</h3><p>乳白色架體的雙圓管跨越兩軌。模型將長桿從圓管接頭立起，黑色握把隨設定的握點移動。接頭位置、桿長與操作角度為示意，−628 mm 為可調算例。依現場照片可辨識的細桿，預設每側配置 6 支橫桿。</p></div></div>
+<div><h3>日本乳白色機</h3><p>乳白色架體的雙圓管跨越兩軌。兩管由橫板連接，推桿由橫板中央的接頭支撐。選「接頭」可放大察看底座，變更握點時，推桿繞接頭轉動。接頭位置、桿長與操作角度為示意，−628 mm 為可調算例。依現場照片可辨識的細桿，預設每側配置 6 支橫桿。</p></div></div>
 <p>前後半架以鏡像配置，等距分桿。兩機的握點與滾阻各自計算。選「相同桿數」可比較不同握點的影響，「兩機置中」則可比較不同桿數與直徑的影響。</p>
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。此處固定右軌跨過兩段反向曲線，前後行走是獨立的力學試算。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 18<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 19<span id="balance"></span></footer>
 </main>
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
@@ -285,11 +285,12 @@ rho:.5,m:71,J:24,v:1,R:6250,C:180,F:100,k:30,q:14,gg:0,mu:.003,mu3:.003,T:.2,twY
 function handleGeometry(p,id){
  const x=id?p.jpX:0,y=id?p.jpY:p.twY;
  if(!id)return {x,y,height:837,baseX:0,baseY:0};
- // Illustration of the operating position. The pivot is on the P1-side tube.
- const baseX=83,baseY=-410,baseH=189,shaft=720;
+ // Centre of the crosspiece joining the two parallel tubes. x = 0 is halfway
+ // between the tubes, not halfway across the gauge. Mount dimensions are illustrative.
+ const baseX=0,baseY=-410,baseH=189,shaft=720;
  const rise2=shaft**2-(x-baseX)**2-(y-baseY)**2;
  if(rise2<=0)throw Error('日本機的握點已超過推桿可及範圍。');
- return {x,y,height:baseH+Math.sqrt(rise2)+58,baseX,baseY,baseH};
+ return {x,y,height:baseH+Math.sqrt(rise2)+58,baseX,baseY,baseH,shaft};
 }
 // All moment terms use N·m. The scalar and the detailed readout share this function.
 function appliedLoad(p,id){
@@ -471,7 +472,7 @@ function travel(p,f,g,s){
 
 const T=THREE, vec=(...args)=>new T.Vector3(...args);
 let view={az:-.58,el:.67,zoom:.91,mode:'iso',labels:true};
-const mats={},boxGeo=new T.BoxGeometry(),cylGeo=new T.CylinderGeometry(1,1,1,20),sphereGeo=new T.SphereGeometry(1,12,8);
+const mats={},boxGeo=new T.BoxGeometry(),cylGeo=new T.CylinderGeometry(1,1,1,20),nutGeo=new T.CylinderGeometry(19,19,10,6),sphereGeo=new T.SphereGeometry(1,12,8);
 function mat(c){return mats[c]??=new T.MeshStandardMaterial({color:c,roughness:.61,metalness:.12})}
 function put(parent,geo,color,x,y,z){
  let mesh=new T.Mesh(geo,mat(color));mesh.position.set(x,y,z);parent.add(mesh);return mesh
@@ -594,13 +595,36 @@ class Model{
   lineTube(unit,orange,11,[[-84,140,-760],[-84,184,-760],[84,184,-760],[84,140,-760]]);
   const hand=this.hand=handleGeometry(p,this.id);
   if(jp){
+   const bx=hand.baseX,bz=hand.baseY,by=hand.baseH,tubeHalf=83;
+   const x=hand.x,z=hand.y,y=hand.height;
    for(let s of [-1,1]){
-    let x=s*83;cyl(unit,shell,x,106,zm-len/2,33,len,'z');
-    cyl(unit,ink3,x,106,-613,38,30,'z');cyl(unit,bright,x,106,-556,26,96,'z');
-    box(unit,orange,x,105,zm-51,78,88,82)
+    const tx=s*tubeHalf,travelRoom=zm-bz;
+    cyl(unit,shell,tx,106,zm-len/2,33,len,'z');
+    cyl(unit,ink3,tx,106,-613,38,30,'z');
+    cyl(unit,shade,tx,106,-591,34,15,'z');
+    for(const dz of [-574,-556,-538]){
+     cyl(unit,steel3,tx,139,dz,4.5,4);
+     cyl(unit,bright,tx,142,dz,3,2);
+    }
+    // Keep the frame couplings off the fixed handle mount even at 40 degrees.
+    const sleeve=Math.min(82,travelRoom-48);
+    box(unit,orange,tx,105,zm-8-sleeve/2,78,88,sleeve)
    }
-   box(unit,shell,0,114,(zm+outer)/2,205,26,44);
-   box(unit,orange,0,146,(zm+outer)/2,172,14,20);
+   // Fixed crossplate between the tubes and a separate brace at the instrument end.
+   const bridge=this.pushBridge=group(unit,bx,106,bz);
+   box(bridge,shell,0,0,0,2*tubeHalf,26,56);
+   for(const s of [-1,1]){
+    cyl(bridge,shell,s*tubeHalf,0,0,35,58,'z');
+    for(const dz of [-15,15]){
+     cyl(bridge,steel3,s*40,14.5,dz,4.5,3);
+     cyl(bridge,bright,s*40,16.5,dz,3,1)
+    }
+   }
+   if(zm-bz>205){
+    const brace=bz+.50*(zm-bz-82);
+    box(unit,shell,0,113,brace,2*tubeHalf,22,48);
+    box(unit,orange,0,126,brace,91,4,23)
+   }
    let mid=zm+f.b*.53,boxd=clamp(f.b*.78,190,340);
    box(unit,orange,0,172,mid,L*.82,68,boxd+25);
    for(let s of [-1,1])for(let j of [-1,1])cyl(unit,bright,s*L*.41,200,mid+j*boxd/2,9,119);
@@ -613,20 +637,38 @@ class Model{
    }
    box(unit,0x1b3942,-24,441,mid,96,7,70);box(unit,0x6da19b,-24,446,mid,86,4,57);
    for(let j=-3;j<=3;j++)cyl(unit,ink3,70,447,mid+j*20,7,9);
-   wire(unit,0x394b52,8,[[L*.47,350,mid],[L*.68,260,mid+20],[L*.51,195,zm-70],[64,159,zm-102]]);
-   // The pivot stays on the cross tube. Lift the long handle to its working position.
-   const bx=hand.baseX,bz=hand.baseY,by=hand.baseH;
-   const x=hand.x,z=hand.y,y=hand.height;
-   cyl(unit,shell,bx,106,bz,42,92,'z');
-   box(unit,shade,bx,152,bz,72,28,78);
-   for(const side of [-1,1]){
-    box(unit,shell,bx+side*27,174,bz,12,52,47);
-    cyl(unit,steel3,bx+side*36,by,bz,13,13,'x')
+   const portZ=zm-8-Math.min(82,zm-bz-48)/2;
+   cyl(unit,steel3,tubeHalf,153,portZ,13,8);
+   cyl(unit,ink3,tubeHalf,160,portZ,10,6);
+   wire(unit,0x394b52,8,[[L*.45,350,mid],[L*.68,260,mid+20],[L*.51,199,portZ+30],[tubeHalf,160,portZ]]);
+   // Bearing stack on the plate (top at 119 mm). The two cheeks rotate
+   // around the vertical axis. The shaft eye turns about the horizontal pin.
+   const mount=this.pushMount=group(unit,bx,by,bz);
+   cyl(mount,shell,0,-67,0,25,6);
+   cyl(mount,steel3,0,-56,0,13,16);
+   put(mount,nutGeo,0x899399,0,-58,0);
+   cyl(mount,ink3,0,-47,0,18,2);
+   cyl(mount,bright,0,-42,0,24,8);
+   const yoke=this.pushJoint=group(mount);
+   yoke.rotation.y=Math.atan2(x-bx,z-bz);
+   box(yoke,0x9ba7ae,0,-33,0,65,10,52);
+   for(const s of [-1,1]){
+    const side=s*26;
+    box(yoke,bright,side,-12,0,13,32,52);
+    cyl(yoke,bright,side,0,0,26,13,'x');
+    cyl(yoke,ink3,s*33.5,0,0,14,2,'x');
+    cyl(yoke,steel3,s*35.5,0,0,11,3,'x');
+    cyl(yoke,0x364448,s*37.5,0,0,6,1.5,'x')
    }
+   this.jointPin=cyl(yoke,steel3,0,0,0,9,68,'x');
    const start=vec(bx,by,bz),tip=vec(x,y-58,z);
-   put(unit,sphereGeo,steel3,bx,by,bz).scale.setScalar(23);
+   const arm=this.pushArm=group(yoke);
+   arm.rotation.x=Math.atan2(Math.hypot(x-bx,z-bz),tip.y-by);
+   cyl(arm,0x556471,0,0,0,22,38,'x');
+   cyl(arm,bright,0,31,0,18.7,34);
+   cyl(arm,ink3,0,48,0,18.5,2);
    const shaft=(c,r,a,b)=>pipe(unit,c,r,start.clone().lerp(tip,a).toArray(),start.clone().lerp(tip,b).toArray());
-   shaft(0xdcc697,18,0,1);shaft(orange,19,.46,.497);shaft(steel3,21,.01,.064);shaft(shell,22,.92,1);
+   shaft(0xdcc697,17,48/hand.shaft,1);shaft(orange,18,.46,.497);shaft(shell,22,.92,1);
    lineTube(unit,shell,11,[[x,y,z-91],[x,y-44,z-75],[x,y-58,z],[x,y-44,z+75],[x,y,z+91]]);
    this.grip=cyl(unit,black,x,y,z,21,175,'z');
    for(const side of [-1,1])cyl(unit,shade,x,y,z+side*91,22,12,'z');
@@ -685,14 +727,16 @@ class Model{
  render(p,g,i,d,r){
   let f=this.f,w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||!h)return;
   if(this.W!==w||this.H!==h){this.r.setSize(w,h,false);this.W=w;this.H=h}
-  let flex=view.mode==='flex',low=view.mode==='low',cam=this.cam;
+  let flex=view.mode==='flex',low=view.mode==='low',joint=view.mode==='joint',cam=this.cam;
   let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/view.zoom;
+  if(joint)span=Math.max(430,305*w/h)/view.zoom;
   cam.left=-span/2;cam.right=-cam.left;cam.top=span*h/(2*w);cam.bottom=-cam.top;
-  const aligned=view.mode==='top'||view.mode==='along';
+  const aligned=joint||view.mode==='top'||view.mode==='along';
   let pivot=vec(0,aligned?(view.mode==='along'?330:0):flex?110:low?35:140,aligned?0:flex?686-f.b/2:45),dist=6100;
+  if(joint)pivot.set(this.hand.baseX,this.id?151:204,this.hand.baseY);
   cam.position.copy(pivot).add(vec(Math.sin(view.az)*Math.cos(view.el),Math.sin(view.el),Math.cos(view.az)*Math.cos(view.el)).multiplyScalar(dist));
   cam.lookAt(pivot);cam.updateProjectionMatrix();
-  this.flex.visible=flex;this.base.visible=!flex;this.ground.visible=!low;
+  this.flex.visible=flex;this.base.visible=!flex;this.ground.visible=!low&&!joint;
   let C=-p.C*g.curv[i]*p.R,x=i*g.step;
   this.base.rotation.x=Math.atan2(C,1435);
   // For inspection, reference the track plane so cant cannot offset the projected grip.
@@ -728,7 +772,7 @@ class Model{
   }
   this.r.render(this.scene,cam);
   function xy(v){v=v.clone().project(cam);return [(1+v.x)*w/2,(1-v.y)*h/2]}
-  if(!view.labels&&(!$('loadMark').checked||flex||low)){this.svg.innerHTML='';return}
+  if(joint||(!view.labels&&(!$('loadMark').checked||flex||low))){this.svg.innerHTML='';return}
   const width=w<450?78:94,fs=w<450?11:12;
   let out='',taken=[];
   if(view.labels)for(let j=0;j<(flex?3:4);j++){
@@ -816,8 +860,9 @@ function camera(mode){
  view.el=mode==='along'?.23:mode==='iso'?.67:mode==='low'?-.52:1.5707;
  view.az=mode==='along'?Math.PI/2:mode==='iso'?-.58:mode==='low'?-.27:0;
  view.zoom=mode==='along'?1.24:mode==='iso'?.91:1;
+ if(mode==='joint'){view.az=-.89;view.el=.58}
  document.querySelectorAll('[data-mode]').forEach(el=>el.classList.toggle('sel',el.dataset.mode===mode));
- $('guide').innerHTML=mode==='flex'?'<span class="tension">橙色受拉</span>　<span class="compression">藍色受壓</span>　變形放大 100 倍':mode==='top'?'垂直軌面俯視，兩軌高差可切換至立體檢視':mode==='along'?'沿鋼軌看推桿與跨軌梁，視角隨軌面傾斜':mode==='low'?'隱藏鋼軌，顯示軌頂大輪與軌側直軸輪':'拖曳旋轉，滾輪縮放，雙擊復位';
+ $('guide').innerHTML=mode==='joint'?'拖曳旋轉接頭視角，滾輪縮放。日本機轉軸在雙圓管之間。':mode==='flex'?'<span class="tension">橙色受拉</span>　<span class="compression">藍色受壓</span>　變形放大 100 倍':mode==='top'?'垂直軌面俯視，兩軌高差可切換至立體檢視':mode==='along'?'沿鋼軌看推桿與跨軌梁，視角隨軌面傾斜':mode==='low'?'隱藏鋼軌，顯示軌頂大輪與軌側直軸輪':'拖曳旋轉，滾輪縮放，雙擊復位';
  drawScenes()
 }
 function segment(x){return (x<50||x>1050)?'直線':x===550?'反曲點':x<550?'下半 S':'上半 S'}
@@ -1050,7 +1095,7 @@ function download(){
    }
   }
  }
- let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v18_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v19_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('param').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('param').textContent='桿件與施力　'+($('advanced').hidden?'＋':'−')};
 for(let k in p)$(k).onchange=()=>{
@@ -1105,6 +1150,13 @@ $('play').onclick=()=>{
 };
 window.addEventListener('resize',()=>{if(valid){drawMap();paint()}});
 hydrate();rebuild();
+if(valid && new URLSearchParams(location.search).get('view')==='joint'){
+ camera('joint');
+ requestAnimationFrame(()=>{
+  const stacked=$('view0').getBoundingClientRect().top+120<$('view1').getBoundingClientRect().top;
+  document.querySelector(stacked?'#models>.jp':'.toolbar').scrollIntoView({block:'start'});
+ });
+}
 
 
 function drawMap(){
@@ -1152,7 +1204,7 @@ $('rodCsv').onclick=()=>{
   }
  }
  let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
- link.href=url;link.download='TW_JP_rods_v18_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='TW_JP_rods_v19_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
 </script></body></html>
