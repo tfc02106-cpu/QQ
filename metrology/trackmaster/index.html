@@ -358,6 +358,41 @@
  #gapView .gapHead h2{font-size:15px}
  .transit .row #at{font-size:12px}
 }
+#openMovie{color:white;display:inline-flex;align-items:center;gap:6px;justify-content:center;padding-inline:12px}
+#openMovie:hover,#movieDialog .dark:hover,#saveMovie:hover{background:#04514e}
+#movieDialog{color:#142d3b;width:min(880px,96vw,calc((100dvh - 244px)*1.778 + 44px));min-width:min(96vw,590px);max-width:96vw;max-height:96vh;max-height:96dvh;border:none;border-radius:16px;box-shadow:0 18px 80px #10263640;padding:15px 20px 19px;overscroll-behavior:contain;font-variant-numeric:tabular-nums}
+#movieDialog::backdrop{background:#0a2637ae}
+body:has(#movieDialog[open]){overflow:hidden}
+#movieDialog [hidden]{display:none!important}
+.movieTitle,.movieFoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.movieTitle h2{margin:0;font-size:21px}
+#closeMovie{border:0;font-size:16px;color:#506675;padding:0 9px}
+#movieSpec{font-size:14px;margin:2px 0 11px;color:#356069}
+.filmScreen{width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#103545}
+.filmScreen video,.filmScreen canvas{display:block;width:100%;height:100%}
+#movieSettings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;margin:12px 0 14px;padding:0;gap:12px;min-width:0}
+#movieSettings label{display:block;font-weight:600;font-size:13px;color:#415866}
+#movieSettings select{display:block;margin-top:4px;width:100%;color:#122e40;font-size:15px;font-weight:500;min-height:37px;padding:5px}
+.movieFoot{border-top:1px solid #dfe8eb;padding-top:14px}
+.movieNote{flex:1;font-size:14px;color:#405a68;line-height:1.5}
+#movieProgress{display:block;margin-top:6px;height:7px;width:100%;accent-color:#077569}
+#movieStatus.error{color:#b62822}
+#movieDialog button:disabled,#openMovie:disabled{opacity:.55;cursor:default}
+#saveMovie,#movieDialog .dark{display:inline-block;font-size:15px;padding:9px 16px;line-height:1.4;border:0;border-radius:7px;background:#00685f;color:white;font-weight:650;text-decoration:none;white-space:nowrap}
+#movieDialog.done .dark{background:white;color:#00685f;box-shadow:inset 0 0 0 1px #afc9c8}
+@media(max-width:650px){
+ #movieDialog{padding:12px;min-width:0;width:96vw}
+ #movieSettings{grid-template-columns:1fr 1fr;gap:8px}
+ #movieSpec,.movieNote{font-size:13px}
+ .movieFoot{flex-wrap:wrap;justify-content:flex-end}
+ .movieNote{flex-basis:100%}
+ #movieDialog .dark,#saveMovie{flex-grow:1;text-align:center}
+}
+@media(max-width:780px){
+ .gapHead #openMovie{order:-3;margin-left:auto}
+ .gapHead #gapSetup{flex-basis:100%}
+ .gapHead #toGapCurve,.gapHead [data-open="caseResults"]{order:1;margin:0;flex:1}
+}
 </style></head><body>
 <header><div class="bar wrap"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#00665d"/><path d="M9 27L14 7M25 27L20 7M9 12H25M8 18H26M6 24H28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><a class="home" href="../../">← 教材首頁</a><small>TrackMaster　/　雙機比較</small><span class="grow"></span><button data-open="modelsInfo">機型說明</button><button data-open="math">力學推導</button><button id="csv"><span>↓ </span>匯出 CSV</button></div></header>
 <main class="wrap">
@@ -424,6 +459,7 @@
  </div>
  <b id="gapSetup"></b><span class="grow"></span>
  <button id="toGapCurve">全程間隙曲線</button><button data-open="caseResults">正矢雙圖</button>
+ <button class="dark" id="openMovie" aria-haspopup="dialog" aria-controls="movieDialog" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="M16 10L22 6V18L16 14Z"/></svg>匯出影片</button>
 </div>
 <div class="row gapInfo">
  <span id="gapContext"></span><span class="grow"></span>
@@ -685,8 +721,29 @@ mm。</p>
 <p>《TrackMaster 原廠教育中文手冊》第一冊印刷頁 2–4、8、10 提供弦長、輪位與方向量測原理。第 13、20 頁說明機構操作及超高對頂壓的影響。第 21、27、43 頁要求曲線量內軌，直曲線分段，量測時禁止倒退、拖行或拉行。本體為 P1、B、P2 所在側。此模擬將本體固定在左軌，以連續行走比較曲率變號前後的間隙。手冊的內軌量測程序與本頁的研究試算分開看待。</p>
 <p>手冊用來設定共同的幾何基準。P1、P2 為端側輪，B 為中央三個直軸圓柱的等效合力，計算時合併為一個輪位，P3 為對軌預壓。軌頂橫軸大輪與軌側直軸圓柱分開表示，軌側量測中心在軌頂下 14 mm。3D 零件外形與尺寸為示意。</p>
 </div></details>
-<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 26<span id="balance"></span></footer>
+<footer>軌道幾何量測　/　2 m 弦　·　雙機比較版 27<span id="balance"></span></footer>
 </main>
+<dialog id="movieDialog" aria-labelledby="movieHeading">
+ <div class="movieTitle"><h2 id="movieHeading">匯出全程影片</h2><button id="closeMovie" aria-label="關閉">✕</button></div>
+ <div id="movieSpec"></div>
+ <div class="filmScreen">
+  <canvas id="movieCanvas" width="1280" height="720" aria-label="雙機固定左軌全程影片預覽"></canvas>
+  <video id="moviePlayer" playsinline controls hidden aria-label="已匯出的全程影片"></video>
+ </div>
+ <fieldset id="movieSettings">
+  <label>影片格式<select id="movieFormat"><option>檢查中…</option></select></label>
+  <label>解析度<select id="movieSize"><option value="1080">1080p</option><option value="720">720p</option></select></label>
+  <label>影片長度<select id="movieTime"><option value="20">20 秒</option><option value="40" selected>40 秒</option><option value="60">60 秒</option><option value="120">120 秒</option></select></label>
+  <label>跟車視角<select id="movieCamera"><option value="iso">立體</option><option value="top">俯視</option></select></label>
+ </fieldset>
+ <div class="movieFoot">
+  <div class="movieNote"><div id="movieStatus" role="status" aria-live="polite"></div><progress id="movieProgress" max="100" value="0" hidden></progress></div>
+  <button id="stopMovie" hidden>取消匯出</button>
+  <button id="startMovie" class="dark" disabled>開始匯出</button>
+  <a id="saveMovie" download hidden>下載影片</a>
+ </div>
+</dialog>
+
 <script src="./three.min.js"></script><script src="./renderer.js"></script><script>"use strict";
 const DE=Math.PI/180, gc=9.80665, NT=1100, eps=1e-8;
 const def={theta:72,w:434,E:70000,Er:200000,A:100,I:3500,Ab:400,Ib:250000,Ap:200,Ip:25000,n0:3,n1:6,d0:8,d1:8,
@@ -1102,7 +1159,7 @@ function makeBed(parent){
  let section;
  // Long exposures blend repeating ties at high playback rates.
 
- return {bed,ties,update(k,level,dist,stationary,fast){
+ return {bed,ties,update(k,level,dist,stationary,fast,zoom=view.zoom){
   let key=stationary||k+'|'+level;
   if(key!==last){
    last=key;section=stationary?stationary.section:visualSection(k,level);
@@ -1122,7 +1179,7 @@ function makeBed(parent){
   blur.visible=fast;
   for(let {i,tie} of ties){
    const s=i*550-(dist*1000)%550;
-   tie.visible=!fast&&Math.abs(s)<(stationary?7800:view.zoom<.76?5300:3750);
+   tie.visible=!fast&&Math.abs(s)<(stationary?7800:zoom<.76?5300:3750);
    if(!tie.visible)continue;
    const {x,z,a,roll=0}=section(s);
    tie.position.set(x,0,z);tie.rotation.set(roll,-a,0,'YXZ')
@@ -1336,23 +1393,24 @@ class Model{
   });
   this.dots=f.pts.map(a=>put(this.flex,sphereGeo,ink3,0,0,0));this.dots.forEach(o=>o.scale.setScalar(14))
  }
- render(p,g,i,d,r){
-  let f=this.f,w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||!h)return;
-  if(this.W!==w||this.H!==h){this.r.setSize(w,h,false);this.W=w;this.H=h}
-  let flex=view.mode==='flex',low=view.mode==='low',joint=view.mode==='joint',cam=this.cam;
+ render(p,g,i,d,r,film=null,angleView=film?.view||view){
+  const renderer=film?.renderer||this.r;
+  let f=this.f,w=film?.w||this.cv.clientWidth,h=film?.h||this.cv.clientHeight;if(!w||!h)return;
+  if(!film&&(this.W!==w||this.H!==h)){this.r.setSize(w,h,false);this.W=w;this.H=h}
+  let flex=angleView.mode==='flex',low=angleView.mode==='low',joint=angleView.mode==='joint',cam=this.cam;
   const flank=g.body[i];
   this.flex.scale.z=flank;
   this.unit.scale.z=flank;
-  let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/view.zoom;
-  if(joint)span=Math.max(430,305*w/h)/view.zoom;
-  const fixed=fixedView(),level=isWide()?+$('bendLevel').value:0;
-  if(fixed)span=Math.max(7300,4150*w/h)/view.zoom;
+  let span=Math.max(flex?2600:2950,(flex?f.b+690:2200)*w/h)/angleView.zoom;
+  if(joint)span=Math.max(430,305*w/h)/angleView.zoom;
+  const fixed=!film&&fixedView(),level=film?film.level:isWide()?+$('bendLevel').value:0;
+  if(fixed)span=Math.max(7300,4150*w/h)/angleView.zoom;
   if(!fixed&&isWide())span*=[1,1.13,1.32][+$('bendLevel').value];
   cam.left=-span/2;cam.right=-cam.left;cam.top=span*h/(2*w);cam.bottom=-cam.top;
-  const aligned=joint||view.mode==='top'||view.mode==='along';
-  let pivot=vec(0,aligned?(view.mode==='along'?330:0):flex?110:low?35:140,aligned?0:flex?flank*(686-f.b/2):45),dist=6100;
+  const aligned=joint||angleView.mode==='top'||angleView.mode==='along';
+  let pivot=vec(0,aligned?(angleView.mode==='along'?330:0):flex?110:low?35:140,aligned?0:flex?flank*(686-f.b/2):45),dist=6100;
   if(joint)pivot.set(this.hand.baseX,this.id?151:204,flank*this.hand.baseY);
-  cam.position.copy(pivot).add(vec(Math.sin(view.az)*Math.cos(view.el),Math.sin(view.el),Math.cos(view.az)*Math.cos(view.el)).multiplyScalar(dist));
+  cam.position.copy(pivot).add(vec(Math.sin(angleView.az)*Math.cos(angleView.el),Math.sin(angleView.el),Math.cos(angleView.az)*Math.cos(angleView.el)).multiplyScalar(dist));
   cam.lookAt(pivot);cam.updateProjectionMatrix();
   this.flex.visible=flex;this.base.visible=!flex;this.ground.visible=!low&&!joint;
   let C=-p.C*g.curv[i]*p.R,x=i*g.step;
@@ -1376,8 +1434,8 @@ class Model{
    cam.quaternion.premultiply(this.base.quaternion);
   }
   if(this.ground.visible&&!flex){
-   const fast=running&&!fixed&&!replay&&+$('rate').value>1;
-   this.road.update(g.curv[i],level,fixed?shot.mid:x,land,fast)
+   const fast=!film&&running&&!fixed&&!replay&&+$('rate').value>1;
+   this.road.update(g.curv[i],level,fixed?shot.mid:x,land,fast,angleView.zoom)
   }
   let gaps=[d.d1,d.d2,d.db,0],loads=[d.r1,d.r2,d.q,p.F],labs=['P1','P2','B','P3'];
   for(let j=0;j<4;j++){
@@ -1399,11 +1457,14 @@ class Model{
     }
    })
   }
-  if(flank<0&&!this.r.isWebGLRenderer){
+  if(flank<0&&!renderer.isWebGLRenderer){
    for(const material of Object.values(mats))material.side=T.DoubleSide
   }
-  this.r.render(this.scene,cam);
+  if(film&&renderer.getContext?.().isContextLost())throw Error('3D 繪圖中斷，請重新開啟匯出視窗。');
+  renderer.render(this.scene,cam);
   function xy(v){v=v.clone().project(cam);return [(1+v.x)*w/2,(1-v.y)*h/2]}
+  // Film uses the same cant, wheel offsets and camera projection as the two live views.
+  if(film)return this.sides.map(v=>xy(this.unit.localToWorld(vec(v.position.x,-14,v.position.z))));
   const motion=$('motionMark').checked&&!flex&&!low&&!joint;
   if(joint||(!motion&&!view.labels&&(!$('loadMark').checked||flex||low))){this.svg.innerHTML='';return}
   const width=$('gapLabels').checked?(w<450?88:108):(w<450?78:94),fs=w<450?11:12;
@@ -1818,7 +1879,7 @@ function pairedDownload(){
   })
  }
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob(parts,{type:'text/csv;charset=utf-8'}));
- link.href=url;link.download='TrackMaster_v26_R6250_R300_left.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
+ link.href=url;link.download='TrackMaster_v27_R6250_R300_left.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),12000)
 }
 $('bothCsv').onclick=pairedDownload;
 for(const R of testRadii)$('case'+R).onclick=$('near'+R).onclick=()=>pickRadius(R);
@@ -2043,7 +2104,7 @@ function download(){
    }
   }
  }
- let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v26_left_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='TrackMaster_TW_JP_v27_left_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('param').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('param').textContent='桿件與施力　'+($('advanced').hidden?'＋':'−')};
 for(let k in p)$(k).onchange=()=>{
@@ -2479,7 +2540,10 @@ $('rodCsv').onclick=()=>{
   }
  }
  let url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
- link.href=url;link.download='TW_JP_rods_v26_left_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='TW_JP_rods_v27_left_R'+p.R+'_'+p.theta+'deg.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
-</script></body></html>
+</script>
+<script src="./video-containers.min.js?v=27"></script>
+<script src="./video.js?v=27"></script>
+</body></html>
