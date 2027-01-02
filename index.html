@@ -23,6 +23,22 @@ main{max-width:1120px;margin:auto;padding:0 24px 64px}.latest{margin-bottom:36px
 .workshop-row figure img{display:block;width:128px;height:128px}
 .workshop-row figcaption{font-size:14px;margin-top:4px}
 .workshop-total{margin:0;font-weight:600}
+
+#push-guides{scroll-margin:16px}
+.video-card .video-body{display:flex;align-items:center;gap:16px;flex:1}
+.video-card .video-body h3{margin:0 0 6px;font-size:18px;line-height:1.45}
+.video-cover{position:relative;width:34%;flex:none;aspect-ratio:16/9;background:#203c42;overflow:hidden;border-radius:9px;isolation:isolate}
+.video-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.video-cover::before,.video-cover::after{position:absolute;content:"";top:50%;left:50%;transform:translate(-50%,-50%);z-index:1}
+.video-cover::before{width:35px;height:35px;background:#143740dc;border-radius:50%;border:1px solid #ffffffbd}
+.video-cover::after{border-left:12px solid #fff;border-block:8px solid transparent;margin-left:2px}
+.video-cover span{position:absolute;bottom:4px;right:5px;padding:2px 5px;color:#fff;background:#122933e6;font-size:11px;line-height:1.3;border-radius:4px;font-weight:600}
+.video-card:hover .video-cover::before{background:#00685f}
+.card.video-card .video-body{display:block}
+.card.video-card .video-cover{width:100%;margin:0 0 14px}
+.card.video-card .latest-enter{margin-top:16px}
+@media(min-width:641px) and (max-width:940px){.latest-card.video-card .video-body{display:block}.latest-card.video-card .video-cover{width:46%;margin-bottom:12px}}
+@media(max-width:475px){.latest-card.video-card .video-body{display:block}.latest-card.video-card .video-cover{width:100%;margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -71,7 +87,7 @@ main{max-width:1120px;margin:auto;padding:0 24px 64px}.latest{margin-bottom:36px
       <div class="latest-head"><h2 id="latestTitle">最新更新</h2><span>最近兩項教材</span></div>
       <div class="latest-grid" id="latestGrid"></div>
     </section>
-    <p class="hint">探索學習主題</p>
+    <p class="hint" id="push-guides">探索學習主題</p>
     <div class="topics" id="topics"></div>
   </section>
 
@@ -94,6 +110,7 @@ main{max-width:1120px;margin:auto;padding:0 24px 64px}.latest{margin-bottom:36px
 </footer>
 <script>
 const TOPICS = [
+  { id:'push-test', icon:'🎬', name:'手推測試／驗收指引', desc:'觀看軌道量測台車的同向重複量測、180° 調頭與 S 彎測試。', c1:'#087d73', c2:'#357b9a' },
   { id:'measurement-2026-midterm', icon:'📚', name:'量測2026期中考題庫', desc:'第1–3週 C版題庫、答案與 VIM 2.9–2.29 名詞對照，提供 Word 原檔下載', c1:'#087d73', c2:'#2563eb' },
   { id:'dynamics', icon:'📘', name:'動力學課程', desc:'課堂講義、期中考複習與教學動畫：更新 1027 習題與例題總複習、角度微分修正版，含科氏項動畫，提供 Google Drive 連結', c1:'#087d73', c2:'#2563eb' },
   { id:'game', icon:'🎮', name:'闖關小遊戲', desc:'邊玩邊練路徑規劃、方向判斷與反應速度', c1:'#ec4899', c2:'#f97316' },
@@ -108,6 +125,7 @@ const TOPICS = [
 ];
 
 const COURSES = [
+  ['push-test','QQ/push-test/','🎬','軌道量測台車 180° 調頭驗收測試','從直線往返到 S 彎，觀察台車調頭前後的量測讀值與導輪間隙。','線上影片','2027-01-02'],
   ['vision','QQ/vision/plate-restoration/?v=20261222-quiz2','🚘','車牌復原練習｜方法與參數','固定模糊長度與角度，比較 Wiener 的 K 和 Lucy–Richardson 的迭代次數。先自行復原，答對車牌後開放六張對照圖與雙方法最佳化。','互動練習','2026-12-22'],
   ['vision','QQ/vision/fft-2d/','📊','認識二維 FFT','改變條紋的粗細與方向，觀察頻譜亮點如何移動。透過二維傅立葉轉換與影像重建動畫，比較低通和高通濾波的效果。','互動教學','2026-12-19'],
   ['vision','QQ/vision/pen-trace/','✍️','筆尖追蹤與手寫辨識','選擇書寫影片，自動追蹤筆尖、重建軌跡並比對中文字。可逐格回放、調整分字，匯出軌跡圖與座標。','互動實驗','2026-12-18'],
@@ -200,7 +218,16 @@ const courseURL = path => /^https:\/\//.test(path) ? path : BASE + path;
 const $ = id => document.getElementById(id);
 const hub = $('hub'), detail = $('detail'), results = $('results');
 
+function videoCard(c,latest=false){
+  const [cat,path,,title,desc,,date]=c;
+  const topic=TOPICS.find(t=>t.id===cat);
+  const head=latest?'<div class="latest-meta"><time class="latest-date" datetime="'+date+'">更新：'+date.replaceAll('-','/')+'</time><span class="latest-topic">'+topic.name+'</span></div>':'';
+  return '<a class="'+(latest?'latest-card':'card')+' video-card" href="'+courseURL(path)+'">'+head+
+    '<div class="video-body"><div class="video-cover"><img src="push-test/preview.jpg" width="512" height="288" alt=""><span>02:50</span></div>'+
+    '<div><h3>'+title+'</h3><p>'+desc+'</p></div></div><span class="latest-enter">▶　線上播放</span></a>';
+}
 function cardHTML(c){
+  if(c[0]==='push-test')return videoCard(c);
   const [cat, repo, icon, title, desc, tag, date] = c;
   return '<a class="card" href="' + courseURL(repo) + '" target="_blank" rel="noopener">' +
     '<div class="icon">' + icon + '</div>' +
@@ -216,6 +243,7 @@ const latestCourses = COURSES
   .sort((a, b) => b.course[6].localeCompare(a.course[6]) || a.index - b.index)
   .slice(0, 2);
 $('latestGrid').innerHTML = latestCourses.map(({ course: c }) => {
+  if(c[0]==='push-test')return videoCard(c,true);
   const [cat, repo, icon, title, desc, tag, date] = c;
   const topic = TOPICS.find(t => t.id === cat);
   return '<a class="latest-card" href="' + courseURL(repo) + '" target="_blank" rel="noopener">' +
@@ -226,10 +254,11 @@ $('latestGrid').innerHTML = latestCourses.map(({ course: c }) => {
 
 $('topics').innerHTML = TOPICS.map(t => {
   const n = COURSES.filter(c => c[0] === t.id).length;
+  const movie=t.id==='push-test';
   return '<button class="topic" data-id="' + t.id + '" style="--c1:' + t.c1 + ';--c2:' + t.c2 + '">' +
     '<div class="t-icon">' + t.icon + '</div>' +
     '<h2>' + t.name + '</h2><p>' + t.desc + '</p>' +
-    '<div class="t-foot"><span class="count">' + n + ' 份教材</span><span>開始學習 →</span></div></button>';
+    '<div class="t-foot"><span class="count">' + n + (movie?' 部影片':' 份教材')+'</span><span>'+(movie?'▶　線上播放':'開始學習 →')+'</span></div></button>';
 }).join('');
 
 function show(view){
@@ -237,6 +266,7 @@ function show(view){
 }
 
 function openTopic(id){
+  if(id==='push-test'){location.assign(courseURL(COURSES.find(c=>c[0]===id)[1]));return}
   const t = TOPICS.find(x => x.id === id);
   $('dTitle').textContent = t.icon + ' ' + t.name;
   $('dDesc').textContent = t.desc;
@@ -254,7 +284,7 @@ $('back').addEventListener('click', () => { show(hub); window.scrollTo({ top: 0,
 $('q').addEventListener('input', e => {
   const k = e.target.value.trim().toLowerCase();
   if (!k) { show(hub); return; }
-  const hit = COURSES.filter(c => (c.join(' ') + TOPICS.find(t => t.id === c[0]).name).toLowerCase().includes(k));
+  const hit = COURSES.filter(c => (c.join(' ') + TOPICS.find(t => t.id === c[0]).name + (c[0]==='push-test'?' 手推測試/驗收指引 手推車 掉頭 180度 影片':'' )).toLowerCase().includes(k));
   $('rTitle').textContent = '搜尋結果（' + hit.length + '）';
   $('rGrid').innerHTML = hit.map(cardHTML).join('');
   $('rEmpty').classList.toggle('hidden', hit.length > 0);
